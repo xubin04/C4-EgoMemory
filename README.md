@@ -119,6 +119,7 @@ C 模块只依赖三个稳定文件：
 ## 结果与说明
 
 - [完整结果报告](reports/AC_EgoLife重构完整结果说明.md)
+- [数据审计与改进建议](reports/数据审计与改进建议.md)
 - [迁移审计与函数映射](docs/AC_EGOLIFE_MIGRATION_PLAN.md)
 - [实验指标 CSV](results/egorag/evaluation/metrics.csv)
 - [成本统计](results/egorag/evaluation/cost_metrics.json)

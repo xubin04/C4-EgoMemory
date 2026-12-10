@@ -170,5 +170,5 @@ EgoGPT。
 - 统一入口：`src/egomemory/ac_service.py`
 - 单元测试：`tests/test_clip_index.py`、`tests/test_egorag_hierarchy.py`
 
-最终回归：19 tests passed。
+最终回归：20 tests passed。
 

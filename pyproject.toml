@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "egomemory-ac-egorag"
 version = "0.1.0"
-description = "EgoLife-style A+C pipeline for EgoMemory: native clip indexing and hierarchical EgoRAG"
+description = "C4 EgoMemory project: EgoLife-style clip indexing, memory construction, hierarchical EgoRAG, and application integration"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

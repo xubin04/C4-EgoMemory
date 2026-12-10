@@ -1,0 +1,6 @@
+﻿method,questions,answer_accuracy,evidence_recall,temporal_validity,avg_retrieval_latency_ms,avg_answer_latency_ms,avg_end_to_end_latency_ms,avg_query_tokens,answer_errors,memory_storage_bytes
+M0,10,0.1,0.0,1.0,0.0,2873.5,2873.5,598.3,0,0
+M1,10,0.4,0.5,1.0,0.0,19801.1,19801.1,19551.2,0,0
+M2_flat,10,0.4,0.6,1.0,17.8,5402.0,5419.8,9427.0,0,712683
+M2,10,0.4,0.6,1.0,34.2,5402.0,5436.2,9427.0,0,712683
+M2+,10,0.3,0.7,1.0,33.0,10829.8,10862.8,9919.9,0,712683

@@ -1,0 +1,124 @@
+# EgoMemory A+C — EgoLife-style EgoRAG
+
+面向课程 C4 EgoMemory 项目的 A（视频索引）与 C（检索问答）模块。实现以
+[EgoLife / EgoButler](https://arxiv.org/abs/2503.03803) 为主要方法参考：
+
+1. 原生 30 秒 clip 索引；
+2. Qwen3-VL EgoGPT-style 视觉-音频 caption；
+3. clip → hour → day 层级记忆；
+4. day → hour → Top-3 clip 粗到细检索；
+5. 带原始 transcript、时间戳、源视频和 frame ID 的证据包；
+6. 所有基线共享同一 Qwen3-VL 回答器。
+
+> 本项目使用 `Qwen/Qwen3-VL-8B-Instruct` 替代 EgoGPT 的 caption/answering
+> 角色，不声称复现论文中微调后的 EgoGPT。
+
+## 方法
+
+| 方法 | 说明 |
+|---|---|
+| M0 | Current Frame Only |
+| M1 | 64 个历史均匀采样帧 |
+| M2 | EgoLife-style hierarchical EgoRAG，Top-3 30 秒 clips |
+| M2+ | M2 + object/event/state-aware evidence fusion |
+
+保留了原项目的绝对时间轴、源视频边界、BM25、无未来证据过滤、6 秒结构化
+观察、object/event ID、API 缓存与重试。
+
+## 实测结果
+
+数据：DAY1，137 个 MP4，约 1.138 小时，10 道 EgoLifeQA。
+
+| 方法 | Answer Accuracy | Evidence Recall | Temporal Validity | E2E Latency | Tokens/query |
+|---|---:|---:|---:|---:|---:|
+| M0 | 10% | 0% | 100% | 2.87 s | 598 |
+| M1 | 40% | 50% | 100% | 19.80 s | 19,551 |
+| M2 flat ablation | 40% | 60% | 100% | 5.42 s | 9,427 |
+| M2 EgoRAG | 40% | 60% | 100% | 5.44 s | 9,427 |
+| M2+ | 30% | 70% | 100% | 10.86 s | 9,920 |
+
+![Accuracy and retrieval](results/egorag/evaluation/accuracy_retrieval_comparison.png)
+
+当前只有一天、两个小时桶，因此 flat 与 hierarchical 的候选范围相同；不能用
+这个子集宣称层级检索优于 flat。M2+ 提高了召回但没有提高答案准确率，所以默认
+方法仍是原版 M2。
+
+## 仓库结构
+
+```text
+src/egomemory/
+  clip_index.py             # 30 秒 clip manifest
+  clip_caption_builder.py   # Qwen3-VL clip caption + cache
+  memory_bank.py            # clip/hour/day JSONL 数据契约
+  hierarchy_summarizer.py   # map-reduce 小时/日摘要
+  egorag.py                 # day -> hour -> Top-3 clip
+  qa_answerer.py            # 固定回答模型与 prompt
+  ac_service.py             # M0/M1/M2/M2+ 统一入口
+scripts/                    # 构建和评测入口
+tests/                      # 时间截止、层级检索、统一服务测试
+results/egorag/             # 可核验 CSV、JSONL 与图表
+docs/                       # 迁移审计和接口说明
+reports/                    # 完整中文结果报告
+```
+
+## 安装
+
+```bash
+git clone <repository-url>
+cd EgoMemory-AC-EgoRAG
+python -m venv .venv
+```
+
+Windows PowerShell：
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -U pip
+pip install -e ".[dev]"
+python -m pytest -q
+```
+
+最终版本应显示 `20 passed`。
+
+## 数据目录
+
+原始视频和字幕不上传 GitHub。请把课程数据放到：
+
+```text
+data/
+  A1_JAKE/DAY1/*.mp4
+  EgoLifeCap/DenseCaption/...
+  EgoLifeCap/Transcript/...
+  EgoLifeQA.json
+```
+
+当前脚本默认仍兼容课程原目录名 `vedio_test_20/`；也可以通过参数显式指定：
+
+```powershell
+python scripts/build_clip_manifest.py --video-root data/A1_JAKE/DAY1
+python scripts/caption_clip_memory.py --data-root data --workers 3
+python scripts/summarize_hierarchical_memory.py
+python scripts/evaluate_egorag_ac.py --data-root data --memory-dir results/egorag/memory_qwen
+```
+
+调用模型前，在本地设置 `SILICONFLOW_API_KEY`。不要把真实密钥写入 `.env.example`
+或提交到 GitHub。
+
+## B 模块交接文件
+
+C 模块只依赖三个稳定文件：
+
+- `clip_memory.jsonl`
+- `hour_summaries.jsonl`
+- `day_summaries.jsonl`
+
+详细字段、合并方式与分支流程见 [同学接入指南](docs/INTEGRATION_GUIDE.md)。
+
+## 结果与说明
+
+- [完整结果报告](reports/AC_EgoLife重构完整结果说明.md)
+- [迁移审计与函数映射](docs/AC_EGOLIFE_MIGRATION_PLAN.md)
+- [实验指标 CSV](results/egorag/evaluation/metrics.csv)
+- [成本统计](results/egorag/evaluation/cost_metrics.json)
+- [项目上下文](PROJECT_CONTEXT.md)
+

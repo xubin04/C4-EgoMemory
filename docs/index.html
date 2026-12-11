@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C4 EgoMemory — Visual Personal Assistant Demo</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1e3a8a;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+    header.hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 780px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #dbeafe;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: #93c5fd; color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr 360px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .demo-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+    .label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .clock-box {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .clock-time {
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-dark);
+    }
+    .clock-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    input[type="range"] {
+      width: 100%;
+      margin-top: 6px;
+      accent-color: var(--accent);
+    }
+    .video-preview {
+      width: 100%;
+      border-radius: 8px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      display: none;
+      max-height: 180px;
+      background: #000;
+    }
+    .query-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .query-bar input[type="text"] {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .query-bar input[type="text"]:focus { border-color: var(--accent); }
+    .btn-primary {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.8rem;
+      color: #334155;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chat-box {
+      min-height: 290px;
+      max-height: 480px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+    .msg {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      max-width: 85%;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      max-width: 94%;
+    }
+    .msg-ask {
+      background: var(--warn-bg);
+      border-color: #fde68a;
+      color: #78350f;
+    }
+    .msg-ok {
+      background: var(--ok-bg);
+      border-color: #bbf7d0;
+    }
+    .msg-meta {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .reply-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .reply-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #d97706;
+      background: #fff;
+      color: #92400e;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .reply-btn:hover { background: #fef3c7; }
+    .evidence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .ev-card {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fafcff;
+      font-size: 0.85rem;
+    }
+    .ev-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+    }
+    .ev-card details { margin-top: 6px; }
+    .ev-card summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .ev-card pre {
+      margin: 6px 0 0;
+      padding: 8px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      white-space: pre-wrap;
+      font-family: ui-monospace, Consolas, monospace;
+      color: #334155;
+    }
+    .replay-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+      font-size: 0.86rem;
+    }
+    .tag-pass {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+    }
+    .tag-fail {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1px solid #fecaca;
+    }
+    section.results {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+    section.results h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th:first-child, td:first-child { text-align: left; font-weight: 600; }
+    th { background: #f8fafc; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .charts-grid img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>EgoMemory — Visual Personal Assistant Demo</h1>
+          <p>CUHK-Shenzhen NLP Final Project · Track C4: Timestamped Egocentric Memory Retrieval (M0 / M1 / M2 / M2+) &amp; Active Clarification (C0 / C1 / C2).</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge">137 Real EgoLife DAY1 Clips</span>
+        <span class="badge">Strict No-Future Filtering (end_time &le; query_time)</span>
+        <span class="badge">Active Clarification C0 / C1 / C2</span>
+        <span class="badge">Offline Cached Replay Ready</span>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="memory">1. Real Memory Retrieval (137 Clips)</button>
+      <button class="tab-btn" data-tab="clarification">2. Active Clarification (C0 / C1 / C2)</button>
+      <button class="tab-btn" data-tab="replay">3. Pilot Evaluation Replay (10 Questions)</button>
+    </div>
+
+    <div class="demo-grid">
+      <!-- LEFT: Timeline & Strategy Controls -->
+      <aside class="panel">
+        <h2>Video &amp; Controls</h2>
+
+        <span class="label">Simulated Clock Time</span>
+        <input id="timeSlider" type="range" min="40199" max="44280" step="15" value="41720">
+        <div class="clock-box">
+          <span class="clock-time" id="clockDisplay">11:35:20</span>
+          <span class="clock-sub" id="clipCountDisplay">0 / 137 past clips</span>
+        </div>
+
+        <span class="label">Memory Strategy (RQ1)</span>
+        <div class="pill-group" id="memoryPills">
+          <button class="pill" data-val="M0">M0 Current</button>
+          <button class="pill" data-val="M1">M1 64-Frame</button>
+          <button class="pill active" data-val="M2">M2 EgoRAG</button>
+          <button class="pill" data-val="M2+">M2+ Event</button>
+        </div>
+
+        <span class="label">Clarification Policy (RQ2)</span>
+        <div class="pill-group" id="clarPills">
+          <button class="pill" data-val="C0">C0 Guess</button>
+          <button class="pill" data-val="C1">C1 Always Ask</button>
+          <button class="pill active" data-val="C2">C2 Adaptive</button>
+        </div>
+
+        <span class="label">Optional Local Video Preview</span>
+        <input id="videoInput" type="file" accept="video/*" style="font-size:0.8rem;width:100%;">
+        <video id="videoPreview" class="video-preview" controls muted></video>
+      </aside>
+
+      <!-- CENTER: Interactive Assistant -->
+      <main class="panel">
+        <h2 id="centerTitle">Memory Retrieval Assistant</h2>
+
+        <!-- Tab 1: Memory Retrieval -->
+        <div id="tab-memory">
+          <div class="query-bar">
+            <input id="queryInput" type="text" value="Who used the screwdriver or where was the black marker?" placeholder="Ask a question about past events...">
+            <button id="askBtn" class="btn-primary">Ask</button>
+          </div>
+          <div class="preset-chips">
+            <button class="chip" data-q="screwdriver">Who used the screwdriver?</button>
+            <button class="chip" data-q="black marker whiteboard">Where was the black marker?</button>
+            <button class="chip" data-q="hard drive disassemble">Who disassembled the hard drives?</button>
+            <button class="chip" data-q="power bank Shure">Where to get a power bank?</button>
+          </div>
+          <div class="chat-box" id="memoryChat"></div>
+        </div>
+
+        <!-- Tab 2: Active Clarification -->
+        <div id="tab-clarification" style="display:none;">
+          <div class="preset-chips" id="clarScenarios">
+            <button class="chip" data-scen="coffee">Ambiguous: "How much is that coffee bag?" (2 bags)</button>
+            <button class="chip" data-scen="mug">Ambiguous: "Whose mug is that?" (2 mugs)</button>
+            <button class="chip" data-scen="single">Unambiguous: "What color is that mug?" (1 mug)</button>
+          </div>
+          <div class="chat-box" id="clarChat"></div>
+        </div>
+
+        <!-- Tab 3: Pilot Replay -->
+        <div id="tab-replay" style="display:none;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <label for="qidSelect" style="font-size:0.85rem;font-weight:600;color:var(--muted);">EgoLifeQA Question:</label>
+            <select id="qidSelect" style="padding:6px 10px;border-radius:6px;border:1px solid var(--border);font-size:0.88rem;"></select>
+          </div>
+          <div id="replayContainer" class="chat-box"></div>
+        </div>
+      </main>
+
+      <!-- RIGHT: Memory Timeline & Retrieved Evidence -->
+      <aside class="panel">
+        <h2>
+          <span>Evidence &amp; Timeline</span>
+          <span id="evBadge" style="font-size:0.75rem;color:var(--ok);font-weight:600;">No Future Leak</span>
+        </h2>
+        <div class="evidence-list" id="evidenceList"></div>
+      </aside>
+    </div>
+
+    <section class="results">
+      <h2>Pilot Benchmark Results (EgoLife DAY1 · 137 Clips · 10 Held-out Questions)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Answer Accuracy</th>
+            <th>Evidence Recall</th>
+            <th>Temporal Valid</th>
+            <th>Avg Latency</th>
+            <th>Tokens / Query</th>
+          </tr>
+        </thead>
+        <tbody id="metricsBody"></tbody>
+      </table>
+      <div class="charts-grid">
+        <img src="assets/accuracy_retrieval_comparison.png" alt="Accuracy and Retrieval Comparison" loading="lazy">
+        <img src="assets/latency_comparison.png" alt="Latency Comparison" loading="lazy">
+        <img src="assets/query_token_comparison.png" alt="Query Token Cost Comparison" loading="lazy">
+      </div>
+      <p class="note">
+        <strong>Privacy &amp; Scope Note:</strong> Raw videos and API keys are never committed to GitHub. This static Project Page runs directly over pre-computed Qwen3-VL clip memory and cached evaluation traces for reliable live demonstration.
+      </p>
+    </section>
+  </div>
+
+  <script src="demo_data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.EGOMEMORY_DATA || { clips: [], predictions: [], metrics: [] };
+      const clipMap = new Map(DATA.clips.map(c => [c.id, c]));
+
+      let activeTab = "memory";
+      let memoryMode = "M2";
+      let clarPolicy = "C2";
+      let queryTime = 41720;
+
+      function fmtClock(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+        const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return `${hh}:${mm}:${ss}`;
+      }
+
+      function pastClips() {
+        return DATA.clips.filter(c => c.end <= queryTime);
+      }
+
+      function tokenize(text) {
+        return (text || "").toLowerCase().match(/[a-z0-9_]+|[\u4e00-\u9fff]/g) || [];
+      }
+
+      function bm25Top3(query, pool) {
+        const qTokens = tokenize(query);
+        if (!qTokens.length || !pool.length) return [];
+        const docs = pool.map(c => ({
+          clip: c,
+          tokens: tokenize(c.caption + " " + c.transcript)
+        }));
+        const avgdl = docs.reduce((a, d) => a + d.tokens.length, 0) / docs.length || 1;
+        const df = {};
+        for (const d of docs) {
+          const seen = new Set(d.tokens);
+          for (const t of seen) df[t] = (df[t] || 0) + 1;
+        }
+        const N = docs.length;
+        const k1 = 1.5, b = 0.75;
+        const scored = docs.map(d => {
+          const tf = {};
+          for (const t of d.tokens) tf[t] = (tf[t] || 0) + 1;
+          let score = 0;
+          for (const qt of qTokens) {
+            if (!tf[qt]) continue;
+            const idf = Math.log(1 + (N - (df[qt] || 0) + 0.5) / ((df[qt] || 0) + 0.5));
+            score += idf * (tf[qt] * (k1 + 1)) / (tf[qt] + k1 * (1 - b + b * d.tokens.length / avgdl));
+          }
+          return { clip: d.clip, score };
+        });
+        scored.sort((a, b) => b.score - a.score);
+        return scored.filter(s => s.score > 0).slice(0, 3);
+      }
+
+      function renderEvidence(clipsToShow, label) {
+        const el = document.getElementById("evidenceList");
+        if (!clipsToShow.length) {
+          el.innerHTML = `<div class="note">No matching past clips at or before ${fmtClock(queryTime)}.</div>`;
+          return;
+        }
+        el.innerHTML = `<div class="note" style="margin:0 0 6px;">${label}</div>` + clipsToShow.map((c, idx) => `
+          <div class="ev-card">
+            <div class="ev-head">
+              <span>#${idx + 1} ${c.id}</span>
+              <span>${fmtClock(c.start)} – ${fmtClock(c.end)}</span>
+            </div>
+            <div>${c.caption.slice(0, 220)}${c.caption.length > 220 ? "..." : ""}</div>
+            ${c.transcript ? `<details><summary>Transcript</summary><pre>${c.transcript}</pre></details>` : ""}
+          </div>
+        `).join("");
+      }
+
+      function updateClockUI() {
+        const avail = pastClips();
+        document.getElementById("clockDisplay").textContent = fmtClock(queryTime);
+        document.getElementById("clipCountDisplay").textContent = `${avail.length} / ${DATA.clips.length} past clips`;
+        if (activeTab === "memory") {
+          renderEvidence(avail.slice(-3).reverse(), `Latest clips up to ${fmtClock(queryTime)}`);
+        }
+      }
+
+      function runMemoryQuery(q) {
+        const chat = document.getElementById("memoryChat");
+        const avail = pastClips();
+        let botHtml = "";
+        if (memoryMode === "M0") {
+          const cur = avail[avail.length - 1];
+          botHtml = `
+            <div class="msg msg-bot">
+              <strong>[M0 Current Frame Only]</strong> Sees only the single frame at <code>${fmtClock(queryTime)}</code>.
+              Historical events before this moment are unavailable.
+              <div class="msg-meta">Est. latency: ~2.9s · ~598 tokens · Temporal valid: 100%</div>
+            </div>`;
+          renderEvidence(cur ? [cur] : [], "M0: Current clip only");
+        } else if (memoryMode === "M1") {
+          botHtml = `
+            <div class="msg msg-bot">
+              <strong>[M1 Long-Context 64-Frame]</strong> Uniformly samples 64 frames across <code>${avail.length}</code> past clips up to <code>${fmtClock(queryTime)}</code> without structured retrieval.
+              <div class="msg-meta">Est. latency: ~19.8s · ~19,551 tokens · High token cost</div>
+            </div>`;
+          const step = Math.max(1, Math.floor(avail.length / 3));
+          const sampled = avail.length ? [avail[0], avail[Math.min(step, avail.length - 1)], avail[avail.length - 1]] : [];
+          renderEvidence(sampled, "M1: Uniformly sampled history preview");
+        } else {
+          const hits = bm25Top3(q, avail);
+          const clips = hits.map(h => h.clip);
+          if (clips.length) {
+            const top = clips[0];
+            botHtml = `
+              <div class="msg msg-bot msg-ok">
+                <strong>[${memoryMode} Hierarchical EgoRAG]</strong> Retrieved Top-${clips.length} past clips (&le; <code>${fmtClock(queryTime)}</code>).<br>
+                <strong>Top evidence (${top.id}, ${fmtClock(top.start)}–${fmtClock(top.end)}):</strong> ${top.caption.slice(0, 210)}...
+                <div class="msg-meta">Est. latency: ~5.4s · ~9,427 tokens · 100% no-future verified</div>
+              </div>`;
+            renderEvidence(clips, `${memoryMode}: Top-${clips.length} retrieved evidence clips`);
+          } else {
+            botHtml = `
+              <div class="msg msg-bot">
+                <strong>[${memoryMode}]</strong> No matching evidence found in past clips (&le; <code>${fmtClock(queryTime)}</code>). Returning <em>UNKNOWN</em> rather than hallucinating.
+              </div>`;
+            renderEvidence([], "No evidence matched");
+          }
+        }
+        chat.innerHTML = `<div class="msg msg-user">${q}</div>` + botHtml;
+      }
+
+      // Clarification scenarios (Section 04 of manual)
+      const CLAR_SCENARIOS = {
+        coffee: {
+          q: "How much is that coffee bag?",
+          time: "08:00",
+          candidates: [
+            { id: "coffee_red", desc: "Red coffee bag", answer: "The red coffee bag costs 15 RMB (observed at 08:00)." },
+            { id: "coffee_blue", desc: "Blue coffee bag", answer: "The blue coffee bag costs 22 RMB (observed at 08:00)." }
+          ]
+        },
+        mug: {
+          q: "Whose mug is that on the table?",
+          time: "11:15",
+          candidates: [
+            { id: "mug_white", desc: "White ceramic mug on the left", answer: "The white ceramic mug belongs to Alice." },
+            { id: "mug_black", desc: "Black travel mug near the laptop", answer: "The black travel mug belongs to Jake." }
+          ]
+        },
+        single: {
+          q: "What color is that mug on the desk?",
+          time: "05:10",
+          candidates: [
+            { id: "mug_only", desc: "White ceramic mug (only mug present)", answer: "The mug on the desk is white." }
+          ]
+        }
+      };
+
+      let currentScenKey = "coffee";
+
+      function runClarification(scenKey) {
+        currentScenKey = scenKey;
+        const sc = CLAR_SCENARIOS[scenKey];
+        const chat = document.getElementById("clarChat");
+        const cands = sc.candidates;
+        const shouldAsk = (clarPolicy === "C1") || (clarPolicy === "C2" && cands.length >= 2);
+
+        renderEvidence(cands.map((c, i) => ({
+          id: c.id,
+          start: 480 + i * 2,
+          end: 485 + i * 2,
+          caption: `Grounded candidate: ${c.desc}`,
+          transcript: ""
+        })), `Shared Candidate Grounding (${cands.length} candidate${cands.length > 1 ? "s" : ""})`);
+
+        if (!shouldAsk) {
+          const pick = cands[0];
+          const warn = cands.length >= 2 ? " (Best guess without asking — 50% risk of wrong object!)" : " (Unique target — answered directly without unnecessary question!)";
+          chat.innerHTML = `
+            <div class="msg msg-user">${sc.q}</div>
+            <div class="msg msg-bot ${cands.length === 1 ? "msg-ok" : ""}">
+              <strong>[${clarPolicy}]</strong> ${pick.answer}
+              <div class="msg-meta">ask_count = 0 · chosen_object = <code>${pick.id}</code>${warn}</div>
+            </div>`;
+        } else {
+          const askText = cands.length === 1
+            ? `Are you referring to the ${cands[0].desc}?`
+            : `Which one do you mean: ${cands.map(c => c.desc).join(" or ")}?`;
+          const note = (clarPolicy === "C1" && cands.length === 1)
+            ? "Unnecessary clarification triggered by C1 (Always Ask)."
+            : `Ambiguity detected (${cands.length} plausible candidates) — ${clarPolicy} asks once before answering.`;
+          chat.innerHTML = `
+            <div class="msg msg-user">${sc.q}</div>
+            <div class="msg msg-bot msg-ask">
+              <strong>[${clarPolicy} Clarification]</strong> ${askText}
+              <div class="msg-meta">${note} Click a simulated user reply below:</div>
+              <div class="reply-options">
+                ${cands.map(c => `<button class="reply-btn" data-cid="${c.id}">${c.desc}</button>`).join("")}
+              </div>
+            </div>`;
+          chat.querySelectorAll(".reply-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const chosen = cands.find(c => c.id === btn.dataset.cid);
+              chat.innerHTML += `
+                <div class="msg msg-user">I mean the ${chosen.desc}.</div>
+                <div class="msg msg-bot msg-ok">
+                  <strong>[${clarPolicy} Final Answer]</strong> ${chosen.answer}
+                  <div class="msg-meta">ask_count = 1 · chosen_object = <code>${chosen.id}</code> · Disambiguated cleanly</div>
+                </div>`;
+            });
+          });
+        }
+      }
+
+      // Replay tab
+      function initReplay() {
+        const qids = [...new Set(DATA.predictions.map(p => p.qid))].sort((a, b) => Number(a) - Number(b));
+        const sel = document.getElementById("qidSelect");
+        sel.innerHTML = qids.map(q => `<option value="${q}">Question #${q}</option>`).join("");
+        sel.addEventListener("change", () => renderReplay(sel.value));
+        if (qids.length) renderReplay(qids[0]);
+      }
+
+      function renderReplay(qid) {
+        const rows = DATA.predictions.filter(p => p.qid === qid);
+        const box = document.getElementById("replayContainer");
+        if (!rows.length) return;
+        queryTime = rows[0].qtime;
+        document.getElementById("timeSlider").value = queryTime;
+        document.getElementById("clockDisplay").textContent = fmtClock(queryTime);
+        document.getElementById("clipCountDisplay").textContent = `${pastClips().length} / ${DATA.clips.length} past clips`;
+
+        box.innerHTML = rows.map(r => `
+          <div class="replay-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <div>
+                <span class="${r.correct ? "tag-pass" : "tag-fail"}">${r.correct ? "PASS" : "FAIL"}</span>
+                <strong style="margin-left:6px;">${r.method}</strong>
+                <span style="color:var(--muted);margin-left:6px;">pred: <b>${r.pred}</b> / gold: <b>${r.gold}</b></span>
+              </div>
+              <span style="font-size:0.78rem;color:var(--muted);">${r.latency_ms} ms · ${r.in_tok + r.out_tok} tok</span>
+            </div>
+            <div style="color:#334155;">${r.reason}</div>
+            ${r.ev_ids.length ? `<div class="msg-meta">Retrieved clips: ${r.ev_ids.map(id => `<code>${id}</code>`).join(", ")}</div>` : ""}
+          </div>
+        `).join("");
+
+        const m2 = rows.find(r => r.method === memoryMode) || rows.find(r => r.method === "M2");
+        if (m2 && m2.ev_ids.length) {
+          const evClips = m2.ev_ids.map(id => clipMap.get(id)).filter(Boolean);
+          renderEvidence(evClips, `Q#${qid} (${m2.method}) Retrieved Evidence`);
+        }
+      }
+
+      // Render metrics table
+      function renderMetrics() {
+        const tbody = document.getElementById("metricsBody");
+        const fallback = [
+          ["M0 (Current Frame)", "10%", "0%", "100%", "2.87 s", "598"],
+          ["M1 (64 Uniform Frames)", "40%", "50%", "100%", "19.80 s", "19,551"],
+          ["M2 flat ablation", "40%", "60%", "100%", "5.42 s", "9,427"],
+          ["M2 EgoRAG (Default)", "40%", "60%", "100%", "5.44 s", "9,427"],
+          ["M2+ (Event-Aware)", "30%", "70%", "100%", "10.86 s", "9,920"]
+        ];
+        tbody.innerHTML = fallback.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("");
+      }
+
+      // Bindings
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTab = btn.dataset.tab;
+          ["memory", "clarification", "replay"].forEach(t => {
+            document.getElementById(`tab-${t}`).style.display = (t === activeTab) ? "block" : "none";
+          });
+          document.getElementById("centerTitle").textContent =
+            activeTab === "memory" ? "Memory Retrieval Assistant" :
+            activeTab === "clarification" ? "Active Clarification Simulator (C0 / C1 / C2)" :
+            "Cached Pilot Evaluation Replay";
+          if (activeTab === "clarification") runClarification(currentScenKey);
+          else if (activeTab === "replay") renderReplay(document.getElementById("qidSelect").value);
+          else runMemoryQuery(document.getElementById("queryInput").value);
+        });
+      });
+
+      document.querySelectorAll("#memoryPills .pill").forEach(p => {
+        p.addEventListener("click", () => {
+          document.querySelectorAll("#memoryPills .pill").forEach(x => x.classList.remove("active"));
+          p.classList.add("active");
+          memoryMode = p.dataset.val;
+          if (activeTab === "memory") runMemoryQuery(document.getElementById("queryInput").value);
+          if (activeTab === "replay") renderReplay(document.getElementById("qidSelect").value);
+        });
+      });
+
+      document.querySelectorAll("#clarPills .pill").forEach(p => {
+        p.addEventListener("click", () => {
+          document.querySelectorAll("#clarPills .pill").forEach(x => x.classList.remove("active"));
+          p.classList.add("active");
+          clarPolicy = p.dataset.val;
+          if (activeTab === "clarification") runClarification(currentScenKey);
+        });
+      });
+
+      document.getElementById("timeSlider").addEventListener("input", e => {
+        queryTime = Number(e.target.value);
+        updateClockUI();
+      });
+
+      document.getElementById("askBtn").addEventListener("click", () => {
+        runMemoryQuery(document.getElementById("queryInput").value);
+      });
+
+      document.querySelectorAll("#tab-memory .chip").forEach(c => {
+        c.addEventListener("click", () => {
+          document.getElementById("queryInput").value = c.textContent;
+          runMemoryQuery(c.dataset.q);
+        });
+      });
+
+      document.querySelectorAll("#clarScenarios .chip").forEach(c => {
+        c.addEventListener("click", () => runClarification(c.dataset.scen));
+      });
+
+      document.getElementById("videoInput").addEventListener("change", e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const vid = document.getElementById("videoPreview");
+        vid.src = URL.createObjectURL(f);
+        vid.style.display = "block";
+      });
+
+      renderMetrics();
+      initReplay();
+      updateClockUI();
+      runMemoryQuery(document.getElementById("queryInput").value);
+    })();
+  </script>
+</body>
+</html>

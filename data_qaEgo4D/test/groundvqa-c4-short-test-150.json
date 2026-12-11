@@ -1,0 +1,2577 @@
+[
+  {
+    "video_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8",
+    "video_path": "videos/test_1.mp4",
+    "duration": 480.03333333333336,
+    "conversations": [
+      {
+        "question": "Where is the metal scraper before I picked it?",
+        "choices": [
+          "cabinet",
+          "floor",
+          "shelf",
+          "table"
+        ],
+        "answer": "table",
+        "temporal_windows": [
+          [
+            71,
+            74
+          ]
+        ]
+      },
+      {
+        "question": "Where is the lid after I opened It?",
+        "choices": [
+          "table",
+          "countertop",
+          "sink",
+          "shelf"
+        ],
+        "answer": "table",
+        "temporal_windows": [
+          [
+            128,
+            130
+          ]
+        ]
+      },
+      {
+        "question": "How many oven trays did I take from the trolley?",
+        "choices": [
+          "one",
+          "four",
+          "two",
+          "three"
+        ],
+        "answer": "two",
+        "temporal_windows": [
+          [
+            131,
+            138
+          ]
+        ]
+      },
+      {
+        "question": "what did I put in the dough?",
+        "choices": [
+          "herbs",
+          "sugar",
+          "sauce",
+          "cheese"
+        ],
+        "answer": "sauce",
+        "temporal_windows": [
+          [
+            142,
+            156
+          ]
+        ]
+      },
+      {
+        "question": "Did I return the food pan to the cupboard?",
+        "choices": [
+          "no",
+          "not sure",
+          "maybe",
+          "yes"
+        ],
+        "answer": "yes",
+        "temporal_windows": [
+          [
+            159,
+            170
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the dough mixer?",
+        "choices": [
+          "eggs",
+          "sugar",
+          "flour",
+          "vanilla extract"
+        ],
+        "answer": "sugar",
+        "temporal_windows": [
+          [
+            246,
+            249
+          ]
+        ]
+      },
+      {
+        "question": "What did I cut in the tray?",
+        "choices": [
+          "dough",
+          "cucumber",
+          "meat",
+          "potato"
+        ],
+        "answer": "dough",
+        "temporal_windows": [
+          [
+            308,
+            336
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the oven?",
+        "choices": [
+          "cup",
+          "pans",
+          "bowl",
+          "tray"
+        ],
+        "answer": "tray",
+        "temporal_windows": [
+          [
+            346,
+            370
+          ]
+        ]
+      },
+      {
+        "question": "In what location did I see the oven shovel?",
+        "choices": [
+          "sink",
+          "table",
+          "fridge",
+          "floor"
+        ],
+        "answer": "floor",
+        "temporal_windows": [
+          [
+            429,
+            434
+          ]
+        ]
+      },
+      {
+        "question": "what did I pour in the bucket?",
+        "choices": [
+          "rice",
+          "sand",
+          "sugar",
+          "flour"
+        ],
+        "answer": "flour",
+        "temporal_windows": [
+          [
+            446,
+            480
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "74abeed9-a323-42ba-ae71-d5455219118e",
+    "video_path": "videos/test_2.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "Where was the broth before I picked it?",
+        "choices": [
+          "from the fridge",
+          "from the floor",
+          "from the sink",
+          "from the cupboard"
+        ],
+        "answer": "from the floor",
+        "temporal_windows": [
+          [
+            16,
+            17
+          ]
+        ]
+      },
+      {
+        "question": "where was the paper bottle before I picked it up?",
+        "choices": [
+          "from the table",
+          "from the shelf",
+          "from the floor",
+          "from the trash can"
+        ],
+        "answer": "from the floor",
+        "temporal_windows": [
+          [
+            16,
+            18
+          ]
+        ]
+      },
+      {
+        "question": "What did I pour in the pan?",
+        "choices": [
+          "flour",
+          "water",
+          "oil",
+          "sugar"
+        ],
+        "answer": "water",
+        "temporal_windows": [
+          [
+            96,
+            104
+          ]
+        ]
+      },
+      {
+        "question": "what did I put inside the pot?",
+        "choices": [
+          "onions",
+          "potatoes",
+          "rice",
+          "carrots"
+        ],
+        "answer": "potatoes",
+        "temporal_windows": [
+          [
+            141,
+            160
+          ]
+        ]
+      },
+      {
+        "question": "How many kitchen towel were on the fridge?",
+        "choices": [
+          "one",
+          "five",
+          "two",
+          "three"
+        ],
+        "answer": "two",
+        "temporal_windows": [
+          [
+            169,
+            176
+          ]
+        ]
+      },
+      {
+        "question": "How many cabbages were in the fridge?",
+        "choices": [
+          "two",
+          "three",
+          "five",
+          "one"
+        ],
+        "answer": "one",
+        "temporal_windows": [
+          [
+            236,
+            242
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the drawer?",
+        "choices": [
+          "whisk",
+          "sieve",
+          "spoon",
+          "colander"
+        ],
+        "answer": "sieve",
+        "temporal_windows": [
+          [
+            372,
+            374
+          ]
+        ]
+      },
+      {
+        "question": "what did I put in the pot?",
+        "choices": [
+          "meats",
+          "vegetables",
+          "pasta",
+          "sauce"
+        ],
+        "answer": "meats",
+        "temporal_windows": [
+          [
+            442,
+            443
+          ]
+        ]
+      },
+      {
+        "question": "Where did I put the chopsticks?",
+        "choices": [
+          "kitchen sink",
+          "cupboard",
+          "counter",
+          "drawer"
+        ],
+        "answer": "counter",
+        "temporal_windows": [
+          [
+            473,
+            480
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "864371ec-e13b-44ad-8e24-034d7506065a",
+    "video_path": "videos/test_3.mp4",
+    "duration": 300.03333333333336,
+    "conversations": [
+      {
+        "question": "Who did I interact with when I filled the motorbike tyre with air?",
+        "choices": [
+          "a child with a toy car",
+          "a woman with long hair",
+          "a dog with a bone",
+          "a man with  khaki short"
+        ],
+        "answer": "a man with  khaki short",
+        "temporal_windows": [
+          [
+            154,
+            199
+          ]
+        ]
+      },
+      {
+        "question": "Did I close the door of the store of tools?",
+        "choices": [
+          "sort of",
+          "no",
+          "who knows",
+          "yes"
+        ],
+        "answer": "no",
+        "temporal_windows": [
+          [
+            200,
+            206
+          ]
+        ]
+      },
+      {
+        "question": "Where is the socket switch?",
+        "choices": [
+          "ceiling",
+          "table",
+          "wall",
+          "floor"
+        ],
+        "answer": "wall",
+        "temporal_windows": [
+          [
+            202,
+            203
+          ]
+        ]
+      },
+      {
+        "question": "Did I unplug a plug from a socket on the wall?",
+        "choices": [
+          "yes",
+          "no",
+          "maybe",
+          "who cares"
+        ],
+        "answer": "no",
+        "temporal_windows": [
+          [
+            202,
+            205
+          ]
+        ]
+      },
+      {
+        "question": "Where did I pick the soap?",
+        "choices": [
+          "on the floor",
+          "in the shower",
+          "under the sink",
+          "on the shelf"
+        ],
+        "answer": "on the floor",
+        "temporal_windows": [
+          [
+            235,
+            236
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2",
+    "video_path": "videos/test_4.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "What color is the lightener I picked from the table?",
+        "choices": [
+          "yellow",
+          "green",
+          "blue",
+          "brown"
+        ],
+        "answer": "blue",
+        "temporal_windows": [
+          [
+            8,
+            10
+          ]
+        ]
+      },
+      {
+        "question": "How many wire cables were on the table?",
+        "choices": [
+          "three",
+          "five",
+          "two",
+          "four"
+        ],
+        "answer": "three",
+        "temporal_windows": [
+          [
+            126,
+            127
+          ]
+        ]
+      },
+      {
+        "question": "How many wires did I pick from the floor?",
+        "choices": [
+          "3",
+          "1",
+          "2",
+          "4"
+        ],
+        "answer": "3",
+        "temporal_windows": [
+          [
+            127,
+            129
+          ]
+        ]
+      },
+      {
+        "question": "What colour is the screwdriver?",
+        "choices": [
+          "blue and white",
+          "red and yellow",
+          "blue and yellow",
+          "red and blue"
+        ],
+        "answer": "red and yellow",
+        "temporal_windows": [
+          [
+            201,
+            205
+          ]
+        ]
+      },
+      {
+        "question": "What item did i pick from the toolbox?",
+        "choices": [
+          "plier",
+          "ruler",
+          "strap",
+          "pencil"
+        ],
+        "answer": "strap",
+        "temporal_windows": [
+          [
+            210,
+            212
+          ]
+        ]
+      },
+      {
+        "question": "Where was the hack saw?",
+        "choices": [
+          "table",
+          "shelf",
+          "drawer",
+          "floor"
+        ],
+        "answer": "floor",
+        "temporal_windows": [
+          [
+            257,
+            262
+          ]
+        ]
+      },
+      {
+        "question": "Where was the scissors before I picked it?",
+        "choices": [
+          "on the table",
+          "behind the bookshelf",
+          "on the floor",
+          "in the drawer"
+        ],
+        "answer": "on the table",
+        "temporal_windows": [
+          [
+            310,
+            312
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "39f9a8a9-9979-475b-b4f9-1fa2eda064a4",
+    "video_path": "videos/test_5.mp4",
+    "duration": 479.96666666666664,
+    "conversations": [
+      {
+        "question": "Who was with me when I operated the phone?",
+        "choices": [
+          "a person with a grey suit",
+          "a man with a blue shirt",
+          "a man with a red hat",
+          "a woman with a pink dress"
+        ],
+        "answer": "a man with a blue shirt",
+        "temporal_windows": [
+          [
+            11,
+            23
+          ]
+        ]
+      },
+      {
+        "question": "Who did I talk to when I was operating the phone?",
+        "choices": [
+          "a man with a blue shirt",
+          "a woman with a red hat",
+          "a person with a green t-shirt",
+          "a child with a toy phone"
+        ],
+        "answer": "a man with a blue shirt",
+        "temporal_windows": [
+          [
+            11,
+            29
+          ]
+        ]
+      },
+      {
+        "question": "What food did I eat?",
+        "choices": [
+          "spaghetti",
+          "hamburger",
+          "pizza",
+          "rice"
+        ],
+        "answer": "rice",
+        "temporal_windows": [
+          [
+            60,
+            63
+          ]
+        ]
+      },
+      {
+        "question": "Where was the mug before I picked it up?",
+        "choices": [
+          "table",
+          "sink",
+          "cupboard",
+          "drawer"
+        ],
+        "answer": "table",
+        "temporal_windows": [
+          [
+            189,
+            191
+          ]
+        ]
+      },
+      {
+        "question": "Where is the plate?",
+        "choices": [
+          "on top of the microwave",
+          "on the table",
+          "in the sink",
+          "on the shelf"
+        ],
+        "answer": "on top of the microwave",
+        "temporal_windows": [
+          [
+            427,
+            432
+          ]
+        ]
+      },
+      {
+        "question": "Where did I put the cutlery?",
+        "choices": [
+          "cupboard",
+          "shelf",
+          "fridge",
+          "drawer"
+        ],
+        "answer": "drawer",
+        "temporal_windows": [
+          [
+            438,
+            471
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the kitchen cabinet?",
+        "choices": [
+          "spoon",
+          "whisk",
+          "knife",
+          "fork"
+        ],
+        "answer": "spoon",
+        "temporal_windows": [
+          [
+            467,
+            470
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f",
+    "video_path": "videos/test_6.mp4",
+    "duration": 479.96666666666664,
+    "conversations": [
+      {
+        "question": "In what location did I see the blue tent?",
+        "choices": [
+          "right",
+          "back",
+          "left",
+          "front"
+        ],
+        "answer": "front",
+        "temporal_windows": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the frying pan?",
+        "choices": [
+          "mushrooms",
+          "red pepper",
+          "onion",
+          "green pepper"
+        ],
+        "answer": "green pepper",
+        "temporal_windows": [
+          [
+            50,
+            66
+          ]
+        ]
+      },
+      {
+        "question": "In what location did I see the car?",
+        "choices": [
+          "back",
+          "right side",
+          "left side",
+          "front"
+        ],
+        "answer": "right side",
+        "temporal_windows": [
+          [
+            122,
+            124
+          ]
+        ]
+      },
+      {
+        "question": "Who did I interact with when I was cooking?",
+        "choices": [
+          "a person in a chef's hat",
+          "a man wearing a cap",
+          "a child with a backpack",
+          "a woman with glasses"
+        ],
+        "answer": "a man wearing a cap",
+        "temporal_windows": [
+          [
+            302,
+            304
+          ]
+        ]
+      },
+      {
+        "question": "Where is the soup ladle?",
+        "choices": [
+          "back of stove",
+          "drawer",
+          "cupboard",
+          "sink"
+        ],
+        "answer": "back of stove",
+        "temporal_windows": [
+          [
+            365,
+            377
+          ]
+        ]
+      },
+      {
+        "question": "Where did I put the lid?",
+        "choices": [
+          "spice rack",
+          "kitchen drawer",
+          "frying pan",
+          "fridge"
+        ],
+        "answer": "frying pan",
+        "temporal_windows": [
+          [
+            470,
+            473
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "39ec61c9-8725-47dc-8a18-f00e27b8ab2c",
+    "video_path": "videos/test_7.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "How many pieces of dough did I take out of the bucket on the floor?",
+        "choices": [
+          "one",
+          "two",
+          "three",
+          "four"
+        ],
+        "answer": "two",
+        "temporal_windows": [
+          [
+            116,
+            128
+          ]
+        ]
+      },
+      {
+        "question": "what did I takes on top of a box?",
+        "choices": [
+          "bowl",
+          "plier",
+          "bucket",
+          "sauce"
+        ],
+        "answer": "bowl",
+        "temporal_windows": [
+          [
+            162,
+            171
+          ]
+        ]
+      },
+      {
+        "question": "What powder did I pour in the bowl?",
+        "choices": [
+          "flour",
+          "baking powder",
+          "yeast",
+          "sugar"
+        ],
+        "answer": "yeast",
+        "temporal_windows": [
+          [
+            191,
+            237
+          ]
+        ]
+      },
+      {
+        "question": "what did I measure on the scale balance?",
+        "choices": [
+          "flour",
+          "yeast",
+          "salt",
+          "sugar"
+        ],
+        "answer": "yeast",
+        "temporal_windows": [
+          [
+            201,
+            275
+          ]
+        ]
+      },
+      {
+        "question": "How many dough did I roll?",
+        "choices": [
+          "one",
+          "four",
+          "two",
+          "three"
+        ],
+        "answer": "two",
+        "temporal_windows": [
+          [
+            433,
+            454
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "522b72ce-f947-4cdb-8ebb-ebdfdbe6f04f",
+    "video_path": "videos/test_8.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "What did I put in the rack?",
+        "choices": [
+          "small bag",
+          "plastic container",
+          "large basket",
+          "wooden box"
+        ],
+        "answer": "small bag",
+        "temporal_windows": [
+          [
+            38,
+            62
+          ]
+        ]
+      },
+      {
+        "question": "Where did I drop the carrier bags?",
+        "choices": [
+          "chair",
+          "table",
+          "shelf",
+          "drawer"
+        ],
+        "answer": "chair",
+        "temporal_windows": [
+          [
+            165,
+            175
+          ]
+        ]
+      },
+      {
+        "question": "In what location did I last see the napkin I used in cleaning my hands?",
+        "choices": [
+          "in the bathroom",
+          "in the living room",
+          "in the laundry room",
+          "in the kitchen"
+        ],
+        "answer": "in the kitchen",
+        "temporal_windows": [
+          [
+            435,
+            445
+          ]
+        ]
+      },
+      {
+        "question": "What color was the comb I picked from the slab in the kitchen?",
+        "choices": [
+          "pink",
+          "purple",
+          "brown",
+          "red"
+        ],
+        "answer": "brown",
+        "temporal_windows": [
+          [
+            443,
+            457
+          ]
+        ]
+      },
+      {
+        "question": "Where did I put the comb?",
+        "choices": [
+          "bathroom",
+          "kitchen",
+          "purse",
+          "pocket"
+        ],
+        "answer": "purse",
+        "temporal_windows": [
+          [
+            452,
+            458
+          ]
+        ]
+      },
+      {
+        "question": "Did I block the sink?",
+        "choices": [
+          "no",
+          "maybe",
+          "yes",
+          "sort of"
+        ],
+        "answer": "yes",
+        "temporal_windows": [
+          [
+            476,
+            480
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "791939cc-4ec2-456f-bf54-4b375ede4b79",
+    "video_path": "videos/test_9.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "Where was the spoon before I picked it?",
+        "choices": [
+          "table",
+          "sink",
+          "shelves",
+          "drawer"
+        ],
+        "answer": "shelves",
+        "temporal_windows": [
+          [
+            12,
+            15
+          ]
+        ]
+      },
+      {
+        "question": "Where did I drop the cup?",
+        "choices": [
+          "table",
+          "sink",
+          "bucket",
+          "floor"
+        ],
+        "answer": "bucket",
+        "temporal_windows": [
+          [
+            28,
+            37
+          ]
+        ]
+      },
+      {
+        "question": "How many blue buckets were on the floor?",
+        "choices": [
+          "one",
+          "three",
+          "two",
+          "zero"
+        ],
+        "answer": "three",
+        "temporal_windows": [
+          [
+            78,
+            82
+          ]
+        ]
+      },
+      {
+        "question": "What did I pour in the cup?",
+        "choices": [
+          "plaint",
+          "oil",
+          "coffee",
+          "water"
+        ],
+        "answer": "water",
+        "temporal_windows": [
+          [
+            130,
+            137
+          ]
+        ]
+      },
+      {
+        "question": "What did I use to pour water on the floor?",
+        "choices": [
+          "teapot",
+          "bucket",
+          "saucepan",
+          "kettle"
+        ],
+        "answer": "bucket",
+        "temporal_windows": [
+          [
+            274,
+            287
+          ]
+        ]
+      },
+      {
+        "question": "What tool did I pick?",
+        "choices": [
+          "a garden hose",
+          "a rake",
+          "a hand trowel",
+          "a shovel"
+        ],
+        "answer": "a hand trowel",
+        "temporal_windows": [
+          [
+            345,
+            349
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "81ad10fe-c74e-4359-8779-186f46680e2c",
+    "video_path": "videos/test_10.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "How many carrots did I grate?",
+        "choices": [
+          "four",
+          "two",
+          "three",
+          "one"
+        ],
+        "answer": "one",
+        "temporal_windows": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "question": "What was the color of the cup on the wall?",
+        "choices": [
+          "red",
+          "yellow",
+          "purple",
+          "orange"
+        ],
+        "answer": "yellow",
+        "temporal_windows": [
+          [
+            127,
+            135
+          ]
+        ]
+      },
+      {
+        "question": "Where was the tissue paper before I cut out a piece of it?",
+        "choices": [
+          "right side of sink",
+          "left side of sink",
+          "inside the drawer",
+          "top of the counter"
+        ],
+        "answer": "left side of sink",
+        "temporal_windows": [
+          [
+            375,
+            378
+          ]
+        ]
+      },
+      {
+        "question": "Where was towel?",
+        "choices": [
+          "right side of sink",
+          "under the sink",
+          "left side of sink",
+          "on top of counter"
+        ],
+        "answer": "left side of sink",
+        "temporal_windows": [
+          [
+            376,
+            377
+          ]
+        ]
+      },
+      {
+        "question": "What did I pour into the steel bowl?",
+        "choices": [
+          "salt",
+          "flour",
+          "sugar",
+          "rice"
+        ],
+        "answer": "sugar",
+        "temporal_windows": [
+          [
+            404,
+            416
+          ]
+        ]
+      },
+      {
+        "question": "What did I pour into the bowl of carrot?",
+        "choices": [
+          "salt",
+          "vinegar",
+          "oil",
+          "sugar"
+        ],
+        "answer": "oil",
+        "temporal_windows": [
+          [
+            460,
+            467
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "86c3b190-a57a-4b88-a3be-4d8d47c8d867",
+    "video_path": "videos/test_11.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "what did I arrange in kitchen drawer?",
+        "choices": [
+          "cooking pots",
+          "kitchen appliances",
+          "spices",
+          "utensils"
+        ],
+        "answer": "utensils",
+        "temporal_windows": [
+          [
+            2,
+            55
+          ]
+        ]
+      },
+      {
+        "question": "Where did I put the glass ware?",
+        "choices": [
+          "dishwasher",
+          "fridge",
+          "cupboard",
+          "drawer"
+        ],
+        "answer": "dishwasher",
+        "temporal_windows": [
+          [
+            23,
+            26
+          ]
+        ]
+      },
+      {
+        "question": "Where was the pot before I lifted it?",
+        "choices": [
+          "dining room table",
+          "kitchen counter",
+          "bathroom sink",
+          "living room couch"
+        ],
+        "answer": "kitchen counter",
+        "temporal_windows": [
+          [
+            106,
+            108
+          ]
+        ]
+      },
+      {
+        "question": "What color is the rag that I washed?",
+        "choices": [
+          "green",
+          "red",
+          "yellow",
+          "blue"
+        ],
+        "answer": "green",
+        "temporal_windows": [
+          [
+            202,
+            208
+          ]
+        ]
+      },
+      {
+        "question": "Did I turn off the light?",
+        "choices": [
+          "yes",
+          "who cares",
+          "maybe",
+          "no"
+        ],
+        "answer": "no",
+        "temporal_windows": [
+          [
+            282,
+            285
+          ]
+        ]
+      },
+      {
+        "question": "where did  put the clothe before I hanged them?",
+        "choices": [
+          "couch",
+          "bathroom",
+          "kitchen sink",
+          "backyard"
+        ],
+        "answer": "couch",
+        "temporal_windows": [
+          [
+            404,
+            480
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "ac556354-22a5-4aee-a678-90aef12e0b4c",
+    "video_path": "videos/test_12.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "What button did I Press?",
+        "choices": [
+          "dishwasher",
+          "television",
+          "toaster",
+          "microwave"
+        ],
+        "answer": "microwave",
+        "temporal_windows": [
+          [
+            22,
+            23
+          ]
+        ]
+      },
+      {
+        "question": "What ingredient did I pick?",
+        "choices": [
+          "margarine",
+          "salt",
+          "olive oil",
+          "tomato sauce"
+        ],
+        "answer": "margarine",
+        "temporal_windows": [
+          [
+            176,
+            178
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the pan?",
+        "choices": [
+          "spaghetti",
+          "oil",
+          "asparagus",
+          "sugar"
+        ],
+        "answer": "asparagus",
+        "temporal_windows": [
+          [
+            198,
+            203
+          ]
+        ]
+      },
+      {
+        "question": "What did I pour in the cup?",
+        "choices": [
+          "soup",
+          "coffee",
+          "tea",
+          "juice"
+        ],
+        "answer": "soup",
+        "temporal_windows": [
+          [
+            314,
+            315
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the fridge?",
+        "choices": [
+          "jar",
+          "tube",
+          "bottle",
+          "can"
+        ],
+        "answer": "tube",
+        "temporal_windows": [
+          [
+            335,
+            336
+          ]
+        ]
+      },
+      {
+        "question": "Where did I put the tin?",
+        "choices": [
+          "on the floor",
+          "inside the refrigerator",
+          "on the shelf",
+          "on the table"
+        ],
+        "answer": "inside the refrigerator",
+        "temporal_windows": [
+          [
+            407,
+            410
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "c664f078-9b34-4a58-b949-180ac4bc0980",
+    "video_path": "videos/test_13.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "what did I pick from the wall?",
+        "choices": [
+          "pencil",
+          "glue",
+          "eraser",
+          "ruler"
+        ],
+        "answer": "ruler",
+        "temporal_windows": [
+          [
+            88,
+            90
+          ]
+        ]
+      },
+      {
+        "question": "what did I pick from the container?",
+        "choices": [
+          "hammer",
+          "tape measure",
+          "screwdriver",
+          "pliers"
+        ],
+        "answer": "hammer",
+        "temporal_windows": [
+          [
+            117,
+            118
+          ]
+        ]
+      },
+      {
+        "question": "Where was the drilling machine before hitting the plank?",
+        "choices": [
+          "on the floor",
+          "hanging from the ceiling",
+          "in the corner",
+          "on the table"
+        ],
+        "answer": "on the table",
+        "temporal_windows": [
+          [
+            156,
+            159
+          ]
+        ]
+      },
+      {
+        "question": "what did I sharpen with the utility knife?",
+        "choices": [
+          "scissors",
+          "wood",
+          "butter knife",
+          "pencil"
+        ],
+        "answer": "pencil",
+        "temporal_windows": [
+          [
+            236,
+            264
+          ]
+        ]
+      },
+      {
+        "question": "what did I put on the table?",
+        "choices": [
+          "tape measurements",
+          "tweezers",
+          "ruler",
+          "scale"
+        ],
+        "answer": "tape measurements",
+        "temporal_windows": [
+          [
+            333,
+            334
+          ]
+        ]
+      },
+      {
+        "question": "In what location did I see the toolbox?",
+        "choices": [
+          "wall",
+          "floor",
+          "drawer",
+          "ceiling"
+        ],
+        "answer": "floor",
+        "temporal_windows": [
+          [
+            469,
+            471
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "e1c79556-e8af-4e26-bc4c-633100277239",
+    "video_path": "videos/test_14.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "Where is the plate after I transferred the vegetables in it?",
+        "choices": [
+          "under the sink",
+          "in the drawer",
+          "next to the stove",
+          "in the fridge"
+        ],
+        "answer": "next to the stove",
+        "temporal_windows": [
+          [
+            114,
+            145
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the dustbin?",
+        "choices": [
+          "paper",
+          "glass",
+          "cardboard",
+          "plastic"
+        ],
+        "answer": "plastic",
+        "temporal_windows": [
+          [
+            147,
+            149
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the boiling water?",
+        "choices": [
+          "sugar",
+          "tea leaves",
+          "celery",
+          "egg"
+        ],
+        "answer": "celery",
+        "temporal_windows": [
+          [
+            154,
+            159
+          ]
+        ]
+      },
+      {
+        "question": "Where did I put the knife?",
+        "choices": [
+          "drying rack",
+          "sink",
+          "drawer",
+          "countertop"
+        ],
+        "answer": "drying rack",
+        "temporal_windows": [
+          [
+            212,
+            213
+          ]
+        ]
+      },
+      {
+        "question": "What color was the bowl I saw?",
+        "choices": [
+          "purple",
+          "light blue",
+          "pink",
+          "black"
+        ],
+        "answer": "light blue",
+        "temporal_windows": [
+          [
+            284,
+            297
+          ]
+        ]
+      },
+      {
+        "question": "Where was the polythene bag?",
+        "choices": [
+          "hanging on the wall",
+          "on the table",
+          "in the fridge",
+          "put in the drawer"
+        ],
+        "answer": "put in the drawer",
+        "temporal_windows": [
+          [
+            395,
+            402
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "6d282ccf-931e-4ee3-a57e-f12447af2f2d",
+    "video_path": "videos/test_15.mp4",
+    "duration": 480.03333333333336,
+    "conversations": [
+      {
+        "question": "What color was the cloth on the carton?",
+        "choices": [
+          "yellow",
+          "red",
+          "green",
+          "brown"
+        ],
+        "answer": "yellow",
+        "temporal_windows": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "question": "What color was the machine on floor?",
+        "choices": [
+          "blue",
+          "red",
+          "purple",
+          "green"
+        ],
+        "answer": "red",
+        "temporal_windows": [
+          [
+            45,
+            46
+          ]
+        ]
+      },
+      {
+        "question": "Where is my green torque wrench?",
+        "choices": [
+          "on the table",
+          "on the floor",
+          "on the shelf",
+          "in the drawer"
+        ],
+        "answer": "on the floor",
+        "temporal_windows": [
+          [
+            323,
+            329
+          ]
+        ]
+      },
+      {
+        "question": "How many green chisel was on the white paper?",
+        "choices": [
+          "two",
+          "three",
+          "one",
+          "four"
+        ],
+        "answer": "one",
+        "temporal_windows": [
+          [
+            325,
+            326
+          ]
+        ]
+      },
+      {
+        "question": "What color is the stool?",
+        "choices": [
+          "brown and gray",
+          "black and yellow",
+          "brown and gold",
+          "pink and yellow"
+        ],
+        "answer": "black and yellow",
+        "temporal_windows": [
+          [
+            343,
+            347
+          ]
+        ]
+      },
+      {
+        "question": "Where is my white carton?",
+        "choices": [
+          "on the table",
+          "in the drawer",
+          "at the floor",
+          "on the shelf"
+        ],
+        "answer": "at the floor",
+        "temporal_windows": [
+          [
+            433,
+            435
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec",
+    "video_path": "videos/test_16.mp4",
+    "duration": 480.03333333333336,
+    "conversations": [
+      {
+        "question": "Where was the candle jar before I operated my phone?",
+        "choices": [
+          "bathroom sink",
+          "bookshelf",
+          "drawer",
+          "kitchen counter"
+        ],
+        "answer": "drawer",
+        "temporal_windows": [
+          [
+            45,
+            101
+          ]
+        ]
+      },
+      {
+        "question": "Where was the remote control?",
+        "choices": [
+          "on the table",
+          "under the pillow",
+          "on the couch",
+          "on the bed"
+        ],
+        "answer": "on the bed",
+        "temporal_windows": [
+          [
+            158,
+            160
+          ]
+        ]
+      },
+      {
+        "question": "What words were written on the box close to the wall?",
+        "choices": [
+          "made in china",
+          "nothing",
+          "best before",
+          "use by"
+        ],
+        "answer": "nothing",
+        "temporal_windows": [
+          [
+            160,
+            170
+          ]
+        ]
+      },
+      {
+        "question": "Did I leave the windows locked?",
+        "choices": [
+          "yes",
+          "no",
+          "sort of",
+          "who knows"
+        ],
+        "answer": "no",
+        "temporal_windows": [
+          [
+            160,
+            172
+          ]
+        ]
+      },
+      {
+        "question": "Where was my phone?",
+        "choices": [
+          "sofa cushion",
+          "drawer",
+          "floor",
+          "table"
+        ],
+        "answer": "floor",
+        "temporal_windows": [
+          [
+            319,
+            337
+          ]
+        ]
+      },
+      {
+        "question": "Did I leave the blue box open?",
+        "choices": [
+          "sort of",
+          "kinda",
+          "no",
+          "yes"
+        ],
+        "answer": "yes",
+        "temporal_windows": [
+          [
+            363,
+            480
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "a35ac9e4-bb20-460e-9c9d-67806ab9d13f",
+    "video_path": "videos/test_17.mp4",
+    "duration": 480.03333333333336,
+    "conversations": [
+      {
+        "question": "In what aisle did I see cheese balls?",
+        "choices": [
+          "fridge",
+          "meet",
+          "snacks",
+          "dairy"
+        ],
+        "answer": "fridge",
+        "temporal_windows": [
+          [
+            21,
+            30
+          ]
+        ]
+      },
+      {
+        "question": "What price was the pizza rolls I picked?",
+        "choices": [
+          "3.00",
+          "2.78",
+          "3.78",
+          "1.00"
+        ],
+        "answer": "3.78",
+        "temporal_windows": [
+          [
+            29,
+            35
+          ]
+        ]
+      },
+      {
+        "question": "What candy did I touch first?",
+        "choices": [
+          "biscuit",
+          "lollipop",
+          "chocolate bar",
+          "caramel apple"
+        ],
+        "answer": "biscuit",
+        "temporal_windows": [
+          [
+            132,
+            137
+          ]
+        ]
+      },
+      {
+        "question": "in what location did I saw lays?",
+        "choices": [
+          "corner",
+          "bottom",
+          "middle",
+          "center"
+        ],
+        "answer": "corner",
+        "temporal_windows": [
+          [
+            228,
+            229
+          ]
+        ]
+      },
+      {
+        "question": "What price was canned chips?",
+        "choices": [
+          "$2.50",
+          "$4.99",
+          "$1.99",
+          "$3.50"
+        ],
+        "answer": "$2.50",
+        "temporal_windows": [
+          [
+            234,
+            248
+          ]
+        ]
+      },
+      {
+        "question": "What price did I pay in total?",
+        "choices": [
+          "2.25",
+          "3.75",
+          "1.99",
+          "2.50"
+        ],
+        "answer": "2.50",
+        "temporal_windows": [
+          [
+            405,
+            423
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "f2f4fd65-681a-41ab-b6cf-c7feb025a040",
+    "video_path": "videos/test_18.mp4",
+    "duration": 480.03333333333336,
+    "conversations": [
+      {
+        "question": "What color was the impact drive on the floor?",
+        "choices": [
+          "orange",
+          "red",
+          "yellow",
+          "pink"
+        ],
+        "answer": "red",
+        "temporal_windows": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "question": "What did I fix in the lawn mower?",
+        "choices": [
+          "wheel",
+          "blade",
+          "motor",
+          "handle"
+        ],
+        "answer": "motor",
+        "temporal_windows": [
+          [
+            136,
+            162
+          ]
+        ]
+      },
+      {
+        "question": "Did I close the door?",
+        "choices": [
+          "who knows",
+          "yes",
+          "no",
+          "sort of"
+        ],
+        "answer": "no",
+        "temporal_windows": [
+          [
+            275,
+            297
+          ]
+        ]
+      },
+      {
+        "question": "What color was the jerrycan on the shelf?",
+        "choices": [
+          "blue",
+          "yellow",
+          "green",
+          "red"
+        ],
+        "answer": "red",
+        "temporal_windows": [
+          [
+            279,
+            280
+          ]
+        ]
+      },
+      {
+        "question": "What scraper did I use?",
+        "choices": [
+          "spatula",
+          "whisk",
+          "paintbrush",
+          "putty knife"
+        ],
+        "answer": "putty knife",
+        "temporal_windows": [
+          [
+            313,
+            348
+          ]
+        ]
+      },
+      {
+        "question": "Where did I picked lubricant?",
+        "choices": [
+          "under the bed",
+          "on the table",
+          "from the drawer",
+          "in the cabinet"
+        ],
+        "answer": "on the table",
+        "temporal_windows": [
+          [
+            390,
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "1c433d54-a8fa-48ec-8fdf-1f8207e7ab38",
+    "video_path": "videos/test_19.mp4",
+    "duration": 480.06666666666666,
+    "conversations": [
+      {
+        "question": "Where did I put the piece of net?",
+        "choices": [
+          "in the drawer",
+          "in the mask",
+          "under the bed",
+          "in the pocket"
+        ],
+        "answer": "in the mask",
+        "temporal_windows": [
+          [
+            81,
+            83
+          ]
+        ]
+      },
+      {
+        "question": "Who did I talk to in the workshop?",
+        "choices": [
+          "no one",
+          "man",
+          "woman",
+          "child"
+        ],
+        "answer": "woman",
+        "temporal_windows": [
+          [
+            276,
+            282
+          ]
+        ]
+      },
+      {
+        "question": "What color was the drum on the floor?",
+        "choices": [
+          "purple",
+          "orange",
+          "blue",
+          "red"
+        ],
+        "answer": "orange",
+        "temporal_windows": [
+          [
+            283,
+            285
+          ]
+        ]
+      },
+      {
+        "question": "Where was the rubber pad before I picked it?",
+        "choices": [
+          "inside the round box",
+          "under the red book",
+          "inside the square box",
+          "behind the vase"
+        ],
+        "answer": "inside the square box",
+        "temporal_windows": [
+          [
+            372,
+            373
+          ]
+        ]
+      },
+      {
+        "question": "Where was the glue before I picked it?",
+        "choices": [
+          "in the shelf",
+          "under the bed",
+          "on the table",
+          "in the drawer"
+        ],
+        "answer": "in the shelf",
+        "temporal_windows": [
+          [
+            427,
+            441
+          ]
+        ]
+      },
+      {
+        "question": "What did I put on the cardboard?",
+        "choices": [
+          "stickers",
+          "feathers",
+          "glue",
+          "paint"
+        ],
+        "answer": "glue",
+        "temporal_windows": [
+          [
+            450,
+            462
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "486f400f-55c2-4472-ba6c-175197a17d24",
+    "video_path": "videos/test_20.mp4",
+    "duration": 370.26666666666665,
+    "conversations": [
+      {
+        "question": "Where did I put the towel?",
+        "choices": [
+          "under the sink",
+          "in the closet",
+          "on the floor",
+          "on the wall"
+        ],
+        "answer": "on the wall",
+        "temporal_windows": [
+          [
+            25,
+            32
+          ]
+        ]
+      },
+      {
+        "question": "Where was the ariel soap before I picked it?",
+        "choices": [
+          "under the sink",
+          "laundry drawer",
+          "bathroom cabinet",
+          "kitchen counter"
+        ],
+        "answer": "laundry drawer",
+        "temporal_windows": [
+          [
+            136,
+            162
+          ]
+        ]
+      },
+      {
+        "question": "Where was the stainless steel kettle before I picked it up?",
+        "choices": [
+          "cupboard",
+          "drawer",
+          "sink",
+          "stove"
+        ],
+        "answer": "stove",
+        "temporal_windows": [
+          [
+            203,
+            206
+          ]
+        ]
+      },
+      {
+        "question": "What did I pour in the cooking pot?",
+        "choices": [
+          "cold milk",
+          "cold water",
+          "boiling oil",
+          "warm water"
+        ],
+        "answer": "warm water",
+        "temporal_windows": [
+          [
+            206,
+            227
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "e8842ef9-1d09-4393-ba98-ad18800c6f3e",
+    "video_path": "videos/test_21.mp4",
+    "duration": 479.5,
+    "conversations": [
+      {
+        "question": "How many rulers did I pick?",
+        "choices": [
+          "one",
+          "five",
+          "seven",
+          "three"
+        ],
+        "answer": "one",
+        "temporal_windows": [
+          [
+            121,
+            123
+          ]
+        ]
+      },
+      {
+        "question": "What color is the guitar?",
+        "choices": [
+          "red",
+          "brown",
+          "blue",
+          "black"
+        ],
+        "answer": "brown",
+        "temporal_windows": [
+          [
+            187,
+            191
+          ]
+        ]
+      },
+      {
+        "question": "Where is the ball?",
+        "choices": [
+          "in the basket",
+          "on the table",
+          "in the air",
+          "on the floor"
+        ],
+        "answer": "on the floor",
+        "temporal_windows": [
+          [
+            191,
+            197
+          ]
+        ]
+      },
+      {
+        "question": "In what location did I see the cooker?",
+        "choices": [
+          "on the floor",
+          "next to the refrigerator",
+          "next to the sink",
+          "on the shelf"
+        ],
+        "answer": "next to the sink",
+        "temporal_windows": [
+          [
+            359,
+            366
+          ]
+        ]
+      },
+      {
+        "question": "Did I leave the tap water running?",
+        "choices": [
+          "maybe",
+          "yes",
+          "no",
+          "sort of"
+        ],
+        "answer": "no",
+        "temporal_windows": [
+          [
+            365,
+            375
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "da0092ba-0247-4438-9172-4f60f00be608",
+    "video_path": "videos/test_22.mp4",
+    "duration": 479.53333333333336,
+    "conversations": [
+      {
+        "question": "How many spoons where in the cooking pot?",
+        "choices": [
+          "zero",
+          "one",
+          "three",
+          "two"
+        ],
+        "answer": "one",
+        "temporal_windows": [
+          [
+            125,
+            141
+          ]
+        ]
+      },
+      {
+        "question": "Did I leave the tap open?",
+        "choices": [
+          "maybe",
+          "who knows",
+          "no",
+          "yes"
+        ],
+        "answer": "no",
+        "temporal_windows": [
+          [
+            234,
+            237
+          ]
+        ]
+      },
+      {
+        "question": "What color is the cooker?",
+        "choices": [
+          "silver",
+          "gold",
+          "red",
+          "copper"
+        ],
+        "answer": "silver",
+        "temporal_windows": [
+          [
+            234,
+            240
+          ]
+        ]
+      },
+      {
+        "question": "How many bowls did I collect?",
+        "choices": [
+          "one",
+          "two",
+          "four",
+          "three"
+        ],
+        "answer": "two",
+        "temporal_windows": [
+          [
+            250,
+            254
+          ]
+        ]
+      },
+      {
+        "question": "What color is the Television?",
+        "choices": [
+          "silver",
+          "white",
+          "gray",
+          "black"
+        ],
+        "answer": "black",
+        "temporal_windows": [
+          [
+            362,
+            367
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "2276090d-3aab-4a4f-afbe-dcc083604160",
+    "video_path": "videos/test_23.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "What did I add to the food?",
+        "choices": [
+          "salt",
+          "spices",
+          "cheese",
+          "sauce"
+        ],
+        "answer": "sauce",
+        "temporal_windows": [
+          [
+            42,
+            56
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the saucepan?",
+        "choices": [
+          "chopped potatos",
+          "sliced tomatos",
+          "chopped cucumbers",
+          "chopped onions"
+        ],
+        "answer": "chopped onions",
+        "temporal_windows": [
+          [
+            70,
+            123
+          ]
+        ]
+      },
+      {
+        "question": "What seasoning did I use?",
+        "choices": [
+          "basil",
+          "paprika",
+          "curry powder",
+          "garlic paste"
+        ],
+        "answer": "garlic paste",
+        "temporal_windows": [
+          [
+            123,
+            137
+          ]
+        ]
+      },
+      {
+        "question": "How many plates did I pick?",
+        "choices": [
+          "seven plates",
+          "five plates",
+          "one plate",
+          "three plates"
+        ],
+        "answer": "one plate",
+        "temporal_windows": [
+          [
+            301,
+            304
+          ]
+        ]
+      },
+      {
+        "question": "How much food did I put in the plate?",
+        "choices": [
+          "most of the food",
+          "none",
+          "all of the food",
+          "just a little bit"
+        ],
+        "answer": "all of the food",
+        "temporal_windows": [
+          [
+            310,
+            339
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "3640bd0e-d041-4b6e-b0a8-49b078c82312",
+    "video_path": "videos/test_24.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "What numbers were written on the box I carried?",
+        "choices": [
+          "3456789",
+          "1693212",
+          "9876543",
+          "2345678"
+        ],
+        "answer": "1693212",
+        "temporal_windows": [
+          [
+            21,
+            25
+          ]
+        ]
+      },
+      {
+        "question": "Where was the ladder before I assembled it?",
+        "choices": [
+          "floor",
+          "wall",
+          "table",
+          "ceiling"
+        ],
+        "answer": "floor",
+        "temporal_windows": [
+          [
+            33,
+            68
+          ]
+        ]
+      },
+      {
+        "question": "Where did I put shades?",
+        "choices": [
+          "bookshelf",
+          "drawer",
+          "table",
+          "chair"
+        ],
+        "answer": "chair",
+        "temporal_windows": [
+          [
+            215,
+            216
+          ]
+        ]
+      },
+      {
+        "question": "Where was the pencil before I picked it?",
+        "choices": [
+          "bucket",
+          "desk",
+          "drawer",
+          "cup"
+        ],
+        "answer": "bucket",
+        "temporal_windows": [
+          [
+            277,
+            278
+          ]
+        ]
+      },
+      {
+        "question": "Where was the spade before I picked it?",
+        "choices": [
+          "shelf",
+          "drawer",
+          "wall",
+          "floor"
+        ],
+        "answer": "wall",
+        "temporal_windows": [
+          [
+            345,
+            346
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "video_id": "61a0bd1c-c14b-41bb-a97e-05cd58207e5a",
+    "video_path": "videos/test_25.mp4",
+    "duration": 480.0,
+    "conversations": [
+      {
+        "question": "What article did I paint?",
+        "choices": [
+          "wall",
+          "table",
+          "floor",
+          "ceiling"
+        ],
+        "answer": "floor",
+        "temporal_windows": [
+          [
+            0,
+            143
+          ]
+        ]
+      },
+      {
+        "question": "Where was the paint brush before I picked it?",
+        "choices": [
+          "floor",
+          "table",
+          "drawer",
+          "shelf"
+        ],
+        "answer": "table",
+        "temporal_windows": [
+          [
+            218,
+            223
+          ]
+        ]
+      },
+      {
+        "question": "What did I put in the bucket?",
+        "choices": [
+          "ink",
+          "paint",
+          "cleaning supplies",
+          "glue"
+        ],
+        "answer": "paint",
+        "temporal_windows": [
+          [
+            325,
+            472
+          ]
+        ]
+      },
+      {
+        "question": "Where was the blue plank?",
+        "choices": [
+          "under the table",
+          "on the floor",
+          "in the corner",
+          "on the wall"
+        ],
+        "answer": "on the floor",
+        "temporal_windows": [
+          [
+            424,
+            480
+          ]
+        ]
+      },
+      {
+        "question": "how many blue buckets did I see?",
+        "choices": [
+          "four",
+          "two",
+          "one",
+          "three"
+        ],
+        "answer": "three",
+        "temporal_windows": [
+          [
+            429,
+            435
+          ]
+        ]
+      }
+    ]
+  }
+]

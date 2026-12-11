@@ -1,0 +1,11 @@
+{
+  "clips_requested": 137,
+  "clips_ok": 137,
+  "clips_error": 0,
+  "cache_hits": 129,
+  "provider": "siliconflow",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "elapsed_seconds": 216.381,
+  "input_tokens": 433305,
+  "output_tokens": 32408
+}

@@ -1,0 +1,48 @@
+{
+  "memory_construction": {
+    "source": [
+      "results\\egorag\\memory_qwen\\caption_metrics.json",
+      "results\\egorag\\memory_qwen\\summary_metrics.json"
+    ],
+    "scope": "137 native 30-second Qwen captions plus Qwen map-reduce hour/day summaries",
+    "input_tokens": 462979,
+    "output_tokens": 35938,
+    "total_tokens": 498917,
+    "processed_video_hours": 1.1382222222222222,
+    "tokens_per_processed_video_hour": 438330.0468566966
+  },
+  "memory_storage": {
+    "storage_bytes": 712683,
+    "clip_captions": 137,
+    "hour_summaries": 2,
+    "day_summaries": 1
+  },
+  "existing_b_pilot_separate": {
+    "source": "results/memory_pilot/build_metrics.json (not included)",
+    "total_tokens": 164769,
+    "processed_video_hours": 0.07666666666666666,
+    "tokens_per_processed_video_hour": 2149160.8695652178
+  },
+  "query_time": {
+    "M0": {
+      "total_tokens": 5983,
+      "tokens_per_query": 598.3
+    },
+    "M1": {
+      "total_tokens": 195512,
+      "tokens_per_query": 19551.2
+    },
+    "M2_flat": {
+      "total_tokens": 94270,
+      "tokens_per_query": 9427.0
+    },
+    "M2": {
+      "total_tokens": 94270,
+      "tokens_per_query": 9427.0
+    },
+    "M2+": {
+      "total_tokens": 99199,
+      "tokens_per_query": 9919.9
+    }
+  }
+}

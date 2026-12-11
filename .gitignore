@@ -1,0 +1,36 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw/private data and API caches
+data/
+vedio_test_20/
+**/cache/
+**/summary_cache/
+*.mp4
+*.wav
+*.m4a
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large temporary outputs
+tmp/
+scratch/
+*.zip
+

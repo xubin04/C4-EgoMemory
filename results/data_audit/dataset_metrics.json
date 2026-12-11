@@ -1,0 +1,43 @@
+{
+  "clips": 137,
+  "video_seconds": 4097.6,
+  "timeline_span_seconds": 4097.92,
+  "fps_values": [
+    20.0
+  ],
+  "resolutions": [
+    "1408x1408"
+  ],
+  "gaps_over_0_2s": 1,
+  "overlaps_over_0_2s": 0,
+  "max_gap_seconds": 0.32,
+  "max_overlap_seconds": 0.0,
+  "dark_clips": 1,
+  "bright_clips": 0,
+  "blurred_clips": 0,
+  "median_brightness": 52.14,
+  "median_blur_variance": 201.123,
+  "cues": 5980,
+  "cues_outside_video": 2120,
+  "caption_coverage_seconds": {
+    "dense_caption": 3911.136,
+    "transcript": 3911.136
+  },
+  "questions": 10,
+  "question_types": {
+    "EntityLog": 5,
+    "EventRecall": 1,
+    "RelationMap": 2,
+    "TaskMaster": 2
+  },
+  "need_audio": 3,
+  "need_name": 9,
+  "unique_target_times": 9,
+  "targets_outside_video": 0,
+  "queries_outside_video": 0,
+  "history_lag_seconds": {
+    "min": 338.09,
+    "median": 1241.435,
+    "max": 3045.1
+  }
+}

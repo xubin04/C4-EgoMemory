@@ -229,72 +229,25 @@
       </div>
 
       <div class="card-surface">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-value">3.6&times;</div>
-            <div class="kpi-label">Faster End-to-End Latency</div>
-            <div class="kpi-sub">M2 (5.44 s) vs M1 64-Frame (19.80 s)</div>
+        <div class="metric-plots" id="metricPlots"></div>
+        <details class="result-details">
+          <summary>Full benchmark table</summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Answer Accuracy</th>
+                  <th>Evidence Recall</th>
+                  <th>Temporal Validity</th>
+                  <th>Avg E2E Latency</th>
+                  <th>Tokens / Query</th>
+                </tr>
+              </thead>
+              <tbody id="metricsBody"></tbody>
+            </table>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-value">&minus;52%</div>
-            <div class="kpi-label">Query Token Reduction</div>
-            <div class="kpi-sub">M2 (9,427 tok) vs M1 (19,551 tok)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value">100%</div>
-            <div class="kpi-label">Temporal Validity</div>
-            <div class="kpi-sub">Zero future leakage across all 50 runs</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value">696 KB</div>
-            <div class="kpi-label">Compact Memory Store</div>
-            <div class="kpi-sub">137 clips + 2 hour + 1 day summaries</div>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Method</th>
-                <th>Answer Accuracy</th>
-                <th>Evidence Recall</th>
-                <th>Temporal Validity</th>
-                <th>Avg E2E Latency</th>
-                <th>Tokens / Query</th>
-              </tr>
-            </thead>
-            <tbody id="metricsBody"></tbody>
-          </table>
-        </div>
-
-        <div class="charts-grid">
-          <figure class="chart-figure" data-title="Accuracy & Evidence Recall Comparison (M0 / M1 / M2 / M2+)">
-            <img src="assets/accuracy_retrieval_comparison.png" alt="Accuracy and Retrieval Comparison" loading="lazy">
-            <figcaption>
-              <span><strong>Fig. 1.</strong> Accuracy &amp; Evidence Recall@3</span>
-              <span class="zoom-hint">Click to enlarge</span>
-            </figcaption>
-          </figure>
-          <figure class="chart-figure" data-title="End-to-End Query Latency Comparison">
-            <img src="assets/latency_comparison.png" alt="Latency Comparison" loading="lazy">
-            <figcaption>
-              <span><strong>Fig. 2.</strong> End-to-End Latency (ms)</span>
-              <span class="zoom-hint">Click to enlarge</span>
-            </figcaption>
-          </figure>
-          <figure class="chart-figure" data-title="Per-Query Token Cost Comparison">
-            <img src="assets/query_token_comparison.png" alt="Query Token Cost Comparison" loading="lazy">
-            <figcaption>
-              <span><strong>Fig. 3.</strong> Query Token Cost</span>
-              <span class="zoom-hint">Click to enlarge</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="scope-note">
-          On this one-day pilot, M2 matches M1 accuracy with higher evidence recall, 3.6&times; lower latency, and 52% fewer query tokens. Multi-day data is needed to measure hierarchical narrowing.
-        </div>
+        </details>
       </div>
     </section>
 
@@ -325,17 +278,6 @@
     <footer class="site-footer">
       EgoMemory · CUHK-Shenzhen NLP Final Project (Track C4) · Powered by Qwen3-VL-8B-Instruct &amp; EgoLife DAY1 Benchmark
     </footer>
-  </div>
-
-  <!-- Chart Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged chart preview">
-    <div class="lightbox-inner">
-      <div class="lightbox-bar">
-        <span class="lightbox-title" id="lightboxTitle">Chart Preview</span>
-        <button type="button" class="lightbox-close" id="lightboxClose">Close (Esc)</button>
-      </div>
-      <img id="lightboxImg" src="" alt="Enlarged chart">
-    </div>
   </div>
 
   <script src="demo_data.js"></script>

@@ -493,6 +493,26 @@
 
     const raw = Array.isArray(DATA.metrics) && DATA.metrics.length ? DATA.metrics : null;
     if (raw) {
+      const percent = value => Math.round(value * 100) + "%";
+      const panels = [
+        ["Answer accuracy", "answer_accuracy", 1, percent],
+        ["Evidence recall", "evidence_recall", 1, percent],
+        ["End-to-end latency", "avg_end_to_end_latency_ms", 20000, value => (value / 1000).toFixed(2) + " s"],
+        ["Tokens per query", "avg_query_tokens", 20000, value => Math.round(value).toLocaleString("en-US")]
+      ];
+      document.getElementById("metricPlots").innerHTML = panels.map(([title, key, ceiling, format]) => {
+        const max = Math.max(ceiling, ...raw.map(row => Number(row[key])));
+        const rows = raw.map(row => {
+          const method = row.method || row["\ufeffmethod"];
+          const value = Number(row[key]);
+          const label = method === "M2_flat" ? "M2 flat" : method === "M2" ? "M2 EgoRAG" : method;
+          return `<li class="plot-row${method === "M2" ? " plot-focus" : ""}">
+            <span>${escapeHtml(label)}</span>
+            <span class="plot-track" aria-hidden="true"><i style="width:${100 * value / max}%"></i></span>
+            <strong>${format(value)}</strong></li>`;
+        }).join("");
+        return `<figure class="metric-plot"><figcaption>${title}</figcaption><ul>${rows}</ul></figure>`;
+      }).join("");
       tbody.innerHTML = raw
         .map(m => {
           const code = m.method || m["\ufeffmethod"] || "";
@@ -514,35 +534,6 @@
         })
         .join("");
     }
-  }
-
-  function initLightbox() {
-    const lb = document.getElementById("lightbox");
-    const lbImg = document.getElementById("lightboxImg");
-    const lbTitle = document.getElementById("lightboxTitle");
-    const closeBtn = document.getElementById("lightboxClose");
-
-    document.querySelectorAll(".chart-figure").forEach(fig => {
-      fig.addEventListener("click", () => {
-        const img = fig.querySelector("img");
-        lbImg.src = img.src;
-        lbImg.alt = img.alt;
-        lbTitle.textContent = fig.dataset.title || img.alt;
-        lb.classList.add("open");
-      });
-    });
-
-    function closeLb() {
-      lb.classList.remove("open");
-    }
-
-    closeBtn.addEventListener("click", closeLb);
-    lb.addEventListener("click", e => {
-      if (e.target === lb) closeLb();
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeLb();
-    });
   }
 
   function init() {
@@ -626,7 +617,6 @@
 
     document.getElementById("modeHint").textContent = MODE_DESCRIPTIONS[memoryMode];
     renderMetrics();
-    initLightbox();
     updateClockUI(false);
     runMemoryQuery(document.getElementById("queryInput").value);
   }

@@ -11,13 +11,12 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>EgoMemory · Visual Personal Assistant</span>
+        <span>EgoMemory</span>
       </div>
       <div class="nav-links">
-        <a href="#demo">Interactive Demo</a>
-        <a href="#method">Method Overview</a>
-        <a href="#results">Pilot Results</a>
-        <a href="#privacy">Privacy &amp; Reproducibility</a>
+        <a href="#demo">Demo</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
       </div>
     </div>
   </nav>
@@ -25,47 +24,41 @@
   <div class="container">
     <!-- Hero -->
     <header class="hero">
-      <div class="hero-eyebrow">CUHK-Shenzhen NLP Final Project · Track C4</div>
-      <h1>EgoMemory: Visual Personal Assistant</h1>
-      <p class="hero-lead">
-        Timestamped hierarchical egocentric memory retrieval (M0 / M1 / M2 / M2+) paired with adaptive active clarification (C0 / C1 / C2) for grounded, strictly causal visual question answering.
-      </p>
+      <div class="hero-eyebrow">CUHK-Shenzhen · Track C4</div>
+      <h1>EgoMemory</h1>
+      <p class="hero-lead">Grounded memory retrieval for first-person video.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#demo">Launch Interactive Demo</a>
-        <a class="btn btn-ghost" href="#method">System Pipeline</a>
-        <a class="btn btn-ghost" href="#results">Pilot Benchmark</a>
-        <a class="btn btn-ghost" href="https://github.com/xubin04/C4-EgoMemory" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="btn btn-primary" href="#demo">Interactive demo</a>
+        <a class="btn btn-ghost" href="https://github.com/xubin04/C4-EgoMemory" target="_blank" rel="noopener">Code</a>
       </div>
       <div class="hero-badges">
-        <span class="meta-pill"><span class="dot-ok" aria-hidden="true"></span>137 Real EgoLife DAY1 Clips (1.14h)</span>
-        <span class="meta-pill"><span class="dot-ok" aria-hidden="true"></span>Strict No-Future Filtering (end_time &le; query_time)</span>
-        <span class="meta-pill">Qwen3-VL-8B-Instruct Memory &amp; QA</span>
-        <span class="meta-pill">100% Static Offline Replay</span>
+        <span class="meta-pill">EgoLife DAY1</span>
+        <span class="meta-pill">137 clips</span>
+        <span class="meta-pill">Qwen3-VL-8B</span>
       </div>
     </header>
 
     <!-- Interactive Demo Workbench -->
     <section id="demo" class="section-block" style="margin-top:0;">
       <div class="section-head">
-        <h2>Interactive Demo Workbench</h2>
-        <p class="section-sub">Explore real 30-second clip retrieval, active clarification policies, and cached EgoLifeQA pilot traces.</p>
+        <h2>Interactive Demo</h2>
       </div>
 
       <div class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="memory" role="tab">1. Real Memory Retrieval (137 Clips)</button>
-        <button type="button" class="tab-btn" data-tab="clarification" role="tab">2. Active Clarification (C0 / C1 / C2)</button>
-        <button type="button" class="tab-btn" data-tab="replay" role="tab">3. Pilot Replay (10 Questions)</button>
+        <button type="button" class="tab-btn active" data-tab="memory" role="tab">Memory retrieval</button>
+        <button type="button" class="tab-btn" data-tab="clarification" role="tab">Clarification</button>
+        <button type="button" class="tab-btn" data-tab="replay" role="tab">QA replay</button>
       </div>
 
       <div class="demo-grid">
         <!-- LEFT: Timeline & Controls -->
         <aside class="panel">
           <div class="panel-head">
-            <h3>Timeline &amp; Controls</h3>
+            <h3>Controls</h3>
           </div>
 
           <div class="control-label">
-            <span>Simulated Clock Time</span>
+            <span>Clock</span>
             <span>DAY1</span>
           </div>
           <div class="timeline-card">
@@ -88,7 +81,7 @@
             </div>
           </div>
 
-          <div class="control-label"><span>Memory Strategy</span></div>
+          <div class="control-label"><span>Memory</span></div>
           <div class="pill-group" id="memoryPills">
             <button type="button" class="pill" data-val="M0">M0 Current</button>
             <button type="button" class="pill" data-val="M1">M1 64-Frame</button>
@@ -97,14 +90,14 @@
           </div>
           <div class="mode-hint" id="modeHint"></div>
 
-          <div class="control-label"><span>Clarification Policy</span></div>
+          <div class="control-label"><span>Clarification</span></div>
           <div class="pill-group cols-3" id="clarPills">
             <button type="button" class="pill" data-val="C0">C0 Guess</button>
             <button type="button" class="pill" data-val="C1">C1 Always</button>
             <button type="button" class="pill active" data-val="C2">C2 Adaptive</button>
           </div>
 
-          <div class="control-label"><span>Optional Local Video Preview</span></div>
+          <div class="control-label"><span>Local video</span></div>
           <input id="videoInput" class="file-input" type="file" accept="video/*" aria-label="Load local MP4 preview">
           <video id="videoPreview" class="video-preview" controls muted></video>
         </aside>
@@ -112,24 +105,23 @@
         <!-- CENTER: Interactive Assistant -->
         <main class="panel">
           <div class="panel-head">
-            <h3 id="centerTitle">Memory Retrieval Assistant</h3>
+            <h3 id="centerTitle">Ask a question</h3>
           </div>
 
           <!-- Tab 1: Memory Retrieval -->
           <div id="tab-memory">
             <div class="query-bar">
-              <input id="queryInput" type="text" value="Who used the screwdriver?" placeholder="Ask a question about past egocentric events...">
+              <input id="queryInput" type="text" value="Who used the screwdriver?" placeholder="Ask about an event...">
               <button type="button" id="askBtn" class="btn btn-primary">Ask</button>
             </div>
             <div class="preset-chips">
               <button type="button" class="chip" data-q="screwdriver">Who used the screwdriver?</button>
               <button type="button" class="chip" data-q="whiteboard Shure">Who wrote on the whiteboard?</button>
               <button type="button" class="chip" data-q="hard drive">Who worked on the hard drive?</button>
-              <button type="button" class="chip" data-q="power bank">When was the power bank mentioned?</button>
-              <button type="button" class="chip" data-q="puzzle" data-display="Who brought the puzzle?">Who brought the puzzle? (future @ 11:35)</button>
+              <button type="button" class="chip" data-q="puzzle" data-display="Who brought the puzzle?">Who brought the puzzle?</button>
             </div>
             <div class="tip-banner">
-              <strong>Try causal filtering:</strong> Ask <em>"Who brought the puzzle?"</em> at <code>11:35:20</code> (blocked as future), then scrub the clock past <code>11:47:00</code> to unlock the evidence clip.
+              Move the clock past <code>11:47</code> to reveal the puzzle evidence.
             </div>
             <div class="chat-box" id="memoryChat"></div>
           </div>
@@ -137,9 +129,9 @@
           <!-- Tab 2: Active Clarification -->
           <div id="tab-clarification" style="display:none;">
             <div class="preset-chips" id="clarScenarios">
-              <button type="button" class="chip active" data-scen="coffee">Ambiguous: "How much is that coffee bag?" (2 bags)</button>
-              <button type="button" class="chip" data-scen="mug">Ambiguous: "Whose mug is that?" (2 mugs)</button>
-              <button type="button" class="chip" data-scen="single">Unambiguous: "What color is that mug?" (1 mug)</button>
+              <button type="button" class="chip active" data-scen="coffee">Coffee bag price · ambiguous</button>
+              <button type="button" class="chip" data-scen="mug">Mug owner · ambiguous</button>
+              <button type="button" class="chip" data-scen="single">Mug color · clear</button>
             </div>
             <div class="policy-matrix" id="policyMatrix"></div>
             <div class="chat-box" id="clarChat"></div>
@@ -167,15 +159,15 @@
     <!-- Method Overview Pipeline -->
     <section id="method" class="section-block">
       <div class="section-head">
-        <h2>Method Overview</h2>
-        <p class="section-sub">Coarse-to-fine hierarchical retrieval over 30-second visual-audio clips with optional active disambiguation.</p>
+        <h2>Method</h2>
+        <p class="section-sub">From video clips to evidence-backed answers.</p>
       </div>
       <div class="card-surface">
         <div class="pipeline-wrap">
           <div class="pipe-step">
             <span class="pipe-tag">Stage 1 · Ingestion</span>
             <div class="pipe-title">Egocentric Video Stream</div>
-            <div class="pipe-desc">Source-boundary-preserving 30-second clips indexed on an absolute clock timeline (137 DAY1 clips, 1.14 hours).</div>
+            <div class="pipe-desc">137 native 30-second clips on an absolute timeline.</div>
             <div class="pipe-subbadges">
               <span class="mini-tag">30s Native Clips</span>
               <span class="mini-tag">Aligned Transcripts</span>
@@ -189,7 +181,7 @@
           <div class="pipe-step">
             <span class="pipe-tag">Stage 2 · Memory Bank</span>
             <div class="pipe-title">Hierarchical Clip Memory</div>
-            <div class="pipe-desc">Qwen3-VL-8B-Instruct generates visual-audio captions and map-reduce Hour &amp; Day summaries (696 KB total).</div>
+            <div class="pipe-desc">Qwen3-VL captions and hierarchical summaries.</div>
             <div class="pipe-subbadges">
               <span class="mini-tag">Clip &rarr; Hour &rarr; Day</span>
               <span class="mini-tag">696 KB JSONL</span>
@@ -203,7 +195,7 @@
           <div class="pipe-step highlight">
             <span class="pipe-tag">Stage 3 · Causal Retrieval &amp; Policy</span>
             <div class="pipe-title">EgoRAG (M2) + Active Clarification</div>
-            <div class="pipe-desc">Filters strictly by <code>end_time &le; query_time</code>, narrows Day &rarr; Hour &rarr; Top-3 clips via BM25, and triggers C2 clarification only when &ge;2 candidates are plausible.</div>
+            <div class="pipe-desc">Filters future clips, then retrieves the top three matches.</div>
             <div class="pipe-subbadges">
               <span class="mini-tag">No Future Leak</span>
               <span class="mini-tag">Top-3 Evidence</span>
@@ -218,7 +210,7 @@
           <div class="pipe-step">
             <span class="pipe-tag">Stage 4 · Answering</span>
             <div class="pipe-title">Grounded VLM Answer</div>
-            <div class="pipe-desc">Shared Qwen3-VL-8B-Instruct answerer consumes retrieved frames, captions, and timestamps — or abstains with <em>UNKNOWN</em> when evidence is insufficient.</div>
+            <div class="pipe-desc">Answers with retrieved captions and timestamps, or abstains.</div>
             <div class="pipe-subbadges">
               <span class="mini-tag">Timestamped Proof</span>
               <span class="mini-tag">Safe Abstention</span>
@@ -231,8 +223,8 @@
     <!-- Pilot Benchmark Results -->
     <section id="results" class="section-block">
       <div class="section-head">
-        <h2>Pilot Benchmark Results</h2>
-        <p class="section-sub">Evaluated on EgoLife DAY1 (137 clips · 1.138 hours · 10 held-out EgoLifeQA questions · unified Qwen3-VL-8B-Instruct answerer).</p>
+        <h2>Pilot Results</h2>
+        <p class="section-sub">EgoLife DAY1 · 137 clips · 10 held-out questions</p>
       </div>
 
       <div class="card-surface">
@@ -300,7 +292,7 @@
         </div>
 
         <div class="scope-note">
-          <strong>Pilot Scope Observation:</strong> M2 EgoRAG matches M1's 40% answer accuracy while improving evidence recall (60% vs 50%), running 3.6&times; faster, and using 52% fewer tokens per query. Because this pilot covers a single day with two hour buckets (11:00 and 12:00), flat and hierarchical M2 share the same candidate pool; multi-day recordings are required to measure hierarchical narrowing gains. M2+ boosts recall to 70% but lowers answer accuracy to 30%, so M2 remains the default configuration.
+          On this one-day pilot, M2 matches M1 accuracy with higher evidence recall, 3.6&times; lower latency, and 52% fewer query tokens. Multi-day data is needed to measure hierarchical narrowing.
         </div>
       </div>
     </section>
@@ -308,22 +300,22 @@
     <!-- Privacy & Reproducibility -->
     <section id="privacy" class="section-block">
       <div class="section-head">
-        <h2>Privacy &amp; Reproducibility</h2>
-        <p class="section-sub">Safe handling of egocentric media and deterministic static replay.</p>
+        <h2>Privacy</h2>
+        <p class="section-sub">Private media stays local. The demo runs without external services.</p>
       </div>
       <div class="card-surface">
         <div class="privacy-grid">
           <div class="privacy-item">
-            <h3>No Raw Video or Secrets</h3>
-            <p>Raw egocentric MP4 recordings, personal media, and API credentials are never committed to the repository. Local video preview stays strictly inside your browser via object URLs.</p>
+            <h3>Private media</h3>
+            <p>Raw videos and API credentials are not included. Local previews stay in your browser.</p>
           </div>
           <div class="privacy-item">
-            <h3>Strict Causal Evaluation</h3>
-            <p>Retrieval enforces <code>end_time &le; query_time</code> before scoring, and query pipelines receive sanitized question payloads without access to ground-truth answers or target timestamps.</p>
+            <h3>Causal retrieval</h3>
+            <p>Only clips ending before the query time can be retrieved.</p>
           </div>
           <div class="privacy-item">
-            <h3>Self-Contained Static Demo</h3>
-            <p>This page has zero external CDN dependencies and runs directly over pre-computed Qwen3-VL-8B-Instruct clip memory and cached evaluation traces for fast, reliable playback anywhere.</p>
+            <h3>Static replay</h3>
+            <p>Cached memory and evaluation traces make the demo self-contained.</p>
           </div>
         </div>
       </div>

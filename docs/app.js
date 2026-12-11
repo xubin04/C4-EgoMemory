@@ -563,10 +563,10 @@
         });
         document.getElementById("centerTitle").textContent =
           activeTab === "memory"
-            ? "Memory Retrieval Assistant"
+            ? "Ask a question"
             : activeTab === "clarification"
-              ? "Active Clarification Simulator (C0 / C1 / C2)"
-              : "Cached Pilot Evaluation Replay (10 Questions)";
+              ? "Clarification"
+              : "Pilot replay";
         if (activeTab === "clarification") runClarification(currentScenKey);
         else if (activeTab === "replay") renderReplay(activeQid);
         else runMemoryQuery(document.getElementById("queryInput").value);

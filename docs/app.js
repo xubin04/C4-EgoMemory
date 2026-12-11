@@ -235,8 +235,9 @@
         renderEvidence(clips, `${memoryMode}: Top-${clips.length} retrieved clips (≤ ${fmtClock(queryTime)})`, qTokens);
       } else {
         const futureHits = bm25Top3(q, DATA.clips.filter(c => c.end > queryTime));
+        const earliestFuture = futureHits.length ? Math.min(...futureHits.map(h => h.clip.start)) : 0;
         const futureHint = futureHits.length
-          ? `<br><span style="color:var(--warn);">Note: ${futureHits.length} matching clip(s) exist after <code>${fmtClock(queryTime)}</code> (first at ${fmtClock(futureHits[0].start)}), strictly blocked by no-future filtering. Scrub the clock forward to unlock them.</span>`
+          ? `<br><span style="color:var(--warn);">Note: ${futureHits.length} matching clip(s) exist after <code>${fmtClock(queryTime)}</code> (first at ${fmtClock(earliestFuture)}), strictly blocked by no-future filtering. Scrub the clock forward to unlock them.</span>`
           : "";
         botHtml = `
           <div class="msg msg-bot">

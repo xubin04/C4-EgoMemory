@@ -95,14 +95,14 @@ code {
 
 .container,
 .topbar-inner {
-  width: min(1200px, 100%);
+  width: min(1640px, 100%);
   margin: 0 auto;
-  padding-right: 30px;
-  padding-left: 30px;
+  padding-right: 32px;
+  padding-left: 32px;
 }
 
 .container {
-  padding-top: 28px;
+  padding-top: 16px;
   padding-bottom: 72px;
 }
 
@@ -164,9 +164,9 @@ code {
 }
 
 .hero {
-  max-width: 1000px;
-  margin: 0 auto 42px;
-  padding: 22px 0 30px;
+  max-width: 1100px;
+  margin: 0 auto 18px;
+  padding: 12px 0 14px;
   text-align: center;
 }
 
@@ -182,14 +182,14 @@ code {
 
 .hero-eyebrow {
   justify-content: center;
-  margin-bottom: 11px;
+  margin-bottom: 6px;
 }
 
 .hero h1 {
   max-width: none;
   margin: 0 auto;
   color: var(--ink);
-  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-size: clamp(2.25rem, 4.2vw, 3.1rem);
   font-weight: 700;
   line-height: 1.15;
 }
@@ -197,7 +197,7 @@ code {
 .hero-lead {
   width: 100%;
   max-width: 700px;
-  margin: 10px auto 18px;
+  margin: 6px auto 13px;
   color: var(--ink-secondary);
   font-size: 1.03rem;
   line-height: 1.7;
@@ -209,7 +209,7 @@ code {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
 }
 
 .btn {
@@ -277,13 +277,21 @@ code {
 }
 
 .section-block {
-  margin-top: 54px;
+  margin-top: 42px;
 }
 
 .section-head {
   display: block;
   margin-bottom: 18px;
   text-align: center;
+}
+
+.demo-status {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 0.74rem;
 }
 
 .section-head h2 {
@@ -410,7 +418,7 @@ code {
 
 .demo-grid {
   display: grid;
-  grid-template-columns: minmax(240px, 0.78fr) minmax(400px, 1.7fr) minmax(260px, 0.9fr);
+  grid-template-columns: minmax(275px, 0.72fr) minmax(0, 1.8fr) minmax(320px, 0.92fr);
   grid-template-rows: minmax(0, 1fr);
   align-items: start;
   gap: 14px;
@@ -1279,8 +1287,8 @@ footer.site-footer {
 @media (max-width: 1100px) {
   .container,
   .topbar-inner {
-    padding-right: 24px;
-    padding-left: 24px;
+    padding-right: 26px;
+    padding-left: 26px;
   }
 
   .demo-grid {
@@ -1377,8 +1385,8 @@ footer.site-footer {
   }
 
   .hero {
-    margin-bottom: 38px;
-    padding: 18px 0 25px;
+    margin-bottom: 20px;
+    padding: 10px 0 15px;
   }
 
   .hero h1 {
@@ -1386,13 +1394,13 @@ footer.site-footer {
   }
 
   .hero-lead {
-    margin: 13px 0 17px;
+    margin: 8px auto 13px;
     font-size: 0.93rem;
   }
 
   .hero-actions {
     gap: 7px;
-    margin-bottom: 17px;
+    margin-bottom: 12px;
   }
 
   .btn {

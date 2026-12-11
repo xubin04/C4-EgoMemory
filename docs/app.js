@@ -71,22 +71,40 @@
     return DATA.clips.filter(c => c.end <= queryTime);
   }
 
+  const STOPWORDS = new Set([
+    "who", "what", "where", "when", "which", "why", "how",
+    "the", "a", "an", "is", "are", "was", "were", "be", "been", "being",
+    "do", "does", "did", "have", "has", "had", "can", "could", "will", "would",
+    "on", "in", "at", "to", "for", "of", "with", "by", "from", "about", "into",
+    "that", "this", "these", "those", "it", "its", "or", "and", "but", "if",
+    "used", "use", "brought", "bring", "mentioned", "worked", "get", "put"
+  ]);
+
   function tokenize(text) {
     return (text || "").toLowerCase().match(/[a-z0-9_]+|[\u4e00-\u9fff]/g) || [];
+  }
+
+  function extractQueryTokens(query) {
+    const raw = tokenize(query);
+    const filtered = raw.filter(t => !STOPWORDS.has(t));
+    return filtered.length ? filtered : raw;
   }
 
   function highlightText(text, keywords) {
     const safe = escapeHtml(text);
     if (!keywords || !keywords.length) return safe;
-    const unique = [...new Set(keywords.filter(k => k.length >= 2))];
+    const unique = [...new Set(keywords.filter(k => k.length >= 2 || /[\u4e00-\u9fff]/.test(k)))];
     if (!unique.length) return safe;
-    const escaped = unique.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    const re = new RegExp(`(${escaped.join("|")})`, "gi");
+    const parts = unique.map(k => {
+      const esc = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return /^[a-z0-9_]+$/i.test(k) ? `\\b${esc}\\b` : esc;
+    });
+    const re = new RegExp(`(${parts.join("|")})`, "gi");
     return safe.replace(re, "<mark>$1</mark>");
   }
 
   function bm25Top3(query, pool) {
-    const qTokens = tokenize(query);
+    const qTokens = extractQueryTokens(query);
     if (!qTokens.length || !pool.length) return [];
     const docs = pool.map(c => ({
       clip: c,
@@ -165,7 +183,7 @@
     const q = (rawQuery || "").trim() || "screwdriver";
     const chat = document.getElementById("memoryChat");
     const avail = pastClips();
-    const qTokens = tokenize(q);
+    const qTokens = extractQueryTokens(q);
     let botHtml = "";
 
     if (memoryMode === "M0") {
@@ -587,8 +605,9 @@
 
     document.querySelectorAll("#tab-memory .chip").forEach(c => {
       c.addEventListener("click", () => {
-        document.getElementById("queryInput").value = c.textContent;
-        runMemoryQuery(c.dataset.q);
+        const displayQ = c.dataset.display || c.textContent;
+        document.getElementById("queryInput").value = displayQ;
+        runMemoryQuery(c.dataset.q || displayQ);
       });
     });
 

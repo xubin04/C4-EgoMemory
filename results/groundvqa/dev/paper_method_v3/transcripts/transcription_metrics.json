@@ -1,0 +1,8 @@
+{
+  "clips": 41,
+  "ok": 9,
+  "no_audio": 32,
+  "errors": 0,
+  "cache_hits": 9,
+  "model": "FunAudioLLM/SenseVoiceSmall"
+}

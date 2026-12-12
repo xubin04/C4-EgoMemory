@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import time
 from typing import Any
+from typing import Sequence
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,20 +24,22 @@ from egomemory.memory_bank import HierarchicalMemoryBank, is_complete_before
 from egomemory.qa_answerer import AnswerResult, QwenACAnswerer
 from egomemory.qaego4d import evidence_window_hit, iter_samples, load_groundvqa_split
 from egomemory.query_rewriter import EgoRAGQueryRewriter
+from egomemory.semantic_retrieval import SemanticEmbeddingClient
 from egomemory.strategies import EvidenceSelection, select_m0, select_m1, select_m2_egorag
 from egomemory.video_reader import VideoTimeline
 
 
 def flat_clip_selection(
     memory: HierarchicalMemoryBank,
-    query: str,
+    query: str | Sequence[str],
     video_id: str,
     query_time: float,
     top_k: int = 3,
+    semantic_client: SemanticEmbeddingClient | None = None,
 ) -> EvidenceSelection:
     started = time.perf_counter()
     clips = memory.eligible_clips(video_id, "DAY1", query_time)
-    ranked = rank_clip_memories(query, clips, top_k)
+    ranked = rank_clip_memories(query, clips, top_k, semantic_client=semantic_client)
     hits = [
         ClipHit(clip=clip, score=score, rank=rank)
         for rank, (clip, score) in enumerate(ranked[:top_k], start=1)
@@ -131,6 +134,10 @@ def main() -> None:
     parser.add_argument("--tolerance", type=float, default=0.5)
     parser.add_argument("--skip-answer", action="store_true")
     parser.add_argument("--limit", type=int)
+    parser.add_argument(
+        "--question-ids",
+        help="Optional comma-separated public question IDs for targeted reproducible diagnostics.",
+    )
     parser.add_argument("--methods", default="M0,M1,M2_flat,M2")
     parser.add_argument(
         "--retrieval-query",
@@ -139,6 +146,18 @@ def main() -> None:
     )
     parser.add_argument("--provider", default="siliconflow")
     parser.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct")
+    parser.add_argument(
+        "--semantic-retrieval",
+        action="store_true",
+        help="Fuse cached Qwen embeddings with sentence-level BM25 inside EgoRAG.",
+    )
+    parser.add_argument("--embedding-model", default="Qwen/Qwen3-Embedding-0.6B")
+    parser.add_argument("--embedding-dimensions", type=int, default=1024)
+    parser.add_argument(
+        "--skip-evidence-verifier",
+        action="store_true",
+        help="Ablation: send retrieved clips directly to the answerer.",
+    )
     parser.add_argument(
         "--query-rewriter",
         choices=("none", "qwen"),
@@ -150,18 +169,43 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     videos = load_groundvqa_split(args.qa_json, split=args.split)
     samples = list(iter_samples(videos))
+    if args.question_ids:
+        wanted = {item.strip() for item in args.question_ids.split(",") if item.strip()}
+        samples = [sample for sample in samples if sample.public.question_id in wanted]
+        missing = wanted - {sample.public.question_id for sample in samples}
+        if missing:
+            raise ValueError(f"unknown question IDs: {sorted(missing)}")
     if args.limit is not None:
         samples = samples[: args.limit]
     timelines = {
         video.video_id: VideoTimeline.from_video(video.video_path) for video in videos
     }
     memory = HierarchicalMemoryBank.from_directory(args.memory_dir)
-    egorag = HierarchicalEgoRAG(memory, top_days=1, top_hours=1, top_clips=3)
+    semantic_client = (
+        SemanticEmbeddingClient(
+            args.output_dir / "embedding_cache",
+            provider=args.provider,
+            model=args.embedding_model,
+            dimensions=args.embedding_dimensions,
+        )
+        if args.semantic_retrieval
+        else None
+    )
+    egorag = HierarchicalEgoRAG(
+        memory,
+        top_days=1,
+        top_hours=1,
+        top_clips=3,
+        semantic_client=semantic_client,
+    )
     answerer = (
         None
         if args.skip_answer
         else QwenACAnswerer(
-            args.output_dir / "cache", provider=args.provider, model=args.model
+            args.output_dir / "cache",
+            provider=args.provider,
+            model=args.model,
+            verify_evidence=not args.skip_evidence_verifier,
         )
     )
     rewriter = (
@@ -182,8 +226,9 @@ def main() -> None:
         timeline = timelines[public.video_id]
         retrieval_query = public.retrieval_query_text(args.retrieval_query)
         rewrite = rewriter.rewrite(public.question) if rewriter is not None else None
-        if rewrite is not None:
-            retrieval_query = rewrite.search_query
+        retrieval_queries = [retrieval_query]
+        if rewrite is not None and rewrite.search_query not in retrieval_queries:
+            retrieval_queries.append(rewrite.search_query)
         for method in methods:
             started = time.perf_counter()
             if method == "M0":
@@ -192,12 +237,16 @@ def main() -> None:
                 selection = select_m1(timeline, public.query_time, args.m1_frames)
             elif method == "M2_flat":
                 selection = flat_clip_selection(
-                    memory, retrieval_query, public.video_id, public.query_time
+                    memory,
+                    retrieval_queries,
+                    public.video_id,
+                    public.query_time,
+                    semantic_client=semantic_client,
                 )
             elif method == "M2":
                 selection = select_m2_egorag(
                     egorag,
-                    retrieval_query,
+                    retrieval_queries,
                     public.query_time,
                     public.video_id,
                     query_date="DAY1",
@@ -205,7 +254,7 @@ def main() -> None:
             elif method == "M2+":
                 selection = select_m2_egorag(
                     egorag,
-                    retrieval_query,
+                    retrieval_queries,
                     public.query_time,
                     public.video_id,
                     query_date="DAY1",
@@ -234,7 +283,7 @@ def main() -> None:
                 "question": public.question,
                 "retrieval_query_mode": args.retrieval_query,
                 "query_rewriter": args.query_rewriter,
-                "retrieval_query": retrieval_query,
+                "retrieval_query": retrieval_queries,
                 "rewrite_latency_ms": rewrite.latency_ms if rewrite is not None else 0,
                 "rewrite_input_tokens": rewrite.input_tokens if rewrite is not None else 0,
                 "rewrite_output_tokens": rewrite.output_tokens if rewrite is not None else 0,
@@ -320,7 +369,10 @@ def main() -> None:
                 "avg_answer_latency_ms": sum(row["answer_latency_ms"] for row in rows)
                 / len(rows),
                 "avg_end_to_end_latency_ms": sum(
-                    row["retrieval_latency_ms"] + row["answer_latency_ms"] for row in rows
+                    row["rewrite_latency_ms"]
+                    + row["retrieval_latency_ms"]
+                    + row["answer_latency_ms"]
+                    for row in rows
                 )
                 / len(rows),
                 "avg_query_tokens": sum(
@@ -376,6 +428,12 @@ def main() -> None:
             ),
         },
         "memory_storage_bytes": memory_bytes,
+        "semantic_retrieval": {
+            "enabled": semantic_client is not None,
+            "model": args.embedding_model if semantic_client is not None else None,
+            "api_calls": semantic_client.api_calls if semantic_client is not None else 0,
+            "input_tokens": semantic_client.input_tokens if semantic_client is not None else 0,
+        },
         "query_time": {
             summary["method"]: {
                 "tokens_per_query": summary["avg_query_tokens"],

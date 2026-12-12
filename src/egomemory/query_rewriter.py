@@ -9,7 +9,7 @@ import time
 from .vlm_client import VisionLanguageClient, _retry_delay, _retryable, parse_json_object
 
 
-QUERY_REWRITE_PROMPT_VERSION = "egorag_public_question_v1"
+QUERY_REWRITE_PROMPT_VERSION = "egorag_public_question_v2_fusion"
 
 
 @dataclass(frozen=True)
@@ -85,7 +85,7 @@ Question: {question}
                     raise ValueError("query rewrite returned an empty search_query")
                 usage = response.usage
                 stored = {
-                    "search_query": f"{question} {rewritten}",
+                    "search_query": rewritten,
                     "raw_response": raw,
                     "latency_ms": round((time.perf_counter() - started) * 1000),
                     "input_tokens": getattr(usage, "prompt_tokens", None),

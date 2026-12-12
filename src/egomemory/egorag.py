@@ -13,11 +13,23 @@ from .memory_bank import (
     is_complete_before,
 )
 from .retrieval import BM25Retriever
+from .semantic_retrieval import SemanticEmbeddingClient
 from .srt_memory import Observation
 from .time_utils import format_clock
 
 
 T = TypeVar("T")
+
+
+def _queries(value: str | Sequence[str]) -> list[str]:
+    values = [value] if isinstance(value, str) else list(value)
+    return list(dict.fromkeys(item.strip() for item in values if item.strip()))
+
+
+def _atomic_texts(text: str) -> list[str]:
+    """Split a caption into event-sized units like the official Chroma index."""
+    values = [item.strip() for item in re.split(r"(?<=[.!?])\s+|\n+", text) if item.strip()]
+    return values or ([text.strip()] if text.strip() else [])
 
 
 @dataclass(frozen=True)
@@ -126,13 +138,14 @@ class EgoRAGResult:
 
 
 def _rank_items(
-    query: str,
+    query: str | Sequence[str],
     items: Sequence[T],
     id_fn,
     text_fn,
     start_fn,
     end_fn,
     top_k: int,
+    semantic_client: SemanticEmbeddingClient | None = None,
 ) -> list[tuple[T, float]]:
     if not items:
         return []
@@ -146,13 +159,35 @@ def _rank_items(
         )
         for item in items
     ]
-    hits = BM25Retriever(observations).search(
-        query, query_time=float("inf"), top_k=max(top_k, len(items)), video_id="candidate"
-    )
+    scores = {str(id_fn(item)): 0.0 for item in items}
+    for query_text in _queries(query):
+        hits = BM25Retriever(observations).search(
+            query_text,
+            query_time=float("inf"),
+            top_k=max(top_k, len(items)),
+            video_id="candidate",
+        )
+        peak = max((hit.score for hit in hits), default=0.0)
+        for hit in hits:
+            if peak:
+                key = hit.observation.observation_id
+                scores[key] = max(scores[key], hit.score / peak)
+        if semantic_client is not None:
+            similarities = semantic_client.similarities(
+                query_text, [str(text_fn(item)) for item in items]
+            )
+            low = min(similarities, default=0.0)
+            high = max(similarities, default=0.0)
+            for item, similarity in zip(items, similarities):
+                semantic = (similarity - low) / (high - low) if high > low else 0.0
+                key = str(id_fn(item))
+                scores[key] = max(scores[key], 0.4 * scores[key] + 0.6 * semantic)
     by_id = {str(id_fn(item)): item for item in items}
-    ranked: list[tuple[T, float]] = [
-        (by_id[hit.observation.observation_id], hit.score) for hit in hits
-    ]
+    ranked = sorted(
+        ((by_id[key], score) for key, score in scores.items()),
+        key=lambda pair: (pair[1], end_fn(pair[0])),
+        reverse=True,
+    )
     seen = {str(id_fn(item)) for item, _ in ranked}
     # Lexical BM25 can have all-zero overlap. Fill deterministically by recency so
     # the paper's fixed Top-K contract remains explicit instead of silently shrinking.
@@ -164,9 +199,12 @@ def _rank_items(
 
 
 def rank_clip_memories(
-    query: str, clips: Sequence[ClipMemory], top_k: int
+    query: str | Sequence[str],
+    clips: Sequence[ClipMemory],
+    top_k: int,
+    semantic_client: SemanticEmbeddingClient | None = None,
 ) -> list[tuple[ClipMemory, float]]:
-    """Field-aware lexical fusion without replacing the retained BM25 implementation."""
+    """Sentence-level BM25 + semantic fusion inside the EgoRAG clip stage."""
     if not clips:
         return []
     fields = (
@@ -174,35 +212,50 @@ def rank_clip_memories(
         lambda clip: clip.transcript,
         lambda clip: clip.structured_memory,
     )
-    normalized_scores: dict[str, list[float]] = {
-        clip.clip_id: [] for clip in clips
-    }
+    normalized_scores: dict[str, list[float]] = {clip.clip_id: [] for clip in clips}
     by_id = {clip.clip_id: clip for clip in clips}
+    query_values = _queries(query)
     for text_fn in fields:
-        observations = [
-            Observation(
-                clip.clip_id,
-                "candidate",
-                clip.start_time,
-                clip.end_time,
-                text_fn(clip),
-            )
-            for clip in clips
-        ]
-        hits = BM25Retriever(observations).search(
-            query,
-            query_time=float("inf"),
-            top_k=len(clips),
-            video_id="candidate",
-        )
-        score_by_id = {
-            hit.observation.observation_id: hit.score for hit in hits
-        }
-        peak = max(score_by_id.values(), default=0.0)
+        sentence_rows = []
         for clip in clips:
-            normalized_scores[clip.clip_id].append(
-                score_by_id.get(clip.clip_id, 0.0) / peak if peak else 0.0
-            )
+            for sentence_index, sentence in enumerate(_atomic_texts(text_fn(clip))):
+                sentence_rows.append((clip.clip_id, sentence_index, sentence))
+        field_scores = {clip.clip_id: 0.0 for clip in clips}
+        if sentence_rows:
+            observations = [
+                Observation(
+                    f"{clip_id}::{sentence_index}",
+                    "candidate",
+                    by_id[clip_id].start_time,
+                    by_id[clip_id].end_time,
+                    sentence,
+                )
+                for clip_id, sentence_index, sentence in sentence_rows
+            ]
+            for query_text in query_values:
+                hits = BM25Retriever(observations).search(
+                    query_text,
+                    query_time=float("inf"),
+                    top_k=len(observations),
+                    video_id="candidate",
+                )
+                peak = max((hit.score for hit in hits), default=0.0)
+                if peak:
+                    for hit in hits:
+                        clip_id = hit.observation.observation_id.split("::", 1)[0]
+                        field_scores[clip_id] = max(field_scores[clip_id], hit.score / peak)
+                if semantic_client is not None:
+                    similarities = semantic_client.similarities(
+                        query_text, [sentence for _, _, sentence in sentence_rows]
+                    )
+                    low = min(similarities, default=0.0)
+                    high = max(similarities, default=0.0)
+                    for (clip_id, _, _), similarity in zip(sentence_rows, similarities):
+                        semantic = (similarity - low) / (high - low) if high > low else 0.0
+                        combined = 0.4 * field_scores[clip_id] + 0.6 * semantic
+                        field_scores[clip_id] = max(field_scores[clip_id], combined)
+        for clip in clips:
+            normalized_scores[clip.clip_id].append(field_scores[clip.clip_id])
     combined = []
     for clip_id, values in normalized_scores.items():
         # Max protects a rare transcript/entity match from generic visual-caption
@@ -216,9 +269,9 @@ def rank_clip_memories(
 class HierarchicalEgoRAG:
     """Paper-style day -> hour -> Top-3 30-second clip retrieval.
 
-    The paper's released setting uses text similarity for the final Top-3. This
-    implementation deliberately reuses the project's dependency-free BM25 while
-    changing the architecture from flat 6-second retrieval to hierarchical EgoRAG.
+    The retained BM25 scorer is fused with optional cached semantic embeddings,
+    matching the official release's sentence-level semantic retrieval role while
+    preserving the project's dependency-free lexical baseline.
     """
 
     def __init__(
@@ -227,6 +280,7 @@ class HierarchicalEgoRAG:
         top_days: int = 1,
         top_hours: int = 2,
         top_clips: int = 3,
+        semantic_client: SemanticEmbeddingClient | None = None,
     ):
         if min(top_days, top_hours, top_clips) < 1:
             raise ValueError("all Top-K values must be positive")
@@ -234,6 +288,7 @@ class HierarchicalEgoRAG:
         self.top_days = top_days
         self.top_hours = top_hours
         self.top_clips = top_clips
+        self.semantic_client = semantic_client
 
     def _safe_hours(
         self, video_id: str, query_date: str, query_time: float
@@ -315,9 +370,9 @@ class HierarchicalEgoRAG:
             )
         return output
 
-    @staticmethod
     def _summary_hits(
-        query: str,
+        self,
+        query: str | Sequence[str],
         candidates: list[tuple[TemporalSummary, bool]],
         top_k: int,
     ) -> list[SummaryHit]:
@@ -330,6 +385,7 @@ class HierarchicalEgoRAG:
             lambda item: item.start_time,
             lambda item: item.end_time,
             top_k,
+            semantic_client=self.semantic_client,
         )
         return [
             SummaryHit(
@@ -430,7 +486,7 @@ class HierarchicalEgoRAG:
 
     def retrieve(
         self,
-        question: str,
+        question: str | Sequence[str],
         query_time: float,
         video_id: str,
         query_date: str | None = None,
@@ -459,13 +515,17 @@ class HierarchicalEgoRAG:
             )
         ]
         retrieval_pool_size = max(self.top_clips * 4, 12) if event_aware else self.top_clips
-        ranked = rank_clip_memories(question, clips, retrieval_pool_size)
+        ranked = rank_clip_memories(
+            question, clips, retrieval_pool_size, semantic_client=self.semantic_client
+        )
         clip_hits = [
             ClipHit(clip=item, score=score, rank=rank)
             for rank, (item, score) in enumerate(ranked, start=1)
         ]
         if event_aware:
-            clip_hits = self._event_aware_select(clip_hits, self.top_clips, question)
+            clip_hits = self._event_aware_select(
+                clip_hits, self.top_clips, _queries(question)[0]
+            )
         else:
             clip_hits = clip_hits[: self.top_clips]
         if any(
@@ -486,7 +546,11 @@ class HierarchicalEgoRAG:
             retrieval_latency_ms=latency_ms,
             trace={
                 "retrieval": "day_to_hour_to_clip",
-                "text_similarity": "existing_bm25",
+                "text_similarity": (
+                    "sentence_bm25_qwen_embedding_fusion"
+                    if self.semantic_client is not None
+                    else "sentence_bm25"
+                ),
                 "top_days": self.top_days,
                 "top_hours": self.top_hours,
                 "top_clips": self.top_clips,

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from egomemory.query_rewriter import EgoRAGQueryRewriter
+from egomemory.query_rewriter import QUERY_REWRITE_PROMPT_VERSION, EgoRAGQueryRewriter
 
 
 def test_rewrite_prompt_contains_only_question() -> None:
@@ -20,7 +20,7 @@ def test_rewrite_cache_schema_can_roundtrip(tmp_path: Path, monkeypatch) -> None
     import hashlib
 
     digest = hashlib.sha256(
-        ("egorag_public_question_v1" + rewriter.client.model + prompt).encode("utf-8")
+        (QUERY_REWRITE_PROMPT_VERSION + rewriter.client.model + prompt).encode("utf-8")
     ).hexdigest()[:24]
     (tmp_path / f"rewrite_{digest}.json").write_text(
         '{"search_query":"file folder color","raw_response":"{}",'

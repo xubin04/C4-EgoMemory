@@ -76,6 +76,28 @@ def main() -> None:
         figure.tight_layout()
         figure.savefig(args.output_dir / "accuracy_retrieval_summary.png", dpi=180)
         plt.close(figure)
+
+        latency = [float(row["avg_end_to_end_latency_ms"]) / 1000 for row in rows]
+        figure, axis = plt.subplots(figsize=(10, 5.2))
+        bars = axis.bar(labels, latency, color="#54A24B")
+        axis.bar_label(bars, labels=[f"{value:.2f}s" for value in latency], padding=3)
+        axis.set_ylabel("Seconds per question")
+        axis.set_title("GroundVQA end-to-end latency")
+        axis.tick_params(axis="x", rotation=15)
+        figure.tight_layout()
+        figure.savefig(args.output_dir / "latency_summary.png", dpi=180)
+        plt.close(figure)
+
+        query_tokens = [float(row["avg_query_tokens"]) for row in rows]
+        figure, axis = plt.subplots(figsize=(10, 5.2))
+        bars = axis.bar(labels, query_tokens, color="#B279A2")
+        axis.bar_label(bars, labels=[f"{value:,.0f}" for value in query_tokens], padding=3)
+        axis.set_ylabel("Tokens per question")
+        axis.set_title("GroundVQA query-time token cost")
+        axis.tick_params(axis="x", rotation=15)
+        figure.tight_layout()
+        figure.savefig(args.output_dir / "query_token_summary.png", dpi=180)
+        plt.close(figure)
     print(output)
 
 

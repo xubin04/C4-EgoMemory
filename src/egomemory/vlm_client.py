@@ -13,7 +13,7 @@ from openai import OpenAI
 
 
 PROMPT_VERSION = "b_observation_v2"
-CLIP_PROMPT_VERSION = "egogpt_style_clip_v1"
+CLIP_PROMPT_VERSION = "egogpt_style_clip_v3_timestamped_compact"
 
 
 def _retryable(error: Exception) -> bool:
@@ -79,13 +79,37 @@ and aligned original transcript. Keep visual and spoken evidence distinguishable
 Return valid JSON only."""
 
 
-CLIP_CAPTION_PROMPT = """Create one factual first-person memory caption for this
-approximately 30-second egocentric clip. Preserve important people, objects, actions,
-locations, state changes, visible text, and speech. Do not invent identity from
-appearance and do not infer actions between frames. Keep the caption below 250 words.
+CLIP_CAPTION_PROMPT = """Create a timestamp-grounded first-person memory for this
+approximately 30-second egocentric clip. Preserve people, small objects, actions,
+locations, counts, before/after states, visible text, and speech. Use the supplied
+frame IDs to localize every event. Do not invent identity or actions between frames.
 
-Return exactly this JSON object:
-{"caption":"chronological visual-audio description", "uncertainties":["..."]}
+Return exactly one JSON object with this schema:
+{
+  "caption": "compact chronological visual-audio description below 250 words",
+  "segments": [
+    {"segment_id":"s1", "start_frame":"f0", "end_frame":"f3", "text":"observable event"}
+  ],
+  "objects": [
+    {"object_id":"o1", "label":"object", "attributes":"color/material/text",
+     "location":"where it is", "state":"observable state", "frame_ids":["f0"]}
+  ],
+  "events": [
+    {"event_id":"e1", "action":"verb phrase", "object":"object label",
+     "from_location":null, "to_location":null, "count":null,
+     "frame_ids":["f0","f1"]}
+  ],
+  "state_changes": [
+    {"object":"object label", "before":"state/location", "after":"state/location",
+     "frame_ids":["f0","f1"]}
+  ],
+  "uncertainties": ["..."]
+}
+
+Use only supplied frame IDs. Prefer an empty field over a guess. Count only directly
+visible repeated actions. Keep visual facts and transcript-only facts distinguishable.
+Be compact: at most 8 segments, 10 objects, 8 events, and 6 state changes. Do not
+repeat the caption prose inside every field.
 """
 
 
@@ -247,7 +271,7 @@ class VisionLanguageClient:
                         {"role": "user", "content": content},
                     ],
                     temperature=0,
-                    max_tokens=min(self.max_tokens, 2200),
+                    max_tokens=min(self.max_tokens, 3500),
                 )
                 latency_ms = round((time.perf_counter() - started) * 1000)
                 raw = response.choices[0].message.content or ""

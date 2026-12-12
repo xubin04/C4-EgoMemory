@@ -69,7 +69,7 @@ def main() -> None:
             else []
         )
     client = VisionLanguageClient(
-        provider=args.provider, model=args.model, max_tokens=2200, image_max_side=768
+        provider=args.provider, model=args.model, max_tokens=3500, image_max_side=768
     )
     builders = {
         video_id: EgoGPTStyleClipCaptionBuilder(

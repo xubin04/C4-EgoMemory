@@ -1,0 +1,12 @@
+{
+  "method": "M2",
+  "questions": 20,
+  "counts": {
+    "missed_and_wrong": 6,
+    "missed_but_correct": 4,
+    "retrieved_and_correct": 8,
+    "retrieved_but_wrong": 2
+  },
+  "retrieval_recall": 0.5,
+  "answer_accuracy": 0.6
+}

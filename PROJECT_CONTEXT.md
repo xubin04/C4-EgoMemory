@@ -10,8 +10,9 @@ This repository implements the course C4 A+C scope around EgoLife/EgoButler:
 - M2+: M2 plus B-provided object/event/state fusion, with a temporal-diversity
   fallback when structured IDs are unavailable.
 
-Qwen3-VL-8B-Instruct substitutes for the clip-captioning and answering roles of
-EgoGPT. The repository does not claim to reproduce the fine-tuned EgoGPT model.
+Qwen3-VL-8B-Instruct substitutes for the clip-captioning, per-clip evidence-card,
+and answering roles of EgoGPT/GPT-4o. The repository does not claim to reproduce
+the fine-tuned EgoGPT model.
 
 ## Authoritative GroundVQA data
 
@@ -38,37 +39,41 @@ visual captions, original transcripts, structured memory, object IDs, event IDs 
 state changes. Relative-time sidecar SRT files are supported; for `dev_1.mp4`, provide
 `dev_1.srt` under `--transcript-dir`.
 
-All 28 MP4 containers have an audio stream, but the supplied data has no transcripts.
-Run ASR and inspect names, numbers and negation before claiming visual-audio memory.
+Only 16 of 28 MP4 containers have an audio stream; 12 have no audio. On dev, only
+`dev_3.mp4` has audio, so 32/41 clips are explicitly `no_audio`. Run ASR only for
+clips with audio and inspect names, numbers and negation before claiming audio evidence.
 
 ## Verified SiliconFlow development results
 
 All memory and answer calls use `Qwen/Qwen3-VL-8B-Instruct` through SiliconFlow.
-Captioning succeeded for 41/41 clips, and answer generation succeeded for 80/80
-method-question pairs.
+The paper-style memory uses 30 representative frames per 30-second clip (about 1 FPS).
+Captioning succeeded for 41/41 clips and answer generation had no API failures.
 
 | Method | Answer accuracy | Evidence hit / Recall@3 | Temporal validity | Tokens/query |
 |---|---:|---:|---:|---:|
-| M0 | 20% | 0% | 100% | 454 |
-| M1 (64 points; not Top-3 comparable) | 30% | 60% | 100% | 14,044 |
-| M2 | **30%** | 40% | 100% | 6,899 |
-| M2+ | **30%** | **45%** | 100% | 6,919 |
+| M0 | 40% | 0% | 100% | 571 |
+| M1 (64 points; not Top-3 comparable) | 55% | 60% | 100% | 14,111 |
+| M2 relation-aware paper pipeline | **60%** | 50% | 100% | 18,751 |
 
-The videos have only one day/hour bucket each, so flat and hierarchical M2 have the
-same pool. Multi-hour or multi-day data is required to demonstrate hierarchy pruning.
-M2+ improves evidence recall by five percentage points but does not improve answer
-accuracy. M1 reaches the same accuracy with more than twice M2's query tokens.
+The videos have only one day/hour bucket each, so flat, hierarchical M2, and M2+
+have the same Recall@3. Multi-hour or multi-day data is required to demonstrate
+hierarchy pruning. The original-question sentence BM25 ablation reaches 55% Recall@3;
+Qwen embedding and query rewriting reach 50% and do not improve retrieval on this
+20-question dev set. M2's evidence-card stage improves answer grounding but currently
+costs more tokens than M1 and should be compressed.
 
 ## Reproduction
 
 ```powershell
 python scripts/audit_groundvqa_data.py --dev-json <dev.json> --test-json <test.json> --output-dir results/groundvqa/data_audit
-python scripts/build_groundvqa_manifest.py --qa-json <dev.json> --split dev --output <manifest.jsonl>
-python scripts/caption_groundvqa_memory.py --qa-json <dev.json> --manifest <manifest.jsonl> --output-dir <memory_dir> --provider siliconflow --model Qwen/Qwen3-VL-8B-Instruct
+python scripts/build_groundvqa_manifest.py --qa-json <dev.json> --split dev --output <manifest.jsonl> --representative-frames 30
+python scripts/transcribe_groundvqa_audio.py --manifest <manifest.jsonl> --output-dir <transcripts>
+python scripts/caption_groundvqa_memory.py --qa-json <dev.json> --manifest <manifest.jsonl> --transcript-dir <transcripts> --output-dir <memory_dir> --provider siliconflow --model Qwen/Qwen3-VL-8B-Instruct
 python scripts/summarize_hierarchical_memory.py --memory-dir <memory_dir> --provider siliconflow --model Qwen/Qwen3-VL-8B-Instruct
-python scripts/evaluate_groundvqa_ac.py --qa-json <dev.json> --memory-dir <memory_dir> --output-dir <eval_dir> --split dev --methods M0,M1,M2_flat,M2,M2+ --provider siliconflow --model Qwen/Qwen3-VL-8B-Instruct
+python scripts/evaluate_groundvqa_ac.py --qa-json <dev.json> --memory-dir <memory_dir> --output-dir <eval_dir> --split dev --methods M2 --semantic-retrieval --query-rewriter qwen
+python scripts/analyze_groundvqa_failures.py --predictions <eval_dir/predictions.jsonl> --output-dir <errors> --method M2
 python -m pytest -q
 ```
 
-Verified state: 28 tests pass. Detailed diagnosis is in
-`reports/GroundVQA_新增数据AC评估与数据改进报告.md`.
+Verified state: 30 tests pass. Detailed diagnosis is in
+`reports/EgoLife论文方法复现与数据整改报告_2026-12-12.md`.

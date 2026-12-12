@@ -21,7 +21,12 @@ def main() -> None:
     parser.add_argument("--qa-json", type=Path, required=True)
     parser.add_argument("--split")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--representative-frames", type=int, default=8)
+    parser.add_argument(
+        "--representative-frames",
+        type=int,
+        default=30,
+        help="Frames per native 30-second clip; 30 approximates EgoLife's 1 FPS setting.",
+    )
     args = parser.parse_args()
 
     videos = load_groundvqa_split(args.qa_json, split=args.split)

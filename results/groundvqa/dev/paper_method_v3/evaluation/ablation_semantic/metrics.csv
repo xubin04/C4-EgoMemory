@@ -1,0 +1,4 @@
+﻿method,questions,answer_accuracy,answer_success_rate,accuracy_on_success,evidence_recall_at_3,temporal_validity,avg_retrieval_latency_ms,avg_rewrite_latency_ms,avg_answer_latency_ms,avg_end_to_end_latency_ms,avg_query_tokens,answer_errors,memory_storage_bytes
+M2_flat,20,,,,0.5,1.0,71.95,812.5,0.0,71.95,116.65,0,517183
+M2,20,,,,0.5,1.0,75.7,812.5,0.0,75.7,116.65,0,517183
+M2+,20,,,,0.5,1.0,76.15,812.5,0.0,76.15,116.65,0,517183

@@ -9,8 +9,9 @@
 2. Qwen3-VL EgoGPT-style 视觉-音频 caption；
 3. clip → hour → day 层级记忆；
 4. day → hour → Top-3 clip 粗到细检索；
-5. 带原始 transcript、时间戳、源视频和 frame ID 的证据包；
-6. 所有基线共享同一 Qwen3-VL 回答器。
+5. 逐 clip 问题相关 evidence card 和细粒度证据帧复核；
+6. 带原始 transcript、时间戳、源视频和 frame ID 的证据包；
+7. 所有基线共享同一 Qwen3-VL 回答器。
 
 > 本项目使用 `Qwen/Qwen3-VL-8B-Instruct` 替代 EgoGPT 的 caption/answering
 > 角色，不声称复现论文中微调后的 EgoGPT。
@@ -36,17 +37,17 @@
 
 | 方法 | Answer Accuracy | Evidence Hit / Recall@3 | Temporal Validity | Tokens/query |
 |---|---:|---:|---:|---:|
-| M0 | 20% | 0% | 100% | 454 |
-| M1 | 30% | 60%* | 100% | 14,044 |
-| M2 | **30%** | 40% | 100% | 6,899 |
-| M2+ | **30%** | **45%** | 100% | 6,919 |
+| M0 | 40% | 0% | 100% | 571 |
+| M1 | 55% | 60%* | 100% | 14,111 |
+| M2 | **60%** | 50% | 100% | 18,751 |
 
-最终实验统一使用硅基流动 `Qwen/Qwen3-VL-8B-Instruct`：41/41 个片段建库成功，
-80/80 个回答请求成功。`*` M1 使用 64 个点帧，不能与 Top-3 clip 严格等价比较。
+最终实验统一使用硅基流动 `Qwen/Qwen3-VL-8B-Instruct`：41/41 个片段用约
+1 FPS 连续观察建库成功，所有回答请求成功。`*` M1 使用 64 个点帧，不能与
+Top-3 clip 严格等价比较。测试集 149 题保持未运行，不参与调参。
 完整说明见
-[新增数据 A+C 评估与数据改进报告](reports/GroundVQA_新增数据AC评估与数据改进报告.md)。
+[EgoLife 方法复现与数据整改报告](reports/EgoLife论文方法复现与数据整改报告_2026-12-12.md)。
 
-![GroundVQA SiliconFlow results](results/groundvqa/dev/siliconflow/summary/accuracy_retrieval_summary.png)
+![GroundVQA paper-style results](results/groundvqa/dev/paper_method_v3/evaluation/summary/accuracy_retrieval_summary.png)
 
 下面的 DAY1 10 题表是旧数据 pilot，仅用于回归参考。
 
@@ -139,10 +140,11 @@ C 模块只依赖三个稳定文件：
 
 ## 结果与说明
 
-- [最新 GroundVQA 结果报告](reports/GroundVQA_新增数据AC评估与数据改进报告.md)
+- [最新 EgoLife 方法复现与数据整改报告](reports/EgoLife论文方法复现与数据整改报告_2026-12-12.md)
+- [旧版 GroundVQA 结果报告](reports/GroundVQA_新增数据AC评估与数据改进报告.md)
 - [数据审计与改进建议](reports/数据审计与改进建议.md)
 - [迁移审计与函数映射](docs/AC_EGOLIFE_MIGRATION_PLAN.md)
-- [实验指标 CSV](results/egorag/evaluation/metrics.csv)
-- [成本统计](results/egorag/evaluation/cost_metrics.json)
+- [最新实验汇总 CSV](results/groundvqa/dev/paper_method_v3/evaluation/summary/experiment_summary.csv)
+- [最新 M2 成本统计](results/groundvqa/dev/paper_method_v3/evaluation/m2/cost_metrics.json)
 - [项目上下文](PROJECT_CONTEXT.md)
 

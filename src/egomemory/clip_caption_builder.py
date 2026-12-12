@@ -14,6 +14,10 @@ from .video_reader import VideoTimeline
 from .vlm_client import CLIP_PROMPT_VERSION, VisionLanguageClient
 
 
+def _normalized_id(value: Any) -> str:
+    return "_".join(str(value or "").casefold().split())
+
+
 def _aligned_transcript(cues: list[Cue], clip: ClipManifestEntry) -> str:
     return "\n".join(
         f"[{format_clock(cue.start)}-{format_clock(cue.end)}][{cue.source}] {cue.text}"
@@ -84,6 +88,10 @@ class EgoGPTStyleClipCaptionBuilder:
                 "status": status,
                 "error": error,
                 "caption": caption,
+                "segments": result.data.get("segments", []),
+                "objects": result.data.get("objects", []),
+                "events": result.data.get("events", []),
+                "state_changes": result.data.get("state_changes", []),
                 "uncertainties": result.data.get("uncertainties", []),
                 "model": result.model,
                 "prompt_version": CLIP_PROMPT_VERSION,
@@ -99,6 +107,10 @@ class EgoGPTStyleClipCaptionBuilder:
                 "status": "error",
                 "error": f"{type(error).__name__}: {error}",
                 "caption": "",
+                "segments": [],
+                "objects": [],
+                "events": [],
+                "state_changes": [],
                 "uncertainties": [],
                 "model": self.client.model,
                 "prompt_version": CLIP_PROMPT_VERSION,
@@ -136,10 +148,47 @@ def overlay_qwen_captions(
                 "clip_caption_output_tokens": result.get("output_tokens"),
             }
         )
+        structured = {
+            "segments": list(result.get("segments") or []),
+            "objects": list(result.get("objects") or []),
+            "events": list(result.get("events") or []),
+            "state_changes": list(result.get("state_changes") or []),
+        }
+        object_ids = [
+            _normalized_id(item.get("label") or item.get("object_id"))
+            for item in structured["objects"]
+            if isinstance(item, dict)
+            and _normalized_id(item.get("label") or item.get("object_id"))
+        ]
+        event_ids = [
+            _normalized_id(
+                " ".join(
+                    str(value or "")
+                    for value in (item.get("action"), item.get("object"))
+                )
+            )
+            for item in structured["events"]
+            if isinstance(item, dict)
+            and _normalized_id(
+                " ".join(
+                    str(value or "")
+                    for value in (item.get("action"), item.get("object"))
+                )
+            )
+        ]
         output.append(
             replace(
                 clip,
                 visual_caption=str(result["caption"]),
+                structured_memory=json.dumps(structured, ensure_ascii=False),
+                source_observation_ids=[
+                    f"{clip.clip_id}:{item.get('segment_id', index)}"
+                    for index, item in enumerate(structured["segments"])
+                    if isinstance(item, dict)
+                ],
+                object_ids=list(dict.fromkeys(object_ids)),
+                event_ids=list(dict.fromkeys(event_ids)),
+                state_changes=structured["state_changes"],
                 caption_source="qwen3_vl_8b_egogpt_style_30s",
                 ingestion=ingestion,
             )

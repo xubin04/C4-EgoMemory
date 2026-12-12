@@ -1,0 +1,35 @@
+{
+  "memory_construction": {
+    "input_tokens": 535248,
+    "output_tokens": 86162,
+    "caption_input_tokens": 528796,
+    "caption_output_tokens": 84334,
+    "summary_input_tokens": 6452,
+    "summary_output_tokens": 1828,
+    "clips_ok": 41,
+    "effective_captioned_clips": 41,
+    "video_hours": 0.3355370370370371,
+    "tokens_per_video_hour": 1851986.3127104142
+  },
+  "memory_storage_bytes": 517183,
+  "semantic_retrieval": {
+    "enabled": true,
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "api_calls": 0,
+    "input_tokens": 0
+  },
+  "query_time": {
+    "M2_flat": {
+      "tokens_per_query": 116.65,
+      "total_tokens": 2333
+    },
+    "M2": {
+      "tokens_per_query": 116.65,
+      "total_tokens": 2333
+    },
+    "M2+": {
+      "tokens_per_query": 116.65,
+      "total_tokens": 2333
+    }
+  }
+}

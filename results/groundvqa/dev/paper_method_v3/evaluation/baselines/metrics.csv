@@ -1,0 +1,3 @@
+﻿method,questions,answer_accuracy,answer_success_rate,accuracy_on_success,evidence_recall_at_3,temporal_validity,avg_retrieval_latency_ms,avg_rewrite_latency_ms,avg_answer_latency_ms,avg_end_to_end_latency_ms,avg_query_tokens,answer_errors,memory_storage_bytes
+M0,20,0.4,1.0,0.4,0.0,1.0,0.0,0.0,2792.55,2792.55,570.6,0,0
+M1,20,0.55,1.0,0.55,0.6,1.0,0.0,0.0,12698.05,12698.05,14110.85,0,0

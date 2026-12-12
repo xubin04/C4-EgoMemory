@@ -46,6 +46,36 @@ def main() -> None:
     figure.tight_layout()
     figure.savefig(args.output_dir / "retrieval_ablation.png", dpi=180)
     plt.close(figure)
+
+    if all(row.get("answer_accuracy") not in (None, "") for row in rows):
+        accuracy = [float(row["answer_accuracy"]) for row in rows]
+        x = list(range(len(rows)))
+        width = 0.36
+        figure, axis = plt.subplots(figsize=(11, 5.5))
+        accuracy_bars = axis.bar(
+            [value - width / 2 for value in x],
+            accuracy,
+            width,
+            label="Answer accuracy",
+            color="#4C78A8",
+        )
+        recall_bars = axis.bar(
+            [value + width / 2 for value in x],
+            recall,
+            width,
+            label="Evidence hit / Recall@3",
+            color="#F58518",
+        )
+        axis.bar_label(accuracy_bars, labels=[f"{value:.0%}" for value in accuracy], padding=3)
+        axis.bar_label(recall_bars, labels=[f"{value:.0%}" for value in recall], padding=3)
+        axis.set_xticks(x, labels, rotation=20)
+        axis.set_ylim(0, 0.75)
+        axis.set_ylabel("Rate")
+        axis.set_title("GroundVQA SiliconFlow development results (20 questions)")
+        axis.legend()
+        figure.tight_layout()
+        figure.savefig(args.output_dir / "accuracy_retrieval_summary.png", dpi=180)
+        plt.close(figure)
     print(output)
 
 

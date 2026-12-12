@@ -1,0 +1,9 @@
+{
+  "hour_summaries": 3,
+  "day_summaries": 3,
+  "summary_calls": 11,
+  "cache_hits": 0,
+  "input_tokens": 9612,
+  "output_tokens": 2085,
+  "model": "Qwen/Qwen3-VL-8B-Instruct"
+}

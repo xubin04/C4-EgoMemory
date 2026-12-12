@@ -1,0 +1,5 @@
+﻿experiment,method,questions,answer_accuracy,answer_success_rate,accuracy_on_success,evidence_recall_at_3,temporal_validity,avg_retrieval_latency_ms,avg_rewrite_latency_ms,avg_answer_latency_ms,avg_end_to_end_latency_ms,avg_query_tokens,answer_errors,memory_storage_bytes
+SiliconFlow baseline,M0,20,0.2,1.0,0.2,0.0,1.0,0.0,0.0,1261.4,1261.4,453.7,0,0
+SiliconFlow baseline,M1,20,0.3,1.0,0.3,0.6,1.0,0.0,0.0,13754.15,13754.15,14044.15,0,0
+SiliconFlow EgoRAG,M2,20,0.3,1.0,0.3,0.4,1.0,1.0,0.0,12766.1,12767.1,6899.2,0,115027
+SiliconFlow EgoRAG,M2+,20,0.3,1.0,0.3,0.45,1.0,1.0,0.0,12137.35,12138.35,6918.95,0,115027

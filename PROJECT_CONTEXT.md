@@ -41,36 +41,32 @@ state changes. Relative-time sidecar SRT files are supported; for `dev_1.mp4`, p
 All 28 MP4 containers have an audio stream, but the supplied data has no transcripts.
 Run ASR and inspect names, numbers and negation before claiming visual-audio memory.
 
-## Verified development results
+## Verified SiliconFlow development results
 
-| Configuration | Method | Evidence hit / Recall@3 | Temporal validity |
-|---|---|---:|---:|
-| 8 frames | M0 | 0% | 100% |
-| 8 frames | M1 (64 points; not Top-3 comparable) | 60% | 100% |
-| 8 frames | M2 flat | 45% | 100% |
-| 8 frames | M2 | 45% | 100% |
-| 8 frames | M2+ | 50% | 100% |
-| 16 frames | M2 flat | 45% | 100% |
-| 16 frames | M2 | 45% | 100% |
-| 16 frames | M2+ | **55%** | 100% |
+All memory and answer calls use `Qwen/Qwen3-VL-8B-Instruct` through SiliconFlow.
+Captioning succeeded for 41/41 clips, and answer generation succeeded for 80/80
+method-question pairs.
+
+| Method | Answer accuracy | Evidence hit / Recall@3 | Temporal validity | Tokens/query |
+|---|---:|---:|---:|---:|
+| M0 | 20% | 0% | 100% | 454 |
+| M1 (64 points; not Top-3 comparable) | 30% | 60% | 100% | 14,044 |
+| M2 | **30%** | 40% | 100% | 6,899 |
+| M2+ | **30%** | **45%** | 100% | 6,919 |
 
 The videos have only one day/hour bucket each, so flat and hierarchical M2 have the
 same pool. Multi-hour or multi-day data is required to demonstrate hierarchy pruning.
-Qwen re-querying scored 40%, below the 45% deterministic query, so it is an optional
-ablation rather than the default.
-
-Complete answer accuracy is pending provider budget. The only successful subset was
-8-frame M2: 9/20 API calls succeeded and 4/9 were correct. Do not report the 20%
-failure-counted run as final model accuracy.
+M2+ improves evidence recall by five percentage points but does not improve answer
+accuracy. M1 reaches the same accuracy with more than twice M2's query tokens.
 
 ## Reproduction
 
 ```powershell
 python scripts/audit_groundvqa_data.py --dev-json <dev.json> --test-json <test.json> --output-dir results/groundvqa/data_audit
 python scripts/build_groundvqa_manifest.py --qa-json <dev.json> --split dev --output <manifest.jsonl>
-python scripts/caption_groundvqa_memory.py --qa-json <dev.json> --manifest <manifest.jsonl> --output-dir <memory_dir> --provider openrouter --model qwen/qwen3-vl-8b-instruct
-python scripts/summarize_hierarchical_memory.py --memory-dir <memory_dir> --provider openrouter --model qwen/qwen3-vl-8b-instruct
-python scripts/evaluate_groundvqa_ac.py --qa-json <dev.json> --memory-dir <memory_dir> --output-dir <eval_dir> --split dev --methods M0,M1,M2_flat,M2,M2+
+python scripts/caption_groundvqa_memory.py --qa-json <dev.json> --manifest <manifest.jsonl> --output-dir <memory_dir> --provider siliconflow --model Qwen/Qwen3-VL-8B-Instruct
+python scripts/summarize_hierarchical_memory.py --memory-dir <memory_dir> --provider siliconflow --model Qwen/Qwen3-VL-8B-Instruct
+python scripts/evaluate_groundvqa_ac.py --qa-json <dev.json> --memory-dir <memory_dir> --output-dir <eval_dir> --split dev --methods M0,M1,M2_flat,M2,M2+ --provider siliconflow --model Qwen/Qwen3-VL-8B-Instruct
 python -m pytest -q
 ```
 

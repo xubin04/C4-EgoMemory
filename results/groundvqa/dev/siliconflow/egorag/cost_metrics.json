@@ -1,0 +1,25 @@
+{
+  "memory_construction": {
+    "input_tokens": 153001,
+    "output_tokens": 8956,
+    "caption_input_tokens": 143389,
+    "caption_output_tokens": 6871,
+    "summary_input_tokens": 9612,
+    "summary_output_tokens": 2085,
+    "clips_ok": 41,
+    "effective_captioned_clips": 41,
+    "video_hours": 0.3355370370370371,
+    "tokens_per_video_hour": 482679.9492245708
+  },
+  "memory_storage_bytes": 115027,
+  "query_time": {
+    "M2": {
+      "tokens_per_query": 6899.2,
+      "total_tokens": 137984
+    },
+    "M2+": {
+      "tokens_per_query": 6918.95,
+      "total_tokens": 138379
+    }
+  }
+}

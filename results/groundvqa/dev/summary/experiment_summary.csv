@@ -1,9 +1,0 @@
-﻿experiment,method,questions,answer_accuracy,answer_success_rate,accuracy_on_success,evidence_recall_at_3,temporal_validity,avg_retrieval_latency_ms,avg_rewrite_latency_ms,avg_answer_latency_ms,avg_end_to_end_latency_ms,avg_query_tokens,answer_errors,memory_storage_bytes
-8 frames,M0,20,,,,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0,0
-8 frames,M1,20,,,,0.6,1.0,0.0,0.0,0.0,0.0,0.0,0,0
-8 frames,M2_flat,20,,,,0.45,1.0,0.85,0.0,0.0,0.85,0.0,0,114819
-8 frames,M2,20,,,,0.45,1.0,0.85,0.0,0.0,0.85,0.0,0,114819
-8 frames,M2+,20,,,,0.5,1.0,0.85,0.0,0.0,0.85,0.0,0,114819
-16 frames,M2_flat,20,,,,0.45,1.0,0.85,0.0,0.0,0.85,0.0,0,161464
-16 frames,M2,20,,,,0.45,1.0,1.0,0.0,0.0,1.0,0.0,0,161464
-16 frames,M2+,20,,,,0.55,1.0,1.0,0.0,0.0,1.0,0.0,0,161464

@@ -34,16 +34,19 @@
 权威数据为 `data/qaego4d`：开发集 20 题、测试集 149 题，共 28 个视频、
 3.5881 小时和 433 个原生 30 秒片段。根目录 150 题 JSON 是旧版本。
 
-| 配置 | M2 flat | M2 | M2+ | Temporal Validity |
+| 方法 | Answer Accuracy | Evidence Hit / Recall@3 | Temporal Validity | Tokens/query |
 |---|---:|---:|---:|---:|
-| 8 帧/30 秒 | 45% | 45% | 50% | 100% |
-| 16 帧/30 秒 | 45% | 45% | **55%** | 100% |
+| M0 | 20% | 0% | 100% | 454 |
+| M1 | 30% | 60%* | 100% | 14,044 |
+| M2 | **30%** | 40% | 100% | 6,899 |
+| M2+ | **30%** | **45%** | 100% | 6,919 |
 
-这里报告的是开发集 Evidence Recall@3，不是答案准确率。最终回答实验被 API 402
-预算限制打断，仓库不会把失败请求伪装成模型错误或虚构最终准确率。完整说明见
+最终实验统一使用硅基流动 `Qwen/Qwen3-VL-8B-Instruct`：41/41 个片段建库成功，
+80/80 个回答请求成功。`*` M1 使用 64 个点帧，不能与 Top-3 clip 严格等价比较。
+完整说明见
 [新增数据 A+C 评估与数据改进报告](reports/GroundVQA_新增数据AC评估与数据改进报告.md)。
 
-![GroundVQA retrieval ablation](results/groundvqa/dev/summary/retrieval_ablation.png)
+![GroundVQA SiliconFlow results](results/groundvqa/dev/siliconflow/summary/accuracy_retrieval_summary.png)
 
 下面的 DAY1 10 题表是旧数据 pilot，仅用于回归参考。
 

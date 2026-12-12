@@ -12,15 +12,11 @@
 小时/日摘要、Top-3 分层检索、时间截止过滤和证据包构建。开发集上所有方法的
 时间证据有效率都是 100%，说明没有读取未来证据。
 
-最重要的实测结论是：8 帧与 16 帧的论文式 M2 Evidence Recall@3 都是 45%。
-因此，单纯增加图片采样不能解决当前瓶颈。加入时间多样性融合的 M2+ 从 8 帧的
-50% 提高到 16 帧的 55%，说明主要问题是同一对象或动作重复出现时，Top-3 容易
-被相邻、相似但错误的片段占满。
-
-当前不能给出完整答案准确率。8 帧 M2 只有 9/20 次回答请求成功，其中 4/9 正确
-（44.4%）；其余请求及 16 帧 M2+ 全部受到 OpenRouter 402 预算限制。20% 的
-“总体准确率”只是把 API 失败计错后的运行结果，不是算法的最终准确率，不能用于
-课程结论或方法比较。
+最终实验统一使用硅基流动 `Qwen/Qwen3-VL-8B-Instruct`。41/41 个 30 秒片段
+caption 成功，M0、M1、M2、M2+ 共 80/80 次回答请求成功，没有 API 错误。
+M0 准确率为 20%，M1、M2、M2+ 均为 30%。M2+ 的 Evidence Recall@3 从 M2 的
+40% 提高到 45%，但没有转化为答案准确率提升，说明当前主要瓶颈仍是 caption
+遗漏、短动作定位和最终证据判断。
 
 ## 2. 数据规模与完整性
 
@@ -60,22 +56,19 @@
 测试标签被拆成独立的 `GroundVQAGroundTruth`。检索和回答结束后，评估器才读取
 答案与 `temporal_windows`，因此不会用标注反向选择证据。
 
-## 4. 开发集检索结果
+## 4. 开发集完整结果
 
 ### 4.1 主结果
 
-| 配置 | 方法 | 证据命中率 | 时间有效率 | 平均检索延迟 | 记忆大小 |
-|---|---|---:|---:|---:|---:|
-| 8 帧/30 秒 | M0 当前帧 | 0% | 100% | <1 ms | 0 |
-| 8 帧/30 秒 | M1 64 个均匀帧 | 60% | 100% | <1 ms | 0 |
-| 8 帧/30 秒 | M2 flat | 45% | 100% | 0.85 ms | 114,819 B |
-| 8 帧/30 秒 | M2 EgoRAG | 45% | 100% | 0.85 ms | 114,819 B |
-| 8 帧/30 秒 | M2+ | 50% | 100% | 0.85 ms | 114,819 B |
-| 16 帧/30 秒 | M2 flat | 45% | 100% | 0.85 ms | 161,464 B |
-| 16 帧/30 秒 | M2 EgoRAG | 45% | 100% | 0.95 ms | 161,464 B |
-| 16 帧/30 秒 | M2+ | **55%** | 100% | 1.00 ms | 161,464 B |
+| 方法 | 答案准确率 | 证据命中 / Recall@3 | 时间有效率 | 平均回答延迟 | Tokens/题 |
+|---|---:|---:|---:|---:|---:|
+| M0 当前帧 | 20% | 0% | 100% | 1.26 s | 454 |
+| M1 64 个均匀帧 | 30% | 60% | 100% | 13.75 s | 14,044 |
+| M2 flat（只做检索消融） | — | 40% | 100% | — | — |
+| M2 EgoRAG | **30%** | 40% | 100% | 12.77 s | 6,899 |
+| M2+ | **30%** | **45%** | 100% | 12.14 s | 6,919 |
 
-![检索消融](../results/groundvqa/dev/summary/retrieval_ablation.png)
+![硅基流动完整结果](../results/groundvqa/dev/siliconflow/summary/accuracy_retrieval_summary.png)
 
 注意：M1 使用 64 个点帧，不是 Top-3 clip，因此它的 60% 是“是否有任一点落入
 标注窗口”，不能与 M2 的 Recall@3 做严格公平比较。它只说明长上下文均匀采样在
@@ -85,15 +78,16 @@ M2 flat 与 M2 完全相同不是实现错误。每个新视频只有约 4–8 �
 和一个小时桶，层级检索没有机会缩小候选范围。若要证明 day/hour 层级的价值，
 必须增加连续多小时或多日的数据。
 
-### 4.2 消融结论
+### 4.2 结果解释
 
-- Qwen re-querying：Recall@3 从 45% 降至 40%，平均额外延迟约 1.21 秒、约
-  119 tokens/题。该功能保留用于复现实验，但不应设为当前默认策略。
-- 16 帧建库：M2 仍为 45%，M2+ 提升到 55%；建库 tokens/视频小时从约
-  484,921 增加到 869,320，增加约 79%，记忆文件增加约 41%。
-- 时间多样性：M2+ 相比相同 16 帧 M2 提升 10 个百分点，说明重复动作/对象排序
-  比画面采样密度更值得优先优化。
-- 所有配置时间有效率 100%，绝对时间、源视频边界和 no-future 过滤工作正常。
+- M1 与 M2/M2+ 都达到 30% 准确率，但 M1 平均约 14,044 tokens/题，是 M2 的
+  两倍以上；M2 在接近准确率下更节省上下文。
+- M2+ 相比 M2 提高 5 个百分点证据召回，但准确率没有提升，表明“检索到时间窗口”
+  不等于最终模型能从画面中识别正确选项。
+- 记忆构建共使用 161,957 tokens，约 482,680 tokens/视频小时；记忆文件大小
+  115,027 bytes。
+- 所有回答调用成功率和时间有效率均为 100%，绝对时间、源视频边界、缓存重试和
+  no-future 过滤工作正常。
 
 ## 5. 为什么还会漏检
 
@@ -182,8 +176,8 @@ M2 flat 与 M2 完全相同不是实现错误。每个新视频只有约 4–8 �
 
 1. **M2 论文主配置**：30 秒 clip、8 帧建库、问题同义词扩展、day→hour→Top-3、
    固定 Qwen 回答器。它是可解释、成本较低的 EgoLife-style 基线。
-2. **M2+ 项目优化配置**：16 帧建库、Top-3 30 秒主检索、片段内 6 秒证据、
-   object/event/state 链和时间多样性。它目前有最高开发集证据召回 55%。
+2. **M2+ 项目优化配置**：8 帧建库、Top-3 30 秒主检索、片段内 6 秒证据、
+   object/event/state 链和时间多样性。它目前有最高开发集证据召回 45%。
 
 在没有 ASR 和事件 ID 前，不建议继续堆叠 query rewriter 或扩大 Top-K。优先把
 缺失的信息写进记忆，再优化排序。
@@ -206,16 +200,17 @@ python scripts/caption_groundvqa_memory.py `
   --manifest results/groundvqa/dev/clip_manifest.jsonl `
   --transcript-dir data/qaego4d/dev/transcripts `
   --output-dir results/groundvqa/dev/memory_qwen `
-  --provider openrouter --model qwen/qwen3-vl-8b-instruct
+  --provider siliconflow --model Qwen/Qwen3-VL-8B-Instruct
 
 python scripts/evaluate_groundvqa_ac.py `
   --qa-json data/qaego4d/dev/groundvqa-c4-short-dev-20.json `
   --memory-dir results/groundvqa/dev/memory_qwen `
   --output-dir results/groundvqa/dev/evaluation `
-  --split dev --methods M0,M1,M2_flat,M2,M2+
+  --split dev --methods M0,M1,M2_flat,M2,M2+ `
+  --provider siliconflow --model Qwen/Qwen3-VL-8B-Instruct
 
 python -m pytest -q
 ```
 
-当前单元测试结果：28 passed。测试集只完成数据审计与 30 秒 manifest，不使用答案
-调参；正式最终评测应在开发策略冻结、API 预算充足后一次性运行。
+当前单元测试结果：28 passed。开发集四个回答方法均为 20/20 API 成功。测试集只
+完成数据审计与 30 秒 manifest，不使用答案调参；正式测试应在开发策略冻结后一次性运行。

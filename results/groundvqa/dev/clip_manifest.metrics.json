@@ -1,0 +1,36 @@
+{
+  "split": "dev",
+  "qa_json": "D:\\ChatGPT\\NLP-fw\\data\\qaego4d\\dev\\groundvqa-c4-short-dev-20.json",
+  "videos": 3,
+  "questions": 20,
+  "clips": 41,
+  "representative_frames_per_clip": 8,
+  "video_seconds": 1207.9666666666667,
+  "duration_mismatches_over_0_2s": 0,
+  "items": [
+    {
+      "video_id": "ca304360-2402-4241-a6eb-5ff2f300546f",
+      "video_path": "D:\\ChatGPT\\NLP-fw\\data\\qaego4d\\dev\\videos\\dev_1.mp4",
+      "declared_duration": 479.96666666666664,
+      "probed_duration": 479.96666666666664,
+      "clips": 16,
+      "questions": 9
+    },
+    {
+      "video_id": "3e97dd3f-40c3-46c2-8c95-334799eeda0c",
+      "video_path": "D:\\ChatGPT\\NLP-fw\\data\\qaego4d\\dev\\videos\\dev_2.mp4",
+      "declared_duration": 480.03333333333336,
+      "probed_duration": 480.03333333333336,
+      "clips": 16,
+      "questions": 8
+    },
+    {
+      "video_id": "b9d00a73-b06a-4a35-be86-5993e304f5f6",
+      "video_path": "D:\\ChatGPT\\NLP-fw\\data\\qaego4d\\dev\\videos\\dev_3.mp4",
+      "declared_duration": 247.96666666666667,
+      "probed_duration": 247.96666666666667,
+      "clips": 9,
+      "questions": 3
+    }
+  ]
+}

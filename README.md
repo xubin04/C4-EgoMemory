@@ -1,5 +1,9 @@
 # C4 EgoMemory
 
+**EgoLifeQA · Jake 500 题** · [检索消融、模型对照与证据分析](reports/EGOLIFEQA_JAKE.md) · [复跑与多卡建库步骤](docs/EGOLIFEQA_JAKE_RUN.md)
+
+在公开视听字幕上，DeepSeek-V3.2 用句子和片段融合检索答对 269/500 题。无证据对照答对 157 题。仅 88 题同时答对并严格命中标注时刻。官方 EgoGPT 从视频生成描述的完整运行仍待 GPU 验证。
+
 **M2-Official** · [20 题实验报告与图表](reports/M2_OFFICIAL_DEV.md) · [官方 EgoRAG 接入和租卡运行步骤](docs/M2_OFFICIAL_RUN.md)
 
 面向课程 Track C4 的三人完整项目仓库。当前首批提交集中交付 **A（视频片段索引）+ C（分层检索与问答）**，并预留了 B（记忆构建）和 D（演示/系统集成）的协作接口与分支规范。

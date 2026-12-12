@@ -1,0 +1,7 @@
+﻿before,after,field,gained,lost,delta_pp,mcnemar_p
+hierarchy,cue,hit,53,31,4.4,0.02138319
+hierarchy,mix,hit,46,17,5.8,0.0003367093
+flat,mix,hit,45,18,5.4,0.0008980472
+prior_qwen,agent_qwen,correct,125,72,10.6,0.000195076
+prior_deepseek,mix_deepseek,correct,157,45,22.4,9.885724e-16
+mix_deepseek,rotate_deepseek,correct,47,46,0.2,1

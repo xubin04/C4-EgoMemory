@@ -1,0 +1,33 @@
+{
+  "upstream": "7a97157908757cc898c26835b718653055ecc5f5",
+  "policy": "flat",
+  "kind": "both",
+  "model": null,
+  "rotation": 0,
+  "count": 500,
+  "workers": 6,
+  "elapsed_s": 5.43,
+  "index": {
+    "encoder": "BAAI/bge-small-zh-v1.5",
+    "revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "kind": "both",
+    "n": 6263,
+    "queries": 500,
+    "device": "cpu",
+    "seconds": 180.54,
+    "fingerprint": "74882b2ba64b4a1b032879080d23d393303a0c2a7e1ac94c9c68005c08cfd94f",
+    "ids": "fcebda0222e77b5f1eca11661520464eb60e8011ecb4564e9e245aef74d6035a",
+    "vector_bytes": 39504000,
+    "audit": {
+      "subsecond_or_duplicate": 3,
+      "visual": 71724,
+      "crossing": 7559,
+      "unassigned": 131,
+      "audio": 56640,
+      "empty": 30,
+      "questions": 500,
+      "files": 6263,
+      "days": 7
+    }
+  }
+}

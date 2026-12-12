@@ -1,5 +1,23 @@
 # PROJECT_CONTEXT
 
+## EgoLifeQA · A1_JAKE · 2026-12-12
+
+[500-question analysis](reports/EGOLIFEQA_JAKE.md) · [Setup, offline replay and GPU steps](docs/EGOLIFEQA_JAKE_RUN.md)
+
+This benchmark is separate from the course development and test splits. The pinned Jake inventory
+spans seven days and yields 6,263 clip intervals. The public query file excludes gold answers,
+target times, annotated keywords and question categories. Only offline scoring reads those labels.
+The search adapter restricts upstream Chroma to completed clips before scoring. End-aligned
+captions and the diary prefix prevent future text from entering short, hourly or daily context.
+
+The public-caption experiments use RagAgent.get_answer with direct captions or an empty evidence
+dictionary. The agent policy calls upstream get_range for date and hour selection. The mix policy
+is a local Chinese BGE extension combining sentence and clip vectors. With DeepSeek-V3.2 it scores
+269/500 vs 157/500 without evidence, with strict Top-3 target coverage on 113 questions.
+The native policy uses RagAgent.query, OpenCLIP, and the upstream last-time branch. A separate
+GPU pipeline builds a model-only bank from raw media. Its full EgoGPT run is pending. Keep model
+outputs and public captions separate. Do not infer paper-equivalent results from public captions.
+
 ## M2-Official · 2026-12-12
 
 [Dev findings and figures](reports/M2_OFFICIAL_DEV.md) · [Local and GPU instructions](docs/M2_OFFICIAL_RUN.md)

@@ -1,0 +1,6 @@
+# In the retrieval environment, after installing matched PyTorch and torchvision.
+-r requirements-official.txt
+transformers==4.57.6
+huggingface-hub==0.35.3
+tokenizers==0.22.2
+safetensors>=0.4.3

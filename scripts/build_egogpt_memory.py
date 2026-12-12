@@ -61,14 +61,21 @@ def decode(path, start, end):
                 audio=audio, sample_rate=16000, missing_audio=missing, start_time=start, end_time=end)
 
 
-def load_model(root, checkpoint, whisper_path):
+def load_model(root, checkpoint, whisper_path, port=12356):
     import torch
     if not torch.cuda.is_available():
         raise RuntimeError("EgoGPT needs CUDA. Use --check-media to test decoding alone.")
     if subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip() != REVISION:
         raise ValueError("Wrong upstream revision")
     sys.path[:0] = [str(root / "EgoGPT"), str(root / "EgoRAG")]
+    from egorag.models import egogpt as upstream_model
     from egorag.models.egogpt import EgoGPT
+    if not 1 <= port <= 65535:
+        raise ValueError("Invalid local Gloo port")
+
+    def local_setup(rank, world_size):
+        torch.distributed.init_process_group("gloo", rank=rank, world_size=world_size,
+                                             init_method=f"tcp://127.0.0.1:{port}")
     from egogpt.model.speech_encoder.speech_encoder import WhisperWrappedEncoder
     if not whisper_path.is_file():
         raise FileNotFoundError(f"Use --whisper-path for the official large-v3.pt: {whisper_path}")
@@ -85,7 +92,8 @@ def load_model(root, checkpoint, whisper_path):
             self.media = decode(Path(video_path), start_time, end_time)
             return self.media
 
-    with patch.object(WhisperWrappedEncoder, "__init__", from_local_whisper):
+    with (patch.object(WhisperWrappedEncoder, "__init__", from_local_whisper),
+          patch.object(upstream_model, "setup", local_setup)):
         return AlignedEgoGPT(pretrained=checkpoint)
 
 

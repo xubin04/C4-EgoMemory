@@ -42,10 +42,20 @@ def write_json(path, value):
 
 class SiliconFlow:
     """Only this endpoint receives text. Cache keys contain no credentials."""
-    def __init__(self, directory, offline=False):
+    def __init__(self, directory, offline=False, *, min_interval=0.0):
         self.directory = directory
         self.locks = [threading.Lock() for _ in range(97)]
         self.offline = offline
+        self.interval = min_interval
+        self.next_call = 0.0
+        self.gate = threading.Lock()
+
+    def _pace(self):
+        with self.gate:
+            remaining = self.next_call - time.monotonic()
+            if remaining > 0:
+                time.sleep(remaining)
+            self.next_call = time.monotonic() + self.interval
 
     def complete(self, model, system, prompt, limit, *, final=False):
         body = dict(model=model, temperature=0, max_tokens=limit,
@@ -61,7 +71,8 @@ class SiliconFlow:
                 raise RuntimeError("Cache miss in offline mode")
             import requests
             headers = {"Authorization": "Bearer " + os.environ["SILICONFLOW_API_KEY"]}
-            for attempt in range(4):
+            for attempt in range(7):
+                self._pace()
                 start = time.perf_counter()
                 try:
                     response = requests.post("https://api.siliconflow.cn/v1/chat/completions",
@@ -71,7 +82,11 @@ class SiliconFlow:
                         obj = response.json()
                         choice = obj["choices"][0]
                         text = (choice["message"]["content"] or "").strip()
-                        if text and text != "error" and choice["finish_reason"] == "stop":
+                        single = final and text in ("A", "B", "C", "D") and choice["finish_reason"] == "length"
+                        if final and attempt >= 3 and choice["finish_reason"] == "length" and not single:
+                            # A delivered but unparseable completion is an abstention, never a guess.
+                            text, single = "NO_OPTION", True
+                        if text and text != "error" and (choice["finish_reason"] == "stop" or single):
                             info = dict(text=text, model=model, request_id=fingerprint,
                                         format_retry=bool(final and len(body["messages"]) > 2),
                                         ms=round((time.perf_counter()-start)*1000),
@@ -85,14 +100,24 @@ class SiliconFlow:
                             body["messages"].append(dict(role="user", content=(
                                 "Select exactly one option. Respond with only one capital letter A, B, C or D.")))
                             body["max_tokens"] = 16
+                        elif final:
+                            body["messages"][-1]["content"] = "Answer with a single letter, even if unsure. Answer:"
+                            body["max_tokens"] = 32
+                        elif attempt >= 2:
+                            break
                     else:
                         reason = f"HTTP {response.status_code}"
+                        if response.status_code == 429:
+                            wait = response.headers.get("Retry-After", "")
+                            delay = float(wait) if wait.isdigit() else min(65, 10*(attempt+1))
+                            with self.gate:
+                                self.next_call = max(self.next_call, time.monotonic()+delay)
                         if response.status_code < 500 and response.status_code not in (408, 429):
                             break
                 except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
                     reason = type(exc).__name__
-                if attempt < 3:
-                    time.sleep(2 ** attempt)
+                if attempt < 6:
+                    time.sleep(min(12, 2 ** attempt))
             raise RuntimeError(f"SiliconFlow {model}: {reason}")
 
 
@@ -104,7 +129,7 @@ class Calls:
 
     def __call__(self, prompt, system_message="You are an effective first perspective assistant.",
                  **_kwargs):
-        limit = 1800 if self.stage == "diary" else 512
+        limit = int(_kwargs.get("max_tokens", 1800)) if self.stage == "diary" else 512
         extra = {"final": True} if self.stage == "answer" else {}
         data, cached = self.api.complete(self.model, system_message, prompt, limit, **extra)
         self.log.append(dict(stage=self.stage, cached=cached,

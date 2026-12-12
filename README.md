@@ -1,5 +1,9 @@
 # C4 EgoMemory
 
+**M2+ 时间范围与重复事件检索** · [500 题对照与两张分析图](reports/EGOLIFEQA_EVENTS.md)
+
+相同的公开字幕和 DeepSeek-V3.2 下，主实验从 269 提高到 276 题，严格证据命中从 113 增至 125 题。多时刻题完整覆盖仍为 5/48。该结果来自扩展方法，原版 EgoGPT 的 GPU 实验仍需另跑。
+
 **EgoGPT 视频问答** · [租卡前先用三题试跑](docs/EGOGPT_VIDEO_QA.md) · [已验证的检索与视频时间记录](results/egolifeqa/videoqa_smoke)
 
 新增 paper3 固定三段检索，保留 native 上游分支。GPU 入口支持同一候选、同一模型下的纯字幕和原视频取证对照。CUDA 权重推理尚待验证。

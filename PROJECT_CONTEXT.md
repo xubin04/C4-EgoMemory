@@ -1,5 +1,20 @@
 # PROJECT_CONTEXT
 
+## Jake temporal retrieval ablations · 2026-12-12
+
+[Results, limitations and reproduction](reports/EGOLIFEQA_EVENTS.md)
+
+The event_window extension adds a search bound derived from the public upstream prompt,
+relative day and period preferences, and a penalty for repeated views on habit/count queries.
+Native and paper3 are unchanged. Both DeepSeek-V3.2 choice orders were run on exactly the same
+three clips per question. Accuracy increased from 269/500 to 276/500 (paired p=0.265).
+Strict hit counts rose from 113 to 125, with joint correctness and hit counts rising from 88 to 97.
+The hard window excludes all available annotated points on four questions. event_soft retains
+these points before day selection but reaches 123 strict hits. Within the selected hours, 343
+questions still contain at least one annotated point. Only 125 survive Top-3 selection.
+The GPU path accepts results/egolifeqa/jake_events/event_window as a frozen retrieval-only input.
+These results use the public caption bank and have no bearing on the untouched course test split.
+
 ## EgoGPT video QA and fixed Top-3 · 2026-12-12
 
 [Runbook](docs/EGOGPT_VIDEO_QA.md) · [Retrieval and media traces](results/egolifeqa/videoqa_smoke)

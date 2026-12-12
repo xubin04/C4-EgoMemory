@@ -9,6 +9,16 @@ from collections import defaultdict
 import numpy as np
 
 from .egolifeqa import caption, eligible, load_clips, read_public, seconds, stamp
+from .jake_events import (
+    POLICIES,
+    TERMS,
+    WINDOW,
+    intent,
+    rank_events,
+    soft_penalty,
+    time_weights,
+    window_prefix,
+)
 from .official_egorag import Calls, digest
 
 
@@ -183,7 +193,16 @@ class CuePool:
 
 
 def retrieve_one(
-    module, bank, qi, policy, api, model, encoder=None, cues=None, diary=None
+    module,
+    bank,
+    qi,
+    policy,
+    api,
+    model,
+    encoder=None,
+    cues=None,
+    diary=None,
+    terms=None,
 ):
     clips, queries, docs, x, y = bank
     q = queries[qi]
@@ -195,7 +214,12 @@ def retrieve_one(
     ]
     days, hours, fallback = [], [], False
     matched = {}
-    if valid and policy in ("cue", "mix"):
+    event = policy in POLICIES
+    rule = None
+    if valid and policy in WINDOW:
+        valid, rule = window_prefix(q, clips, valid)
+        fallback = rule == "sparse"
+    if valid and policy in ("cue", "mix", *POLICIES):
         best, offsets = cues.best(valid, y[qi])
         x = x.copy()
         x[valid] = best if policy == "cue" else normalize(best + x[valid])
@@ -221,7 +245,17 @@ def retrieve_one(
     else:
         scores = np.full(len(clips), -np.inf)
         scores[valid] = x[valid] @ y[qi]
-        if policy == "agent":
+        if event:
+            profile = intent(q)
+            adjusted = scores.copy()
+            if policy != "window":
+                adjusted[valid] += time_weights(q, clips, valid, profile)
+            if policy == "event_soft":
+                adjusted[valid] += soft_penalty(q, clips, valid, profile)
+            if policy in TERMS:
+                adjusted[valid] += terms.weights(q, valid)
+            indices, days, hours = route(clips, valid, adjusted)
+        elif policy == "agent":
             indices, days, hours = agent_route(
                 module.RagAgent(), q, clips, docs, valid, scores, calls, diary
             )
@@ -243,11 +277,21 @@ def retrieve_one(
         result = module.Chroma.custom_query(
             view,
             query_texts=[q.question],
-            n_results=3,
+            n_results=len(indices) if event else 3,
             where={"scope": "already_filtered"},
             filter_first=True,
         )
         selected = [m["index"] for m in result["metadatas"]]
+        if event:
+            # Retain upstream cosine as the final relevance component.
+            for i, distance in zip(selected, result["distances"]):
+                adjusted[i] += (1.0 - float(distance)) - scores[i]
+            selected = rank_events(
+                clips,
+                selected,
+                adjusted,
+                policy not in ("clock", "window") and profile.repeat,
+            )
     evidence = []
     for i in selected:
         c = clips[i]
@@ -268,6 +312,10 @@ def retrieve_one(
             evidence[-1].update(
                 cue=cue["cue"], kind=cue["kind"], cue_end_ms=cue["end_ms"]
             )
+        if event:
+            evidence[-1]["adjusted"] = float(adjusted[i])
+            if rule:
+                evidence[-1]["window"] = rule
     return {
         "id": q.id,
         "day": q.day,

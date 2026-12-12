@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from egomemory.jake_events import POLICIES, TERMS, VERSION, Terms
 from egomemory.jake_retrieval import CuePool, answer_one, load_index, retrieve_one
 from egomemory.official_egorag import (
     DEEPSEEK,
@@ -37,6 +38,7 @@ def main():
             "paper3",
             "cue",
             "mix",
+            *POLICIES,
         ],
         default="agent",
     )
@@ -83,7 +85,8 @@ def main():
         diary = json.loads((args.root / "diary.json").read_bytes())
         validate(diary, clips, docs)
     pool_cues = None
-    if args.policy in ("cue", "mix"):
+    terms = None
+    if args.policy in ("cue", "mix", *POLICIES):
         if (
             args.kind != "both"
             or json.loads((args.root / "index_both.json").read_bytes())["encoder"]
@@ -91,6 +94,8 @@ def main():
         ):
             p.error("Cue retrieval requires --kind both and the BGE index")
         pool_cues = CuePool(args.root, clips)
+        if args.policy in TERMS:
+            terms = Terms(docs)
     table = {c["id"]: (c, text) for c, text in zip(clips, docs)}
     questions = questions[: args.limit]
     api = SiliconFlow(args.root / "api", args.offline, min_interval=args.min_interval)
@@ -124,7 +129,16 @@ def main():
                 }
             else:
                 row = retrieve_one(
-                    module, bank, i, args.policy, api, QWEN, encoder, pool_cues, diary
+                    module,
+                    bank,
+                    i,
+                    args.policy,
+                    api,
+                    QWEN,
+                    encoder,
+                    pool_cues,
+                    diary,
+                    terms,
                 )
             if not args.retrieval_only:
                 row = answer_one(module, q, row, table, api, args.model, args.rotate)
@@ -170,6 +184,7 @@ def main():
         {
             "upstream": REVISION,
             "policy": args.policy,
+            **({"extension": VERSION} if args.policy in POLICIES else {}),
             "kind": args.kind,
             "captions": "EgoGPT"
             if (args.root / "caption_config.json").exists()

@@ -1,0 +1,14 @@
+# Install torch/torchvision for the host (tested 2.8.0/0.23.0) first.
+numpy==1.26.4
+chromadb==0.5.20
+posthog<4
+open_clip_torch==2.29.0
+azure-ai-inference==1.0.0b9
+openai==1.109.0
+requests>=2.31
+tqdm
+PyYAML
+opencv-python>=4.8,<4.12
+imageio-ffmpeg>=0.5
+matplotlib>=3.7
+pytest>=7.4

@@ -1,5 +1,18 @@
 # PROJECT_CONTEXT
 
+## M2-Official · 2026-12-12
+
+[Dev findings and figures](reports/M2_OFFICIAL_DEV.md) · [Local and GPU instructions](docs/M2_OFFICIAL_RUN.md)
+
+The optional bridge loads EgoLife revision `7a97157908757cc898c26835b718653055ecc5f5`.
+It calls upstream RagAgent and Chroma in isolated per-video, per-cutoff stores.
+The upstream sentence Top-3 and the paper-aligned distinct clip Top-3 are separate rows.
+SiliconFlow Qwen and DeepSeek share routing. The GPU EgoGPT caption path is unverified
+on CUDA. The local runs used the existing v3 captions. No test questions were evaluated.
+The best exploratory dev score was 15/20, falling to 12/20 after permuting choices.
+The v3 reference still has the most jointly correct and temporally matched predictions.
+Keep the original v3 pipeline for paired comparisons.
+
 ## Current A+C architecture
 
 This repository implements the course C4 A+C scope around EgoLife/EgoButler:

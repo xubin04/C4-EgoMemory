@@ -1,5 +1,7 @@
 # C4 EgoMemory
 
+**M2-Official** · [20 题实验报告与图表](reports/M2_OFFICIAL_DEV.md) · [官方 EgoRAG 接入和租卡运行步骤](docs/M2_OFFICIAL_RUN.md)
+
 面向课程 Track C4 的三人完整项目仓库。当前首批提交集中交付 **A（视频片段索引）+ C（分层检索与问答）**，并预留了 B（记忆构建）和 D（演示/系统集成）的协作接口与分支规范。
 
 面向课程 C4 EgoMemory 项目的 A（视频索引）与 C（检索问答）模块。实现以

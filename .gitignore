@@ -21,6 +21,8 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .venv/
+.venv-official/
+.official-cache/
 venv/
 
 # IDE / OS

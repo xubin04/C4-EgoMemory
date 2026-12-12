@@ -1,0 +1,126 @@
+{
+  "revision": "7a97157908757cc898c26835b718653055ecc5f5",
+  "device": "cpu",
+  "router": "Qwen/Qwen3-VL-8B-Instruct",
+  "workers": 5,
+  "elapsed_s": 16.8,
+  "ingest": [
+    {
+      "video_id": "ca304360-2402-4241-a6eb-5ff2f300546f",
+      "cutoff": 479.96666666666664,
+      "clips": 16,
+      "sentences": 56,
+      "index_wall_ms": 258,
+      "calls": [
+        {
+          "stage": "diary",
+          "cached": true,
+          "model": "Qwen/Qwen3-VL-8B-Instruct",
+          "request_id": "24939f6fab6b4560f8f66a5954f34b56960be41589618dc4b95e88d7f1c9d6aa",
+          "ms": 5623,
+          "tokens": 2269,
+          "input_tokens": 2040,
+          "output_tokens": 229
+        },
+        {
+          "stage": "diary",
+          "cached": true,
+          "model": "Qwen/Qwen3-VL-8B-Instruct",
+          "request_id": "5817b5bebb3cbb9094569c0bd8687be230806b7f6f7468f69411311011b54e77",
+          "ms": 7843,
+          "tokens": 982,
+          "input_tokens": 773,
+          "output_tokens": 209
+        },
+        {
+          "stage": "diary",
+          "cached": true,
+          "model": "Qwen/Qwen3-VL-8B-Instruct",
+          "request_id": "44b8960026e1903b53580748bebc06e191a813946c7e56d3d19d4beec258ff01",
+          "ms": 7129,
+          "tokens": 1052,
+          "input_tokens": 762,
+          "output_tokens": 290
+        }
+      ]
+    },
+    {
+      "video_id": "3e97dd3f-40c3-46c2-8c95-334799eeda0c",
+      "cutoff": 480.03333333333336,
+      "clips": 16,
+      "sentences": 58,
+      "index_wall_ms": 51,
+      "calls": [
+        {
+          "stage": "diary",
+          "cached": true,
+          "model": "Qwen/Qwen3-VL-8B-Instruct",
+          "request_id": "877625694e3463b99abd3d039397bec48fca6f29033a99a72c889a039d3a0c0e",
+          "ms": 25498,
+          "tokens": 2560,
+          "input_tokens": 1884,
+          "output_tokens": 676
+        },
+        {
+          "stage": "diary",
+          "cached": true,
+          "model": "Qwen/Qwen3-VL-8B-Instruct",
+          "request_id": "17fe2d2e0da5c65b994c8a89bea64f497bb2186facc69156cc4a4c60dd639c56",
+          "ms": 12736,
+          "tokens": 1844,
+          "input_tokens": 1220,
+          "output_tokens": 624
+        },
+        {
+          "stage": "diary",
+          "cached": true,
+          "model": "Qwen/Qwen3-VL-8B-Instruct",
+          "request_id": "95d21437bd63bfe4d80c0a56145857fe044ab043d91de016c68546dd94b762d9",
+          "ms": 14080,
+          "tokens": 1801,
+          "input_tokens": 1177,
+          "output_tokens": 624
+        }
+      ]
+    },
+    {
+      "video_id": "b9d00a73-b06a-4a35-be86-5993e304f5f6",
+      "cutoff": 247.96666666666667,
+      "clips": 9,
+      "sentences": 39,
+      "index_wall_ms": 50,
+      "calls": [
+        {
+          "stage": "diary",
+          "cached": true,
+          "model": "Qwen/Qwen3-VL-8B-Instruct",
+          "request_id": "72acf7cc6b8cfbc1a390034923b8fb7bba057740f69169b333ca93b372863266",
+          "ms": 2214,
+          "tokens": 1546,
+          "input_tokens": 1404,
+          "output_tokens": 142
+        },
+        {
+          "stage": "diary",
+          "cached": true,
+          "model": "Qwen/Qwen3-VL-8B-Instruct",
+          "request_id": "df22246536c2eea448e60a25afa197c12c1464cd75f4c735ba82db66adcbf97f",
+          "ms": 5707,
+          "tokens": 831,
+          "input_tokens": 686,
+          "output_tokens": 145
+        },
+        {
+          "stage": "diary",
+          "cached": true,
+          "model": "Qwen/Qwen3-VL-8B-Instruct",
+          "request_id": "70dbd618b94927a98f953f951cecd372883028bd84d73c8976cd75b344f8e026",
+          "ms": 39420,
+          "tokens": 1835,
+          "input_tokens": 698,
+          "output_tokens": 1137
+        }
+      ]
+    }
+  ]
+}

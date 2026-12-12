@@ -16,6 +16,29 @@ PROMPT_VERSION = "b_observation_v2"
 CLIP_PROMPT_VERSION = "egogpt_style_clip_v1"
 
 
+def _retryable(error: Exception) -> bool:
+    """Do not waste retries on credentials or permanently invalid requests."""
+    return type(error).__name__ not in {
+        "AuthenticationError",
+        "PermissionDeniedError",
+        "NotFoundError",
+        "UnprocessableEntityError",
+    }
+
+
+def _retry_delay(error: Exception, attempt: int) -> float:
+    """Respect provider back-pressure without sleeping indefinitely."""
+    response = getattr(error, "response", None)
+    headers = getattr(response, "headers", None)
+    if headers is not None:
+        value = headers.get("retry-after") or headers.get("Retry-After")
+        try:
+            return min(60.0, max(1.0, float(value)))
+        except (TypeError, ValueError):
+            pass
+    return float(2**attempt)
+
+
 SYSTEM_PROMPT = """You are a conservative memory extractor for egocentric video.
 Use only the supplied chronological frames and optional aligned caption context.
 Never invent an action between frames. A person leaving view does not prove that an
@@ -180,8 +203,10 @@ class VisionLanguageClient:
                 )
             except Exception as error:  # retry network, rate limit and malformed JSON
                 last_error = error
-                if attempt + 1 < self.retries:
-                    time.sleep(2**attempt)
+                if attempt + 1 < self.retries and _retryable(error):
+                    time.sleep(_retry_delay(error, attempt))
+                else:
+                    break
         detail = (
             f"{type(last_error).__name__}: {last_error}" if last_error is not None else "unknown error"
         )
@@ -237,8 +262,10 @@ class VisionLanguageClient:
                 )
             except Exception as error:
                 last_error = error
-                if attempt + 1 < self.retries:
-                    time.sleep(2**attempt)
+                if attempt + 1 < self.retries and _retryable(error):
+                    time.sleep(_retry_delay(error, attempt))
+                else:
+                    break
         detail = (
             f"{type(last_error).__name__}: {last_error}" if last_error is not None else "unknown error"
         )

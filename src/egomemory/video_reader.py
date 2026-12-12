@@ -40,6 +40,22 @@ class VideoTimeline:
         self.root = root
         self.clips = [self._probe(path) for path in paths]
 
+    @classmethod
+    def from_video(cls, path: str | Path, start: float = 0.0) -> "VideoTimeline":
+        """Create a relative timeline for one arbitrarily named source video.
+
+        EgoLife uses absolute-clock filenames, while GroundVQA/Ego4D short clips use
+        names such as ``dev_1.mp4`` and timestamps relative to the source video.  This
+        constructor keeps the legacy absolute-clock path untouched.
+        """
+        path = Path(path)
+        if not path.exists():
+            raise FileNotFoundError(path)
+        timeline = cls.__new__(cls)
+        timeline.root = path.parent
+        timeline.clips = [timeline._probe_path(path, float(start))]
+        return timeline
+
     @staticmethod
     def _clock_from_path(path: Path) -> float:
         match = _VIDEO_CLOCK_RE.search(path.name)
@@ -48,6 +64,10 @@ class VideoTimeline:
         return parse_clock(match.group(1))
 
     def _probe(self, path: Path) -> VideoClip:
+        return self._probe_path(path, self._clock_from_path(path))
+
+    @staticmethod
+    def _probe_path(path: Path, start: float) -> VideoClip:
         capture = cv2.VideoCapture(str(path))
         if not capture.isOpened():
             raise OSError(f"Could not open video: {path}")
@@ -60,7 +80,7 @@ class VideoTimeline:
             raise ValueError(f"Invalid video metadata: {path}")
         return VideoClip(
             path=path,
-            start=self._clock_from_path(path),
+            start=start,
             duration=frame_count / fps,
             fps=fps,
             frame_count=frame_count,
@@ -80,6 +100,12 @@ class VideoTimeline:
         for clip in self.clips:
             if clip.start <= timestamp < clip.end:
                 return clip, timestamp - clip.start
+        # A question issued at the end of a relative GroundVQA clip legitimately
+        # uses ``query_time == duration``.  Map that boundary to the last decodable
+        # frame without changing the public query cutoff.
+        if abs(timestamp - self.end) <= 1e-6:
+            clip = max(self.clips, key=lambda item: item.end)
+            return clip, max(0.0, clip.duration - 1.0 / clip.fps)
         raise IndexError(f"Timestamp {timestamp:.2f} is outside the available clips")
 
     def read_frame(self, timestamp: float) -> np.ndarray:

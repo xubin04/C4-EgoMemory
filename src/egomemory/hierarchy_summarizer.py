@@ -8,7 +8,7 @@ import time
 
 from .memory_bank import ClipMemory, TemporalSummary
 from .time_utils import format_clock
-from .vlm_client import VisionLanguageClient
+from .vlm_client import VisionLanguageClient, _retry_delay, _retryable
 
 
 SUMMARY_PROMPT_VERSION = "egorag_hierarchy_summary_v3"
@@ -77,8 +77,10 @@ Captions:
                 return value
             except Exception as error:
                 last_error = error
-                if attempt + 1 < self.client.retries:
-                    time.sleep(2**attempt)
+                if attempt + 1 < self.client.retries and _retryable(error):
+                    time.sleep(_retry_delay(error, attempt))
+                else:
+                    break
         raise RuntimeError(f"Hierarchy summary failed: {last_error}") from last_error
 
 

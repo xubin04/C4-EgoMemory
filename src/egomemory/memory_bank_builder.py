@@ -65,6 +65,8 @@ def build_clip_memory_records(
     manifest: Iterable[ClipManifestEntry],
     cues: list[Cue],
     structured_records: list[dict[str, Any]] | None = None,
+    *,
+    cues_by_video: dict[str, list[Cue]] | None = None,
 ) -> list[ClipMemory]:
     """Adapt existing B observations and original captions to 30-second memory records.
 
@@ -74,9 +76,12 @@ def build_clip_memory_records(
     structured_records = structured_records or []
     output: list[ClipMemory] = []
     for entry in manifest:
+        candidate_cues = (
+            cues_by_video.get(entry.video_id, []) if cues_by_video is not None else cues
+        )
         clip_cues = [
             cue
-            for cue in cues
+            for cue in candidate_cues
             if _overlaps(entry.start_time, entry.end_time, cue.start, cue.end)
         ]
         clip_records = [

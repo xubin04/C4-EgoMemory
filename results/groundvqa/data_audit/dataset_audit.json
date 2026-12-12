@@ -1,0 +1,73 @@
+{
+  "authoritative_files": {
+    "dev": "groundvqa-c4-short-dev-20.json",
+    "test": "groundvqa-c4-short-test-150.json"
+  },
+  "splits": {
+    "dev": {
+      "videos": 3,
+      "questions": 20,
+      "video_hours": 0.3355,
+      "native_30s_clips": 41,
+      "questions_per_video_mean": 6.667,
+      "questions_per_video_min": 3,
+      "questions_per_video_max": 9,
+      "evidence_seconds_mean": 9.7,
+      "evidence_seconds_min": 1.0,
+      "evidence_seconds_max": 41.0,
+      "short_le_2s": 8,
+      "short_le_5s": 13,
+      "short_le_10s": 14,
+      "crosses_30s_boundary": 6,
+      "explicit_query_time": 0,
+      "vague_reference": 3,
+      "answer_distribution": {
+        "B": 6,
+        "D": 5,
+        "C": 8,
+        "A": 1
+      },
+      "duration_mismatches_over_0_2s": 0
+    },
+    "test": {
+      "videos": 25,
+      "questions": 149,
+      "video_hours": 3.2526,
+      "native_30s_clips": 392,
+      "questions_per_video_mean": 5.96,
+      "questions_per_video_min": 4,
+      "questions_per_video_max": 10,
+      "evidence_seconds_mean": 13.215,
+      "evidence_seconds_min": 1.0,
+      "evidence_seconds_max": 147.0,
+      "short_le_2s": 43,
+      "short_le_5s": 74,
+      "short_le_10s": 102,
+      "crosses_30s_boundary": 38,
+      "explicit_query_time": 0,
+      "vague_reference": 19,
+      "answer_distribution": {
+        "D": 38,
+        "A": 32,
+        "C": 40,
+        "B": 39
+      },
+      "duration_mismatches_over_0_2s": 0
+    }
+  },
+  "total": {
+    "videos": 28,
+    "questions": 169,
+    "video_hours": 3.5881,
+    "native_30s_clips": 433,
+    "exact_duplicate_question_texts": {
+      "did i close the door?": 2,
+      "what did i pour in the cup?": 2
+    }
+  },
+  "interpretation": {
+    "query_time_fallback": "video end when query_time_sec is absent",
+    "evidence_metric": "interval overlap with any accepted temporal window",
+    "warning": "temporal_windows and answers are evaluation labels, never retrieval inputs"
+  }
+}

@@ -1,0 +1,170 @@
+﻿split,question_id,video_id,video_seconds,question,answer_letter,window_count,evidence_seconds,earliest_evidence,latest_evidence,evidence_position,short_le_2s,short_le_5s,short_le_10s,crosses_30s_boundary,explicit_query_time,vague_reference
+dev,dev_dev_1_q001,ca304360-2402-4241-a6eb-5ff2f300546f,479.96666666666664,where was my file?,B,1,41.0,73.0,114.0,0.1521,False,False,False,True,False,False
+dev,dev_dev_1_q002,ca304360-2402-4241-a6eb-5ff2f300546f,479.96666666666664,What papers did I read?,D,1,41.0,74.0,115.0,0.1542,False,False,False,True,False,False
+dev,dev_dev_1_q003,ca304360-2402-4241-a6eb-5ff2f300546f,479.96666666666664,what color was the file?,C,1,11.0,135.0,146.0,0.2813,False,False,False,False,False,False
+dev,dev_dev_1_q004,ca304360-2402-4241-a6eb-5ff2f300546f,479.96666666666664,Where was the remote control before I opened the door?,C,1,14.0,140.0,154.0,0.2917,False,False,False,True,False,False
+dev,dev_dev_1_q005,ca304360-2402-4241-a6eb-5ff2f300546f,479.96666666666664,did I close the door?,A,1,5.0,149.0,154.0,0.3104,False,True,True,True,False,False
+dev,dev_dev_1_q006,ca304360-2402-4241-a6eb-5ff2f300546f,479.96666666666664,where did I put the books?,D,1,4.0,280.0,284.0,0.5834,False,True,True,False,False,False
+dev,dev_dev_1_q007,ca304360-2402-4241-a6eb-5ff2f300546f,479.96666666666664,In what location did I see the basket?,B,1,3.0,373.0,376.0,0.7771,False,True,True,False,False,False
+dev,dev_dev_1_q008,ca304360-2402-4241-a6eb-5ff2f300546f,479.96666666666664,how many papers were in the file?,D,1,30.0,424.0,454.0,0.8834,False,False,False,True,False,False
+dev,dev_dev_1_q009,ca304360-2402-4241-a6eb-5ff2f300546f,479.96666666666664,Where did I put my phone?,C,1,4.0,466.0,470.0,0.9709,False,True,True,False,False,False
+dev,dev_dev_2_q001,3e97dd3f-40c3-46c2-8c95-334799eeda0c,480.03333333333336,Where was the spanner before I carried it?,C,1,2.0,85.0,87.0,0.1771,True,True,True,False,False,True
+dev,dev_dev_2_q002,3e97dd3f-40c3-46c2-8c95-334799eeda0c,480.03333333333336,What color was the spanner handle?,B,1,1.0,87.0,88.0,0.1812,True,True,True,False,False,False
+dev,dev_dev_2_q003,3e97dd3f-40c3-46c2-8c95-334799eeda0c,480.03333333333336,Where did I place the spanner?,D,1,1.0,251.0,252.0,0.5229,True,True,True,False,False,False
+dev,dev_dev_2_q004,3e97dd3f-40c3-46c2-8c95-334799eeda0c,480.03333333333336,Where was the drill before I picked it up?,C,1,5.0,252.0,257.0,0.525,False,True,True,False,False,True
+dev,dev_dev_2_q005,3e97dd3f-40c3-46c2-8c95-334799eeda0c,480.03333333333336,What did I put on the lawn mower?,D,1,7.0,279.0,286.0,0.5812,False,False,True,False,False,False
+dev,dev_dev_2_q006,3e97dd3f-40c3-46c2-8c95-334799eeda0c,480.03333333333336,How many screws did I screw?,C,1,20.0,281.0,301.0,0.5854,False,False,False,True,False,False
+dev,dev_dev_2_q007,3e97dd3f-40c3-46c2-8c95-334799eeda0c,480.03333333333336,what color as the screw drill?,C,1,1.0,294.0,295.0,0.6125,True,True,True,False,False,False
+dev,dev_dev_2_q008,3e97dd3f-40c3-46c2-8c95-334799eeda0c,480.03333333333336,what color was the towel?,B,1,1.0,338.0,339.0,0.7041,True,True,True,False,False,False
+dev,dev_dev_3_q001,b9d00a73-b06a-4a35-be86-5993e304f5f6,247.96666666666667,what color is the carpet on the floor?,B,1,1.0,16.0,17.0,0.0645,True,True,True,False,False,False
+dev,dev_dev_3_q002,b9d00a73-b06a-4a35-be86-5993e304f5f6,247.96666666666667,where did I pick the object from?,C,1,1.0,41.0,42.0,0.1653,True,True,True,False,False,True
+dev,dev_dev_3_q003,b9d00a73-b06a-4a35-be86-5993e304f5f6,247.96666666666667,where did I put the shoes?,B,1,1.0,120.0,121.0,0.4839,True,True,True,False,False,False
+test,test_test_1_q001,e4cf448f-e442-4e19-bf87-1eee8fbf59d8,480.03333333333336,Where is the metal scraper before I picked it?,D,1,3.0,71.0,74.0,0.1479,False,True,True,False,False,True
+test,test_test_1_q002,e4cf448f-e442-4e19-bf87-1eee8fbf59d8,480.03333333333336,Where is the lid after I opened It?,A,1,2.0,128.0,130.0,0.2666,True,True,True,False,False,True
+test,test_test_1_q003,e4cf448f-e442-4e19-bf87-1eee8fbf59d8,480.03333333333336,How many oven trays did I take from the trolley?,C,1,7.0,131.0,138.0,0.2729,False,False,True,False,False,False
+test,test_test_1_q004,e4cf448f-e442-4e19-bf87-1eee8fbf59d8,480.03333333333336,what did I put in the dough?,C,1,14.0,142.0,156.0,0.2958,False,False,False,True,False,False
+test,test_test_1_q005,e4cf448f-e442-4e19-bf87-1eee8fbf59d8,480.03333333333336,Did I return the food pan to the cupboard?,D,1,11.0,159.0,170.0,0.3312,False,False,False,False,False,False
+test,test_test_1_q006,e4cf448f-e442-4e19-bf87-1eee8fbf59d8,480.03333333333336,What did I put in the dough mixer?,B,1,3.0,246.0,249.0,0.5125,False,True,True,False,False,False
+test,test_test_1_q007,e4cf448f-e442-4e19-bf87-1eee8fbf59d8,480.03333333333336,What did I cut in the tray?,A,1,28.0,308.0,336.0,0.6416,False,False,False,True,False,False
+test,test_test_1_q008,e4cf448f-e442-4e19-bf87-1eee8fbf59d8,480.03333333333336,What did I put in the oven?,D,1,24.0,346.0,370.0,0.7208,False,False,False,True,False,False
+test,test_test_1_q009,e4cf448f-e442-4e19-bf87-1eee8fbf59d8,480.03333333333336,In what location did I see the oven shovel?,D,1,5.0,429.0,434.0,0.8937,False,True,True,False,False,False
+test,test_test_1_q010,e4cf448f-e442-4e19-bf87-1eee8fbf59d8,480.03333333333336,what did I pour in the bucket?,D,1,34.0,446.0,480.0,0.9291,False,False,False,True,False,False
+test,test_test_2_q001,74abeed9-a323-42ba-ae71-d5455219118e,480.0,Where was the broth before I picked it?,B,1,1.0,16.0,17.0,0.0333,True,True,True,False,False,True
+test,test_test_2_q002,74abeed9-a323-42ba-ae71-d5455219118e,480.0,where was the paper bottle before I picked it up?,C,1,2.0,16.0,18.0,0.0333,True,True,True,False,False,True
+test,test_test_2_q003,74abeed9-a323-42ba-ae71-d5455219118e,480.0,What did I pour in the pan?,B,1,8.0,96.0,104.0,0.2,False,False,True,False,False,False
+test,test_test_2_q004,74abeed9-a323-42ba-ae71-d5455219118e,480.0,what did I put inside the pot?,B,1,19.0,141.0,160.0,0.2938,False,False,False,True,False,False
+test,test_test_2_q005,74abeed9-a323-42ba-ae71-d5455219118e,480.0,How many kitchen towel were on the fridge?,C,1,7.0,169.0,176.0,0.3521,False,False,True,False,False,False
+test,test_test_2_q006,74abeed9-a323-42ba-ae71-d5455219118e,480.0,How many cabbages were in the fridge?,D,1,6.0,236.0,242.0,0.4917,False,False,True,True,False,False
+test,test_test_2_q007,74abeed9-a323-42ba-ae71-d5455219118e,480.0,What did I put in the drawer?,B,1,2.0,372.0,374.0,0.775,True,True,True,False,False,False
+test,test_test_2_q008,74abeed9-a323-42ba-ae71-d5455219118e,480.0,what did I put in the pot?,A,1,1.0,442.0,443.0,0.9208,True,True,True,False,False,False
+test,test_test_2_q009,74abeed9-a323-42ba-ae71-d5455219118e,480.0,Where did I put the chopsticks?,C,1,7.0,473.0,480.0,0.9854,False,False,True,False,False,False
+test,test_test_3_q001,864371ec-e13b-44ad-8e24-034d7506065a,300.03333333333336,Who did I interact with when I filled the motorbike tyre with air?,D,1,45.0,154.0,199.0,0.5133,False,False,False,True,False,False
+test,test_test_3_q002,864371ec-e13b-44ad-8e24-034d7506065a,300.03333333333336,Did I close the door of the store of tools?,B,1,6.0,200.0,206.0,0.6666,False,False,True,False,False,False
+test,test_test_3_q003,864371ec-e13b-44ad-8e24-034d7506065a,300.03333333333336,Where is the socket switch?,C,1,1.0,202.0,203.0,0.6733,True,True,True,False,False,False
+test,test_test_3_q004,864371ec-e13b-44ad-8e24-034d7506065a,300.03333333333336,Did I unplug a plug from a socket on the wall?,B,1,3.0,202.0,205.0,0.6733,False,True,True,False,False,False
+test,test_test_3_q005,864371ec-e13b-44ad-8e24-034d7506065a,300.03333333333336,Where did I pick the soap?,A,1,1.0,235.0,236.0,0.7832,True,True,True,False,False,False
+test,test_test_4_q001,cc2d7790-67f7-4e52-9fa9-33121c9431a2,480.0,What color is the lightener I picked from the table?,C,1,2.0,8.0,10.0,0.0167,True,True,True,False,False,False
+test,test_test_4_q002,cc2d7790-67f7-4e52-9fa9-33121c9431a2,480.0,How many wire cables were on the table?,A,1,1.0,126.0,127.0,0.2625,True,True,True,False,False,False
+test,test_test_4_q003,cc2d7790-67f7-4e52-9fa9-33121c9431a2,480.0,How many wires did I pick from the floor?,A,1,2.0,127.0,129.0,0.2646,True,True,True,False,False,False
+test,test_test_4_q004,cc2d7790-67f7-4e52-9fa9-33121c9431a2,480.0,What colour is the screwdriver?,B,1,4.0,201.0,205.0,0.4188,False,True,True,False,False,False
+test,test_test_4_q005,cc2d7790-67f7-4e52-9fa9-33121c9431a2,480.0,What item did i pick from the toolbox?,C,1,2.0,210.0,212.0,0.4375,True,True,True,False,False,False
+test,test_test_4_q006,cc2d7790-67f7-4e52-9fa9-33121c9431a2,480.0,Where was the hack saw?,D,1,5.0,257.0,262.0,0.5354,False,True,True,False,False,False
+test,test_test_4_q007,cc2d7790-67f7-4e52-9fa9-33121c9431a2,480.0,Where was the scissors before I picked it?,A,1,2.0,310.0,312.0,0.6458,True,True,True,False,False,True
+test,test_test_5_q001,39f9a8a9-9979-475b-b4f9-1fa2eda064a4,479.96666666666664,Who was with me when I operated the phone?,B,1,12.0,11.0,23.0,0.0229,False,False,False,False,False,False
+test,test_test_5_q002,39f9a8a9-9979-475b-b4f9-1fa2eda064a4,479.96666666666664,Who did I talk to when I was operating the phone?,A,1,18.0,11.0,29.0,0.0229,False,False,False,False,False,False
+test,test_test_5_q003,39f9a8a9-9979-475b-b4f9-1fa2eda064a4,479.96666666666664,What food did I eat?,D,1,3.0,60.0,63.0,0.125,False,True,True,False,False,False
+test,test_test_5_q004,39f9a8a9-9979-475b-b4f9-1fa2eda064a4,479.96666666666664,Where was the mug before I picked it up?,A,1,2.0,189.0,191.0,0.3938,True,True,True,False,False,True
+test,test_test_5_q005,39f9a8a9-9979-475b-b4f9-1fa2eda064a4,479.96666666666664,Where did I put the cutlery?,D,1,33.0,438.0,471.0,0.9126,False,False,False,True,False,False
+test,test_test_5_q006,39f9a8a9-9979-475b-b4f9-1fa2eda064a4,479.96666666666664,What did I put in the kitchen cabinet?,A,1,3.0,467.0,470.0,0.973,False,True,True,False,False,False
+test,test_test_6_q001,ee379d11-2535-4300-9d9e-dc9d9c53d94f,479.96666666666664,In what location did I see the blue tent?,D,1,3.0,0.0,3.0,0.0,False,True,True,False,False,False
+test,test_test_6_q002,ee379d11-2535-4300-9d9e-dc9d9c53d94f,479.96666666666664,What did I put in the frying pan?,D,1,16.0,50.0,66.0,0.1042,False,False,False,True,False,False
+test,test_test_6_q003,ee379d11-2535-4300-9d9e-dc9d9c53d94f,479.96666666666664,In what location did I see the car?,B,1,2.0,122.0,124.0,0.2542,True,True,True,False,False,False
+test,test_test_6_q004,ee379d11-2535-4300-9d9e-dc9d9c53d94f,479.96666666666664,Who did I interact with when I was cooking?,B,1,2.0,302.0,304.0,0.6292,True,True,True,False,False,False
+test,test_test_6_q005,ee379d11-2535-4300-9d9e-dc9d9c53d94f,479.96666666666664,Where is the soup ladle?,A,1,12.0,365.0,377.0,0.7605,False,False,False,False,False,False
+test,test_test_6_q006,ee379d11-2535-4300-9d9e-dc9d9c53d94f,479.96666666666664,Where did I put the lid?,C,1,3.0,470.0,473.0,0.9792,False,True,True,False,False,False
+test,test_test_7_q001,39ec61c9-8725-47dc-8a18-f00e27b8ab2c,480.0,How many pieces of dough did I take out of the bucket on the floor?,B,1,12.0,116.0,128.0,0.2417,False,False,False,True,False,False
+test,test_test_7_q002,39ec61c9-8725-47dc-8a18-f00e27b8ab2c,480.0,what did I takes on top of a box?,A,1,9.0,162.0,171.0,0.3375,False,False,True,False,False,False
+test,test_test_7_q003,39ec61c9-8725-47dc-8a18-f00e27b8ab2c,480.0,What powder did I pour in the bowl?,C,1,46.0,191.0,237.0,0.3979,False,False,False,True,False,False
+test,test_test_7_q004,39ec61c9-8725-47dc-8a18-f00e27b8ab2c,480.0,what did I measure on the scale balance?,B,1,74.0,201.0,275.0,0.4188,False,False,False,True,False,False
+test,test_test_7_q005,39ec61c9-8725-47dc-8a18-f00e27b8ab2c,480.0,How many dough did I roll?,C,1,21.0,433.0,454.0,0.9021,False,False,False,True,False,False
+test,test_test_8_q001,522b72ce-f947-4cdb-8ebb-ebdfdbe6f04f,480.0,What did I put in the rack?,A,1,24.0,38.0,62.0,0.0792,False,False,False,True,False,False
+test,test_test_8_q002,522b72ce-f947-4cdb-8ebb-ebdfdbe6f04f,480.0,Where did I drop the carrier bags?,A,1,10.0,165.0,175.0,0.3438,False,False,True,False,False,False
+test,test_test_8_q003,522b72ce-f947-4cdb-8ebb-ebdfdbe6f04f,480.0,In what location did I last see the napkin I used in cleaning my hands?,D,1,10.0,435.0,445.0,0.9062,False,False,True,False,False,False
+test,test_test_8_q004,522b72ce-f947-4cdb-8ebb-ebdfdbe6f04f,480.0,What color was the comb I picked from the slab in the kitchen?,C,1,14.0,443.0,457.0,0.9229,False,False,False,True,False,False
+test,test_test_8_q005,522b72ce-f947-4cdb-8ebb-ebdfdbe6f04f,480.0,Where did I put the comb?,C,1,6.0,452.0,458.0,0.9417,False,False,True,False,False,False
+test,test_test_8_q006,522b72ce-f947-4cdb-8ebb-ebdfdbe6f04f,480.0,Did I block the sink?,C,1,4.0,476.0,480.0,0.9917,False,True,True,False,False,False
+test,test_test_9_q001,791939cc-4ec2-456f-bf54-4b375ede4b79,480.0,Where was the spoon before I picked it?,C,1,3.0,12.0,15.0,0.025,False,True,True,False,False,True
+test,test_test_9_q002,791939cc-4ec2-456f-bf54-4b375ede4b79,480.0,Where did I drop the cup?,C,1,9.0,28.0,37.0,0.0583,False,False,True,True,False,False
+test,test_test_9_q003,791939cc-4ec2-456f-bf54-4b375ede4b79,480.0,How many blue buckets were on the floor?,B,1,4.0,78.0,82.0,0.1625,False,True,True,False,False,False
+test,test_test_9_q004,791939cc-4ec2-456f-bf54-4b375ede4b79,480.0,What did I pour in the cup?,D,1,7.0,130.0,137.0,0.2708,False,False,True,False,False,False
+test,test_test_9_q005,791939cc-4ec2-456f-bf54-4b375ede4b79,480.0,What did I use to pour water on the floor?,B,1,13.0,274.0,287.0,0.5708,False,False,False,False,False,False
+test,test_test_9_q006,791939cc-4ec2-456f-bf54-4b375ede4b79,480.0,What tool did I pick?,C,1,4.0,345.0,349.0,0.7188,False,True,True,False,False,False
+test,test_test_10_q001,81ad10fe-c74e-4359-8779-186f46680e2c,480.0,How many carrots did I grate?,D,1,1.0,1.0,2.0,0.0021,True,True,True,False,False,False
+test,test_test_10_q002,81ad10fe-c74e-4359-8779-186f46680e2c,480.0,What was the color of the cup on the wall?,B,1,8.0,127.0,135.0,0.2646,False,False,True,False,False,False
+test,test_test_10_q003,81ad10fe-c74e-4359-8779-186f46680e2c,480.0,Where was the tissue paper before I cut out a piece of it?,B,1,3.0,375.0,378.0,0.7812,False,True,True,False,False,True
+test,test_test_10_q004,81ad10fe-c74e-4359-8779-186f46680e2c,480.0,Where was towel?,C,1,1.0,376.0,377.0,0.7833,True,True,True,False,False,False
+test,test_test_10_q005,81ad10fe-c74e-4359-8779-186f46680e2c,480.0,What did I pour into the steel bowl?,C,1,12.0,404.0,416.0,0.8417,False,False,False,False,False,False
+test,test_test_10_q006,81ad10fe-c74e-4359-8779-186f46680e2c,480.0,What did I pour into the bowl of carrot?,C,1,7.0,460.0,467.0,0.9583,False,False,True,False,False,False
+test,test_test_11_q001,86c3b190-a57a-4b88-a3be-4d8d47c8d867,480.0,what did I arrange in kitchen drawer?,D,1,53.0,2.0,55.0,0.0042,False,False,False,True,False,False
+test,test_test_11_q002,86c3b190-a57a-4b88-a3be-4d8d47c8d867,480.0,Where did I put the glass ware?,A,1,3.0,23.0,26.0,0.0479,False,True,True,False,False,False
+test,test_test_11_q003,86c3b190-a57a-4b88-a3be-4d8d47c8d867,480.0,Where was the pot before I lifted it?,B,1,2.0,106.0,108.0,0.2208,True,True,True,False,False,True
+test,test_test_11_q004,86c3b190-a57a-4b88-a3be-4d8d47c8d867,480.0,What color is the rag that I washed?,A,1,6.0,202.0,208.0,0.4208,False,False,True,False,False,True
+test,test_test_11_q005,86c3b190-a57a-4b88-a3be-4d8d47c8d867,480.0,Did I turn off the light?,D,1,3.0,282.0,285.0,0.5875,False,True,True,False,False,False
+test,test_test_11_q006,86c3b190-a57a-4b88-a3be-4d8d47c8d867,480.0,where did  put the clothe before I hanged them?,A,1,76.0,404.0,480.0,0.8417,False,False,False,True,False,False
+test,test_test_12_q001,ac556354-22a5-4aee-a678-90aef12e0b4c,480.0,What button did I Press?,D,1,1.0,22.0,23.0,0.0458,True,True,True,False,False,False
+test,test_test_12_q002,ac556354-22a5-4aee-a678-90aef12e0b4c,480.0,What ingredient did I pick?,A,1,2.0,176.0,178.0,0.3667,True,True,True,False,False,False
+test,test_test_12_q003,ac556354-22a5-4aee-a678-90aef12e0b4c,480.0,What did I put in the pan?,C,1,5.0,198.0,203.0,0.4125,False,True,True,False,False,False
+test,test_test_12_q004,ac556354-22a5-4aee-a678-90aef12e0b4c,480.0,What did I pour in the cup?,A,1,1.0,314.0,315.0,0.6542,True,True,True,False,False,False
+test,test_test_12_q005,ac556354-22a5-4aee-a678-90aef12e0b4c,480.0,What did I put in the fridge?,B,1,1.0,335.0,336.0,0.6979,True,True,True,False,False,False
+test,test_test_12_q006,ac556354-22a5-4aee-a678-90aef12e0b4c,480.0,Where did I put the tin?,B,1,3.0,407.0,410.0,0.8479,False,True,True,False,False,False
+test,test_test_13_q001,c664f078-9b34-4a58-b949-180ac4bc0980,480.0,what did I pick from the wall?,D,1,2.0,88.0,90.0,0.1833,True,True,True,False,False,False
+test,test_test_13_q002,c664f078-9b34-4a58-b949-180ac4bc0980,480.0,what did I pick from the container?,A,1,1.0,117.0,118.0,0.2437,True,True,True,False,False,False
+test,test_test_13_q003,c664f078-9b34-4a58-b949-180ac4bc0980,480.0,Where was the drilling machine before hitting the plank?,D,1,3.0,156.0,159.0,0.325,False,True,True,False,False,False
+test,test_test_13_q004,c664f078-9b34-4a58-b949-180ac4bc0980,480.0,what did I sharpen with the utility knife?,D,1,28.0,236.0,264.0,0.4917,False,False,False,True,False,False
+test,test_test_13_q005,c664f078-9b34-4a58-b949-180ac4bc0980,480.0,what did I put on the table?,A,1,1.0,333.0,334.0,0.6937,True,True,True,False,False,False
+test,test_test_13_q006,c664f078-9b34-4a58-b949-180ac4bc0980,480.0,In what location did I see the toolbox?,B,1,2.0,469.0,471.0,0.9771,True,True,True,False,False,False
+test,test_test_14_q001,e1c79556-e8af-4e26-bc4c-633100277239,480.0,Where is the plate after I transferred the vegetables in it?,C,1,31.0,114.0,145.0,0.2375,False,False,False,True,False,True
+test,test_test_14_q002,e1c79556-e8af-4e26-bc4c-633100277239,480.0,What did I put in the dustbin?,D,1,2.0,147.0,149.0,0.3063,True,True,True,False,False,False
+test,test_test_14_q003,e1c79556-e8af-4e26-bc4c-633100277239,480.0,What did I put in the boiling water?,C,1,5.0,154.0,159.0,0.3208,False,True,True,False,False,False
+test,test_test_14_q004,e1c79556-e8af-4e26-bc4c-633100277239,480.0,Where did I put the knife?,A,1,1.0,212.0,213.0,0.4417,True,True,True,False,False,False
+test,test_test_14_q005,e1c79556-e8af-4e26-bc4c-633100277239,480.0,What color was the bowl I saw?,B,1,13.0,284.0,297.0,0.5917,False,False,False,False,False,False
+test,test_test_14_q006,e1c79556-e8af-4e26-bc4c-633100277239,480.0,Where was the polythene bag?,D,1,7.0,395.0,402.0,0.8229,False,False,True,False,False,False
+test,test_test_15_q001,6d282ccf-931e-4ee3-a57e-f12447af2f2d,480.03333333333336,What color was the cloth on the carton?,A,1,1.0,4.0,5.0,0.0083,True,True,True,False,False,False
+test,test_test_15_q002,6d282ccf-931e-4ee3-a57e-f12447af2f2d,480.03333333333336,What color was the machine on floor?,B,1,1.0,45.0,46.0,0.0937,True,True,True,False,False,False
+test,test_test_15_q003,6d282ccf-931e-4ee3-a57e-f12447af2f2d,480.03333333333336,Where is my green torque wrench?,B,1,6.0,323.0,329.0,0.6729,False,False,True,False,False,False
+test,test_test_15_q004,6d282ccf-931e-4ee3-a57e-f12447af2f2d,480.03333333333336,How many green chisel was on the white paper?,C,1,1.0,325.0,326.0,0.677,True,True,True,False,False,False
+test,test_test_15_q005,6d282ccf-931e-4ee3-a57e-f12447af2f2d,480.03333333333336,What color is the stool?,B,1,4.0,343.0,347.0,0.7145,False,True,True,False,False,False
+test,test_test_15_q006,6d282ccf-931e-4ee3-a57e-f12447af2f2d,480.03333333333336,Where is my white carton?,C,1,2.0,433.0,435.0,0.902,True,True,True,False,False,False
+test,test_test_16_q001,9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec,480.03333333333336,Where was the candle jar before I operated my phone?,C,1,56.0,45.0,101.0,0.0937,False,False,False,True,False,False
+test,test_test_16_q002,9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec,480.03333333333336,Where was the remote control?,D,1,2.0,158.0,160.0,0.3291,True,True,True,False,False,False
+test,test_test_16_q003,9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec,480.03333333333336,What words were written on the box close to the wall?,B,1,10.0,160.0,170.0,0.3333,False,False,True,False,False,False
+test,test_test_16_q004,9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec,480.03333333333336,Did I leave the windows locked?,B,1,12.0,160.0,172.0,0.3333,False,False,False,False,False,False
+test,test_test_16_q005,9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec,480.03333333333336,Where was my phone?,C,1,18.0,319.0,337.0,0.6645,False,False,False,True,False,False
+test,test_test_16_q006,9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec,480.03333333333336,Did I leave the blue box open?,D,1,117.0,363.0,480.0,0.7562,False,False,False,True,False,False
+test,test_test_17_q001,a35ac9e4-bb20-460e-9c9d-67806ab9d13f,480.03333333333336,In what aisle did I see cheese balls?,A,1,9.0,21.0,30.0,0.0437,False,False,True,False,False,False
+test,test_test_17_q002,a35ac9e4-bb20-460e-9c9d-67806ab9d13f,480.03333333333336,What price was the pizza rolls I picked?,C,1,6.0,29.0,35.0,0.0604,False,False,True,True,False,False
+test,test_test_17_q003,a35ac9e4-bb20-460e-9c9d-67806ab9d13f,480.03333333333336,What candy did I touch first?,A,1,5.0,132.0,137.0,0.275,False,True,True,False,False,False
+test,test_test_17_q004,a35ac9e4-bb20-460e-9c9d-67806ab9d13f,480.03333333333336,in what location did I saw lays?,A,1,1.0,228.0,229.0,0.475,True,True,True,False,False,False
+test,test_test_17_q005,a35ac9e4-bb20-460e-9c9d-67806ab9d13f,480.03333333333336,What price was canned chips?,A,1,14.0,234.0,248.0,0.4875,False,False,False,True,False,False
+test,test_test_17_q006,a35ac9e4-bb20-460e-9c9d-67806ab9d13f,480.03333333333336,What price did I pay in total?,D,1,18.0,405.0,423.0,0.8437,False,False,False,True,False,False
+test,test_test_18_q001,f2f4fd65-681a-41ab-b6cf-c7feb025a040,480.03333333333336,What color was the impact drive on the floor?,B,1,2.0,0.0,2.0,0.0,True,True,True,False,False,False
+test,test_test_18_q002,f2f4fd65-681a-41ab-b6cf-c7feb025a040,480.03333333333336,What did I fix in the lawn mower?,C,1,26.0,136.0,162.0,0.2833,False,False,False,True,False,False
+test,test_test_18_q003,f2f4fd65-681a-41ab-b6cf-c7feb025a040,480.03333333333336,Did I close the door?,C,1,22.0,275.0,297.0,0.5729,False,False,False,False,False,False
+test,test_test_18_q004,f2f4fd65-681a-41ab-b6cf-c7feb025a040,480.03333333333336,What color was the jerrycan on the shelf?,D,1,1.0,279.0,280.0,0.5812,True,True,True,False,False,False
+test,test_test_18_q005,f2f4fd65-681a-41ab-b6cf-c7feb025a040,480.03333333333336,What scraper did I use?,D,1,35.0,313.0,348.0,0.652,False,False,False,True,False,False
+test,test_test_18_q006,f2f4fd65-681a-41ab-b6cf-c7feb025a040,480.03333333333336,Where did I picked lubricant?,B,1,10.0,390.0,400.0,0.8124,False,False,True,False,False,False
+test,test_test_19_q001,1c433d54-a8fa-48ec-8fdf-1f8207e7ab38,480.06666666666666,Where did I put the piece of net?,B,1,2.0,81.0,83.0,0.1687,True,True,True,False,False,False
+test,test_test_19_q002,1c433d54-a8fa-48ec-8fdf-1f8207e7ab38,480.06666666666666,Who did I talk to in the workshop?,C,1,6.0,276.0,282.0,0.5749,False,False,True,False,False,False
+test,test_test_19_q003,1c433d54-a8fa-48ec-8fdf-1f8207e7ab38,480.06666666666666,What color was the drum on the floor?,B,1,2.0,283.0,285.0,0.5895,True,True,True,False,False,False
+test,test_test_19_q004,1c433d54-a8fa-48ec-8fdf-1f8207e7ab38,480.06666666666666,Where was the rubber pad before I picked it?,C,1,1.0,372.0,373.0,0.7749,True,True,True,False,False,True
+test,test_test_19_q005,1c433d54-a8fa-48ec-8fdf-1f8207e7ab38,480.06666666666666,Where was the glue before I picked it?,A,1,14.0,427.0,441.0,0.8895,False,False,False,False,False,True
+test,test_test_19_q006,1c433d54-a8fa-48ec-8fdf-1f8207e7ab38,480.06666666666666,What did I put on the cardboard?,C,1,12.0,450.0,462.0,0.9374,False,False,False,False,False,False
+test,test_test_20_q001,486f400f-55c2-4472-ba6c-175197a17d24,370.26666666666665,Where did I put the towel?,D,1,7.0,25.0,32.0,0.0675,False,False,True,True,False,False
+test,test_test_20_q002,486f400f-55c2-4472-ba6c-175197a17d24,370.26666666666665,Where was the ariel soap before I picked it?,B,1,26.0,136.0,162.0,0.3673,False,False,False,True,False,True
+test,test_test_20_q003,486f400f-55c2-4472-ba6c-175197a17d24,370.26666666666665,Where was the stainless steel kettle before I picked it up?,D,1,3.0,203.0,206.0,0.5483,False,True,True,False,False,True
+test,test_test_20_q004,486f400f-55c2-4472-ba6c-175197a17d24,370.26666666666665,What did I pour in the cooking pot?,D,1,21.0,206.0,227.0,0.5564,False,False,False,True,False,False
+test,test_test_21_q001,e8842ef9-1d09-4393-ba98-ad18800c6f3e,479.5,How many rulers did I pick?,A,1,2.0,121.0,123.0,0.2523,True,True,True,False,False,False
+test,test_test_21_q002,e8842ef9-1d09-4393-ba98-ad18800c6f3e,479.5,What color is the guitar?,B,1,4.0,187.0,191.0,0.39,False,True,True,False,False,False
+test,test_test_21_q003,e8842ef9-1d09-4393-ba98-ad18800c6f3e,479.5,Where is the ball?,D,1,6.0,191.0,197.0,0.3983,False,False,True,False,False,False
+test,test_test_21_q004,e8842ef9-1d09-4393-ba98-ad18800c6f3e,479.5,In what location did I see the cooker?,C,1,7.0,359.0,366.0,0.7487,False,False,True,True,False,False
+test,test_test_21_q005,e8842ef9-1d09-4393-ba98-ad18800c6f3e,479.5,Did I leave the tap water running?,C,1,10.0,365.0,375.0,0.7612,False,False,True,False,False,False
+test,test_test_22_q001,da0092ba-0247-4438-9172-4f60f00be608,479.53333333333336,How many spoons where in the cooking pot?,B,1,16.0,125.0,141.0,0.2607,False,False,False,False,False,False
+test,test_test_22_q002,da0092ba-0247-4438-9172-4f60f00be608,479.53333333333336,Did I leave the tap open?,C,1,3.0,234.0,237.0,0.488,False,True,True,False,False,False
+test,test_test_22_q003,da0092ba-0247-4438-9172-4f60f00be608,479.53333333333336,What color is the cooker?,A,1,6.0,234.0,240.0,0.488,False,False,True,False,False,False
+test,test_test_22_q004,da0092ba-0247-4438-9172-4f60f00be608,479.53333333333336,How many bowls did I collect?,B,1,4.0,250.0,254.0,0.5213,False,True,True,False,False,False
+test,test_test_22_q005,da0092ba-0247-4438-9172-4f60f00be608,479.53333333333336,What color is the Television?,D,1,5.0,362.0,367.0,0.7549,False,True,True,False,False,False
+test,test_test_23_q001,2276090d-3aab-4a4f-afbe-dcc083604160,480.0,What did I add to the food?,D,1,14.0,42.0,56.0,0.0875,False,False,False,False,False,False
+test,test_test_23_q002,2276090d-3aab-4a4f-afbe-dcc083604160,480.0,What did I put in the saucepan?,D,1,53.0,70.0,123.0,0.1458,False,False,False,True,False,False
+test,test_test_23_q003,2276090d-3aab-4a4f-afbe-dcc083604160,480.0,What seasoning did I use?,D,1,14.0,123.0,137.0,0.2562,False,False,False,False,False,False
+test,test_test_23_q004,2276090d-3aab-4a4f-afbe-dcc083604160,480.0,How many plates did I pick?,C,1,3.0,301.0,304.0,0.6271,False,True,True,False,False,False
+test,test_test_23_q005,2276090d-3aab-4a4f-afbe-dcc083604160,480.0,How much food did I put in the plate?,C,1,29.0,310.0,339.0,0.6458,False,False,False,True,False,False
+test,test_test_24_q001,3640bd0e-d041-4b6e-b0a8-49b078c82312,480.0,What numbers were written on the box I carried?,B,1,4.0,21.0,25.0,0.0437,False,True,True,False,False,False
+test,test_test_24_q002,3640bd0e-d041-4b6e-b0a8-49b078c82312,480.0,Where was the ladder before I assembled it?,A,1,35.0,33.0,68.0,0.0688,False,False,False,True,False,True
+test,test_test_24_q003,3640bd0e-d041-4b6e-b0a8-49b078c82312,480.0,Where did I put shades?,D,1,1.0,215.0,216.0,0.4479,True,True,True,False,False,False
+test,test_test_24_q004,3640bd0e-d041-4b6e-b0a8-49b078c82312,480.0,Where was the pencil before I picked it?,A,1,1.0,277.0,278.0,0.5771,True,True,True,False,False,True
+test,test_test_24_q005,3640bd0e-d041-4b6e-b0a8-49b078c82312,480.0,Where was the spade before I picked it?,C,1,1.0,345.0,346.0,0.7188,True,True,True,False,False,True
+test,test_test_25_q001,61a0bd1c-c14b-41bb-a97e-05cd58207e5a,480.0,What article did I paint?,C,1,143.0,0.0,143.0,0.0,False,False,False,True,False,False
+test,test_test_25_q002,61a0bd1c-c14b-41bb-a97e-05cd58207e5a,480.0,Where was the paint brush before I picked it?,B,1,5.0,218.0,223.0,0.4542,False,True,True,False,False,True
+test,test_test_25_q003,61a0bd1c-c14b-41bb-a97e-05cd58207e5a,480.0,What did I put in the bucket?,B,1,147.0,325.0,472.0,0.6771,False,False,False,True,False,False
+test,test_test_25_q004,61a0bd1c-c14b-41bb-a97e-05cd58207e5a,480.0,Where was the blue plank?,B,1,56.0,424.0,480.0,0.8833,False,False,False,True,False,False
+test,test_test_25_q005,61a0bd1c-c14b-41bb-a97e-05cd58207e5a,480.0,how many blue buckets did I see?,D,1,6.0,429.0,435.0,0.8938,False,False,True,False,False,False

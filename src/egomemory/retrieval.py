@@ -10,12 +10,40 @@ from .srt_memory import Observation
 
 _LATIN_RE = re.compile(r"[a-z0-9]+")
 _CJK_RE = re.compile(r"[\u3400-\u9fff]+")
+_ENGLISH_STOPWORDS = {
+    "a",
+    "an",
+    "and",
+    "as",
+    "at",
+    "did",
+    "do",
+    "does",
+    "i",
+    "in",
+    "is",
+    "it",
+    "me",
+    "my",
+    "of",
+    "on",
+    "the",
+    "to",
+    "was",
+    "were",
+    "what",
+    "where",
+    "which",
+    "who",
+}
 
 
 def tokenize(text: str) -> list[str]:
     """Dependency-free tokens for mixed Chinese/English short observations."""
     normalized = text.lower()
-    tokens = _LATIN_RE.findall(normalized)
+    tokens = [
+        token for token in _LATIN_RE.findall(normalized) if token not in _ENGLISH_STOPWORDS
+    ]
     for span in _CJK_RE.findall(normalized):
         tokens.extend(span)
         tokens.extend(span[index : index + 2] for index in range(len(span) - 1))

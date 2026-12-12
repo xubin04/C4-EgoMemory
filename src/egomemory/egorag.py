@@ -370,6 +370,33 @@ class HierarchicalEgoRAG:
             ordered = sorted(
                 temporal_candidates, key=lambda hit: (hit.clip.start_time, -hit.score)
             )
+        elif not any(hit.clip.event_ids or hit.clip.object_ids for hit in positive):
+            # GroundVQA has no B-provided event IDs.  M2+ therefore uses a
+            # conservative temporal-diversity fallback inside the top lexical
+            # pool so three near-duplicate observations do not consume Top-3.
+            # The paper-style M2 path above remains unchanged.
+            remaining = list(positive)
+            selected: list[ClipHit] = []
+            span_start = min(hit.clip.start_time for hit in remaining)
+            span_end = max(hit.clip.end_time for hit in remaining)
+            span = max(span_end - span_start, 1.0)
+            while remaining and len(selected) < top_k:
+                if not selected:
+                    chosen = max(remaining, key=lambda hit: (hit.score, hit.clip.end_time))
+                else:
+                    def diversified_score(hit: ClipHit) -> tuple[float, float]:
+                        midpoint = (hit.clip.start_time + hit.clip.end_time) / 2
+                        distance = min(
+                            abs(midpoint - (item.clip.start_time + item.clip.end_time) / 2)
+                            for item in selected
+                        ) / span
+                        semantic = hit.score / peak if peak > 0 else 0.0
+                        return 0.75 * semantic + 0.25 * distance, hit.score
+
+                    chosen = max(remaining, key=diversified_score)
+                selected.append(chosen)
+                remaining.remove(chosen)
+            ordered = selected
         else:
             ordered = sorted(
                 positive,

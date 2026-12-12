@@ -38,7 +38,7 @@ class EgoGPTStyleClipCaptionBuilder:
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
-    def _cache_path(self, clip: ClipManifestEntry) -> Path:
+    def _cache_path(self, clip: ClipManifestEntry, transcript: str) -> Path:
         value = json.dumps(
             {
                 "clip_id": clip.clip_id,
@@ -49,20 +49,23 @@ class EgoGPTStyleClipCaptionBuilder:
                 "provider": self.client.provider,
                 "prompt": CLIP_PROMPT_VERSION,
                 "image_max_side": self.client.image_max_side,
+                "transcript_sha256": hashlib.sha256(
+                    transcript.encode("utf-8")
+                ).hexdigest(),
             },
             sort_keys=True,
         )
         digest = hashlib.sha256(value.encode("utf-8")).hexdigest()[:20]
         return self.cache_dir / f"{clip.clip_id}_{digest}.json"
 
-    def build(self, clip: ClipManifestEntry) -> dict[str, Any]:
-        cache_path = self._cache_path(clip)
+    def build(self, clip: ClipManifestEntry, retry_errors: bool = True) -> dict[str, Any]:
+        transcript = _aligned_transcript(self.cues, clip)
+        cache_path = self._cache_path(clip, transcript)
         if cache_path.exists():
             value = json.loads(cache_path.read_text(encoding="utf-8"))
-            if value.get("status") == "ok":
+            if value.get("status") == "ok" or not retry_errors:
                 value["cache_hit"] = True
                 return value
-        transcript = _aligned_transcript(self.cues, clip)
         frames = [
             (
                 str(frame["frame_id"]),

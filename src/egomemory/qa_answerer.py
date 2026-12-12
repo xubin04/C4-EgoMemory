@@ -10,7 +10,7 @@ from typing import Any
 from .strategies import EvidenceSelection
 from .time_utils import format_clock
 from .video_reader import VideoTimeline
-from .vlm_client import VisionLanguageClient, _data_url
+from .vlm_client import VisionLanguageClient, _data_url, _retry_delay, _retryable
 
 
 ANSWER_PROMPT_VERSION = "ac_shared_answer_v1"
@@ -86,6 +86,7 @@ class QwenACAnswerer:
         model: str = "Qwen/Qwen3-VL-8B-Instruct",
         image_max_side: int = 512,
         retries: int = 3,
+        frames_per_clip: int = 8,
     ):
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -96,6 +97,19 @@ class QwenACAnswerer:
             retries=retries,
             image_max_side=image_max_side,
         )
+        if frames_per_clip < 1:
+            raise ValueError("frames_per_clip must be positive")
+        self.frames_per_clip = frames_per_clip
+
+    def _sample_clip_frames(self, frames: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        if len(frames) <= self.frames_per_clip:
+            return frames
+        last = len(frames) - 1
+        indices = {
+            round(index * last / (self.frames_per_clip - 1))
+            for index in range(self.frames_per_clip)
+        } if self.frames_per_clip > 1 else {last // 2}
+        return [frames[index] for index in sorted(indices)]
 
     def _frames(
         self, selection: EvidenceSelection, timeline: VideoTimeline
@@ -103,7 +117,7 @@ class QwenACAnswerer:
         if selection.evidence_bundle is not None:
             values = []
             for clip in selection.evidence_bundle.clips:
-                for frame in clip.evidence_frames:
+                for frame in self._sample_clip_frames(clip.evidence_frames):
                     if frame.get("timestamp") is not None:
                         values.append(
                             (f"{clip.clip_id}:{frame.get('frame_id', 'frame')}", float(frame["timestamp"]))
@@ -195,8 +209,10 @@ class QwenACAnswerer:
                 return AnswerResult(**value, cache_hit=False)
             except Exception as error:
                 last_error = error
-                if attempt + 1 < self.client.retries:
-                    time.sleep(2**attempt)
+                if attempt + 1 < self.client.retries and _retryable(error):
+                    time.sleep(_retry_delay(error, attempt))
+                else:
+                    break
         raise RuntimeError(
             f"Answer generation failed after {self.client.retries} attempts: {last_error}"
         ) from last_error

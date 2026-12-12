@@ -29,6 +29,24 @@
 
 ## 实测结果
 
+### 最新 GroundVQA / Ego4D 短视频数据
+
+权威数据为 `data/qaego4d`：开发集 20 题、测试集 149 题，共 28 个视频、
+3.5881 小时和 433 个原生 30 秒片段。根目录 150 题 JSON 是旧版本。
+
+| 配置 | M2 flat | M2 | M2+ | Temporal Validity |
+|---|---:|---:|---:|---:|
+| 8 帧/30 秒 | 45% | 45% | 50% | 100% |
+| 16 帧/30 秒 | 45% | 45% | **55%** | 100% |
+
+这里报告的是开发集 Evidence Recall@3，不是答案准确率。最终回答实验被 API 402
+预算限制打断，仓库不会把失败请求伪装成模型错误或虚构最终准确率。完整说明见
+[新增数据 A+C 评估与数据改进报告](reports/GroundVQA_新增数据AC评估与数据改进报告.md)。
+
+![GroundVQA retrieval ablation](results/groundvqa/dev/summary/retrieval_ablation.png)
+
+下面的 DAY1 10 题表是旧数据 pilot，仅用于回归参考。
+
 数据：DAY1，137 个 MP4，约 1.138 小时，10 道 EgoLifeQA。
 
 | 方法 | Answer Accuracy | Evidence Recall | Temporal Validity | E2E Latency | Tokens/query |
@@ -80,7 +98,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-最终版本应显示 `20 passed`。
+当前版本应显示 `28 passed`。
 
 ## 数据目录
 
@@ -118,7 +136,7 @@ C 模块只依赖三个稳定文件：
 
 ## 结果与说明
 
-- [完整结果报告](reports/AC_EgoLife重构完整结果说明.md)
+- [最新 GroundVQA 结果报告](reports/GroundVQA_新增数据AC评估与数据改进报告.md)
 - [数据审计与改进建议](reports/数据审计与改进建议.md)
 - [迁移审计与函数映射](docs/AC_EGOLIFE_MIGRATION_PLAN.md)
 - [实验指标 CSV](results/egorag/evaluation/metrics.csv)

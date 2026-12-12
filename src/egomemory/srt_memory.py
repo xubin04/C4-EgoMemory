@@ -64,6 +64,30 @@ def parse_srt(path: str | Path, source: str) -> list[Cue]:
     return cues
 
 
+def parse_relative_srt(path: str | Path, source: str = "transcript") -> list[Cue]:
+    """Parse an ordinary video-relative SRT whose clock starts at 00:00:00."""
+    path = Path(path)
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    cues: list[Cue] = []
+    for block in re.split(r"\r?\n\s*\r?\n", raw.strip()):
+        lines = block.splitlines()
+        if len(lines) < 3:
+            continue
+        time_match = _RANGE_RE.fullmatch(lines[1].strip())
+        if not time_match:
+            continue
+        parts = time_match.groups()
+        cues.append(
+            Cue(
+                start=_relative_seconds(parts[:4]),
+                end=_relative_seconds(parts[4:]),
+                text=" ".join(line.strip() for line in lines[2:] if line.strip()),
+                source=source,
+            )
+        )
+    return cues
+
+
 def load_egolife_cues(data_root: str | Path) -> list[Cue]:
     root = Path(data_root) / "EgoLifeCap"
     cues: list[Cue] = []

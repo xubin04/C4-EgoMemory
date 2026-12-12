@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from egomemory.clip_index import build_clip_manifest
-from egomemory.video_reader import VideoClip
+from egomemory.video_reader import VideoClip, VideoTimeline
 
 
 class FakeTimeline:
@@ -37,4 +37,15 @@ def test_long_source_is_split_without_crossing_source():
         (30.0, 60.0),
         (60.0, 65.0),
     ]
+
+
+def test_relative_timeline_accepts_query_at_video_end(tmp_path, monkeypatch):
+    path = tmp_path / "dev_1.mp4"
+    path.touch()
+    probed = VideoClip(path, 0.0, 10.0, 20.0, 200, 10, 10)
+    monkeypatch.setattr(VideoTimeline, "_probe_path", staticmethod(lambda path, start: probed))
+    timeline = VideoTimeline.from_video(path)
+    clip, offset = timeline.locate(10.0)
+    assert clip.path == path
+    assert offset == 9.95
 

@@ -20,6 +20,7 @@ from egomemory.official_egorag import REVISION, digest, write_json
 PROMPT = ("Imagine you are the character in the video, describing from a first-person perspective "
           "what you saw, and everything that happened over time. Use I as the subject.")
 CHECKPOINT = "lmms-lab/EgoGPT-7b-EgoIT-EgoLife"
+WEIGHTS = "6103a335329cca604a1cacc72c88e52fb4f23738"
 
 
 def decode(path, start, end):
@@ -79,6 +80,12 @@ def load_model(root, checkpoint, whisper_path, port=12356):
     from egogpt.model.speech_encoder.speech_encoder import WhisperWrappedEncoder
     if not whisper_path.is_file():
         raise FileNotFoundError(f"Use --whisper-path for the official large-v3.pt: {whisper_path}")
+    if checkpoint == CHECKPOINT:
+        from huggingface_hub import snapshot_download
+        checkpoint = snapshot_download(
+            repo_id=checkpoint, revision=WEIGHTS,
+            allow_patterns=["*.json", "merges.txt", "model-*.safetensors"],
+        )
     initialize = WhisperWrappedEncoder.__init__
 
     def from_local_whisper(instance, config, *args, **kwargs):
@@ -126,7 +133,8 @@ def main():
             media = decode(path, start, end)
             print(row["clip_id"], len(media["timestamps"]), len(media["audio"]), media["missing_audio"])
             continue
-        key = digest([REVISION, sources[path], args.checkpoint, str(args.whisper_path),
+        key = digest([REVISION, WEIGHTS if args.checkpoint == CHECKPOINT else None,
+                      sources[path], args.checkpoint, str(args.whisper_path),
                       args.whisper_path.stat().st_mtime_ns, PROMPT, row["clip_id"],
                       start, end, row.get("transcript", "")])
         cache = args.output / "parts" / (key + ".json")

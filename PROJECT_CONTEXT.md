@@ -1,5 +1,20 @@
 # PROJECT_CONTEXT
 
+## EgoGPT video QA and fixed Top-3 · 2026-12-12
+
+[Runbook](docs/EGOGPT_VIDEO_QA.md) · [Retrieval and media traces](results/egolifeqa/videoqa_smoke)
+
+The paper3 policy shares upstream rewrite prompts, RagAgent.get_range and Chroma.custom_query.
+It keeps three clips even for last-time questions, while native keeps upstream query behavior.
+A three-query English transcript smoke run used Qwen on SiliconFlow and local OpenCLIP.
+All nine selected Jake MP4s were verified against their LFS digests and decoded at about 1 FPS.
+The full 500-question mix output is also usable as frozen input (980 distinct clips, 1,500 reads).
+The new GPU stage binds RagAgent.extract_evidence in video mode and RagAgent.get_answer
+to a local checkpoint. Captions and video controls share the same fallback prompt.
+Run both modes on a fixed trace and score them with --paired-modes on the trusted host.
+No CUDA generation accuracy is available yet. The Linux solver passed, with a separate Torch 2.1.2
+environment. Never mix these preflight traces into the published 500-question experiment.
+
 ## EgoLifeQA · A1_JAKE · 2026-12-12
 
 [500-question analysis](reports/EGOLIFEQA_JAKE.md) · [Setup, offline replay and GPU steps](docs/EGOLIFEQA_JAKE_RUN.md)

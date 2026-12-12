@@ -1,5 +1,7 @@
 # 用官方 Jake 500 题运行 A+C
 
+已有检索结果时，可以直接使用[视频取证与 EgoGPT 答题指南](EGOGPT_VIDEO_QA.md)。该入口可只下载三题命中的 9 个片段，另有不需要 API 的纯字幕配对对照。
+
 [上游 EgoRAG](https://github.com/EvolvingLMMs-Lab/EgoLife/tree/7a97157908757cc898c26835b718653055ecc5f5/EgoRAG) · [固定数据版本](https://huggingface.co/datasets/lmms-lab/EgoLife/tree/143fb319be7aa5ae210c936bf4f0f3a86092afb0) · [论文](https://arxiv.org/abs/2503.03803) · [实验报告](../reports/EGOLIFEQA_JAKE.md)
 
 以下从组仓库根目录运行。命令采用 Bash。Windows 也可直接使用下面各个 Python 入口。EgoGPT 在单独的环境运行，与检索环境的 PyTorch 版本不同。公开标注和模型生成的字幕存在不同目录，避免把人工字幕带入模型实验。
@@ -45,6 +47,7 @@ python scripts/score_egolifeqa.py "$D/flat" "$D/hierarchy" "$D/cue" "$D/mix" "$D
 |cue|与 hierarchy 共用分层逻辑，用片段中得分最高的字幕句子向量代表片段|
 |mix|用最佳句子向量与整段向量相加并归一化，按分层策略取三个不同片段|
 |agent|为每个桶提取最相关的三个片段各前 130 字，交给原版 RagAgent.get_range 选择日和小时，再在范围内调用 Chroma.custom_query|
+|paper3|官方改写提示词、日和小时选择、OpenCLIP 三段检索。包括最近一次问题在内，所有题均按同一三段规则取证|
 |native|使用 OpenCLIP 矩阵，调用 RagAgent.query。普通问题采用上游改写提示词、日时路由和 Top-3。“last time”或“the last”触发上游 50 候选和 get_ids 的单段逻辑|
 |prior|保持最终提示词，输入空证据字典，仅测题目与选项|
 

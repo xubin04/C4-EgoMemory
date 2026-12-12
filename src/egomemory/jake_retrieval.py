@@ -200,11 +200,21 @@ def retrieve_one(
         x = x.copy()
         x[valid] = best if policy == "cue" else normalize(best + x[valid])
         matched = dict(zip(valid, offsets))
-    if valid and policy == "native":
+    if valid and policy in ("native", "paper3"):
         scores = np.full(len(clips), -np.inf)
         scores[valid] = x[valid] @ y[qi]
         selected, days, hours, fallback = native_route(
-            module, q, clips, docs, x, valid, scores, calls, encoder, diary
+            module,
+            q,
+            clips,
+            docs,
+            x,
+            valid,
+            scores,
+            calls,
+            encoder,
+            diary,
+            paper3=policy == "paper3",
         )
     elif not valid:
         selected = []
@@ -390,7 +400,20 @@ class NativeSearch:
         }
 
 
-def native_route(module, q, clips, docs, x, valid, scores, calls, encoder, diary=None):
+def native_route(
+    module,
+    q,
+    clips,
+    docs,
+    x,
+    valid,
+    scores,
+    calls,
+    encoder,
+    diary=None,
+    *,
+    paper3=False,
+):
     if encoder is None:
         raise ValueError("Native retrieval requires OpenCLIP")
     db = NativeSearch(module, clips, docs, x, valid, scores, encoder)
@@ -405,7 +428,9 @@ def native_route(module, q, clips, docs, x, valid, scores, calls, encoder, diary
         from .jake_diary import causal_documents
 
         hours, days = causal_documents(q, valid, clips, docs, diary)
-    last = "last time" in q.question.lower() or "the last" in q.question.lower()
+    last = not paper3 and (
+        "last time" in q.question.lower() or "the last" in q.question.lower()
+    )
     with calls.bind():
         if not last:
             import re
@@ -419,6 +444,40 @@ def native_route(module, q, clips, docs, x, valid, scores, calls, encoder, diary
             match = re.search(r"Keywords:\s*\[([^\]]+)\]", text)
             item["keywords"] = match.group(1).strip() if match else q.question
         calls.stage = "last" if last else "route"
+        if paper3:
+            # The paper fixes k=3 for all questions. The released query() instead
+            # sends "last" questions through get_ids and returns just one clip.
+            try:
+                day, start, end = agent.get_range(
+                    q.question, f"DAY{q.day}", q.time, hours, days
+                )
+            except (IndexError, ValueError):
+                day, start, end = 0, 0, 0
+            ranked = db.custom_query(
+                [item["keywords"]],
+                3,
+                {
+                    "$and": [
+                        {"start_time": {"$gte": start}},
+                        {"end_time": {"$lte": end}},
+                        {"date": {"$eq": day}},
+                    ]
+                },
+            )
+            picks = [db.offered[key] for key in ranked["ids"]]
+            if len(picks) < min(3, len(valid)):
+                db.repaired = True
+                for i in sorted(valid, key=lambda i: -scores[i]):
+                    if i not in picks:
+                        picks.append(i)
+                    if len(picks) == 3:
+                        break
+            return (
+                picks,
+                [day] if day else [],
+                [[day, start, end]] if day else [],
+                db.repaired,
+            )
         try:
             ranges, _, _ = agent.query(item, hours, days)
         except (IndexError, ValueError, UnboundLocalError):

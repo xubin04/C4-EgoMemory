@@ -1,5 +1,9 @@
 # C4 EgoMemory
 
+**EgoGPT 视频问答** · [租卡前先用三题试跑](docs/EGOGPT_VIDEO_QA.md) · [已验证的检索与视频时间记录](results/egolifeqa/videoqa_smoke)
+
+新增 paper3 固定三段检索，保留 native 上游分支。GPU 入口支持同一候选、同一模型下的纯字幕和原视频取证对照。CUDA 权重推理尚待验证。
+
 **EgoLifeQA · Jake 500 题** · [检索消融、模型对照与证据分析](reports/EGOLIFEQA_JAKE.md) · [复跑与多卡建库步骤](docs/EGOLIFEQA_JAKE_RUN.md)
 
 在公开视听字幕上，DeepSeek-V3.2 用句子和片段融合检索答对 269/500 题。无证据对照答对 157 题。仅 88 题同时答对并严格命中标注时刻。官方 EgoGPT 从视频生成描述的完整运行仍待 GPU 验证。

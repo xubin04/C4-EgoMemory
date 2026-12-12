@@ -1,5 +1,9 @@
 # 从 20 道开发题到官方 EgoLifeQA 500 题
 
+[后续视频取证验证与配对实验步骤](../docs/EGOGPT_VIDEO_QA.md) · [三题的实测检索轨迹](../results/egolifeqa/videoqa_smoke/predictions.jsonl) · [原始媒体解码记录](../results/egolifeqa/videoqa_smoke/paper3_media.json)
+
+后续独立检查使用前三题和英文转写索引。Qwen 完成改写和日、小时选择，OpenCLIP 在选定范围内取三段。9 次硅基流动调用共 5,613 个逻辑 token，三题均未触发检索回退，离线重放的时间窗和候选完全一致。9 段视频共解码 257 帧、4,112,000 个音频采样点。每段均有音轨。另对原融合组第一题解码 3 段，详见[记录](../results/egolifeqa/videoqa_smoke/mix_media.json)。这些检查只验证检索和媒体链路，不增加下面任何一组的准确率。
+
 2026-12-12 · A1_JAKE · 7 天 · 所有组使用同一份官方题目 · 课程 149 道测试题未参与
 
 **DeepSeek-V3.2 配合句子和片段融合检索答对 269/500，准确率 53.8%。** 同一模型、同一选项顺序、同一最终提示词，清空取证内容后答对 157 题。加入字幕证据净增 112 题，提升 22.4 个百分点。

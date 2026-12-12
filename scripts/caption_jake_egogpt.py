@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 import cv2
-from build_egogpt_memory import CHECKPOINT, PROMPT, ROOT, decode, load_model
+from build_egogpt_memory import CHECKPOINT, PROMPT, ROOT, WEIGHTS, decode, load_model
 
 from egomemory.egolifeqa import day_number, seconds, stamp
 from egomemory.official_egorag import REVISION, digest, write_json
@@ -121,7 +121,14 @@ def main():
         raise ValueError("Wrong dataset inventory or video paths")
     plans = list(source_plan(inv["videos"]))
     key = digest(
-        [PROMPT, REVISION, inv["version"], args.checkpoint, "jake-relative-20fps-v1"]
+        [
+            PROMPT,
+            REVISION,
+            inv["version"],
+            args.checkpoint,
+            WEIGHTS if args.checkpoint == CHECKPOINT else None,
+            "jake-relative-20fps-v1",
+        ]
     )
     if args.merge:
         if args.limit or len(plans) != 6263:

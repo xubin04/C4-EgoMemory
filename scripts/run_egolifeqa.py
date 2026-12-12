@@ -28,7 +28,16 @@ def main():
     p.add_argument("--egorag-root", type=Path, default=ROOT.parent / "EgoLife/EgoRAG")
     p.add_argument(
         "--policy",
-        choices=["flat", "hierarchy", "agent", "prior", "native", "cue", "mix"],
+        choices=[
+            "flat",
+            "hierarchy",
+            "agent",
+            "prior",
+            "native",
+            "paper3",
+            "cue",
+            "mix",
+        ],
         default="agent",
     )
     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
@@ -69,8 +78,8 @@ def main():
     if args.diary:
         from egomemory.jake_diary import validate
 
-        if args.policy not in ("agent", "native"):
-            p.error("Diary routing is supported by agent or native")
+        if args.policy not in ("agent", "native", "paper3"):
+            p.error("Diary routing is supported by agent, native or paper3")
         diary = json.loads((args.root / "diary.json").read_bytes())
         validate(diary, clips, docs)
     pool_cues = None
@@ -88,7 +97,7 @@ def main():
     print(f"{args.policy} / {len(questions)} queries / {len(table)} clips", flush=True)
     with upstream(args.egorag_root) as (module, _, chroma):
         encoder = None
-        if args.policy == "native":
+        if args.policy in ("native", "paper3"):
             if (
                 json.loads((args.root / f"index_{args.kind}.json").read_bytes())[
                     "encoder"

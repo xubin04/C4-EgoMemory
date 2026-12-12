@@ -117,7 +117,26 @@ def score(record, pred, table, kind):
         raise ValueError("Invalid prediction")
     answer = pred_letter == record["answer"] if pred_letter else None
     calls = pred["route_calls"] + pred.get("answer_calls", [])
+    mode = pred.get("answer_mode")
+    if mode is not None:
+        from egomemory.jake_videoqa import source_id, verify_reads
+
+        if mode not in ("captions", "video") or not evidence:
+            raise ValueError("Invalid local answer mode")
+        verify_reads(evidence, pred["video_reads"], mode)
+        cards = pred["card_ids"]
+        if (
+            len(set(cards)) != len(cards)
+            or not set(cards).issubset({source_id(e) for e in evidence})
+            or (mode == "captions" and cards)
+            or pred["caption_fallback"] != (mode == "video" and not cards)
+        ):
+            raise ValueError("Evidence card mismatch")
     return {
+        "mode": mode,
+        "video_ms": sum(t["ms"] for t in pred.get("video_reads", [])),
+        "card_count": len(pred.get("card_ids", [])),
+        "caption_fallback": pred.get("caption_fallback", False),
         "id": q.id,
         "category": record["type"],
         "age": age_bucket(age),
@@ -165,7 +184,19 @@ def summarize(rows, name, reference=None):
         )
         lo, hi = round(100 * (center - width), 2), round(100 * (center + width), 2)
     strict_count = sum(r["strict"] and r["correct"] for r in rows) if answered else None
+    extra = {}
+    if rows[0].get("mode"):
+        extra = {
+            "answer_mode": rows[0]["mode"],
+            "questions_with_cards": sum(r["card_count"] > 0 for r in rows),
+            "caption_fallbacks": sum(r["caption_fallback"] for r in rows),
+            "video_evidence_ms": round(mean(r["video_ms"] for r in rows), 2),
+            "summed_stages_ms": round(
+                mean(r["video_ms"] + r["request_ms"] for r in rows), 2
+            ),
+        }
     return {
+        **extra,
         "group": name,
         "n": n,
         "correct": correct,
@@ -196,6 +227,55 @@ def summarize(rows, name, reference=None):
     }
 
 
+def compare_modes(first, second):
+    """Paired changes only when the checkpoint, questions and retrieval are held fixed."""
+    (control, raw_a, scored_a), (treatment, raw_b, scored_b) = first, second
+    for field in ("upstream", "policy", "kind", "model", "rotation", "adapter"):
+        if control[field] != treatment[field]:
+            raise ValueError(f"Different {field} across GPU runs")
+    if (control["answer_mode"], treatment["answer_mode"]) != ("captions", "video"):
+        raise ValueError("Pass captions first and video second")
+    if (
+        len(raw_a) != len(raw_b)
+        or len(scored_a) != len(raw_a)
+        or len(scored_b) != len(raw_b)
+    ):
+        raise ValueError("Unequal runs")
+    for a, b in zip(raw_a, raw_b):
+        if any(
+            a[key] != b[key] for key in ("id", "time", "day", "evidence", "route_calls")
+        ):
+            raise ValueError("Different questions or retrieval traces")
+    results = []
+    for name in ("All", "cards", "caption_fallback", *list(TABLE5)[:-1]):
+        pairs = [
+            (a, b)
+            for a, b in zip(scored_a, scored_b)
+            if name == "All"
+            or (name == "cards" and b["card_count"])
+            or (name == "caption_fallback" and b["caption_fallback"])
+            or name == b["category"]
+        ]
+        if not pairs:
+            continue
+        won = sum(not a["correct"] and b["correct"] for a, b in pairs)
+        lost = sum(a["correct"] and not b["correct"] for a, b in pairs)
+        results.append(
+            {
+                "group": name,
+                "questions": len(pairs),
+                "captions_correct": sum(a["correct"] for a, b in pairs),
+                "video_correct": sum(b["correct"] for a, b in pairs),
+                "gained": won,
+                "lost": lost,
+                "delta_pp": round(100 * (won - lost) / len(pairs), 2),
+                "coverage_hits": sum(b["hit"] for a, b in pairs),
+                "video_correct_and_hit": sum(b["joint"] for a, b in pairs),
+            }
+        )
+    return results
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=ROOT / ".official-cache/jake")
@@ -205,7 +285,19 @@ def main():
         help="Separate reference directory for model-only evaluation",
     )
     p.add_argument("runs", nargs="+", type=Path)
+    p.add_argument(
+        "--paired-modes",
+        type=Path,
+        help="CSV for two matched EgoGPT runs, captions then video",
+    )
     args = p.parse_args()
+    paired = []
+    if args.paired_modes and (
+        len(args.runs) != 2
+        or args.paired_modes.suffix.lower() != ".csv"
+        or args.paired_modes.name == "metrics.csv"
+    ):
+        p.error("Two matched runs and a separate CSV are required")
     annotations = (args.annotations or args.root) / "EgoLifeQA/EgoLifeQA_A1_JAKE.json"
     inventory = json.loads((args.root / "inventory.json").read_bytes())
     if (
@@ -252,12 +344,15 @@ def main():
             raise ValueError("Partial, duplicate or mismatched evaluation")
         if meta["count"] != 500 or any(
             row["policy"] != meta["policy"]
+            or row.get("answer_mode") != meta.get("answer_mode")
             or row.get("model") != meta["model"]
             or row.get("rotation", 0) != meta["rotation"]
             for row in preds
         ):
             raise ValueError("Mixed experiment")
         rows = [score(gold[r["id"]], r, table, meta["kind"]) for r in preds]
+        if args.paired_modes:
+            paired.append((meta, preds, rows))
         results = [summarize(rows, "All", TABLE5["All"])]
         for key, mapping in [("category", TABLE5), ("age", TABLE6)]:
             for value, ref in mapping.items():
@@ -279,6 +374,13 @@ def main():
             writer.writeheader()
             writer.writerows(results)
         print(path.name, results[0])
+    if args.paired_modes:
+        comparison = compare_modes(*paired)
+        args.paired_modes.parent.mkdir(parents=True, exist_ok=True)
+        with args.paired_modes.open("w", encoding="utf8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=comparison[0])
+            writer.writeheader()
+            writer.writerows(comparison)
 
 
 if __name__ == "__main__":

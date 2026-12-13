@@ -1,286 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang='en'>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EgoMemory — Grounded Visual Memory Demo</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='theme-color' content='#f8fafc'>
+<meta name='description' content='EgoMemory: causal hierarchical memory and active clarification for egocentric video question answering.'>
+<title>EgoMemory · Causal Video Memory</title>
+<link rel='stylesheet' href='styles.css'>
 </head>
 <body>
-  <nav class="topbar" aria-label="Primary navigation">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>EgoMemory</span>
-      </div>
-      <div class="nav-links">
-        <a href="#demo">Demo</a>
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-      </div>
-    </div>
-  </nav>
-
-  <div class="container">
-    <!-- Hero -->
-    <header class="hero">
-      <div class="hero-eyebrow">CUHK-Shenzhen · Track C4</div>
-      <h1>EgoMemory</h1>
-      <p class="hero-lead">Grounded memory retrieval for first-person video.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#demo">Interactive demo</a>
-        <a class="btn btn-ghost" href="https://github.com/xubin04/C4-EgoMemory" target="_blank" rel="noopener">Code</a>
-      </div>
-      <div class="hero-badges">
-        <span class="meta-pill">EgoLife DAY1</span>
-        <span class="meta-pill">137 clips</span>
-        <span class="meta-pill">Qwen3-VL-8B</span>
-      </div>
-    </header>
-
-    <!-- Interactive Demo Workbench -->
-    <section id="demo" class="section-block" style="margin-top:0;">
-      <div class="section-head">
-        <h2>Interactive Demo</h2>
-        <span class="demo-status">Offline replay · EgoLife DAY1</span>
-      </div>
-
-      <div class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="memory" role="tab">Memory retrieval</button>
-        <button type="button" class="tab-btn" data-tab="clarification" role="tab">Clarification</button>
-        <button type="button" class="tab-btn" data-tab="replay" role="tab">QA replay</button>
-      </div>
-
-      <div class="demo-grid">
-        <!-- LEFT: Timeline & Controls -->
-        <aside class="panel">
-          <div class="panel-head">
-            <h3>Controls</h3>
-          </div>
-
-          <div class="control-label">
-            <span>Clock</span>
-            <span>DAY1</span>
-          </div>
-          <div class="timeline-card">
-            <div class="clock-row">
-              <span class="clock-time" id="clockDisplay">11:35:20</span>
-              <span class="clock-sub" id="clipCountDisplay">0 / 137 accessible</span>
-            </div>
-            <div class="timeline-bar" aria-label="Accessible past versus locked future timeline">
-              <div class="timeline-past" id="timelinePast" style="width:37%;"></div>
-              <div class="timeline-marker" id="timelineMarker" style="left:37%;"></div>
-            </div>
-            <input id="timeSlider" type="range" min="40182" max="44280" step="15" value="41720" aria-label="Simulated clock time slider">
-            <div class="timeline-bounds">
-              <span id="boundStart">11:09:42</span>
-              <span id="boundEnd">12:18:00</span>
-            </div>
-            <div class="timeline-legend">
-              <span class="legend-past" id="legendPast">Past accessible: 0 clips</span>
-              <span class="legend-future" id="legendFuture">Future locked: 137 clips</span>
-            </div>
-          </div>
-
-          <div class="control-label"><span>Memory</span></div>
-          <div class="pill-group" id="memoryPills">
-            <button type="button" class="pill" data-val="M0">M0 Current</button>
-            <button type="button" class="pill" data-val="M1">M1 64-Frame</button>
-            <button type="button" class="pill active" data-val="M2">M2 EgoRAG</button>
-            <button type="button" class="pill" data-val="M2+">M2+ Event</button>
-          </div>
-          <div class="mode-hint" id="modeHint"></div>
-
-          <div class="control-label"><span>Clarification</span></div>
-          <div class="pill-group cols-3" id="clarPills">
-            <button type="button" class="pill" data-val="C0">C0 Guess</button>
-            <button type="button" class="pill" data-val="C1">C1 Always</button>
-            <button type="button" class="pill active" data-val="C2">C2 Adaptive</button>
-          </div>
-
-          <div class="control-label"><span>Local video</span></div>
-          <input id="videoInput" class="file-input" type="file" accept="video/*" aria-label="Load local MP4 preview">
-          <video id="videoPreview" class="video-preview" controls muted></video>
-        </aside>
-
-        <!-- CENTER: Interactive Assistant -->
-        <main class="panel">
-          <div class="panel-head">
-            <h3 id="centerTitle">Ask a question</h3>
-          </div>
-
-          <!-- Tab 1: Memory Retrieval -->
-          <div id="tab-memory">
-            <div class="query-bar">
-              <input id="queryInput" type="text" value="Who used the screwdriver?" placeholder="Ask about an event...">
-              <button type="button" id="askBtn" class="btn btn-primary">Ask</button>
-            </div>
-            <div class="preset-chips">
-              <button type="button" class="chip" data-q="screwdriver">Who used the screwdriver?</button>
-              <button type="button" class="chip" data-q="whiteboard Shure">Who wrote on the whiteboard?</button>
-              <button type="button" class="chip" data-q="hard drive">Who worked on the hard drive?</button>
-              <button type="button" class="chip" data-q="puzzle" data-display="Who brought the puzzle?">Who brought the puzzle?</button>
-            </div>
-            <div class="tip-banner">
-              Move the clock past <code>11:47</code> to reveal the puzzle evidence.
-            </div>
-            <div class="chat-box" id="memoryChat"></div>
-          </div>
-
-          <!-- Tab 2: Active Clarification -->
-          <div id="tab-clarification" style="display:none;">
-            <div class="preset-chips" id="clarScenarios">
-              <button type="button" class="chip active" data-scen="coffee">Coffee bag price · ambiguous</button>
-              <button type="button" class="chip" data-scen="mug">Mug owner · ambiguous</button>
-              <button type="button" class="chip" data-scen="single">Mug color · clear</button>
-            </div>
-            <div class="policy-matrix" id="policyMatrix"></div>
-            <div class="chat-box" id="clarChat"></div>
-          </div>
-
-          <!-- Tab 3: Pilot Replay -->
-          <div id="tab-replay" style="display:none;">
-            <div class="qid-nav" id="qidNav" aria-label="EgoLifeQA question selector"></div>
-            <div class="replay-header" id="replayHeader"></div>
-            <div id="replayContainer" class="chat-box"></div>
-          </div>
-        </main>
-
-        <!-- RIGHT: Evidence & Timeline -->
-        <aside class="panel">
-          <div class="panel-head">
-            <h3>Retrieved Evidence</h3>
-            <span class="status-badge" id="evBadge">No Future Leak</span>
-          </div>
-          <div class="evidence-list" id="evidenceList"></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Method Overview Pipeline -->
-    <section id="method" class="section-block">
-      <div class="section-head">
-        <h2>Method</h2>
-        <p class="section-sub">From video clips to evidence-backed answers.</p>
-      </div>
-      <div class="card-surface">
-        <div class="pipeline-wrap">
-          <div class="pipe-step">
-            <span class="pipe-tag">Stage 1 · Ingestion</span>
-            <div class="pipe-title">Egocentric Video Stream</div>
-            <div class="pipe-desc">137 native 30-second clips on an absolute timeline.</div>
-            <div class="pipe-subbadges">
-              <span class="mini-tag">30s Native Clips</span>
-              <span class="mini-tag">Aligned Transcripts</span>
-            </div>
-          </div>
-
-          <div class="pipe-arrow" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
-          </div>
-
-          <div class="pipe-step">
-            <span class="pipe-tag">Stage 2 · Memory Bank</span>
-            <div class="pipe-title">Hierarchical Clip Memory</div>
-            <div class="pipe-desc">Qwen3-VL captions and hierarchical summaries.</div>
-            <div class="pipe-subbadges">
-              <span class="mini-tag">Clip &rarr; Hour &rarr; Day</span>
-              <span class="mini-tag">696 KB JSONL</span>
-            </div>
-          </div>
-
-          <div class="pipe-arrow" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
-          </div>
-
-          <div class="pipe-step highlight">
-            <span class="pipe-tag">Stage 3 · Causal Retrieval &amp; Policy</span>
-            <div class="pipe-title">EgoRAG (M2) + Active Clarification</div>
-            <div class="pipe-desc">Filters future clips, then retrieves the top three matches.</div>
-            <div class="pipe-subbadges">
-              <span class="mini-tag">No Future Leak</span>
-              <span class="mini-tag">Top-3 Evidence</span>
-              <span class="mini-tag">C2 Adaptive Ask</span>
-            </div>
-          </div>
-
-          <div class="pipe-arrow" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
-          </div>
-
-          <div class="pipe-step">
-            <span class="pipe-tag">Stage 4 · Answering</span>
-            <div class="pipe-title">Grounded VLM Answer</div>
-            <div class="pipe-desc">Answers with retrieved captions and timestamps, or abstains.</div>
-            <div class="pipe-subbadges">
-              <span class="mini-tag">Timestamped Proof</span>
-              <span class="mini-tag">Safe Abstention</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pilot Benchmark Results -->
-    <section id="results" class="section-block">
-      <div class="section-head">
-        <h2>Pilot Results</h2>
-        <p class="section-sub">EgoLife DAY1 · 137 clips · 10 held-out questions</p>
-      </div>
-
-      <div class="card-surface">
-        <div class="metric-plots" id="metricPlots"></div>
-        <details class="result-details">
-          <summary>Full benchmark table</summary>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Method</th>
-                  <th>Answer Accuracy</th>
-                  <th>Evidence Recall</th>
-                  <th>Temporal Validity</th>
-                  <th>Avg E2E Latency</th>
-                  <th>Tokens / Query</th>
-                </tr>
-              </thead>
-              <tbody id="metricsBody"></tbody>
-            </table>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Privacy & Reproducibility -->
-    <section id="privacy" class="section-block">
-      <div class="section-head">
-        <h2>Privacy</h2>
-        <p class="section-sub">Private media stays local. The demo runs without external services.</p>
-      </div>
-      <div class="card-surface">
-        <div class="privacy-grid">
-          <div class="privacy-item">
-            <h3>Private media</h3>
-            <p>Raw videos and API credentials are not included. Local previews stay in your browser.</p>
-          </div>
-          <div class="privacy-item">
-            <h3>Causal retrieval</h3>
-            <p>Only clips ending before the query time can be retrieved.</p>
-          </div>
-          <div class="privacy-item">
-            <h3>Static replay</h3>
-            <p>Cached memory and evaluation traces make the demo self-contained.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      EgoMemory · CUHK-Shenzhen NLP Final Project (Track C4) · Powered by Qwen3-VL-8B-Instruct &amp; EgoLife DAY1 Benchmark
-    </footer>
-  </div>
-
-  <script src="demo_data.js"></script>
-  <script src="app.js"></script>
+<svg xmlns='http://www.w3.org/2000/svg' class='symbols' aria-hidden='true'><defs>
+<symbol id='i-logo' viewBox='0 0 32 32'><path d='M3 9 16 2l13 7-13 7Z' fill='#1d4ed8'/><path d='m3 15 13 7 13-7M3 21l13 7 13-7' fill='none' stroke='currentColor' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/></symbol>
+<symbol id='i-git' viewBox='0 0 24 24'><path fill='currentColor' stroke='none' d='M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.3 11.3 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z'/></symbol>
+<symbol id='i-search' viewBox='0 0 24 24'><circle cx='10.5' cy='10.5' r='6.5'/><path d='m16 16 5 5'/></symbol>
+<symbol id='i-lock' viewBox='0 0 24 24'><rect x='5' y='10' width='14' height='11' rx='2'/><path d='M8 10V7a4 4 0 0 1 8 0v3m-4 4v3'/></symbol>
+<symbol id='i-clock' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></symbol>
+<symbol id='i-arrow' viewBox='0 0 24 24'><path d='M4 12h16m-6-6 6 6-6 6'/></symbol>
+<symbol id='i-film' viewBox='0 0 24 24'><rect x='3' y='4' width='18' height='16' rx='2'/><path d='M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4'/></symbol>
+<symbol id='i-memory' viewBox='0 0 24 24'><ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0'/></symbol>
+<symbol id='i-chat' viewBox='0 0 24 24'><path d='M4 4h16v13H9l-5 4Z'/><path d='M8 9h8M8 13h5'/></symbol>
+<symbol id='i-shield' viewBox='0 0 24 24'><path d='m12 3 8 3v6c0 5-5 8-8 10-3-2-8-5-8-10V6Z'/><path d='m8 12 3 3 5-6'/></symbol>
+<symbol id='i-upload' viewBox='0 0 24 24'><path d='M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6'/></symbol>
+</defs></svg>
+<header class='topbar'><div class='wrap nav'><a class='brand' href='#top'><svg><use href='#i-logo'/></svg>EgoMemory</a><span class='badge blue' id='dataset-badge'>GroundVQA Dev</span><nav aria-label='Sections'><a href='#demo'>Demo</a><a href='#method'>Method</a><a href='#results'>Results</a><a href='#privacy'>Privacy</a></nav><a class='github' href='https://github.com/xubin04/C4-EgoMemory' target='_blank' rel='noopener noreferrer'><svg class='icon'><use href='#i-git'/></svg>GitHub ↗</a></div></header>
+<main id='top'>
+<section class='hero wrap'><div class='eyebrow'><span class='dot'></span> CUHK-Shenzhen · NLP Final Project · Track C4</div><h1>EgoMemory</h1><p class='subtitle'>Causal Hierarchical Memory &amp; Active Clarification for Egocentric Video QA</p><p class='abstract'>What can a wearable assistant remember <em>right now</em>? Retrieve only completed observations, ground answers in time, and ask a question when the reference is ambiguous.</p><div class='findings'><div><strong>60% <small>QA accuracy</small></strong><span>GroundVQA Dev · +20 pts over M0</span><span>Above the 64-frame M1 baseline (55%)</span></div><div><strong>3.6× <small>faster</small></strong><span>−52% query tokens vs M1</span><span>EgoLife · 1.14h pilot stream</span></div><div><strong class='green'>100% <small>temporal validity</small></strong><span>Zero future leakage</span><span>Both reported evaluations</span></div><div><strong class='amber'>C2 <small>adaptive clarification</small></strong><span>Ask only when needed</span><span>Paired ambiguity study</span></div></div></section>
+<section class='wrap section' id='demo'><div class='section-head'><div><div class='eyebrow'>01 / Interactive demo</div><h2>Memory workbench</h2></div><span class='live'><span class='dot'></span> In-browser · offline data</span></div>
+<div class='workbench'><div id='datasets' class='datasets' aria-label='Demo dataset'></div><div id='modes' class='modes' aria-label='Workbench mode'></div>
+<div class='timeline'><div class='row spread'><div id='videos' class='row'></div><div class='row' id='clock-label'></div></div><div class='track-area'><div id='wall-tag'></div><div id='track' aria-label='Causal clip timeline'></div><div id='wall'></div><div id='windows'></div></div><input id='clock' type='range' step='any' aria-label='Causal query time'><div class='row spread ticks' id='ticks'></div><div class='row spread timeline-bottom'><div class='legend'><span><i class='swatch'></i>Accessible</span><span><i class='swatch retrieved'></i>Evidence</span><span><i class='swatch gold'></i>Target</span><span><i class='swatch locked'></i>Locked future</span></div><div class='row' id='jumps'></div></div><div id='clip-status' class='mono muted' aria-live='polite'></div></div>
+<div id='notice' role='status'></div><div class='workspace'><div id='main-panel' class='panel'></div><aside id='evidence' class='panel' aria-label='Grounded evidence'></aside></div>
+<details class='preview' id='preview'><summary><svg class='icon'><use href='#i-film'/></svg> Local video preview <span class='muted'>· Optional · stays in this browser</span></summary><div class='preview-body'><div><label class='upload'><svg class='icon'><use href='#i-upload'/></svg>Choose local video<input id='local-file' type='file' accept='video/*'></label><button type='button' id='remove-video' hidden>Remove video</button><p class='muted' id='video-status'>Select a local MP4 aligned with the active timeline. No upload or network request.</p><div id='video-controls' hidden><button type='button' id='play-video'>Play</button> <button type='button' id='seek-video'>Seek to evidence</button><input type='range' id='video-scrub' min='0' max='0' step='0.01' value='0' aria-label='Local preview position'><output id='video-time' class='mono'></output></div></div><video id='local-video' playsinline muted preload='metadata' hidden></video></div></details></div></section>
+<section class='wrap section' id='method'><div class='eyebrow'>02 / Method</div><h2>From video to grounded answers</h2><p class='section-intro'>A single causal boundary connects ingestion, memory, retrieval and answering.</p><div class='architecture'>
+<article><div class='stage'><svg class='icon'><use href='#i-film'/></svg>01 · Ingest</div><h3>Observe the stream</h3><p>Sample at 1 FPS in 30-second clips. SenseVoice supplies speech context alongside visual observations.</p></article>
+<article><div class='stage'><svg class='icon'><use href='#i-memory'/></svg>02 · Organize</div><h3>Build hierarchical memory</h3><p>Structure clip, hour and day memory with captions, tracked objects, fine-grained segments and state changes.</p></article>
+<article><div class='stage'><svg class='icon'><use href='#i-search'/></svg>03 · Retrieve</div><h3>Ground or clarify</h3><p>Causal EgoRAG builds relation-aware evidence cards. C2 requests clarification when multiple references remain plausible.</p></article>
+<article><div class='stage'><svg class='icon'><use href='#i-chat'/></svg>04 · Answer</div><h3>Reason over evidence</h3><p>A shared Qwen3-VL-8B answerer produces the final answer from the question and selected evidence.</p></article></div><div class='equation'><span class='badge green'>Causal invariant</span><code>Eligible(t) = { clip | clip.end ≤ t }</code><span>Incomplete clips remain inaccessible, even when they have already started.</span></div></section>
+<section class='wrap section' id='results'><div class='eyebrow'>03 / Evaluation</div><div class='section-head'><h2>Two benchmarks, two questions</h2><div id='result-tabs' class='row'></div></div><div id='result-body'></div></section>
+<section id='privacy' class='privacy'><div class='wrap'><div class='eyebrow'>04 / Privacy &amp; scope</div><h2>Local by design</h2><div class='privacy-grid'><div><h3>Private video stays local</h3><p>Selected files are played through a temporary browser object URL. No upload, analytics, cookies or persistent video storage are used. Removing the video releases its URL.</p></div><div><h3>What the demo computes</h3><p>Live search uses a local lexical index of eligible clip text. Benchmark answers, model reasoning and measured costs come from the exported experiments. The browser does not run Qwen or infer missing annotations.</p></div><div><h3>Evaluation scope</h3><p>GroundVQA Dev is the primary evaluation. EgoLife DAY1 is a small pilot. The paired clarification study is a policy simulation with annotated references, not an independent model benchmark.</p></div></div></div></section>
+</main><footer><div class='wrap row spread'><span>EgoMemory · CUHK-Shenzhen NLP · Track C4</span><a href='#top'>Back to top ↑</a></div></footer>
+<noscript>This interactive research demo requires JavaScript.</noscript>
+<script src='demo_data.js'></script><script src='groundvqa_data.js'></script><script src='app.js'></script>
 </body>
 </html>

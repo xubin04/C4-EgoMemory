@@ -127,7 +127,11 @@ python -m pytest -q
 
 ## 数据目录
 
-原始视频和字幕不上传 GitHub。请把课程数据放到：
+原始视频和字幕不上传 GitHub。本项目的 `data_qaEgo4D/` 完整视频与最新版标注包（3 个 `dev` 视频 + 25 个 `test` 视频，共 28 个 `.mp4` 及 4 份含 `query_time_sec` 的 JSON 标注）已托管在公开只读 Google Drive：
+
+- **Google Drive 数据集目录**：[C4-EgoMemory / data_qaEgo4D](https://drive.google.com/drive/folders/1qDjrVR6OmIt0hFpOwX9HNdNiGMwKWwpv)（下载后覆盖至仓库根目录 `data_qaEgo4D/` 即可直接运行评测）
+
+如果同时复现 `A1_JAKE` / `vedio_test_20` 实验，请把课程原始数据放到：
 
 ```text
 data/
@@ -168,4 +172,11 @@ C 模块只依赖三个稳定文件：
 - [最新实验汇总 CSV](results/groundvqa/dev/paper_method_v3/evaluation/summary/experiment_summary.csv)
 - [最新 M2 成本统计](results/groundvqa/dev/paper_method_v3/evaluation/m2/cost_metrics.json)
 - [项目上下文](PROJECT_CONTEXT.md)
+
+## 致谢与数据来源
+
+本项目在方法设计与评测基准上受益于以下开源研究工作，仅用于课程学习与学术复现：
+
+- **[EgoLife / EgoButler](https://arxiv.org/abs/2503.03803)**（CVPR 2025 · [官方代码](https://github.com/EvolvingLMMs-Lab/EgoLife)）：提供 30 秒原生片段索引、clip → hour → day 层级记忆架构、EgoRAG 检索思路及 `A1_JAKE` 多日评测基准。
+- **[Ego4D](https://ego4d-data.org/) / [GroundVQA](https://github.com/hjr-1/GroundVQA)（QaEgo4D）**：`data_qaEgo4D/` 短视频片段与第一视角问答基准均基于 Ego4D 与 GroundVQA 构建与整理；数据使用请同时遵循上游 Ego4D 与 EgoLife 的开源许可协议。
 

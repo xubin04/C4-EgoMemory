@@ -8,7 +8,7 @@ from typing import Any, Literal
 from .strategies import EvidenceSelection, select_m0, select_m1, select_m2_egorag
 from .video import VideoTimeline
 
-MemoryMode = Literal["M0", "M1", "M2", "M2+"]
+MemoryMode = Literal["M0", "M1", "M2", "M2+", "M2-text"]
 
 
 @dataclass
@@ -51,7 +51,7 @@ class ACService:
             return select_m0(self.timeline, query_time)
         if mode == "M1":
             return select_m1(self.timeline, query_time, num_frames=self.m1_frames)
-        if mode in ("M2", "M2+"):
+        if mode in ("M2", "M2+", "M2-text"):
             if self.egorag is None:
                 raise ValueError(f"Mode {mode} requires a HierarchicalEgoRAG instance")
             bundle = self.egorag.retrieve(
@@ -59,9 +59,10 @@ class ACService:
                 video_id=self.video_id,
                 query_date=self.query_date,
                 query_time=query_time,
-                use_structured=(mode == "M2+"),
+                use_structured=(mode in ("M2+", "M2-text")),
             )
-            return select_m2_egorag(bundle, self.timeline, query_time)
+            frames_per_clip = 0 if mode == "M2-text" else 3
+            return select_m2_egorag(bundle, self.timeline, query_time, frames_per_clip=frames_per_clip)
         raise ValueError(f"Unsupported memory mode: {mode!r}")
 
     def answer(

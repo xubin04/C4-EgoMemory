@@ -106,16 +106,26 @@ class VLMResult:
 
 
 def _make_client(provider: str, base_url: str | None = None, api_key: str | None = None) -> OpenAI:
+    resolved_url = (
+        base_url
+        or os.environ.get("OPENAI_BASE_URL", "").strip()
+        or ("https://api.siliconflow.cn/v1" if provider == "siliconflow" else None)
+    )
     if api_key:
         resolved_key = api_key
+    elif provider in ("local", "vllm"):
+        resolved_key = os.environ.get("OPENAI_API_KEY", "").strip() or "EMPTY"
     elif provider == "siliconflow":
         resolved_key = os.environ.get("SILICONFLOW_API_KEY", "").strip()
+        if not resolved_key and resolved_url and resolved_url != "https://api.siliconflow.cn/v1":
+            resolved_key = os.environ.get("OPENAI_API_KEY", "").strip() or "EMPTY"
     else:
         resolved_key = os.environ.get("OPENAI_API_KEY") or os.environ.get("SILICONFLOW_API_KEY", "")
+        if not resolved_key and resolved_url and resolved_url.startswith(("http://127.0.0.1", "http://localhost")):
+            resolved_key = "EMPTY"
     if not resolved_key:
         raise RuntimeError(f"Missing API key for provider {provider!r}")
-    resolved_url = base_url or ("https://api.siliconflow.cn/v1" if provider == "siliconflow" else None)
-    return OpenAI(api_key=resolved_key, base_url=resolved_url)
+    return OpenAI(api_key=resolved_key, base_url=resolved_url, timeout=180.0)
 
 
 class VisionLanguageClient:
@@ -260,12 +270,14 @@ class EgoRAGQueryRewriter:
         cache_dir: Path,
         provider: str = "siliconflow",
         model: str = "Qwen/Qwen3-VL-8B-Instruct",
+        base_url: str | None = None,
         client: OpenAI | None = None,
     ) -> None:
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.provider = provider
         self.model = model
+        self.base_url = base_url
         self._client = client
 
     def rewrite(self, query: str) -> QueryRewriteResult:
@@ -286,7 +298,7 @@ class EgoRAGQueryRewriter:
                 latency_ms=int(data.get("latency_ms", 0)),
             )
 
-        client = self._client or _make_client(self.provider)
+        client = self._client or _make_client(self.provider, self.base_url)
         started = time.perf_counter()
         prompt = (
             "Rewrite this egocentric video memory query into 2 concise search phrases naming concrete "
@@ -350,12 +362,14 @@ class QwenEvidenceVerifier:
         cache_dir: Path,
         provider: str = "siliconflow",
         model: str = "Qwen/Qwen3-VL-8B-Instruct",
+        base_url: str | None = None,
         client: OpenAI | None = None,
     ) -> None:
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.provider = provider
         self.model = model
+        self.base_url = base_url
         self._client = client
 
     def verify_clip(
@@ -391,7 +405,7 @@ class QwenEvidenceVerifier:
                 latency_ms=int(data.get("latency_ms", 0)),
             )
 
-        client = self._client or _make_client(self.provider)
+        client = self._client or _make_client(self.provider, self.base_url)
         content: list[dict[str, Any]] = [
             {
                 "type": "text",
@@ -490,6 +504,7 @@ class QwenACAnswerer:
         provider: str = "siliconflow",
         model: str = "Qwen/Qwen3-VL-8B-Instruct",
         verify_evidence: bool = True,
+        base_url: str | None = None,
         client: OpenAI | None = None,
     ) -> None:
         self.cache_dir = Path(cache_dir)
@@ -497,9 +512,16 @@ class QwenACAnswerer:
         self.provider = provider
         self.model = model
         self.verify_evidence = verify_evidence
+        self.base_url = base_url
         self._client = client
         self._verifier = (
-            QwenEvidenceVerifier(self.cache_dir / "evidence_cards", provider=provider, model=model, client=client)
+            QwenEvidenceVerifier(
+                self.cache_dir / "evidence_cards",
+                provider=provider,
+                model=model,
+                base_url=base_url,
+                client=client,
+            )
             if verify_evidence
             else None
         )
@@ -572,7 +594,7 @@ class QwenACAnswerer:
             content.append({"type": "text", "text": f"Frame @ {format_clock(ts)}"})
             content.append({"type": "image_url", "image_url": {"url": _data_url(frame, 512), "detail": "low"}})
 
-        client = self._client or _make_client(self.provider)
+        client = self._client or _make_client(self.provider, self.base_url)
         started = time.perf_counter()
         response = None
         for attempt in range(4):

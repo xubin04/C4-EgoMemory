@@ -15,8 +15,14 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from egomemory.clarify import VisualReview, clarified_input, guarded_followup, needs_count
-from egomemory.datasets import PublicGroundVQAQuestion, load_groundvqa_split
+from egomemory.clarify import (
+    VisualReview,
+    clarified_input,
+    guarded_followup,
+    needs_count,
+    rewrite_clarified_question,
+)
+from egomemory.datasets import LETTERS, PublicGroundVQAQuestion, load_groundvqa_split
 from egomemory.service import ACService
 from egomemory.video import VideoTimeline
 from egomemory.vlm import QwenACAnswerer
@@ -121,6 +127,211 @@ def cmd_score(args: argparse.Namespace) -> None:
     print(json.dumps({"dialogs": len(dialogs)}, indent=2))
 
 
+def cmd_ambiguity_eval(args: argparse.Namespace) -> None:
+    raw_items = json.loads(args.qa_json.read_text(encoding="utf-8"))
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    split_name = args.qa_json.parent.name or "test"
+
+    timelines: dict[str, VideoTimeline] = {}
+    parsed_items: list[tuple[dict, PublicGroundVQAQuestion, dict]] = []
+    for idx, entry in enumerate(raw_items, 1):
+        inp = entry["input"]
+        rel_vpath = Path(inp["video_path"])
+        vpath = (args.video_root / rel_vpath).resolve()
+        if not vpath.exists():
+            vpath = (args.qa_json.resolve().parent / rel_vpath).resolve()
+        vkey = str(vpath)
+        if vkey not in timelines:
+            timelines[vkey] = VideoTimeline.from_video(vpath)
+        tl = timelines[vkey]
+        q_time = min(tl.duration, float(inp["query_time_sec"]))
+        q = PublicGroundVQAQuestion(
+            question_id=str(entry.get("id") or f"amb_{idx:03d}"),
+            split=split_name,
+            video_id=vpath.stem,
+            video_path=vpath,
+            duration=tl.duration,
+            query_time=q_time,
+            question=str(inp["question"]),
+            choices=tuple(str(c) for c in inp["choices"]),
+        )
+        parsed_items.append((entry, q, timelines[vkey]))
+
+    answerer = QwenACAnswerer(
+        args.output_dir / "ans_cache",
+        provider=args.provider,
+        model=args.model,
+        verify_evidence=False,
+        base_url=args.base_url,
+    )
+
+    def run_one(pack: tuple[dict, PublicGroundVQAQuestion, VideoTimeline]) -> dict:
+        entry, q, tl = pack
+        ann = entry["annotation"]
+        review = VisualReview(
+            tl,
+            args.output_dir / "inspect_cache",
+            provider=args.provider,
+            model=args.model,
+            base_url=args.base_url,
+        )
+
+        # C0: Direct M1 (64 frames) without clarification
+        sel_direct = ACService(q.video_id, tl, m1_frames=64).select_evidence(q.query_time, q.question, "M1")
+        if any(t > q.query_time + 1e-6 for t in sel_direct.point_timestamps):
+            raise ValueError(f"Future frame leaked in direct for {q.question_id}")
+        ans_direct = answerer.answer(q.answerer_item(), sel_direct, tl)
+
+        # Router check: VisualReview on 24 frames <= query_time
+        ask, router_meta = review.clarify(q)
+        if any(t > q.query_time + 1e-6 for t in router_meta.get("times", [])):
+            raise ValueError(f"Future frame leaked in router for {q.question_id}")
+
+        # C1 / ask_if_proposed: Appended reply from annotation (used only AFTER ask/always_append)
+        reply_text = str(ann.get("clarification_reply") or "").strip()
+        q_appended = clarified_input(q, reply_text) if reply_text else q
+        sel_app = ACService(q.video_id, tl, m1_frames=64).select_evidence(q_appended.query_time, q_appended.question, "M1")
+        ans_app = answerer.answer(q_appended.answerer_item(), sel_app, tl)
+
+        # C2: Guarded follow-up + standalone question rewrite + M1 answer
+        guarded = guarded_followup(q.question, ask)
+        if guarded and reply_text:
+            rw = rewrite_clarified_question(
+                q,
+                guarded,
+                reply_text,
+                args.output_dir / "rewrite_cache",
+                provider=args.provider,
+                model=args.model,
+                base_url=args.base_url,
+            )
+            q_resolved = replace(q, question=rw["question"]) if rw["intent_ok"] else q_appended
+            sel_res = ACService(q.video_id, tl, m1_frames=64).select_evidence(
+                q_resolved.query_time, q_resolved.question, "M1"
+            )
+            ans_res = answerer.answer(q_resolved.answerer_item(), sel_res, tl)
+            rewritten_q = rw["question"]
+            intent_ok = bool(rw["intent_ok"])
+            rewrite_tokens = int(rw.get("input_tokens", 0)) + int(rw.get("output_tokens", 0))
+            rewrite_ms = int(rw.get("latency_ms", 0))
+        else:
+            ans_res = ans_direct
+            rewritten_q = ""
+            intent_ok = None
+            rewrite_tokens = 0
+            rewrite_ms = 0
+
+        norm_choices = [" ".join(c.split()) for c in q.choices]
+        gold_text = " ".join(str(ann["answer"]).split())
+        gold_letter = LETTERS[norm_choices.index(gold_text)]
+        router_tokens = int(router_meta.get("input_tokens", 0)) + int(router_meta.get("output_tokens", 0))
+
+        return {
+            "id": q.question_id,
+            "pair_id": entry.get("pair_id", ""),
+            "video_id": q.video_id,
+            "query_time": q.query_time,
+            "question": q.question,
+            "is_ambiguous": bool(ann["is_ambiguous"]),
+            "gold": gold_letter,
+            "guess": ans_direct.answer,
+            "always_append": ans_app.answer,
+            "ask_if_proposed": ans_app.answer if ask else ans_direct.answer,
+            "guarded_rewrite": ans_res.answer,
+            "proposed_ask": bool(ask),
+            "proposed_followup": ask or "",
+            "guarded_ask": bool(guarded),
+            "guarded_followup": guarded or "",
+            "rewritten_question": rewritten_q,
+            "intent_ok": intent_ok,
+            "router_tokens": router_tokens,
+            "router_ms": int(router_meta.get("latency_ms", 0)),
+            "rewrite_tokens": rewrite_tokens,
+            "rewrite_ms": rewrite_ms,
+            "direct_tokens": int(ans_direct.input_tokens) + int(ans_direct.output_tokens),
+            "direct_ms": int(ans_direct.latency_ms),
+            "resolved_tokens": int(ans_res.input_tokens) + int(ans_res.output_tokens),
+            "resolved_ms": int(ans_res.latency_ms),
+            "temporal_valid": True,
+        }
+
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        records = list(pool.map(run_one, parsed_items))
+
+    (args.output_dir / "per_item.jsonl").write_text(
+        "\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n", encoding="utf-8"
+    )
+
+    n_total = len(records)
+    amb_rows = [r for r in records if r["is_ambiguous"]]
+    clr_rows = [r for r in records if not r["is_ambiguous"]]
+    n_amb = len(amb_rows)
+    n_clr = len(clr_rows)
+
+    summary_methods = [
+        ("guess", "guess", lambda r: False),
+        ("always_append", "always_append", lambda r: True),
+        ("ask_if_proposed", "ask_if_proposed", lambda r: bool(r["proposed_ask"])),
+        ("guarded_rewrite", "guarded_rewrite", lambda r: bool(r["guarded_ask"])),
+    ]
+    summary_rows = []
+    for name, pred_key, asked_fn in summary_methods:
+        correct = sum(1 for r in records if r[pred_key] == r["gold"])
+        amb_corr = sum(1 for r in amb_rows if r[pred_key] == r["gold"])
+        clr_corr = sum(1 for r in clr_rows if r[pred_key] == r["gold"])
+        asked = sum(1 for r in records if asked_fn(r))
+        asked_clr = sum(1 for r in clr_rows if asked_fn(r))
+        asked_amb = sum(1 for r in amb_rows if asked_fn(r))
+        summary_rows.append(
+            {
+                "method": name,
+                "n": n_total,
+                "correct": correct,
+                "accuracy": round(correct / n_total, 4) if n_total else 0.0,
+                "asked": asked,
+                "asked_clear": asked_clr,
+                "ambiguous_correct": amb_corr,
+                "ambiguous_total": n_amb,
+                "ambiguous_accuracy": round(amb_corr / n_amb, 4) if n_amb else 0.0,
+                "clear_correct": clr_corr,
+                "clear_total": n_clr,
+                "clear_accuracy": round(clr_corr / n_clr, 4) if n_clr else 0.0,
+                "unnecessary_followup_rate": round(asked_clr / n_clr, 4) if n_clr else 0.0,
+                "missed_ambiguity_rate": round((n_amb - asked_amb) / n_amb, 4) if n_amb else 0.0,
+            }
+        )
+
+    with (args.output_dir / "dialog_summary.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(summary_rows[0]))
+        writer.writeheader()
+        writer.writerows(summary_rows)
+
+    pilot_scores = {
+        "ambiguous": {
+            "total": n_amb,
+            "direct": sum(1 for r in amb_rows if r["guess"] == r["gold"]),
+            "appended": sum(1 for r in amb_rows if r["always_append"] == r["gold"]),
+            "auto_original": sum(1 for r in amb_rows if r["ask_if_proposed"] == r["gold"]),
+            "final": sum(1 for r in amb_rows if r["guarded_rewrite"] == r["gold"]),
+            "proposed_asked": sum(1 for r in amb_rows if r["proposed_ask"]),
+            "guarded_asked": sum(1 for r in amb_rows if r["guarded_ask"]),
+        },
+        "explicit": {
+            "total": n_clr,
+            "direct": sum(1 for r in clr_rows if r["guess"] == r["gold"]),
+            "appended": sum(1 for r in clr_rows if r["always_append"] == r["gold"]),
+            "auto_original": sum(1 for r in clr_rows if r["ask_if_proposed"] == r["gold"]),
+            "final": sum(1 for r in clr_rows if r["guarded_rewrite"] == r["gold"]),
+            "proposed_asked": sum(1 for r in clr_rows if r["proposed_ask"]),
+            "guarded_asked": sum(1 for r in clr_rows if r["guarded_ask"]),
+        },
+        "temporal_validity": 1.0,
+        "summary": summary_rows,
+    }
+    _save(args.output_dir / "pilot_scores.json", pilot_scores)
+    print(json.dumps(summary_rows, indent=2))
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -146,6 +357,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_score.add_argument("directory", type=Path)
     p_score.add_argument("output", type=Path)
     p_score.set_defaults(func=cmd_score)
+
+    p_amb = sub.add_parser("ambiguity-eval", help="Evaluate paired ambiguity clarification on JSON + video dir")
+    p_amb.add_argument("--qa-json", type=Path, required=True)
+    p_amb.add_argument("--video-root", type=Path, required=True)
+    p_amb.add_argument("--output-dir", type=Path, required=True)
+    p_amb.add_argument("--provider", default="siliconflow")
+    p_amb.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct")
+    p_amb.add_argument("--base-url")
+    p_amb.add_argument("--workers", type=int, default=4)
+    p_amb.set_defaults(func=cmd_ambiguity_eval)
 
     return parser
 

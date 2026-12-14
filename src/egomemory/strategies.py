@@ -78,6 +78,19 @@ def select_m2_egorag(
         for clip in bundle.clips
         if float(clip.end_time) <= query_time + 1e-6
     ]
+    if frames_per_clip <= 0:
+        valid_intervals = [
+            (round(max(timeline.start, s), 3), round(min(timeline.end, e, query_time), 3))
+            for s, e in intervals
+            if min(timeline.end, e, query_time) > max(timeline.start, s)
+        ]
+        return EvidenceSelection(
+            strategy="M2-text",
+            point_timestamps=[],
+            interval_timestamps=valid_intervals,
+            evidence_bundle=bundle,
+            trace=bundle.trace,
+        )
     selection = select_m2(timeline, query_time, intervals, frames_per_interval=frames_per_clip)
     return EvidenceSelection(
         strategy=bundle.strategy,

@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
+import threading
 from typing import Any, Sequence
 
 import cv2
@@ -99,6 +100,7 @@ class VideoTimeline:
 
         self.start = self.clips[0].start
         self.end = self.clips[-1].end
+        self._lock = threading.Lock()
 
     @classmethod
     def from_video(cls, path: Path | str) -> "VideoTimeline":
@@ -123,21 +125,22 @@ class VideoTimeline:
     def read_frame(self, timestamp: float) -> np.ndarray:
         clip, offset = self.locate(timestamp)
         frame_index = min(max(0, int(offset * clip.fps)), max(0, clip.frame_count - 1))
-        capture = cv2.VideoCapture(str(clip.path))
-        try:
-            if not capture.isOpened():
-                raise ValueError(f"Unable to open video: {clip.path}")
-            capture.set(cv2.CAP_PROP_POS_FRAMES, frame_index)
-            ok, frame = capture.read()
-            if not ok or frame is None:
-                fallback_index = max(0, clip.frame_count - 1)
-                capture.set(cv2.CAP_PROP_POS_FRAMES, fallback_index)
+        with self._lock:
+            capture = cv2.VideoCapture(str(clip.path))
+            try:
+                if not capture.isOpened():
+                    raise ValueError(f"Unable to open video: {clip.path}")
+                capture.set(cv2.CAP_PROP_POS_FRAMES, frame_index)
                 ok, frame = capture.read()
-            if not ok or frame is None:
-                raise ValueError(f"Failed to read frame {frame_index} from {clip.path}")
-            return frame
-        finally:
-            capture.release()
+                if not ok or frame is None:
+                    fallback_index = max(0, clip.frame_count - 1)
+                    capture.set(cv2.CAP_PROP_POS_FRAMES, fallback_index)
+                    ok, frame = capture.read()
+                if not ok or frame is None:
+                    raise ValueError(f"Failed to read frame {frame_index} from {clip.path}")
+                return frame
+            finally:
+                capture.release()
 
     def save_frame(self, timestamp: float, output_path: Path) -> Path:
         frame = self.read_frame(timestamp)

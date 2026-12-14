@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import base64
+from dataclasses import replace
 import hashlib
 import json
-import os
-import re
 from pathlib import Path
+import re
+import time
 from typing import Any, Sequence
 
 import cv2
@@ -15,19 +16,21 @@ from openai import OpenAI
 
 from .datasets import PublicGroundVQAQuestion
 from .video import VideoTimeline, format_clock
-from .vlm import _retry_delay, _retryable, parse_json_object
+from .vlm import _make_client, _retry_delay, _retryable, parse_json_object
 
 _COUNT_PATTERN = re.compile(
-    r"\b(how many|number of|count)\b|\btimes\b(?:\s+did\s+i|\s+have\s+i)?",
+    r"\b(how many|how often|number of|count)\b|\btimes\b(?:\s+did\s+i|\s+have\s+i)?",
     re.IGNORECASE,
 )
 
-_STOPWORDS = {
-    "a", "an", "and", "are", "as", "at", "before", "did", "do", "does", "for",
-    "from", "had", "has", "have", "how", "i", "in", "into", "is", "it", "many",
-    "my", "of", "on", "or", "that", "the", "this", "to", "was", "were", "what",
-    "when", "where", "which", "who", "with",
-}
+# Conservative language filter for a proposed follow-up, separate from the VLM.
+_SCOPE = re.compile(
+    r"\b(?:overall|main|dominant|primary|first|last|earlier|later|previous|before|after)\b"
+    r"|\b\d{1,2}:\d{2}\b|\b(?:that|which|where|when)\s+(?:I|we|you)\s+\w+"
+    r"|\b\w+\s+(?:I|we|you)\s+(?:used|picked|moved|handled|held|opened|closed|placed)\b"
+    r"|\b(?:red|yellow|blue|green|orange|black|white|purple|brown|gray|beige|striped|spotted)\b",
+    re.I,
+)
 
 
 def needs_count(question: str) -> bool:
@@ -49,8 +52,12 @@ def select_interval(
 
 def parse_followup(raw: str | dict[str, Any]) -> tuple[str | None, dict[str, Any]]:
     payload = parse_json_object(raw) if isinstance(raw, str) else dict(raw)
-    ask_flag = bool(payload.get("ambiguous") or payload.get("ask") or payload.get("followup"))
-    followup = str(payload.get("clarification_question") or payload.get("followup") or "").strip()
+    if "ask" in payload:
+        ask_flag = bool(payload.get("ask"))
+        followup = str(payload.get("followup") or payload.get("clarification_question") or "").strip()
+    else:
+        ask_flag = bool(payload.get("ambiguous") or payload.get("followup"))
+        followup = str(payload.get("clarification_question") or payload.get("followup") or "").strip()
     if not ask_flag or not followup:
         return None, payload
     return followup, payload
@@ -81,12 +88,14 @@ def match_count(estimate: int | None, choices: Sequence[str]) -> str | None:
 
 
 def guarded_followup(question: str, proposed: str | None) -> str | None:
-    if not proposed or not proposed.strip():
+    """Only inspect public question text and return neutral follow-up if underspecified."""
+    if not proposed or not str(proposed).strip() or _SCOPE.search(question):
         return None
-    q_lower = question.lower()
-    if re.search(r"\b(the object|the item|it|this|that|something)\b", q_lower):
-        return proposed.strip()
-    return None
+    if needs_count(question):
+        return "Which activity or time period should I count, and what should count as one?"
+    if re.search(r"\bcolou?r\b", question, re.I):
+        return "Which one or which part do you mean? You can describe the time or the action."
+    return "Which one do you mean? You can describe its appearance or when you handled it."
 
 
 def clarified_input(question: PublicGroundVQAQuestion, reply: str) -> PublicGroundVQAQuestion:
@@ -94,33 +103,98 @@ def clarified_input(question: PublicGroundVQAQuestion, reply: str) -> PublicGrou
     if not clarification:
         return question
     updated = f"{question.question} (Clarification: {clarification})"
-    return PublicGroundVQAQuestion(
-        question_id=question.question_id,
-        split=question.split,
-        video_id=question.video_id,
-        video_path=question.video_path,
-        duration=question.duration,
-        query_time=question.query_time,
-        question=updated,
-        choices=question.choices,
-    )
+    return replace(question, question=updated)
 
 
 def same_intent(original: str, rewritten: str) -> bool:
-    orig_tokens = {
-        tok for tok in re.findall(r"[a-z0-9]+", original.lower()) if tok not in _STOPWORDS
+    """Reject intent drift (e.g., location query rewritten to counting or identity)."""
+    def kind(text: str) -> str:
+        if needs_count(text):
+            return "count"
+        if re.match(r"^\s*where\b", text, re.I):
+            return "where"
+        if re.match(r"^\s*what\s+(?:\w+\s+)?colou?r\b", text, re.I):
+            return "color"
+        parts = text.lower().strip().split()
+        return parts[0] if parts else ""
+
+    return kind(original) == kind(rewritten)
+
+
+def rewrite_clarified_question(
+    question: PublicGroundVQAQuestion,
+    followup: str,
+    reply: str,
+    cache_dir: Path,
+    provider: str = "siliconflow",
+    model: str = "Qwen/Qwen3-VL-8B-Instruct",
+    base_url: str | None = None,
+    client: OpenAI | None = None,
+) -> dict[str, Any]:
+    """Rewrite an underspecified question into a standalone question using cached text completion."""
+    cache_dir = Path(cache_dir)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    key_raw = json.dumps(
+        {
+            "v": "clarify-rewrite-v1",
+            "model": model,
+            "qid": question.question_id,
+            "question": question.question,
+            "followup": followup,
+            "reply": reply,
+        },
+        sort_keys=True,
+    )
+    cache_path = cache_dir / f"{hashlib.sha256(key_raw.encode('utf-8')).hexdigest()[:20]}.json"
+    if cache_path.exists():
+        data = json.loads(cache_path.read_text(encoding="utf-8"))
+        data["cache_hit"] = True
+        return data
+
+    api_client = client or _make_client(provider, base_url)
+    sys_prompt = (
+        "Rewrite the original question as a single standalone English question incorporating the user reply "
+        "to identify the intended object, time, action or scope. Keep the user's first-person perspective. "
+        "Do not answer it. Preserve all distinguishing details and add none. Output only the rewritten question."
+    )
+    user_prompt = f"Question: {question.question}\nFollow-up: {followup}\nUser reply: {reply}"
+    started = time.perf_counter()
+    resp = None
+    for attempt in range(4):
+        try:
+            resp = api_client.chat.completions.create(
+                model=model,
+                messages=[
+                    {"role": "system", "content": sys_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                max_tokens=120,
+                temperature=0.0,
+            )
+            break
+        except Exception as exc:
+            if not _retryable(exc) or attempt == 3:
+                raise
+            time.sleep(_retry_delay(attempt))
+    latency_ms = round((time.perf_counter() - started) * 1000)
+    rewritten_text = str(resp.choices[0].message.content or "").strip().strip('"')
+    intent_ok = bool(rewritten_text) and same_intent(question.question, rewritten_text)
+    usage = getattr(resp, "usage", None)
+    data = {
+        "ask": followup,
+        "question": rewritten_text,
+        "intent_ok": intent_ok,
+        "input_tokens": int(getattr(usage, "prompt_tokens", 0) or 0),
+        "output_tokens": int(getattr(usage, "completion_tokens", 0) or 0),
+        "latency_ms": latency_ms,
+        "cache_hit": False,
     }
-    new_tokens = {
-        tok for tok in re.findall(r"[a-z0-9]+", rewritten.lower()) if tok not in _STOPWORDS
-    }
-    if not orig_tokens:
-        return bool(new_tokens)
-    overlap = len(orig_tokens & new_tokens)
-    return overlap >= max(1, len(orig_tokens) // 2)
+    cache_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return data
 
 
 class VisualReview:
-    """Cached SiliconFlow VLM helper for ambiguity clarification and event counting."""
+    """Cached OpenAI-compatible VLM helper for ambiguity clarification and event counting."""
 
     def __init__(
         self,
@@ -128,20 +202,20 @@ class VisualReview:
         cache_dir: Path,
         provider: str = "siliconflow",
         model: str = "Qwen/Qwen3-VL-8B-Instruct",
+        base_url: str | None = None,
+        client: OpenAI | None = None,
     ) -> None:
         self.timeline = timeline
-        self.cache_dir = cache_dir
+        self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.provider = provider
         self.model = model
-        self._client: OpenAI | None = None
+        self.base_url = base_url
+        self._client = client
 
     def _get_client(self) -> OpenAI:
         if self._client is None:
-            api_key = os.environ.get("SILICONFLOW_API_KEY", "").strip()
-            if not api_key:
-                raise RuntimeError("Missing SILICONFLOW_API_KEY for VisualReview")
-            self._client = OpenAI(api_key=api_key, base_url="https://api.siliconflow.cn/v1")
+            self._client = _make_client(self.provider, self.base_url)
         return self._client
 
     def _encode_frames(self, times: Sequence[float], side: int = 448) -> list[dict[str, Any]]:
@@ -198,6 +272,7 @@ class VisualReview:
         ]
         content.extend(self._encode_frames(safe_times, side=side))
         client = self._get_client()
+        started = time.perf_counter()
         response = None
         for attempt in range(4):
             try:
@@ -211,31 +286,46 @@ class VisualReview:
             except Exception as exc:
                 if not _retryable(exc) or attempt == 3:
                     raise
-                import time
-
                 time.sleep(_retry_delay(attempt))
+        latency_ms = round((time.perf_counter() - started) * 1000)
         raw = response.choices[0].message.content or "{}"
         parsed = parse_json_object(raw)
+        usage = getattr(response, "usage", None)
         record = {
             "question_id": question.question_id,
             "times": safe_times,
             "raw": raw,
             "result": parsed,
+            "input_tokens": int(getattr(usage, "prompt_tokens", 0) or 0),
+            "output_tokens": int(getattr(usage, "completion_tokens", 0) or 0),
+            "latency_ms": latency_ms,
             "cache_hit": False,
         }
         cache_path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
         return record
 
     def clarify(self, question: PublicGroundVQAQuestion) -> tuple[str | None, dict[str, Any]]:
-        times = self.timeline.sample_uniform(self.timeline.start, question.query_time, 16)
+        times = self.timeline.sample_uniform(self.timeline.start, question.query_time, 24)
         prompt = (
-            "Decide whether this first-person question has an ambiguous object or target reference "
-            "given the history up to query time. Return JSON only: "
-            '{"ambiguous": true/false, "clarification_question": "short question or empty"}.'
+            "Decide if clarification is needed BEFORE answering.\n"
+            "Look for competing plausible referents, repeated episodes, or a whole versus a part with different attributes. "
+            "Ask only when the user's wording leaves a real choice between interpretations. "
+            "An explicit distinguishing action, property, time or scope usually resolves it. "
+            "Lack of visibility alone is not ambiguity. Do not answer, guess the user's intention, or "
+            "reveal the requested attribute in a follow-up. Ask a single neutral question about the "
+            "distinguishing context if needed. Return JSON only:\n"
+            '{"ask": true or false, "reason": "short visual grounds", "followup": "one question or empty"}'
         )
         record = self.inspect(question, prompt, times)
         ask, parsed = parse_followup(record["result"])
-        return ask, {"raw": record["raw"], "parsed": parsed, "times": record["times"]}
+        return ask, {
+            "raw": record["raw"],
+            "parsed": parsed,
+            "times": record["times"],
+            "input_tokens": int(record.get("input_tokens", 0)),
+            "output_tokens": int(record.get("output_tokens", 0)),
+            "latency_ms": int(record.get("latency_ms", 0)),
+        }
 
     def locate_count(self, question: PublicGroundVQAQuestion) -> tuple[tuple[float, float], dict[str, Any]]:
         times = self.timeline.sample_uniform(self.timeline.start, question.query_time, 24)

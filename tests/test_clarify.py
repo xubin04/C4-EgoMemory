@@ -22,8 +22,8 @@ def test_clarification_and_counting_helpers() -> None:
     assert needs_count("How many sheets did I peel?")
     assert not needs_count("Where did I put the drill?")
 
-    assert guarded_followup("Where did I put the object?", "Which object?") == "Which object?"
-    assert guarded_followup("Where did I put the drill?", "Which drill?") is None
+    assert guarded_followup("Where did I put the kneaded dough?", "Which dough do you mean?") is not None
+    assert guarded_followup("Where did I put the red drill I used?", "Which drill?") is None
 
     assert same_intent("Where did I put the object?", "Where did I place the black drill object?")
     assert not same_intent("Where did I put the drill?", "How many eggs are in the fridge?")

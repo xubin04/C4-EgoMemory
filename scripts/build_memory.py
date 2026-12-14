@@ -53,7 +53,13 @@ def cmd_manifest(args: argparse.Namespace) -> None:
 def cmd_caption(args: argparse.Namespace) -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     manifest = load_clip_manifest(args.manifest)[: args.limit]
-    client = VisionLanguageClient(provider=args.provider, model=args.model, max_tokens=3000, image_max_side=768)
+    client = VisionLanguageClient(
+        provider=args.provider,
+        model=args.model,
+        base_url=args.base_url,
+        max_tokens=3000,
+        image_max_side=args.image_max_side,
+    )
 
     timelines: dict[str, VideoTimeline] = {}
     cues_by_video: dict[str, list] = {}
@@ -89,7 +95,15 @@ def cmd_caption(args: argparse.Namespace) -> None:
     clips = overlay_qwen_captions(base, results)
     hours, days = build_extractively_summarized_hierarchy(clips)
     write_memory_bank(args.output_dir, clips, hours, days)
-    metrics = {"clips": len(clips), "elapsed_seconds": round(time.perf_counter() - started, 3)}
+    metrics = {
+        "clips": len(clips),
+        "clips_ok": sum(1 for r in results if r.get("status") == "ok"),
+        "clips_error": sum(1 for r in results if r.get("status") != "ok"),
+        "caption_input_tokens": sum(int(r.get("input_tokens", 0) or 0) for r in results),
+        "caption_output_tokens": sum(int(r.get("output_tokens", 0) or 0) for r in results),
+        "image_max_side": args.image_max_side,
+        "elapsed_seconds": round(time.perf_counter() - started, 3),
+    }
     (args.output_dir / "caption_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(json.dumps(metrics, indent=2))
 
@@ -104,12 +118,28 @@ def cmd_hierarchy(args: argparse.Namespace) -> None:
         print(json.dumps({"clips": len(clips), "hours": len(hours), "days": len(days), "mode": "extractive"}, indent=2))
         return
 
+    started = time.perf_counter()
     memory = HierarchicalMemoryBank.from_directory(args.memory_dir)
-    client = VisionLanguageClient(provider=args.provider, model=args.model, max_tokens=2000)
+    client = VisionLanguageClient(
+        provider=args.provider,
+        model=args.model,
+        base_url=args.base_url,
+        max_tokens=2000,
+    )
     summarizer = QwenHierarchySummarizer(client, args.memory_dir / "summary_cache")
     hours, days, results = qwen_summarize_hierarchy(memory.clips, memory.hour_summaries, memory.day_summaries, summarizer)
     write_memory_bank(args.memory_dir, memory.clips, hours, days)
-    print(json.dumps({"hours": len(hours), "days": len(days), "calls": len(results), "mode": "qwen"}, indent=2))
+    metrics = {
+        "hours": len(hours),
+        "days": len(days),
+        "calls": len(results),
+        "summary_input_tokens": sum(int(r.get("input_tokens", 0) or 0) for r in results),
+        "summary_output_tokens": sum(int(r.get("output_tokens", 0) or 0) for r in results),
+        "elapsed_seconds": round(time.perf_counter() - started, 3),
+        "mode": "qwen",
+    }
+    (args.memory_dir / "hierarchy_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    print(json.dumps(metrics, indent=2))
 
 
 def cmd_egolife_prepare(args: argparse.Namespace) -> None:
@@ -148,6 +178,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_cap.add_argument("--output-dir", type=Path, required=True)
     p_cap.add_argument("--provider", default="siliconflow")
     p_cap.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct")
+    p_cap.add_argument("--base-url")
+    p_cap.add_argument("--image-max-side", type=int, default=768)
     p_cap.add_argument("--workers", type=int, default=3)
     p_cap.add_argument("--limit", type=int)
     p_cap.set_defaults(func=cmd_caption)
@@ -160,6 +192,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_hier.add_argument("--memory-dir", type=Path, default=ROOT / "results/egorag/memory_qwen")
     p_hier.add_argument("--provider", default="siliconflow")
     p_hier.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct")
+    p_hier.add_argument("--base-url")
     p_hier.set_defaults(func=cmd_hierarchy)
 
     p_ego = sub.add_parser("egolife-prepare", help="Prepare EgoLife Jake public split and optional diary")

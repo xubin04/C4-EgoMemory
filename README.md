@@ -1,166 +1,86 @@
-# C4 EgoMemory
+# C4-EgoMemory
 
-**A+C 开发集更新** · [时间戳记忆的抽帧与查询成本对照](reports/AC_FOCUS.md) · [复现实验](docs/AC_FOCUS_RUN.md) · [脱敏结果](results/ac_focus)
+Minimal, causal egocentric video memory & hierarchical EgoRAG toolkit (`M0` / `M1` / `M2` / `M2+` / `AC Focus` / `EgoLifeQA`).
 
-**M2+ 时间范围与重复事件检索** · [500 题对照与两张分析图](reports/EGOLIFEQA_EVENTS.md)
+**[Interactive GitHub Pages Demo](https://xubin04.github.io/C4-EgoMemory/)** · **[Runbook](docs/RUNBOOK.md)** · **[Evaluation Summary](reports/EVALUATION_SUMMARY.md)** · **[Data Audit](reports/DATA_AUDIT.md)**
 
-相同的公开字幕和 DeepSeek-V3.2 下，主实验从 269 提高到 276 题，严格证据命中从 113 增至 125 题。多时刻题完整覆盖仍为 5/48。该结果来自扩展方法，原版 EgoGPT 的 GPU 实验仍需另跑。
+---
 
-**EgoGPT 视频问答** · [租卡前先用三题试跑](docs/EGOGPT_VIDEO_QA.md) · [已验证的检索与视频时间记录](results/egolifeqa/videoqa_smoke)
-
-新增 paper3 固定三段检索，保留 native 上游分支。GPU 入口支持同一候选、同一模型下的纯字幕和原视频取证对照。CUDA 权重推理尚待验证。
-
-**EgoLifeQA · Jake 500 题** · [检索消融、模型对照与证据分析](reports/EGOLIFEQA_JAKE.md) · [复跑与多卡建库步骤](docs/EGOLIFEQA_JAKE_RUN.md)
-
-在公开视听字幕上，DeepSeek-V3.2 用句子和片段融合检索答对 269/500 题。无证据对照答对 157 题。仅 88 题同时答对并严格命中标注时刻。官方 EgoGPT 从视频生成描述的完整运行仍待 GPU 验证。
-
-**M2-Official** · [20 题实验报告与图表](reports/M2_OFFICIAL_DEV.md) · [官方 EgoRAG 接入和租卡运行步骤](docs/M2_OFFICIAL_RUN.md)
-
-面向课程 Track C4 的三人完整项目仓库。当前首批提交集中交付 **A（视频片段索引）+ C（分层检索与问答）**，并预留了 B（记忆构建）和 D（演示/系统集成）的协作接口与分支规范。
-
-面向课程 C4 EgoMemory 项目的 A（视频索引）与 C（检索问答）模块。实现以
-[EgoLife / EgoButler](https://arxiv.org/abs/2503.03803) 为主要方法参考：
-
-1. 原生 30 秒 clip 索引；
-2. Qwen3-VL EgoGPT-style 视觉-音频 caption；
-3. clip → hour → day 层级记忆；
-4. day → hour → Top-3 clip 粗到细检索；
-5. 逐 clip 问题相关 evidence card 和细粒度证据帧复核；
-6. 带原始 transcript、时间戳、源视频和 frame ID 的证据包；
-7. 所有基线共享同一 Qwen3-VL 回答器。
-
-> 本项目使用 `Qwen/Qwen3-VL-8B-Instruct` 替代 EgoGPT 的 caption/answering
-> 角色，不声称复现论文中微调后的 EgoGPT。
-
-## 方法
-
-| 方法 | 说明 |
-|---|---|
-| M0 | Current Frame Only |
-| M1 | 64 个历史均匀采样帧 |
-| M2 | EgoLife-style hierarchical EgoRAG，Top-3 30 秒 clips |
-| M2+ | M2 + object/event/state-aware evidence fusion |
-
-保留了原项目的绝对时间轴、源视频边界、BM25、无未来证据过滤、6 秒结构化
-观察、object/event ID、API 缓存与重试。
-
-## 实测结果
-
-### 最新 GroundVQA / Ego4D 短视频数据
-
-权威数据为 `data/qaego4d`：开发集 20 题、测试集 149 题，共 28 个视频、
-3.5881 小时和 433 个原生 30 秒片段。根目录 150 题 JSON 是旧版本。
-
-| 方法 | Answer Accuracy | Evidence Hit / Recall@3 | Temporal Validity | Tokens/query |
-|---|---:|---:|---:|---:|
-| M0 | 40% | 0% | 100% | 571 |
-| M1 | 55% | 60%* | 100% | 14,111 |
-| M2 | **60%** | 50% | 100% | 18,751 |
-
-最终实验统一使用硅基流动 `Qwen/Qwen3-VL-8B-Instruct`：41/41 个片段用约
-1 FPS 连续观察建库成功，所有回答请求成功。`*` M1 使用 64 个点帧，不能与
-Top-3 clip 严格等价比较。测试集 149 题保持未运行，不参与调参。
-完整说明见
-[EgoLife 方法复现与数据整改报告](reports/EgoLife论文方法复现与数据整改报告_2026-12-12.md)。
-
-![GroundVQA paper-style results](results/groundvqa/dev/paper_method_v3/evaluation/summary/accuracy_retrieval_summary.png)
-
-下面的 DAY1 10 题表是旧数据 pilot，仅用于回归参考。
-
-数据：DAY1，137 个 MP4，约 1.138 小时，10 道 EgoLifeQA。
-
-| 方法 | Answer Accuracy | Evidence Recall | Temporal Validity | E2E Latency | Tokens/query |
-|---|---:|---:|---:|---:|---:|
-| M0 | 10% | 0% | 100% | 2.87 s | 598 |
-| M1 | 40% | 50% | 100% | 19.80 s | 19,551 |
-| M2 flat ablation | 40% | 60% | 100% | 5.42 s | 9,427 |
-| M2 EgoRAG | 40% | 60% | 100% | 5.44 s | 9,427 |
-| M2+ | 30% | 70% | 100% | 10.86 s | 9,920 |
-
-![Accuracy and retrieval](results/egorag/evaluation/accuracy_retrieval_comparison.png)
-
-当前只有一天、两个小时桶，因此 flat 与 hierarchical 的候选范围相同；不能用
-这个子集宣称层级检索优于 flat。M2+ 提高了召回但没有提高答案准确率，所以默认
-方法仍是原版 M2。
-
-## 仓库结构
+## Structure
 
 ```text
-src/egomemory/
-  clip_index.py             # 30 秒 clip manifest
-  clip_caption_builder.py   # Qwen3-VL clip caption + cache
-  memory_bank.py            # clip/hour/day JSONL 数据契约
-  hierarchy_summarizer.py   # map-reduce 小时/日摘要
-  egorag.py                 # day -> hour -> Top-3 clip
-  qa_answerer.py            # 固定回答模型与 prompt
-  ac_service.py             # M0/M1/M2/M2+ 统一入口
-scripts/                    # 构建和评测入口
-tests/                      # 时间截止、层级检索、统一服务测试
-results/egorag/             # 可核验 CSV、JSONL 与图表
-docs/                       # 迁移审计和接口说明
-reports/                    # 完整中文结果报告
+C4-EgoMemory/
+├── src/egomemory/           # 10 cohesive library modules
+│   ├── __init__.py          # Core public exports
+│   ├── video.py             # Clock utils, VideoTimeline, 30s source-boundary manifests
+│   ├── memory.py            # SRT cues, entity/event association, HierarchicalMemoryBank, Qwen summarizer
+│   ├── datasets.py          # Anti-leakage GroundVQA & EgoLifeQA loaders
+│   ├── vlm.py               # VisionLanguageClient, EgoRAGQueryRewriter, EvidenceCards, QwenACAnswerer
+│   ├── retrieval.py         # BM25Retriever, SemanticEmbeddingClient, HierarchicalEgoRAG
+│   ├── clarify.py           # Ambiguity detection, guarded follow-up rewriting, event counting
+│   ├── strategies.py        # M0, M1, M2, M2-EgoRAG, and AC Focus visual readouts
+│   ├── service.py           # Unified ACService interface
+│   └── egolife.py           # EgoLife (A1_JAKE) retrieval, temporal event routing, VideoQA & scoring
+├── scripts/                 # 4 unified CLIs
+│   ├── build_memory.py      # manifest | caption | hierarchy | egolife-prepare
+│   ├── evaluate.py          # groundvqa | focus | egolife | audit
+│   ├── run_clarify_and_count.py  # prepare | clarify | count | score
+│   └── plot_results.py      # audit | focus | groundvqa | egolife
+├── tests/                   # 6 comprehensive pytest suites
+├── results/                 # Curated benchmark CSVs, JSONs, and figures
+├── reports/                 # EVALUATION_SUMMARY.md & DATA_AUDIT.md
+└── docs/                    # Live GitHub Pages demo (index.html, app.js, assets/) + RUNBOOK.md
 ```
 
-## 安装
+---
+
+## Quickstart
 
 ```bash
-git clone <repository-url>
-cd C4-EgoMemory
-python -m venv .venv
-```
-
-Windows PowerShell：
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-python -m pip install -U pip
 pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-当前版本应显示 `28 passed`。
+Set `SILICONFLOW_API_KEY` (see `.env.example`) for online VLM/LLM runs:
 
-## 数据目录
+```bash
+# Build causal memory hierarchy & evaluate on GroundVQA dev
+python scripts/build_memory.py manifest --qa-json data_qaEgo4D/dev/groundvqa-c4-short-dev-20.json --output out/manifest.jsonl
+python scripts/evaluate.py groundvqa --qa-json data_qaEgo4D/dev/groundvqa-c4-short-dev-20.json --output-dir out/eval --methods M0 M1
 
-原始视频和字幕不上传 GitHub。请把课程数据放到：
-
-```text
-data/
-  A1_JAKE/DAY1/*.mp4
-  EgoLifeCap/DenseCaption/...
-  EgoLifeCap/Transcript/...
-  EgoLifeQA.json
+# Validate AC Focus frame coverage offline
+python scripts/evaluate.py focus data_qaEgo4D/dev/groundvqa-c4-short-dev-20.json
 ```
 
-当前脚本默认仍兼容课程原目录名 `vedio_test_20/`；也可以通过参数显式指定：
+See [docs/RUNBOOK.md](docs/RUNBOOK.md) for full CLI options, optional extras (`official`, `egogpt`), and EgoLifeQA reproduction.
 
-```powershell
-python scripts/build_clip_manifest.py --video-root data/A1_JAKE/DAY1
-python scripts/caption_clip_memory.py --data-root data --workers 3
-python scripts/summarize_hierarchical_memory.py
-python scripts/evaluate_egorag_ac.py --data-root data --memory-dir results/egorag/memory_qwen
-```
+---
 
-调用模型前，在本地设置 `SILICONFLOW_API_KEY`。不要把真实密钥写入 `.env.example`
-或提交到 GitHub。
+## Headline Results (Verified from `results/`)
 
-## B 模块交接文件
+### GroundVQA Dev (`n = 20`, causal cutoff enforced)
 
-C 模块只依赖三个稳定文件：
+| Policy | Accuracy | Target Hit / Recall@3 | Tokens / Query | Source |
+|---|---:|---:|---:|---|
+| `M0` (current frame) | 40.0% | 0.0% | 570.6 | [experiment_summary.csv](results/groundvqa/dev/paper_method_v3/evaluation/summary/experiment_summary.csv) |
+| `M1` (64 uniform frames) | 55.0% | 60.0% | 14,110.9 | [experiment_summary.csv](results/groundvqa/dev/paper_method_v3/evaluation/summary/experiment_summary.csv) |
+| `M2` (hierarchical EgoRAG) | 60.0% | 50.0% | 18,751.2 | [experiment_summary.csv](results/groundvqa/dev/paper_method_v3/evaluation/summary/experiment_summary.csv) |
+| `M2-Budget` (AC Focus cached) | **80.0% (16/20)** | — | **5,444.1** | [cached_scores.csv](results/ac_focus/cached_scores.csv) |
+| `M2-Dual` (decoded frame hit) | — | **100% (20/20)** | — | [coverage.csv](results/ac_focus/coverage.csv) |
 
-- `clip_memory.jsonl`
-- `hour_summaries.jsonl`
-- `day_summaries.jsonl`
+### Ambiguity Clarification Pilot (`n = 10` paired dev inputs)
 
-详细字段、合并方式与分支流程见 [同学接入指南](docs/INTEGRATION_GUIDE.md)。
+| Method | Total Correct (`/10`) | Ambiguous Solved (`/5`) | Unnecessary Follow-ups (`/5`) | Source |
+|---|---:|---:|---:|---|
+| `guess` (direct M1) | 8 | 3 | 0 | [dialog_summary.csv](results/ac_focus/dialog_summary.csv) |
+| `always_append` | 8 | 3 | 5 | [dialog_summary.csv](results/ac_focus/dialog_summary.csv) |
+| `guarded_rewrite` | **10** | **5** | **0** | [dialog_summary.csv](results/ac_focus/dialog_summary.csv) |
 
-## 结果与说明
+### EgoLifeQA (`A1_JAKE`, `n = 500`, 7-day timeline)
 
-- [最新 EgoLife 方法复现与数据整改报告](reports/EgoLife论文方法复现与数据整改报告_2026-12-12.md)
-- [旧版 GroundVQA 结果报告](reports/GroundVQA_新增数据AC评估与数据改进报告.md)
-- [数据审计与改进建议](reports/数据审计与改进建议.md)
-- [迁移审计与函数映射](docs/AC_EGOLIFE_MIGRATION_PLAN.md)
-- [最新实验汇总 CSV](results/groundvqa/dev/paper_method_v3/evaluation/summary/experiment_summary.csv)
-- [最新 M2 成本统计](results/groundvqa/dev/paper_method_v3/evaluation/m2/cost_metrics.json)
-- [项目上下文](PROJECT_CONTEXT.md)
-
+| Run | Accuracy | Strict Top-3 Hits | Avg Tokens | Source |
+|---|---:|---:|---:|---|
+| `prior_deepseek` (no evidence) | 31.4% (157/500) | 0 | 444.9 | [summary.csv](results/egolifeqa/jake/comparison/summary.csv) |
+| `agent_qwen` (upstream agent) | 43.8% (219/500) | 84 | 6,541.5 | [summary.csv](results/egolifeqa/jake/comparison/summary.csv) |
+| `mix_deepseek` (cue + clip BGE) | **53.8%** (269/500) | 113 | **975.4** | [summary.csv](results/egolifeqa/jake/comparison/summary.csv) |
+| `event_window` (temporal routing) | — | **125** (`+2.40 pp`, `p = 0.000488`) | — | [stages.csv](results/egolifeqa/jake_events/comparison/stages.csv) |

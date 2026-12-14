@@ -1,0 +1,86 @@
+"""High-level A+C service interface over M0, M1, and hierarchical EgoRAG M2/M2+."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Literal
+
+from .strategies import EvidenceSelection, select_m0, select_m1, select_m2_egorag
+from .video import VideoTimeline
+
+MemoryMode = Literal["M0", "M1", "M2", "M2+"]
+
+
+@dataclass
+class ACPrediction:
+    answer: str
+    mode: str
+    evidence_ids: list[str] = field(default_factory=list)
+    timestamps: list[float] = field(default_factory=list)
+    reason: str = ""
+    latency_ms: int = 0
+    trace: dict[str, Any] = field(default_factory=dict)
+
+
+class ACService:
+    """Unified A+C retrieval and QA service respecting query-time causality."""
+
+    def __init__(
+        self,
+        video_id: str,
+        timeline: VideoTimeline,
+        egorag: Any | None = None,
+        answerer: Any | None = None,
+        m1_frames: int = 64,
+        query_date: str = "DAY1",
+    ) -> None:
+        self.video_id = video_id
+        self.timeline = timeline
+        self.egorag = egorag
+        self.answerer = answerer
+        self.m1_frames = m1_frames
+        self.query_date = query_date
+
+    def select_evidence(
+        self,
+        query_time: float,
+        question: str,
+        mode: MemoryMode | str = "M1",
+    ) -> EvidenceSelection:
+        if mode == "M0":
+            return select_m0(self.timeline, query_time)
+        if mode == "M1":
+            return select_m1(self.timeline, query_time, num_frames=self.m1_frames)
+        if mode in ("M2", "M2+"):
+            if self.egorag is None:
+                raise ValueError(f"Mode {mode} requires a HierarchicalEgoRAG instance")
+            bundle = self.egorag.retrieve(
+                query=question,
+                video_id=self.video_id,
+                query_date=self.query_date,
+                query_time=query_time,
+                use_structured=(mode == "M2+"),
+            )
+            return select_m2_egorag(bundle, self.timeline, query_time)
+        raise ValueError(f"Unsupported memory mode: {mode!r}")
+
+    def answer(
+        self,
+        item: dict[str, Any],
+        mode: MemoryMode | str = "M1",
+    ) -> ACPrediction:
+        if self.answerer is None:
+            raise ValueError("ACService.answer requires an answerer")
+        query_time = float(item["query_time"])
+        question = str(item["question"])
+        selection = self.select_evidence(query_time, question, mode=mode)
+        result = self.answerer.answer(item, selection, self.timeline)
+        return ACPrediction(
+            answer=result.answer,
+            mode=str(mode),
+            evidence_ids=list(result.evidence_ids),
+            timestamps=list(selection.point_timestamps),
+            reason=result.reason,
+            latency_ms=int(result.latency_ms),
+            trace=dict(selection.trace),
+        )

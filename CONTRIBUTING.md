@@ -1,32 +1,40 @@
 # Collaboration Guide
 
-## Branch & Workflow
+## Branches
 
-All active development is integrated cleanly on `main`.
+- `main`: stable integration branch; do not develop directly on it.
+- `feature/b-memory`: B module memory construction and schema changes.
+- `feature/d-demo`: D module UI/demo/integration changes.
+- `feature/ac-*`: A+C fixes and experiments.
+
+## Workflow
 
 ```bash
+git switch main
 git pull --ff-only origin main
+git switch -c feature/<short-name>
 # edit and test
 python -m pytest -q
 git add <specific-files>
 git commit -m "feat: describe the change"
-git push origin main
+git push -u origin feature/<short-name>
 ```
 
-Review carefully before pushing changes to:
+Then open a Pull Request into `main`. At least one teammate should review changes to:
 
-- JSONL memory schemas (`src/egomemory/memory.py`);
-- query-time cutoff logic (`is_complete_before`, `eligible`);
-- evaluation prompts or metrics (`src/egomemory/vlm.py`, `src/egomemory/egolife.py`);
-- shared `ACService` interfaces (`src/egomemory/service.py`).
+- JSONL schemas;
+- query-time cutoff logic;
+- evaluation prompts or metrics;
+- shared `ACService` interfaces.
 
-Do not commit videos, API keys, cache directories, personal paths, or generated virtual environments.
+Do not commit videos, API keys, cache directories, personal paths, or generated virtual
+environments.
 
-## Verification Checklist
+## Before requesting review
 
 - [ ] `python -m pytest -q` passes.
 - [ ] No query code reads `answer`, `target_time`, `reason`, or hidden labels.
 - [ ] All evidence obeys the query-time cutoff.
-- [ ] New result numbers come from committed scripts in `scripts/`, not manual edits.
-- [ ] Pipeline usage is documented in [docs/RUNBOOK.md](docs/RUNBOOK.md).
+- [ ] New result numbers come from committed scripts, not manual edits.
+- [ ] Data-contract changes are documented in `docs/INTEGRATION_GUIDE.md`.
 

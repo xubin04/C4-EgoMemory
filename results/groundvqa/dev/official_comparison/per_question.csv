@@ -1,0 +1,461 @@
+﻿method,id,question,gold,predicted,correct,hit,valid,half,coverage,distinct,windows,selected,cards,tokens,search_ms,answer_ms,total_ms,retrieval_wall_ms
+M0,dev_dev_1_q001,where was my file?,B,C,False,False,True,,,,"[[73.0, 114.0]]",[],,542,0,2191,2191,
+M0,dev_dev_1_q002,What papers did I read?,D,C,False,False,True,,,,"[[74.0, 115.0]]",[],,533,0,962,962,
+M0,dev_dev_1_q003,what color was the file?,C,C,True,False,True,,,,"[[135.0, 146.0]]",[],,556,0,1140,1140,
+M0,dev_dev_1_q004,Where was the remote control before I opened the door?,C,D,False,False,True,,,,"[[140.0, 154.0]]",[],,555,0,2044,2044,
+M0,dev_dev_1_q005,did I close the door?,A,A,True,False,True,,,,"[[149.0, 154.0]]",[],,532,0,902,902,
+M0,dev_dev_1_q006,where did I put the books?,D,B,False,False,True,,,,"[[280.0, 284.0]]",[],,546,0,20473,20473,
+M0,dev_dev_1_q007,In what location did I see the basket?,B,C,False,False,True,,,,"[[373.0, 376.0]]",[],,553,0,2214,2214,
+M0,dev_dev_1_q008,how many papers were in the file?,D,B,False,False,True,,,,"[[424.0, 454.0]]",[],,539,0,1697,1697,
+M0,dev_dev_1_q009,Where did I put my phone?,C,A,False,False,True,,,,"[[466.0, 470.0]]",[],,536,0,921,921,
+M0,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,,,,"[[85.0, 87.0]]",[],,605,0,2003,2003,
+M0,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,,,,"[[87.0, 88.0]]",[],,593,0,2241,2241,
+M0,dev_dev_2_q003,Where did I place the spanner?,D,A,False,False,True,,,,"[[251.0, 252.0]]",[],,594,0,1691,1691,
+M0,dev_dev_2_q004,Where was the drill before I picked it up?,C,B,False,False,True,,,,"[[252.0, 257.0]]",[],,596,0,2723,2723,
+M0,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,,,,"[[279.0, 286.0]]",[],,595,0,1601,1601,
+M0,dev_dev_2_q006,How many screws did I screw?,C,A,False,False,True,,,,"[[281.0, 301.0]]",[],,593,0,1720,1720,
+M0,dev_dev_2_q007,what color as the screw drill?,C,C,True,False,True,,,,"[[294.0, 295.0]]",[],,576,0,1528,1528,
+M0,dev_dev_2_q008,what color was the towel?,B,B,True,False,True,,,,"[[338.0, 339.0]]",[],,580,0,2164,2164,
+M0,dev_dev_3_q001,what color is the carpet on the floor?,B,B,True,False,True,,,,"[[16.0, 17.0]]",[],,590,0,1676,1676,
+M0,dev_dev_3_q002,where did I pick the object from?,C,D,False,False,True,,,,"[[41.0, 42.0]]",[],,600,0,4185,4185,
+M0,dev_dev_3_q003,where did I put the shoes?,B,A,False,False,True,,,,"[[120.0, 121.0]]",[],,598,0,1775,1775,
+M1,dev_dev_1_q001,where was my file?,B,C,False,True,True,,,,"[[73.0, 114.0]]",[],,12398,0,9219,9219,
+M1,dev_dev_1_q002,What papers did I read?,D,B,False,True,True,,,,"[[74.0, 115.0]]",[],,12385,0,9559,9559,
+M1,dev_dev_1_q003,what color was the file?,C,A,False,True,True,,,,"[[135.0, 146.0]]",[],,12408,0,10829,10829,
+M1,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,,,,"[[140.0, 154.0]]",[],,12436,0,9288,9288,
+M1,dev_dev_1_q005,did I close the door?,A,A,True,True,True,,,,"[[149.0, 154.0]]",[],,12389,0,11567,11567,
+M1,dev_dev_1_q006,where did I put the books?,D,B,False,True,True,,,,"[[280.0, 284.0]]",[],,12422,0,9832,9832,
+M1,dev_dev_1_q007,In what location did I see the basket?,B,A,False,True,True,,,,"[[373.0, 376.0]]",[],,12585,0,18968,18968,
+M1,dev_dev_1_q008,how many papers were in the file?,D,B,False,True,True,,,,"[[424.0, 454.0]]",[],,12391,0,10410,10410,
+M1,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,,,,"[[466.0, 470.0]]",[],,12389,0,10908,10908,
+M1,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,,,,"[[85.0, 87.0]]",[],,15662,0,21378,21378,
+M1,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,,,,"[[87.0, 88.0]]",[],,15464,0,12057,12057,
+M1,dev_dev_2_q003,Where did I place the spanner?,D,D,True,True,True,,,,"[[251.0, 252.0]]",[],,15479,0,13349,13349,
+M1,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,False,True,,,,"[[252.0, 257.0]]",[],,15488,0,13717,13717,
+M1,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,True,True,,,,"[[279.0, 286.0]]",[],,15512,0,13009,13009,
+M1,dev_dev_2_q006,How many screws did I screw?,C,A,False,True,True,,,,"[[281.0, 301.0]]",[],,15469,0,14100,14100,
+M1,dev_dev_2_q007,what color as the screw drill?,C,B,False,False,True,,,,"[[294.0, 295.0]]",[],,15463,0,16202,16202,
+M1,dev_dev_2_q008,what color was the towel?,B,B,True,False,True,,,,"[[338.0, 339.0]]",[],,15448,0,13384,13384,
+M1,dev_dev_3_q001,what color is the carpet on the floor?,B,B,True,True,True,,,,"[[16.0, 17.0]]",[],,15451,0,11945,11945,
+M1,dev_dev_3_q002,where did I pick the object from?,C,C,True,False,True,,,,"[[41.0, 42.0]]",[],,15479,0,12220,12220,
+M1,dev_dev_3_q003,where did I put the shoes?,B,A,False,False,True,,,,"[[120.0, 121.0]]",[],,15499,0,12020,12020,
+M2,dev_dev_1_q001,where was my file?,B,C,False,False,True,False,0.0,3,"[[73.0, 114.0]]","[(420.0, 450.0), (450.0, 479.96666666666664), (270.0, 300.0)]",,18143,1043,9001,10044,
+M2,dev_dev_1_q002,What papers did I read?,D,B,False,False,True,False,0.0,3,"[[74.0, 115.0]]","[(420.0, 450.0), (450.0, 479.96666666666664), (270.0, 300.0)]",,18636,902,10654,11556,
+M2,dev_dev_1_q003,what color was the file?,C,A,False,False,True,False,0.0,3,"[[135.0, 146.0]]","[(420.0, 450.0), (330.0, 360.0), (60.0, 90.0)]",,18978,597,10130,10727,
+M2,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,False,0.2857,3,"[[140.0, 154.0]]","[(0.0, 30.0), (390.0, 420.0), (150.0, 180.0)]",,18796,699,9995,10694,
+M2,dev_dev_1_q005,did I close the door?,A,A,True,False,True,False,0.0,3,"[[149.0, 154.0]]","[(270.0, 300.0), (0.0, 30.0), (210.0, 240.0)]",,17889,851,9450,10301,
+M2,dev_dev_1_q006,where did I put the books?,D,D,True,True,True,True,1.0,3,"[[280.0, 284.0]]","[(270.0, 300.0), (60.0, 90.0), (240.0, 270.0)]",,15665,1164,6590,7754,
+M2,dev_dev_1_q007,In what location did I see the basket?,B,B,True,True,True,True,1.0,3,"[[373.0, 376.0]]","[(210.0, 240.0), (360.0, 390.0), (150.0, 180.0)]",,17811,872,10791,11663,
+M2,dev_dev_1_q008,how many papers were in the file?,D,B,False,True,True,True,1.0,3,"[[424.0, 454.0]]","[(420.0, 450.0), (450.0, 479.96666666666664), (270.0, 300.0)]",,21335,760,12362,13122,
+M2,dev_dev_1_q009,Where did I put my phone?,C,C,True,True,True,True,1.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (390.0, 420.0), (450.0, 479.96666666666664)]",,13836,742,4954,5696,
+M2,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(30.0, 60.0), (240.0, 270.0), (450.0, 480.0)]",,19599,783,6410,7193,
+M2,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(330.0, 360.0), (120.0, 150.0), (30.0, 60.0)]",,20190,847,11470,12317,
+M2,dev_dev_2_q003,Where did I place the spanner?,D,D,True,True,True,True,1.0,3,"[[251.0, 252.0]]","[(240.0, 270.0), (120.0, 150.0), (300.0, 330.0)]",,17086,820,6378,7198,
+M2,dev_dev_2_q004,Where was the drill before I picked it up?,C,B,False,False,True,False,0.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (300.0, 330.0), (420.0, 450.0)]",,18969,1074,7640,8714,
+M2,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,True,True,True,1.0,3,"[[279.0, 286.0]]","[(300.0, 330.0), (30.0, 60.0), (270.0, 300.0)]",,20420,661,11144,11805,
+M2,dev_dev_2_q006,How many screws did I screw?,C,A,False,True,True,False,0.05,3,"[[281.0, 301.0]]","[(360.0, 390.0), (300.0, 330.0), (0.0, 30.0)]",,20216,676,8454,9130,
+M2,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (360.0, 390.0), (120.0, 150.0)]",,20048,1395,7332,8727,
+M2,dev_dev_2_q008,what color was the towel?,B,B,True,False,True,False,0.0,3,"[[338.0, 339.0]]","[(120.0, 150.0), (150.0, 180.0), (270.0, 300.0)]",,23313,731,23791,24522,
+M2,dev_dev_3_q001,what color is the carpet on the floor?,B,B,True,True,True,True,1.0,3,"[[16.0, 17.0]]","[(150.0, 180.0), (0.0, 30.0), (60.0, 90.0)]",,17662,549,6949,7498,
+M2,dev_dev_3_q002,where did I pick the object from?,C,A,False,False,True,False,0.0,3,"[[41.0, 42.0]]","[(240.0, 247.96666666666667), (90.0, 120.0), (0.0, 30.0)]",,20405,1734,24947,26681,
+M2,dev_dev_3_q003,where did I put the shoes?,B,A,False,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (180.0, 210.0), (60.0, 90.0)]",,16026,872,6123,6995,
+clip/cards/Q,dev_dev_1_q001,where was my file?,B,B,True,False,True,False,0.0,3,"[[73.0, 114.0]]","[(0.0, 30.0), (210.0, 240.0), (270.0, 300.0)]",0,3716,4337,2078,6415,54
+clip/cards/Q,dev_dev_1_q002,What papers did I read?,D,D,True,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",0,3711,3109,2039,5148,79
+clip/cards/Q,dev_dev_1_q003,what color was the file?,C,A,False,False,True,False,0.0,3,"[[135.0, 146.0]]","[(0.0, 30.0), (60.0, 90.0), (270.0, 300.0)]",1,3420,5224,2376,7600,106
+clip/cards/Q,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (120.0, 150.0)]",0,3798,5215,2118,7333,27
+clip/cards/Q,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(210.0, 240.0), (120.0, 150.0), (0.0, 30.0)]",0,3825,4155,2021,6176,133
+clip/cards/Q,dev_dev_1_q006,where did I put the books?,D,C,False,False,True,False,0.0,3,"[[280.0, 284.0]]","[(240.0, 270.0), (300.0, 330.0), (60.0, 90.0)]",0,3800,3267,2119,5386,136
+clip/cards/Q,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",2,3549,3232,4182,7414,142
+clip/cards/Q,dev_dev_1_q008,how many papers were in the file?,D,B,False,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",0,3737,2310,1907,4217,149
+clip/cards/Q,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (390.0, 420.0)]",1,3484,2609,3234,5843,151
+clip/cards/Q,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",0,4827,3577,3083,6660,154
+clip/cards/Q,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",0,4813,5600,8393,13993,151
+clip/cards/Q,dev_dev_2_q003,Where did I place the spanner?,D,A,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (180.0, 210.0)]",0,4832,4468,2750,7218,150
+clip/cards/Q,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",2,4730,4007,4389,8396,147
+clip/cards/Q,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,False,0.0,3,"[[279.0, 286.0]]","[(420.0, 450.0), (360.0, 390.0), (120.0, 150.0)]",0,4862,5397,2476,7873,141
+clip/cards/Q,dev_dev_2_q006,How many screws did I screw?,C,A,False,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (120.0, 150.0), (270.0, 300.0)]",0,4762,7418,2292,9710,138
+clip/cards/Q,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (360.0, 390.0)]",3,4609,3447,3032,6479,137
+clip/cards/Q,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (180.0, 210.0), (330.0, 360.0)]",1,4505,5790,2366,8156,131
+clip/cards/Q,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",1,3456,2892,7992,10884,132
+clip/cards/Q,dev_dev_3_q002,where did I pick the object from?,C,C,True,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",1,3454,2582,2545,5127,134
+clip/cards/Q,dev_dev_3_q003,where did I put the shoes?,B,C,False,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (0.0, 30.0)]",1,3402,2365,3485,5850,134
+clip/cards/D,dev_dev_1_q001,where was my file?,B,B,True,False,True,False,0.0,3,"[[73.0, 114.0]]","[(0.0, 30.0), (210.0, 240.0), (270.0, 300.0)]",0,3663,4337,14345,18682,54
+clip/cards/D,dev_dev_1_q002,What papers did I read?,D,B,False,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",0,3660,3109,12513,15622,79
+clip/cards/D,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(0.0, 30.0), (60.0, 90.0), (270.0, 300.0)]",1,3382,5224,9463,14687,106
+clip/cards/D,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (120.0, 150.0)]",0,3745,5215,9901,15116,27
+clip/cards/D,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(210.0, 240.0), (120.0, 150.0), (0.0, 30.0)]",0,3772,4155,7240,11395,133
+clip/cards/D,dev_dev_1_q006,where did I put the books?,D,C,False,False,True,False,0.0,3,"[[280.0, 284.0]]","[(240.0, 270.0), (300.0, 330.0), (60.0, 90.0)]",0,3741,3267,7447,10714,136
+clip/cards/D,dev_dev_1_q007,In what location did I see the basket?,B,C,False,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",1,3424,3232,7911,11143,142
+clip/cards/D,dev_dev_1_q008,how many papers were in the file?,D,C,False,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",1,3403,2310,11117,13427,149
+clip/cards/D,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (390.0, 420.0)]",2,3475,2609,12719,15328,151
+clip/cards/D,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",0,4770,3577,9718,13295,154
+clip/cards/D,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",0,4756,5600,9481,15081,151
+clip/cards/D,dev_dev_2_q003,Where did I place the spanner?,D,C,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (180.0, 210.0)]",0,4777,4468,13067,17535,150
+clip/cards/D,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",1,4521,4007,9870,13877,147
+clip/cards/D,dev_dev_2_q005,What did I put on the lawn mower?,D,C,False,False,True,False,0.0,3,"[[279.0, 286.0]]","[(420.0, 450.0), (360.0, 390.0), (120.0, 150.0)]",2,4686,5397,12811,18208,141
+clip/cards/D,dev_dev_2_q006,How many screws did I screw?,C,C,True,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (120.0, 150.0), (270.0, 300.0)]",0,4703,7418,7502,14920,138
+clip/cards/D,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (360.0, 390.0)]",2,4475,3447,12005,15452,137
+clip/cards/D,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (180.0, 210.0), (330.0, 360.0)]",2,4590,5790,10898,16688,131
+clip/cards/D,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",1,3386,2892,9798,12690,132
+clip/cards/D,dev_dev_3_q002,where did I pick the object from?,C,A,False,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",1,3404,2582,11182,13764,134
+clip/cards/D,dev_dev_3_q003,where did I put the shoes?,B,C,False,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (0.0, 30.0)]",1,3362,2365,10361,12726,134
+sentence/cards/Q,dev_dev_1_q001,where was my file?,B,B,True,False,True,False,0.0,3,"[[73.0, 114.0]]","[(0.0, 30.0), (210.0, 240.0), (270.0, 300.0)]",0,3716,4337,2078,6415,57
+sentence/cards/Q,dev_dev_1_q002,What papers did I read?,D,D,True,True,True,False,0.3902,2,"[[74.0, 115.0]]","[(60.0, 90.0), (60.0, 90.0), (0.0, 30.0)]",0,3777,3109,2196,5305,85
+sentence/cards/Q,dev_dev_1_q003,what color was the file?,C,A,False,False,True,False,0.0,3,"[[135.0, 146.0]]","[(0.0, 30.0), (60.0, 90.0), (270.0, 300.0)]",1,3420,5224,2376,7600,144
+sentence/cards/Q,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (120.0, 150.0)]",0,3798,5215,2118,7333,114
+sentence/cards/Q,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(210.0, 240.0), (120.0, 150.0), (0.0, 30.0)]",0,3825,4155,2021,6176,178
+sentence/cards/Q,dev_dev_1_q006,where did I put the books?,D,C,False,False,True,False,0.0,3,"[[280.0, 284.0]]","[(240.0, 270.0), (300.0, 330.0), (60.0, 90.0)]",0,3800,3267,2119,5386,154
+sentence/cards/Q,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",2,3549,3232,4182,7414,156
+sentence/cards/Q,dev_dev_1_q008,how many papers were in the file?,D,B,False,False,True,False,0.0,2,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (60.0, 90.0)]",0,3803,2310,2492,4802,155
+sentence/cards/Q,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (390.0, 420.0)]",1,3484,2609,3234,5843,154
+sentence/cards/Q,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",0,4827,3577,3083,6660,152
+sentence/cards/Q,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",0,4813,5600,8393,13993,146
+sentence/cards/Q,dev_dev_2_q003,Where did I place the spanner?,D,A,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (180.0, 210.0)]",0,4832,4468,2750,7218,141
+sentence/cards/Q,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",2,4730,4007,4389,8396,139
+sentence/cards/Q,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,False,0.0,3,"[[279.0, 286.0]]","[(420.0, 450.0), (360.0, 390.0), (120.0, 150.0)]",0,4862,5397,2476,7873,134
+sentence/cards/Q,dev_dev_2_q006,How many screws did I screw?,C,C,True,False,True,False,0.0,2,"[[281.0, 301.0]]","[(240.0, 270.0), (240.0, 270.0), (120.0, 150.0)]",0,4774,7418,2036,9454,126
+sentence/cards/Q,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,2,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (240.0, 270.0)]",3,4633,3447,2843,6290,123
+sentence/cards/Q,dev_dev_2_q008,what color was the towel?,B,D,False,False,True,False,0.0,2,"[[338.0, 339.0]]","[(90.0, 120.0), (90.0, 120.0), (180.0, 210.0)]",2,4546,5790,2372,8162,120
+sentence/cards/Q,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",1,3456,2892,7992,10884,127
+sentence/cards/Q,dev_dev_3_q002,where did I pick the object from?,C,C,True,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",1,3454,2582,2545,5127,128
+sentence/cards/Q,dev_dev_3_q003,where did I put the shoes?,B,C,False,False,True,False,0.0,2,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (150.0, 180.0)]",2,3423,2365,3752,6117,134
+sentence/cards/D,dev_dev_1_q001,where was my file?,B,B,True,False,True,False,0.0,3,"[[73.0, 114.0]]","[(0.0, 30.0), (210.0, 240.0), (270.0, 300.0)]",0,3663,4337,14345,18682,57
+sentence/cards/D,dev_dev_1_q002,What papers did I read?,D,B,False,True,True,False,0.3902,2,"[[74.0, 115.0]]","[(60.0, 90.0), (60.0, 90.0), (0.0, 30.0)]",0,3728,3109,18384,21493,85
+sentence/cards/D,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(0.0, 30.0), (60.0, 90.0), (270.0, 300.0)]",1,3382,5224,9463,14687,144
+sentence/cards/D,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (120.0, 150.0)]",0,3745,5215,9901,15116,114
+sentence/cards/D,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(210.0, 240.0), (120.0, 150.0), (0.0, 30.0)]",0,3772,4155,7240,11395,178
+sentence/cards/D,dev_dev_1_q006,where did I put the books?,D,C,False,False,True,False,0.0,3,"[[280.0, 284.0]]","[(240.0, 270.0), (300.0, 330.0), (60.0, 90.0)]",0,3741,3267,7447,10714,154
+sentence/cards/D,dev_dev_1_q007,In what location did I see the basket?,B,C,False,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",1,3424,3232,7911,11143,156
+sentence/cards/D,dev_dev_1_q008,how many papers were in the file?,D,C,False,False,True,False,0.0,2,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (60.0, 90.0)]",2,3493,2310,12468,14778,155
+sentence/cards/D,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (390.0, 420.0)]",2,3475,2609,12719,15328,154
+sentence/cards/D,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",0,4770,3577,9718,13295,152
+sentence/cards/D,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",0,4756,5600,9481,15081,146
+sentence/cards/D,dev_dev_2_q003,Where did I place the spanner?,D,C,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (180.0, 210.0)]",0,4777,4468,13067,17535,141
+sentence/cards/D,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",1,4521,4007,9870,13877,139
+sentence/cards/D,dev_dev_2_q005,What did I put on the lawn mower?,D,C,False,False,True,False,0.0,3,"[[279.0, 286.0]]","[(420.0, 450.0), (360.0, 390.0), (120.0, 150.0)]",2,4686,5397,12811,18208,134
+sentence/cards/D,dev_dev_2_q006,How many screws did I screw?,C,C,True,False,True,False,0.0,2,"[[281.0, 301.0]]","[(240.0, 270.0), (240.0, 270.0), (120.0, 150.0)]",0,4717,7418,7974,15392,126
+sentence/cards/D,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,2,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (240.0, 270.0)]",3,4531,3447,9595,13042,123
+sentence/cards/D,dev_dev_2_q008,what color was the towel?,B,D,False,False,True,False,0.0,2,"[[338.0, 339.0]]","[(90.0, 120.0), (90.0, 120.0), (180.0, 210.0)]",2,4526,5790,9241,15031,120
+sentence/cards/D,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",1,3386,2892,9798,12690,127
+sentence/cards/D,dev_dev_3_q002,where did I pick the object from?,C,A,False,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",1,3404,2582,11182,13764,128
+sentence/cards/D,dev_dev_3_q003,where did I put the shoes?,B,C,False,False,True,False,0.0,2,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (150.0, 180.0)]",2,3396,2365,12810,15175,134
+clip/full/Q,dev_dev_1_q001,where was my file?,B,C,False,False,True,False,0.0,3,"[[73.0, 114.0]]","[(0.0, 30.0), (210.0, 240.0), (270.0, 300.0)]",,2712,4337,800,5137,90
+clip/full/Q,dev_dev_1_q002,What papers did I read?,D,D,True,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",,2703,3109,942,4051,58
+clip/full/Q,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(0.0, 30.0), (60.0, 90.0), (270.0, 300.0)]",,2703,5224,1170,6394,126
+clip/full/Q,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (120.0, 150.0)]",,2750,5215,458,5673,159
+clip/full/Q,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(210.0, 240.0), (120.0, 150.0), (0.0, 30.0)]",,2760,4155,438,4593,195
+clip/full/Q,dev_dev_1_q006,where did I put the books?,D,C,False,False,True,False,0.0,3,"[[280.0, 284.0]]","[(240.0, 270.0), (300.0, 330.0), (60.0, 90.0)]",,2748,3267,439,3706,171
+clip/full/Q,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",,2724,3232,411,3643,172
+clip/full/Q,dev_dev_1_q008,how many papers were in the file?,D,B,False,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,2713,2310,418,2728,169
+clip/full/Q,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (390.0, 420.0)]",,2762,2609,404,3013,165
+clip/full/Q,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",,3813,3577,471,4048,169
+clip/full/Q,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",,3805,5600,421,6021,167
+clip/full/Q,dev_dev_2_q003,Where did I place the spanner?,D,A,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (180.0, 210.0)]",,3816,4468,408,4876,161
+clip/full/Q,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",,3823,4007,476,4483,153
+clip/full/Q,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,False,0.0,3,"[[279.0, 286.0]]","[(420.0, 450.0), (360.0, 390.0), (120.0, 150.0)]",,3827,5397,375,5772,149
+clip/full/Q,dev_dev_2_q006,How many screws did I screw?,C,C,True,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (120.0, 150.0), (270.0, 300.0)]",,3770,7418,417,7835,139
+clip/full/Q,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (360.0, 390.0)]",,3757,3447,361,3808,134
+clip/full/Q,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (180.0, 210.0), (330.0, 360.0)]",,3786,5790,599,6389,132
+clip/full/Q,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,2713,2892,404,3296,140
+clip/full/Q,dev_dev_3_q002,where did I pick the object from?,C,C,True,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",,2718,2582,459,3041,138
+clip/full/Q,dev_dev_3_q003,where did I put the shoes?,B,A,False,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (0.0, 30.0)]",,2689,2365,407,2772,136
+clip/full/D,dev_dev_1_q001,where was my file?,B,B,True,False,True,False,0.0,3,"[[73.0, 114.0]]","[(0.0, 30.0), (210.0, 240.0), (270.0, 300.0)]",,2665,4337,2812,7149,90
+clip/full/D,dev_dev_1_q002,What papers did I read?,D,B,False,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",,2658,3109,2311,5420,58
+clip/full/D,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(0.0, 30.0), (60.0, 90.0), (270.0, 300.0)]",,2658,5224,1766,6990,126
+clip/full/D,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (120.0, 150.0)]",,2704,5215,1045,6260,159
+clip/full/D,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(210.0, 240.0), (120.0, 150.0), (0.0, 30.0)]",,2714,4155,1900,6055,195
+clip/full/D,dev_dev_1_q006,where did I put the books?,D,C,False,False,True,False,0.0,3,"[[280.0, 284.0]]","[(240.0, 270.0), (300.0, 330.0), (60.0, 90.0)]",,2703,3267,1909,5176,171
+clip/full/D,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",,2677,3232,4823,8055,172
+clip/full/D,dev_dev_1_q008,how many papers were in the file?,D,C,False,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,2668,2310,2184,4494,169
+clip/full/D,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (390.0, 420.0)]",,2717,2609,1763,4372,165
+clip/full/D,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",,3768,3577,2075,5652,169
+clip/full/D,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",,3760,5600,1665,7265,167
+clip/full/D,dev_dev_2_q003,Where did I place the spanner?,D,C,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (180.0, 210.0)]",,3772,4468,1109,5577,161
+clip/full/D,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",,3780,4007,1411,5418,153
+clip/full/D,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,False,0.0,3,"[[279.0, 286.0]]","[(420.0, 450.0), (360.0, 390.0), (120.0, 150.0)]",,3788,5397,1849,7246,149
+clip/full/D,dev_dev_2_q006,How many screws did I screw?,C,C,True,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (120.0, 150.0), (270.0, 300.0)]",,3724,7418,2060,9478,139
+clip/full/D,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (360.0, 390.0)]",,3712,3447,1359,4806,134
+clip/full/D,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (180.0, 210.0), (330.0, 360.0)]",,3742,5790,2022,7812,132
+clip/full/D,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,2652,2892,2193,5085,140
+clip/full/D,dev_dev_3_q002,where did I pick the object from?,C,A,False,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",,2657,2582,2170,4752,138
+clip/full/D,dev_dev_3_q003,where did I put the shoes?,B,B,True,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (0.0, 30.0)]",,2624,2365,1225,3590,136
+question/full/Q,dev_dev_1_q001,where was my file?,B,D,False,True,True,False,0.4146,3,"[[73.0, 114.0]]","[(60.0, 90.0), (270.0, 300.0), (0.0, 30.0)]",,1910,3184,551,3735,88
+question/full/Q,dev_dev_1_q002,What papers did I read?,D,D,True,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",,1900,1854,942,2796,57
+question/full/Q,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(60.0, 90.0), (270.0, 300.0), (0.0, 30.0)]",,1900,1678,1708,3386,122
+question/full/Q,dev_dev_1_q004,Where was the remote control before I opened the door?,C,D,False,False,True,False,0.0,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (210.0, 240.0)]",,1916,1764,542,2306,155
+question/full/Q,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(120.0, 150.0), (210.0, 240.0), (270.0, 300.0)]",,1940,1709,459,2168,184
+question/full/Q,dev_dev_1_q006,where did I put the books?,D,D,True,True,True,True,1.0,3,"[[280.0, 284.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,1913,2089,1767,3856,158
+question/full/Q,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",,1913,1440,411,1851,158
+question/full/Q,dev_dev_1_q008,how many papers were in the file?,D,B,False,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,1906,1285,418,1703,152
+question/full/Q,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (390.0, 420.0), (0.0, 30.0)]",,1959,1755,477,2232,150
+question/full/Q,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(180.0, 210.0), (90.0, 120.0), (240.0, 270.0)]",,2998,2694,489,3183,160
+question/full/Q,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(240.0, 270.0), (210.0, 240.0), (120.0, 150.0)]",,2990,2119,576,2695,162
+question/full/Q,dev_dev_2_q003,Where did I place the spanner?,D,C,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(240.0, 270.0), (120.0, 150.0), (150.0, 180.0)]",,3012,2584,1039,3623,160
+question/full/Q,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",,3013,1974,476,2450,158
+question/full/Q,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,False,0.0,3,"[[279.0, 286.0]]","[(360.0, 390.0), (420.0, 450.0), (120.0, 150.0)]",,3014,1589,406,1995,151
+question/full/Q,dev_dev_2_q006,How many screws did I screw?,C,A,False,True,True,True,0.95,3,"[[281.0, 301.0]]","[(270.0, 300.0), (240.0, 270.0), (90.0, 120.0)]",,2959,5744,808,6552,136
+question/full/Q,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (120.0, 150.0)]",,2966,1743,993,2736,129
+question/full/Q,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (330.0, 360.0), (180.0, 210.0)]",,2982,4207,455,4662,127
+question/full/Q,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,1906,1808,404,2212,131
+question/full/Q,dev_dev_3_q002,where did I pick the object from?,C,C,True,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",,1906,1581,459,2040,131
+question/full/Q,dev_dev_3_q003,where did I put the shoes?,B,A,False,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (210.0, 240.0), (60.0, 90.0)]",,1885,1325,3029,4354,134
+question/full/D,dev_dev_1_q001,where was my file?,B,D,False,True,True,False,0.4146,3,"[[73.0, 114.0]]","[(60.0, 90.0), (270.0, 300.0), (0.0, 30.0)]",,1865,3184,1031,4215,88
+question/full/D,dev_dev_1_q002,What papers did I read?,D,B,False,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",,1855,1854,2311,4165,57
+question/full/D,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(60.0, 90.0), (270.0, 300.0), (0.0, 30.0)]",,1855,1678,1805,3483,122
+question/full/D,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,False,True,False,0.0,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (210.0, 240.0)]",,1869,1764,2253,4017,155
+question/full/D,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(120.0, 150.0), (210.0, 240.0), (270.0, 300.0)]",,1893,1709,9067,10776,184
+question/full/D,dev_dev_1_q006,where did I put the books?,D,D,True,True,True,True,1.0,3,"[[280.0, 284.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,1868,2089,1974,4063,158
+question/full/D,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",,1866,1440,4823,6263,158
+question/full/D,dev_dev_1_q008,how many papers were in the file?,D,C,False,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,1861,1285,2184,3469,152
+question/full/D,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (390.0, 420.0), (0.0, 30.0)]",,1914,1755,1898,3653,150
+question/full/D,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(180.0, 210.0), (90.0, 120.0), (240.0, 270.0)]",,2953,2694,2100,4794,160
+question/full/D,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(240.0, 270.0), (210.0, 240.0), (120.0, 150.0)]",,2945,2119,6622,8741,162
+question/full/D,dev_dev_2_q003,Where did I place the spanner?,D,C,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(240.0, 270.0), (120.0, 150.0), (150.0, 180.0)]",,2967,2584,6100,8684,160
+question/full/D,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",,2970,1974,1411,3385,158
+question/full/D,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,False,0.0,3,"[[279.0, 286.0]]","[(360.0, 390.0), (420.0, 450.0), (120.0, 150.0)]",,2975,1589,2113,3702,151
+question/full/D,dev_dev_2_q006,How many screws did I screw?,C,C,True,True,True,True,0.95,3,"[[281.0, 301.0]]","[(270.0, 300.0), (240.0, 270.0), (90.0, 120.0)]",,2912,5744,1830,7574,136
+question/full/D,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (120.0, 150.0)]",,2920,1743,2122,3865,129
+question/full/D,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (330.0, 360.0), (180.0, 210.0)]",,2938,4207,1681,5888,127
+question/full/D,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,1845,1808,2193,4001,131
+question/full/D,dev_dev_3_q002,where did I pick the object from?,C,A,False,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",,1845,1581,2170,3751,131
+question/full/D,dev_dev_3_q003,where did I put the shoes?,B,A,False,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (210.0, 240.0), (60.0, 90.0)]",,1821,1325,1852,3177,134
+clip/visual/Q,dev_dev_1_q001,where was my file?,B,B,True,False,True,False,0.0,3,"[[73.0, 114.0]]","[(0.0, 30.0), (210.0, 240.0), (270.0, 300.0)]",,18924,4337,10407,14744,57
+clip/visual/Q,dev_dev_1_q002,What papers did I read?,D,B,False,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",,18760,3109,10917,14026,85
+clip/visual/Q,dev_dev_1_q003,what color was the file?,C,B,False,False,True,False,0.0,3,"[[135.0, 146.0]]","[(0.0, 30.0), (60.0, 90.0), (270.0, 300.0)]",,20405,5224,10375,15599,168
+clip/visual/Q,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (120.0, 150.0)]",,20076,5215,13446,18661,110
+clip/visual/Q,dev_dev_1_q005,did I close the door?,A,D,False,True,True,False,0.2,3,"[[149.0, 154.0]]","[(210.0, 240.0), (120.0, 150.0), (0.0, 30.0)]",,18332,4155,11334,15489,139
+clip/visual/Q,dev_dev_1_q006,where did I put the books?,D,D,True,False,True,False,0.0,3,"[[280.0, 284.0]]","[(240.0, 270.0), (300.0, 330.0), (60.0, 90.0)]",,22501,3267,11890,15157,141
+clip/visual/Q,dev_dev_1_q007,In what location did I see the basket?,B,A,False,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",,19210,3232,14770,18002,144
+clip/visual/Q,dev_dev_1_q008,how many papers were in the file?,D,B,False,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,18041,2310,12134,14444,150
+clip/visual/Q,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (390.0, 420.0)]",,20449,2609,9840,12449,153
+clip/visual/Q,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",,22177,3577,10741,14318,163
+clip/visual/Q,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",,25700,5600,16189,21789,162
+clip/visual/Q,dev_dev_2_q003,Where did I place the spanner?,D,D,True,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (180.0, 210.0)]",,19815,4468,8183,12651,165
+clip/visual/Q,dev_dev_2_q004,Where was the drill before I picked it up?,C,B,False,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",,24078,4007,14288,18295,165
+clip/visual/Q,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,False,0.0,3,"[[279.0, 286.0]]","[(420.0, 450.0), (360.0, 390.0), (120.0, 150.0)]",,25589,5397,21049,26446,164
+clip/visual/Q,dev_dev_2_q006,How many screws did I screw?,C,A,False,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (120.0, 150.0), (270.0, 300.0)]",,27160,7418,21370,28788,151
+clip/visual/Q,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (360.0, 390.0)]",,25298,3447,15904,19351,150
+clip/visual/Q,dev_dev_2_q008,what color was the towel?,B,B,True,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (180.0, 210.0), (330.0, 360.0)]",,19893,5790,10469,16259,142
+clip/visual/Q,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,21014,2892,18856,21748,144
+clip/visual/Q,dev_dev_3_q002,where did I pick the object from?,C,C,True,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",,19247,2582,8816,11398,139
+clip/visual/Q,dev_dev_3_q003,where did I put the shoes?,B,A,False,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (0.0, 30.0)]",,19184,2365,9235,11600,142
+expanded/search,dev_dev_1_q001,where was my file?,B,,,True,True,False,0.4146,3,"[[73.0, 114.0]]","[(60.0, 90.0), (240.0, 270.0), (300.0, 330.0)]",,1162,3184,0,3184,35
+expanded/search,dev_dev_1_q002,What papers did I read?,D,,,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (240.0, 270.0), (300.0, 330.0)]",,1154,1854,0,1854,95
+expanded/search,dev_dev_1_q003,what color was the file?,C,,,False,True,False,0.0,3,"[[135.0, 146.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,1154,1678,0,1678,129
+expanded/search,dev_dev_1_q004,Where was the remote control before I opened the door?,C,,,False,True,False,0.0,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (210.0, 240.0)]",,1164,1764,0,1764,64
+expanded/search,dev_dev_1_q005,did I close the door?,A,,,True,True,False,0.2,3,"[[149.0, 154.0]]","[(120.0, 150.0), (60.0, 90.0), (210.0, 240.0)]",,1154,1709,0,1709,162
+expanded/search,dev_dev_1_q006,where did I put the books?,D,,,True,True,True,1.0,3,"[[280.0, 284.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,1166,2089,0,2089,158
+expanded/search,dev_dev_1_q007,In what location did I see the basket?,B,,,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (180.0, 210.0)]",,1160,1440,0,1440,157
+expanded/search,dev_dev_1_q008,how many papers were in the file?,D,,,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (300.0, 330.0)]",,1158,1285,0,1285,158
+expanded/search,dev_dev_1_q009,Where did I put my phone?,C,,,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (390.0, 420.0), (0.0, 30.0)]",,1156,1755,0,1755,158
+expanded/search,dev_dev_2_q001,Where was the spanner before I carried it?,C,,,False,True,False,0.0,3,"[[85.0, 87.0]]","[(120.0, 150.0), (210.0, 240.0), (240.0, 270.0)]",,2254,2694,0,2694,157
+expanded/search,dev_dev_2_q002,What color was the spanner handle?,B,,,False,True,False,0.0,3,"[[87.0, 88.0]]","[(240.0, 270.0), (120.0, 150.0), (210.0, 240.0)]",,2250,2119,0,2119,159
+expanded/search,dev_dev_2_q003,Where did I place the spanner?,D,,,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (420.0, 450.0)]",,2250,2584,0,2584,157
+expanded/search,dev_dev_2_q004,Where was the drill before I picked it up?,C,,,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",,2254,1974,0,1974,156
+expanded/search,dev_dev_2_q005,What did I put on the lawn mower?,D,,,False,True,False,0.0,3,"[[279.0, 286.0]]","[(360.0, 390.0), (420.0, 450.0), (120.0, 150.0)]",,2252,1589,0,1589,153
+expanded/search,dev_dev_2_q006,How many screws did I screw?,C,,,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (270.0, 300.0), (120.0, 150.0)]",,2248,5744,0,5744,152
+expanded/search,dev_dev_2_q007,what color as the screw drill?,C,,,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (360.0, 390.0)]",,2248,1743,0,1743,150
+expanded/search,dev_dev_2_q008,what color was the towel?,B,,,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (150.0, 180.0), (330.0, 360.0)]",,2246,4207,0,4207,148
+expanded/search,dev_dev_3_q001,what color is the carpet on the floor?,B,,,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,1032,1808,0,1808,146
+expanded/search,dev_dev_3_q002,where did I pick the object from?,C,,,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",,1030,1581,0,1581,145
+expanded/search,dev_dev_3_q003,where did I put the shoes?,B,,,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (210.0, 240.0)]",,1038,1325,0,1325,147
+fusion/search,dev_dev_1_q001,where was my file?,B,,,False,True,False,0.0,3,"[[73.0, 114.0]]","[(390.0, 420.0), (210.0, 240.0), (270.0, 300.0)]",,1965,4337,0,4337,290
+fusion/search,dev_dev_1_q002,What papers did I read?,D,,,True,True,True,1.0,3,"[[74.0, 115.0]]","[(60.0, 90.0), (90.0, 120.0), (420.0, 450.0)]",,1957,3109,0,3109,51
+fusion/search,dev_dev_1_q003,what color was the file?,C,,,False,True,False,0.0,3,"[[135.0, 146.0]]","[(210.0, 240.0), (0.0, 30.0), (300.0, 330.0)]",,1957,5224,0,5224,168
+fusion/search,dev_dev_1_q004,Where was the remote control before I opened the door?,C,,,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(390.0, 420.0), (120.0, 150.0), (270.0, 300.0)]",,1974,5215,0,5215,107
+fusion/search,dev_dev_1_q005,did I close the door?,A,,,True,True,False,0.2,3,"[[149.0, 154.0]]","[(120.0, 150.0), (270.0, 300.0), (210.0, 240.0)]",,1958,4155,0,4155,231
+fusion/search,dev_dev_1_q006,where did I put the books?,D,,,False,True,False,0.0,3,"[[280.0, 284.0]]","[(60.0, 90.0), (90.0, 120.0), (300.0, 330.0)]",,1970,3267,0,3267,299
+fusion/search,dev_dev_1_q007,In what location did I see the basket?,B,,,False,True,False,0.0,3,"[[373.0, 376.0]]","[(210.0, 240.0), (180.0, 210.0), (270.0, 300.0)]",,1971,3232,0,3232,306
+fusion/search,dev_dev_1_q008,how many papers were in the file?,D,,,False,True,False,0.0,3,"[[424.0, 454.0]]","[(180.0, 210.0), (60.0, 90.0), (90.0, 120.0)]",,1965,2310,0,2310,307
+fusion/search,dev_dev_1_q009,Where did I put my phone?,C,,,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (180.0, 210.0)]",,1959,2609,0,2609,306
+fusion/search,dev_dev_2_q001,Where was the spanner before I carried it?,C,,,False,True,False,0.0,3,"[[85.0, 87.0]]","[(420.0, 450.0), (300.0, 330.0), (90.0, 120.0)]",,3070,3577,0,3577,307
+fusion/search,dev_dev_2_q002,What color was the spanner handle?,B,,,False,True,False,0.0,3,"[[87.0, 88.0]]","[(420.0, 450.0), (240.0, 270.0), (90.0, 120.0)]",,3065,5600,0,5600,297
+fusion/search,dev_dev_2_q003,Where did I place the spanner?,D,,,True,True,True,1.0,3,"[[251.0, 252.0]]","[(90.0, 120.0), (240.0, 270.0), (300.0, 330.0)]",,3066,4468,0,4468,292
+fusion/search,dev_dev_2_q004,Where was the drill before I picked it up?,C,,,True,True,True,1.0,3,"[[252.0, 257.0]]","[(420.0, 450.0), (60.0, 90.0), (240.0, 270.0)]",,3064,4007,0,4007,285
+fusion/search,dev_dev_2_q005,What did I put on the lawn mower?,D,,,False,True,False,0.0,3,"[[279.0, 286.0]]","[(300.0, 330.0), (120.0, 150.0), (420.0, 450.0)]",,3065,5397,0,5397,283
+fusion/search,dev_dev_2_q006,How many screws did I screw?,C,,,True,True,True,0.95,3,"[[281.0, 301.0]]","[(0.0, 30.0), (90.0, 120.0), (270.0, 300.0)]",,3052,7418,0,7418,274
+fusion/search,dev_dev_2_q007,what color as the screw drill?,C,,,True,True,True,1.0,3,"[[294.0, 295.0]]","[(420.0, 450.0), (240.0, 270.0), (270.0, 300.0)]",,3054,3447,0,3447,288
+fusion/search,dev_dev_2_q008,what color was the towel?,B,,,False,True,False,0.0,3,"[[338.0, 339.0]]","[(0.0, 30.0), (420.0, 450.0), (390.0, 420.0)]",,3050,5790,0,5790,286
+fusion/search,dev_dev_3_q001,what color is the carpet on the floor?,B,,,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,1839,2892,0,2892,289
+fusion/search,dev_dev_3_q002,where did I pick the object from?,C,,,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (0.0, 30.0), (90.0, 120.0)]",,1842,2582,0,2582,284
+fusion/search,dev_dev_3_q003,where did I put the shoes?,B,,,True,True,True,1.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (210.0, 240.0), (120.0, 150.0)]",,1849,2365,0,2365,305
+image/search,dev_dev_1_q001,where was my file?,B,,,False,True,False,0.0,3,"[[73.0, 114.0]]","[(390.0, 420.0), (360.0, 390.0), (210.0, 240.0)]",,1965,4337,0,4337,176
+image/search,dev_dev_1_q002,What papers did I read?,D,,,True,True,True,0.6098,3,"[[74.0, 115.0]]","[(90.0, 120.0), (450.0, 479.96666666666664), (420.0, 450.0)]",,1957,3109,0,3109,52
+image/search,dev_dev_1_q003,what color was the file?,C,,,False,True,False,0.0,3,"[[135.0, 146.0]]","[(210.0, 240.0), (150.0, 180.0), (330.0, 360.0)]",,1957,5224,0,5224,285
+image/search,dev_dev_1_q004,Where was the remote control before I opened the door?,C,,,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(390.0, 420.0), (120.0, 150.0), (270.0, 300.0)]",,1974,5215,0,5215,114
+image/search,dev_dev_1_q005,did I close the door?,A,,,True,True,True,1.0,3,"[[149.0, 154.0]]","[(120.0, 150.0), (360.0, 390.0), (150.0, 180.0)]",,1958,4155,0,4155,236
+image/search,dev_dev_1_q006,where did I put the books?,D,,,False,True,False,0.0,3,"[[280.0, 284.0]]","[(60.0, 90.0), (420.0, 450.0), (450.0, 479.96666666666664)]",,1970,3267,0,3267,286
+image/search,dev_dev_1_q007,In what location did I see the basket?,B,,,False,True,False,0.0,3,"[[373.0, 376.0]]","[(150.0, 180.0), (210.0, 240.0), (180.0, 210.0)]",,1971,3232,0,3232,286
+image/search,dev_dev_1_q008,how many papers were in the file?,D,,,True,True,False,0.1333,3,"[[424.0, 454.0]]","[(180.0, 210.0), (450.0, 479.96666666666664), (60.0, 90.0)]",,1965,2310,0,2310,292
+image/search,dev_dev_1_q009,Where did I put my phone?,C,,,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (180.0, 210.0)]",,1959,2609,0,2609,289
+image/search,dev_dev_2_q001,Where was the spanner before I carried it?,C,,,False,True,False,0.0,3,"[[85.0, 87.0]]","[(300.0, 330.0), (420.0, 450.0), (90.0, 120.0)]",,3070,3577,0,3577,294
+image/search,dev_dev_2_q002,What color was the spanner handle?,B,,,False,True,False,0.0,3,"[[87.0, 88.0]]","[(420.0, 450.0), (90.0, 120.0), (150.0, 180.0)]",,3065,5600,0,5600,291
+image/search,dev_dev_2_q003,Where did I place the spanner?,D,,,False,True,False,0.0,3,"[[251.0, 252.0]]","[(300.0, 330.0), (90.0, 120.0), (60.0, 90.0)]",,3066,4468,0,4468,289
+image/search,dev_dev_2_q004,Where was the drill before I picked it up?,C,,,False,True,False,0.0,3,"[[252.0, 257.0]]","[(60.0, 90.0), (300.0, 330.0), (420.0, 450.0)]",,3064,4007,0,4007,285
+image/search,dev_dev_2_q005,What did I put on the lawn mower?,D,,,False,True,False,0.0,3,"[[279.0, 286.0]]","[(300.0, 330.0), (120.0, 150.0), (450.0, 480.0)]",,3065,5397,0,5397,284
+image/search,dev_dev_2_q006,How many screws did I screw?,C,,,True,True,False,0.05,3,"[[281.0, 301.0]]","[(0.0, 30.0), (300.0, 330.0), (90.0, 120.0)]",,3052,7418,0,7418,285
+image/search,dev_dev_2_q007,what color as the screw drill?,C,,,False,True,False,0.0,3,"[[294.0, 295.0]]","[(420.0, 450.0), (0.0, 30.0), (450.0, 480.0)]",,3054,3447,0,3447,284
+image/search,dev_dev_2_q008,what color was the towel?,B,,,False,True,False,0.0,3,"[[338.0, 339.0]]","[(0.0, 30.0), (420.0, 450.0), (390.0, 420.0)]",,3050,5790,0,5790,274
+image/search,dev_dev_3_q001,what color is the carpet on the floor?,B,,,True,True,True,1.0,3,"[[16.0, 17.0]]","[(240.0, 247.96666666666667), (0.0, 30.0), (210.0, 240.0)]",,1839,2892,0,2892,270
+image/search,dev_dev_3_q002,where did I pick the object from?,C,,,False,True,False,0.0,3,"[[41.0, 42.0]]","[(90.0, 120.0), (0.0, 30.0), (210.0, 240.0)]",,1842,2582,0,2582,270
+image/search,dev_dev_3_q003,where did I put the shoes?,B,,,True,True,True,1.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (120.0, 150.0), (90.0, 120.0)]",,1849,2365,0,2365,298
+multi/search,dev_dev_1_q001,where was my file?,B,,,True,True,False,0.4146,3,"[[73.0, 114.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",,1965,4337,0,4337,95
+multi/search,dev_dev_1_q002,What papers did I read?,D,,,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (240.0, 270.0), (0.0, 30.0)]",,1957,3109,0,3109,176
+multi/search,dev_dev_1_q003,what color was the file?,C,,,False,True,False,0.0,3,"[[135.0, 146.0]]","[(60.0, 90.0), (270.0, 300.0), (0.0, 30.0)]",,1957,5224,0,5224,341
+multi/search,dev_dev_1_q004,Where was the remote control before I opened the door?,C,,,False,True,False,0.0,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (210.0, 240.0)]",,1974,5215,0,5215,430
+multi/search,dev_dev_1_q005,did I close the door?,A,,,True,True,False,0.2,3,"[[149.0, 154.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,1958,4155,0,4155,255
+multi/search,dev_dev_1_q006,where did I put the books?,D,,,True,True,True,1.0,3,"[[280.0, 284.0]]","[(240.0, 270.0), (60.0, 90.0), (270.0, 300.0)]",,1970,3267,0,3267,430
+multi/search,dev_dev_1_q007,In what location did I see the basket?,B,,,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (180.0, 210.0)]",,1971,3232,0,3232,433
+multi/search,dev_dev_1_q008,how many papers were in the file?,D,,,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,1965,2310,0,2310,441
+multi/search,dev_dev_1_q009,Where did I put my phone?,C,,,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (390.0, 420.0), (0.0, 30.0)]",,1959,2609,0,2609,440
+multi/search,dev_dev_2_q001,Where was the spanner before I carried it?,C,,,False,True,False,0.0,3,"[[85.0, 87.0]]","[(120.0, 150.0), (210.0, 240.0), (240.0, 270.0)]",,3070,3577,0,3577,439
+multi/search,dev_dev_2_q002,What color was the spanner handle?,B,,,False,True,False,0.0,3,"[[87.0, 88.0]]","[(210.0, 240.0), (240.0, 270.0), (120.0, 150.0)]",,3065,5600,0,5600,434
+multi/search,dev_dev_2_q003,Where did I place the spanner?,D,,,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (420.0, 450.0)]",,3066,4468,0,4468,430
+multi/search,dev_dev_2_q004,Where was the drill before I picked it up?,C,,,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",,3064,4007,0,4007,426
+multi/search,dev_dev_2_q005,What did I put on the lawn mower?,D,,,False,True,False,0.0,3,"[[279.0, 286.0]]","[(360.0, 390.0), (420.0, 450.0), (120.0, 150.0)]",,3065,5397,0,5397,426
+multi/search,dev_dev_2_q006,How many screws did I screw?,C,,,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (270.0, 300.0), (120.0, 150.0)]",,3052,7418,0,7418,427
+multi/search,dev_dev_2_q007,what color as the screw drill?,C,,,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (360.0, 390.0)]",,3054,3447,0,3447,427
+multi/search,dev_dev_2_q008,what color was the towel?,B,,,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (330.0, 360.0), (180.0, 210.0)]",,3050,5790,0,5790,428
+multi/search,dev_dev_3_q001,what color is the carpet on the floor?,B,,,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,1839,2892,0,2892,425
+multi/search,dev_dev_3_q002,where did I pick the object from?,C,,,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",,1842,2582,0,2582,418
+multi/search,dev_dev_3_q003,where did I put the shoes?,B,,,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (210.0, 240.0)]",,1849,2365,0,2365,412
+question/search,dev_dev_1_q001,where was my file?,B,,,True,True,False,0.4146,3,"[[73.0, 114.0]]","[(60.0, 90.0), (270.0, 300.0), (0.0, 30.0)]",,1162,3184,0,3184,68
+question/search,dev_dev_1_q002,What papers did I read?,D,,,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",,1154,1854,0,1854,135
+question/search,dev_dev_1_q003,what color was the file?,C,,,False,True,False,0.0,3,"[[135.0, 146.0]]","[(60.0, 90.0), (270.0, 300.0), (0.0, 30.0)]",,1154,1678,0,1678,98
+question/search,dev_dev_1_q004,Where was the remote control before I opened the door?,C,,,False,True,False,0.0,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (210.0, 240.0)]",,1164,1764,0,1764,166
+question/search,dev_dev_1_q005,did I close the door?,A,,,True,True,False,0.2,3,"[[149.0, 154.0]]","[(120.0, 150.0), (210.0, 240.0), (270.0, 300.0)]",,1154,1709,0,1709,197
+question/search,dev_dev_1_q006,where did I put the books?,D,,,True,True,True,1.0,3,"[[280.0, 284.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,1166,2089,0,2089,160
+question/search,dev_dev_1_q007,In what location did I see the basket?,B,,,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",,1160,1440,0,1440,160
+question/search,dev_dev_1_q008,how many papers were in the file?,D,,,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,1158,1285,0,1285,154
+question/search,dev_dev_1_q009,Where did I put my phone?,C,,,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (390.0, 420.0), (0.0, 30.0)]",,1156,1755,0,1755,155
+question/search,dev_dev_2_q001,Where was the spanner before I carried it?,C,,,False,True,False,0.0,3,"[[85.0, 87.0]]","[(180.0, 210.0), (90.0, 120.0), (240.0, 270.0)]",,2254,2694,0,2694,160
+question/search,dev_dev_2_q002,What color was the spanner handle?,B,,,False,True,False,0.0,3,"[[87.0, 88.0]]","[(240.0, 270.0), (210.0, 240.0), (120.0, 150.0)]",,2250,2119,0,2119,162
+question/search,dev_dev_2_q003,Where did I place the spanner?,D,,,True,True,True,1.0,3,"[[251.0, 252.0]]","[(240.0, 270.0), (120.0, 150.0), (150.0, 180.0)]",,2250,2584,0,2584,168
+question/search,dev_dev_2_q004,Where was the drill before I picked it up?,C,,,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",,2254,1974,0,1974,167
+question/search,dev_dev_2_q005,What did I put on the lawn mower?,D,,,False,True,False,0.0,3,"[[279.0, 286.0]]","[(360.0, 390.0), (420.0, 450.0), (120.0, 150.0)]",,2252,1589,0,1589,163
+question/search,dev_dev_2_q006,How many screws did I screw?,C,,,True,True,True,0.95,3,"[[281.0, 301.0]]","[(270.0, 300.0), (240.0, 270.0), (90.0, 120.0)]",,2248,5744,0,5744,155
+question/search,dev_dev_2_q007,what color as the screw drill?,C,,,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (120.0, 150.0)]",,2248,1743,0,1743,169
+question/search,dev_dev_2_q008,what color was the towel?,B,,,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (330.0, 360.0), (180.0, 210.0)]",,2246,4207,0,4207,169
+question/search,dev_dev_3_q001,what color is the carpet on the floor?,B,,,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,1032,1808,0,1808,176
+question/search,dev_dev_3_q002,where did I pick the object from?,C,,,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",,1030,1581,0,1581,176
+question/search,dev_dev_3_q003,where did I put the shoes?,B,,,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (210.0, 240.0), (60.0, 90.0)]",,1038,1325,0,1325,180
+rerank/full/Q,dev_dev_1_q001,where was my file?,B,C,False,False,True,False,0.0,3,"[[73.0, 114.0]]","[(180.0, 210.0), (210.0, 240.0), (300.0, 330.0)]",,3151,4304,7500,11804,58
+rerank/full/Q,dev_dev_1_q002,What papers did I read?,D,D,True,False,True,False,0.0,3,"[[74.0, 115.0]]","[(330.0, 360.0), (240.0, 270.0), (300.0, 330.0)]",,3104,2590,4846,7436,90
+rerank/full/Q,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(330.0, 360.0), (300.0, 330.0), (240.0, 270.0)]",,3105,2763,4803,7566,126
+rerank/full/Q,dev_dev_1_q004,Where was the remote control before I opened the door?,C,D,False,False,True,False,0.0,3,"[[140.0, 154.0]]","[(240.0, 270.0), (270.0, 300.0), (300.0, 330.0)]",,3165,2778,457,3235,159
+rerank/full/Q,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(120.0, 150.0), (30.0, 60.0), (390.0, 420.0)]",,3227,2700,5151,7851,188
+rerank/full/Q,dev_dev_1_q006,where did I put the books?,D,D,True,True,True,True,1.0,3,"[[280.0, 284.0]]","[(210.0, 240.0), (180.0, 210.0), (270.0, 300.0)]",,3124,3615,4808,8423,162
+rerank/full/Q,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(210.0, 240.0), (180.0, 210.0), (270.0, 300.0)]",,3127,2645,868,3513,157
+rerank/full/Q,dev_dev_1_q008,how many papers were in the file?,D,B,False,True,True,True,0.8667,3,"[[424.0, 454.0]]","[(420.0, 450.0), (240.0, 270.0), (300.0, 330.0)]",,3187,3538,473,4011,147
+rerank/full/Q,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(390.0, 420.0), (120.0, 150.0), (300.0, 330.0)]",,3196,3987,400,4387,145
+rerank/full/Q,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(150.0, 180.0), (210.0, 240.0), (90.0, 120.0)]",,4105,3261,373,3634,149
+rerank/full/Q,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(90.0, 120.0), (150.0, 180.0), (210.0, 240.0)]",,4090,2588,457,3045,144
+rerank/full/Q,dev_dev_2_q003,Where did I place the spanner?,D,A,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(240.0, 270.0), (150.0, 180.0), (210.0, 240.0)]",,4100,3231,396,3627,144
+rerank/full/Q,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(240.0, 270.0), (270.0, 300.0), (420.0, 450.0)]",,4124,4972,427,5399,145
+rerank/full/Q,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,True,True,True,1.0,3,"[[279.0, 286.0]]","[(270.0, 300.0), (360.0, 390.0), (420.0, 450.0)]",,4068,2482,421,2903,142
+rerank/full/Q,dev_dev_2_q006,How many screws did I screw?,C,C,True,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (270.0, 300.0), (90.0, 120.0)]",,4052,6309,445,6754,134
+rerank/full/Q,dev_dev_2_q007,what color as the screw drill?,C,C,True,False,True,False,0.0,3,"[[294.0, 295.0]]","[(240.0, 270.0), (360.0, 390.0), (420.0, 450.0)]",,4077,2901,542,3443,134
+rerank/full/Q,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(300.0, 330.0), (330.0, 360.0), (420.0, 450.0)]",,4085,4818,462,5280,133
+rerank/full/Q,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (0.0, 30.0), (240.0, 247.96666666666667)]",,2740,2334,412,2746,143
+rerank/full/Q,dev_dev_3_q002,where did I pick the object from?,C,C,True,False,True,False,0.0,3,"[[41.0, 42.0]]","[(90.0, 120.0), (120.0, 150.0), (150.0, 180.0)]",,2734,2507,374,2881,142
+rerank/full/Q,dev_dev_3_q003,where did I put the shoes?,B,C,False,True,True,True,1.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (120.0, 150.0), (90.0, 120.0)]",,2740,1821,352,2173,149
+rerank/full/D,dev_dev_1_q001,where was my file?,B,B,True,False,True,False,0.0,3,"[[73.0, 114.0]]","[(180.0, 210.0), (210.0, 240.0), (300.0, 330.0)]",,3102,4304,2394,6698,58
+rerank/full/D,dev_dev_1_q002,What papers did I read?,D,D,True,False,True,False,0.0,3,"[[74.0, 115.0]]","[(330.0, 360.0), (240.0, 270.0), (300.0, 330.0)]",,3057,2590,2090,4680,90
+rerank/full/D,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(330.0, 360.0), (300.0, 330.0), (240.0, 270.0)]",,3058,2763,1484,4247,126
+rerank/full/D,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,False,True,False,0.0,3,"[[140.0, 154.0]]","[(240.0, 270.0), (270.0, 300.0), (300.0, 330.0)]",,3094,2778,1651,4429,159
+rerank/full/D,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(120.0, 150.0), (30.0, 60.0), (390.0, 420.0)]",,3174,2700,8234,10934,188
+rerank/full/D,dev_dev_1_q006,where did I put the books?,D,D,True,True,True,True,1.0,3,"[[280.0, 284.0]]","[(210.0, 240.0), (180.0, 210.0), (270.0, 300.0)]",,3075,3615,1628,5243,162
+rerank/full/D,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(210.0, 240.0), (180.0, 210.0), (270.0, 300.0)]",,3078,2645,2022,4667,157
+rerank/full/D,dev_dev_1_q008,how many papers were in the file?,D,C,False,True,True,True,0.8667,3,"[[424.0, 454.0]]","[(420.0, 450.0), (240.0, 270.0), (300.0, 330.0)]",,3136,3538,1935,5473,147
+rerank/full/D,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(390.0, 420.0), (120.0, 150.0), (300.0, 330.0)]",,3150,3987,4867,8854,145
+rerank/full/D,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(150.0, 180.0), (210.0, 240.0), (90.0, 120.0)]",,4059,3261,6424,9685,149
+rerank/full/D,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(90.0, 120.0), (150.0, 180.0), (210.0, 240.0)]",,4044,2588,1088,3676,144
+rerank/full/D,dev_dev_2_q003,Where did I place the spanner?,D,C,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(240.0, 270.0), (150.0, 180.0), (210.0, 240.0)]",,4055,3231,2201,5432,144
+rerank/full/D,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(240.0, 270.0), (270.0, 300.0), (420.0, 450.0)]",,4081,4972,1246,6218,145
+rerank/full/D,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,True,True,True,1.0,3,"[[279.0, 286.0]]","[(270.0, 300.0), (360.0, 390.0), (420.0, 450.0)]",,4028,2482,1893,4375,142
+rerank/full/D,dev_dev_2_q006,How many screws did I screw?,C,C,True,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (270.0, 300.0), (90.0, 120.0)]",,4005,6309,1788,8097,134
+rerank/full/D,dev_dev_2_q007,what color as the screw drill?,C,C,True,False,True,False,0.0,3,"[[294.0, 295.0]]","[(240.0, 270.0), (360.0, 390.0), (420.0, 450.0)]",,4036,2901,2006,4907,134
+rerank/full/D,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(300.0, 330.0), (330.0, 360.0), (420.0, 450.0)]",,4045,4818,3555,8373,133
+rerank/full/D,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (0.0, 30.0), (240.0, 247.96666666666667)]",,2684,2334,1784,4118,143
+rerank/full/D,dev_dev_3_q002,where did I pick the object from?,C,C,True,False,True,False,0.0,3,"[[41.0, 42.0]]","[(90.0, 120.0), (120.0, 150.0), (150.0, 180.0)]",,2676,2507,1813,4320,142
+rerank/full/D,dev_dev_3_q003,where did I put the shoes?,B,A,False,True,True,True,1.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (120.0, 150.0), (90.0, 120.0)]",,2682,1821,1032,2853,149
+clip/bypass/Q,dev_dev_1_q001,where was my file?,B,B,True,False,True,False,0.0,3,"[[73.0, 114.0]]","[(0.0, 30.0), (210.0, 240.0), (270.0, 300.0)]",,2731,4337,437,4774,55
+clip/bypass/Q,dev_dev_1_q002,What papers did I read?,D,D,True,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",,2723,3109,424,3533,82
+clip/bypass/Q,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(0.0, 30.0), (60.0, 90.0), (270.0, 300.0)]",,2723,5224,670,5894,179
+clip/bypass/Q,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (120.0, 150.0)]",,2770,5215,485,5700,113
+clip/bypass/Q,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(210.0, 240.0), (120.0, 150.0), (0.0, 30.0)]",,2780,4155,437,4592,144
+clip/bypass/Q,dev_dev_1_q006,where did I put the books?,D,C,False,False,True,False,0.0,3,"[[280.0, 284.0]]","[(240.0, 270.0), (300.0, 330.0), (60.0, 90.0)]",,2773,3267,414,3681,154
+clip/bypass/Q,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",,2743,3232,465,3697,153
+clip/bypass/Q,dev_dev_1_q008,how many papers were in the file?,D,B,False,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,2738,2310,459,2769,149
+clip/bypass/Q,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (390.0, 420.0)]",,2782,2609,571,3180,144
+clip/bypass/Q,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",,3837,3577,394,3971,145
+clip/bypass/Q,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",,3829,5600,2056,7656,146
+clip/bypass/Q,dev_dev_2_q003,Where did I place the spanner?,D,A,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (180.0, 210.0)]",,3840,4468,414,4882,150
+clip/bypass/Q,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",,3847,4007,458,4465,153
+clip/bypass/Q,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,False,0.0,3,"[[279.0, 286.0]]","[(420.0, 450.0), (360.0, 390.0), (120.0, 150.0)]",,3851,5397,404,5801,155
+clip/bypass/Q,dev_dev_2_q006,How many screws did I screw?,C,A,False,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (120.0, 150.0), (270.0, 300.0)]",,3794,7418,360,7778,148
+clip/bypass/Q,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (360.0, 390.0)]",,3781,3447,441,3888,147
+clip/bypass/Q,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (180.0, 210.0), (330.0, 360.0)]",,3810,5790,432,6222,144
+clip/bypass/Q,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,2732,2892,511,3403,151
+clip/bypass/Q,dev_dev_3_q002,where did I pick the object from?,C,C,True,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",,2737,2582,492,3074,151
+clip/bypass/Q,dev_dev_3_q003,where did I put the shoes?,B,A,False,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (0.0, 30.0)]",,2708,2365,1017,3382,150
+clip/bypass/D,dev_dev_1_q001,where was my file?,B,B,True,False,True,False,0.0,3,"[[73.0, 114.0]]","[(0.0, 30.0), (210.0, 240.0), (270.0, 300.0)]",,2700,4337,1211,5548,55
+clip/bypass/D,dev_dev_1_q002,What papers did I read?,D,B,False,True,True,False,0.3902,3,"[[74.0, 115.0]]","[(60.0, 90.0), (0.0, 30.0), (270.0, 300.0)]",,2693,3109,1291,4400,82
+clip/bypass/D,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(0.0, 30.0), (60.0, 90.0), (270.0, 300.0)]",,2693,5224,3024,8248,179
+clip/bypass/D,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,True,True,True,0.7143,3,"[[140.0, 154.0]]","[(0.0, 30.0), (270.0, 300.0), (120.0, 150.0)]",,2739,5215,1247,6462,113
+clip/bypass/D,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(210.0, 240.0), (120.0, 150.0), (0.0, 30.0)]",,2749,4155,1981,6136,144
+clip/bypass/D,dev_dev_1_q006,where did I put the books?,D,C,False,False,True,False,0.0,3,"[[280.0, 284.0]]","[(240.0, 270.0), (300.0, 330.0), (60.0, 90.0)]",,2739,3267,2167,5434,154
+clip/bypass/D,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(270.0, 300.0), (210.0, 240.0), (0.0, 30.0)]",,2712,3232,1537,4769,153
+clip/bypass/D,dev_dev_1_q008,how many papers were in the file?,D,C,False,False,True,False,0.0,3,"[[424.0, 454.0]]","[(60.0, 90.0), (240.0, 270.0), (270.0, 300.0)]",,2704,2310,1777,4087,149
+clip/bypass/D,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(120.0, 150.0), (0.0, 30.0), (390.0, 420.0)]",,2752,2609,1512,4121,144
+clip/bypass/D,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",,3804,3577,3542,7119,145
+clip/bypass/D,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,False,0.0,3,"[[87.0, 88.0]]","[(210.0, 240.0), (120.0, 150.0), (240.0, 270.0)]",,3796,5600,1871,7471,146
+clip/bypass/D,dev_dev_2_q003,Where did I place the spanner?,D,C,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(120.0, 150.0), (240.0, 270.0), (180.0, 210.0)]",,3808,4468,4801,9269,150
+clip/bypass/D,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(270.0, 300.0), (240.0, 270.0), (420.0, 450.0)]",,3816,4007,2135,6142,153
+clip/bypass/D,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,False,0.0,3,"[[279.0, 286.0]]","[(420.0, 450.0), (360.0, 390.0), (120.0, 150.0)]",,3824,5397,1968,7365,155
+clip/bypass/D,dev_dev_2_q006,How many screws did I screw?,C,C,True,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (120.0, 150.0), (270.0, 300.0)]",,3760,7418,1954,9372,148
+clip/bypass/D,dev_dev_2_q007,what color as the screw drill?,C,C,True,True,True,True,1.0,3,"[[294.0, 295.0]]","[(270.0, 300.0), (240.0, 270.0), (360.0, 390.0)]",,3748,3447,1666,5113,147
+clip/bypass/D,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(90.0, 120.0), (180.0, 210.0), (330.0, 360.0)]",,3778,5790,1877,7667,144
+clip/bypass/D,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (210.0, 240.0), (0.0, 30.0)]",,2687,2892,1129,4021,151
+clip/bypass/D,dev_dev_3_q002,where did I pick the object from?,C,A,False,False,True,False,0.0,3,"[[41.0, 42.0]]","[(210.0, 240.0), (60.0, 90.0), (0.0, 30.0)]",,2692,2582,2353,4935,151
+clip/bypass/D,dev_dev_3_q003,where did I put the shoes?,B,A,False,False,True,False,0.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (60.0, 90.0), (0.0, 30.0)]",,2659,2365,1633,3998,150
+no evidence/D,dev_dev_1_q001,where was my file?,B,B,True,False,True,,,,"[[73.0, 114.0]]",[],,432,0,1251,1251,0
+no evidence/D,dev_dev_1_q002,What papers did I read?,D,D,True,False,True,,,,"[[74.0, 115.0]]",[],,430,0,2309,2309,0
+no evidence/D,dev_dev_1_q003,what color was the file?,C,D,False,False,True,,,,"[[135.0, 146.0]]",[],,430,0,1792,1792,0
+no evidence/D,dev_dev_1_q004,Where was the remote control before I opened the door?,C,C,True,False,True,,,,"[[140.0, 154.0]]",[],,437,0,1724,1724,0
+no evidence/D,dev_dev_1_q005,did I close the door?,A,D,False,False,True,,,,"[[149.0, 154.0]]",[],,431,0,1687,1687,0
+no evidence/D,dev_dev_1_q006,where did I put the books?,D,B,False,False,True,,,,"[[280.0, 284.0]]",[],,431,0,7687,7687,0
+no evidence/D,dev_dev_1_q007,In what location did I see the basket?,B,C,False,False,True,,,,"[[373.0, 376.0]]",[],,438,0,1951,1951,0
+no evidence/D,dev_dev_1_q008,how many papers were in the file?,D,C,False,False,True,,,,"[[424.0, 454.0]]",[],,432,0,1646,1646,0
+no evidence/D,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,,,,"[[466.0, 470.0]]",[],,431,0,1903,1903,0
+no evidence/D,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,,,,"[[85.0, 87.0]]",[],,443,0,1176,1176,0
+no evidence/D,dev_dev_2_q002,What color was the spanner handle?,B,B,True,False,True,,,,"[[87.0, 88.0]]",[],,440,0,965,965,0
+no evidence/D,dev_dev_2_q003,Where did I place the spanner?,D,C,False,False,True,,,,"[[251.0, 252.0]]",[],,442,0,1919,1919,0
+no evidence/D,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,False,True,,,,"[[252.0, 257.0]]",[],,436,0,1199,1199,0
+no evidence/D,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,False,True,,,,"[[279.0, 286.0]]",[],,440,0,903,903,0
+no evidence/D,dev_dev_2_q006,How many screws did I screw?,C,C,True,False,True,,,,"[[281.0, 301.0]]",[],,431,0,2056,2056,0
+no evidence/D,dev_dev_2_q007,what color as the screw drill?,C,B,False,False,True,,,,"[[294.0, 295.0]]",[],,431,0,1763,1763,0
+no evidence/D,dev_dev_2_q008,what color was the towel?,B,B,True,False,True,,,,"[[338.0, 339.0]]",[],,431,0,2009,2009,0
+no evidence/D,dev_dev_3_q001,what color is the carpet on the floor?,B,B,True,False,True,,,,"[[16.0, 17.0]]",[],,434,0,1771,1771,0
+no evidence/D,dev_dev_3_q002,where did I pick the object from?,C,D,False,False,True,,,,"[[41.0, 42.0]]",[],,440,0,1871,1871,0
+no evidence/D,dev_dev_3_q003,where did I put the shoes?,B,C,False,False,True,,,,"[[120.0, 121.0]]",[],,439,0,1762,1762,0
+rerank/rotate/D,dev_dev_1_q001,where was my file?,B,B,True,False,True,False,0.0,3,"[[73.0, 114.0]]","[(180.0, 210.0), (210.0, 240.0), (300.0, 330.0)]",,3397,4304,13310,17614,62
+rerank/rotate/D,dev_dev_1_q002,What papers did I read?,D,B,False,False,True,False,0.0,3,"[[74.0, 115.0]]","[(330.0, 360.0), (240.0, 270.0), (300.0, 330.0)]",,3057,2590,2791,5381,93
+rerank/rotate/D,dev_dev_1_q003,what color was the file?,C,C,True,False,True,False,0.0,3,"[[135.0, 146.0]]","[(330.0, 360.0), (300.0, 330.0), (240.0, 270.0)]",,3058,2763,1029,3792,121
+rerank/rotate/D,dev_dev_1_q004,Where was the remote control before I opened the door?,C,D,False,False,True,False,0.0,3,"[[140.0, 154.0]]","[(240.0, 270.0), (270.0, 300.0), (300.0, 330.0)]",,3094,2778,2179,4957,153
+rerank/rotate/D,dev_dev_1_q005,did I close the door?,A,A,True,True,True,False,0.2,3,"[[149.0, 154.0]]","[(120.0, 150.0), (30.0, 60.0), (390.0, 420.0)]",,3174,2700,1899,4599,189
+rerank/rotate/D,dev_dev_1_q006,where did I put the books?,D,D,True,True,True,True,1.0,3,"[[280.0, 284.0]]","[(210.0, 240.0), (180.0, 210.0), (270.0, 300.0)]",,3075,3615,1625,5240,159
+rerank/rotate/D,dev_dev_1_q007,In what location did I see the basket?,B,B,True,False,True,False,0.0,3,"[[373.0, 376.0]]","[(210.0, 240.0), (180.0, 210.0), (270.0, 300.0)]",,3078,2645,2116,4761,160
+rerank/rotate/D,dev_dev_1_q008,how many papers were in the file?,D,C,False,True,True,True,0.8667,3,"[[424.0, 454.0]]","[(420.0, 450.0), (240.0, 270.0), (300.0, 330.0)]",,3136,3538,1658,5196,160
+rerank/rotate/D,dev_dev_1_q009,Where did I put my phone?,C,C,True,False,True,False,0.0,3,"[[466.0, 470.0]]","[(390.0, 420.0), (120.0, 150.0), (300.0, 330.0)]",,3150,3987,1923,5910,161
+rerank/rotate/D,dev_dev_2_q001,Where was the spanner before I carried it?,C,C,True,False,True,False,0.0,3,"[[85.0, 87.0]]","[(150.0, 180.0), (210.0, 240.0), (90.0, 120.0)]",,4059,3261,1895,5156,164
+rerank/rotate/D,dev_dev_2_q002,What color was the spanner handle?,B,D,False,False,True,False,0.0,3,"[[87.0, 88.0]]","[(90.0, 120.0), (150.0, 180.0), (210.0, 240.0)]",,4044,2588,2319,4907,170
+rerank/rotate/D,dev_dev_2_q003,Where did I place the spanner?,D,A,False,True,True,True,1.0,3,"[[251.0, 252.0]]","[(240.0, 270.0), (150.0, 180.0), (210.0, 240.0)]",,4055,3231,1218,4449,167
+rerank/rotate/D,dev_dev_2_q004,Where was the drill before I picked it up?,C,C,True,True,True,True,1.0,3,"[[252.0, 257.0]]","[(240.0, 270.0), (270.0, 300.0), (420.0, 450.0)]",,4081,4972,1911,6883,167
+rerank/rotate/D,dev_dev_2_q005,What did I put on the lawn mower?,D,D,True,True,True,True,1.0,3,"[[279.0, 286.0]]","[(270.0, 300.0), (360.0, 390.0), (420.0, 450.0)]",,4028,2482,1874,4356,167
+rerank/rotate/D,dev_dev_2_q006,How many screws did I screw?,C,C,True,True,True,True,0.95,3,"[[281.0, 301.0]]","[(240.0, 270.0), (270.0, 300.0), (90.0, 120.0)]",,4005,6309,1702,8011,160
+rerank/rotate/D,dev_dev_2_q007,what color as the screw drill?,C,C,True,False,True,False,0.0,3,"[[294.0, 295.0]]","[(240.0, 270.0), (360.0, 390.0), (420.0, 450.0)]",,4036,2901,1701,4602,154
+rerank/rotate/D,dev_dev_2_q008,what color was the towel?,B,D,False,True,True,True,1.0,3,"[[338.0, 339.0]]","[(300.0, 330.0), (330.0, 360.0), (420.0, 450.0)]",,4045,4818,2076,6894,158
+rerank/rotate/D,dev_dev_3_q001,what color is the carpet on the floor?,B,A,False,True,True,True,1.0,3,"[[16.0, 17.0]]","[(120.0, 150.0), (0.0, 30.0), (240.0, 247.96666666666667)]",,2684,2334,2167,4501,169
+rerank/rotate/D,dev_dev_3_q002,where did I pick the object from?,C,C,True,False,True,False,0.0,3,"[[41.0, 42.0]]","[(90.0, 120.0), (120.0, 150.0), (150.0, 180.0)]",,2676,2507,1958,4465,168
+rerank/rotate/D,dev_dev_3_q003,where did I put the shoes?,B,A,False,True,True,True,1.0,3,"[[120.0, 121.0]]","[(150.0, 180.0), (120.0, 150.0), (90.0, 120.0)]",,2682,1821,8168,9989,166

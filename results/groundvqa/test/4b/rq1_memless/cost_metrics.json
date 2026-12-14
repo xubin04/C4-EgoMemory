@@ -45,10 +45,16 @@
       "output_tokens": 8627
     },
     "M3-Focus-no-rerank": {
-      "tokens_per_query": 5275.07,
-      "total_tokens": 791261,
-      "input_tokens": 783343,
-      "output_tokens": 7918
+      "tokens_per_query": 5273.73,
+      "total_tokens": 791059,
+      "input_tokens": 783155,
+      "output_tokens": 7904
+    },
+    "M3-Focus": {
+      "tokens_per_query": 5990.05,
+      "total_tokens": 898508,
+      "input_tokens": 882991,
+      "output_tokens": 15517
     }
   }
 }

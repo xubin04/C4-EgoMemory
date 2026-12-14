@@ -43,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-Wearable visual assistants observe continuous first-person video streams, yet brute-force long-context prompting re-encodes dense history per query while unconstrained retrieval risks future leakage. We build \textbf{EgoMemory}, a causal episodic memory and selective clarification system evaluated identically across three \texttt{Qwen3-VL} scales (\texttt{4B}, \texttt{8B}, and \texttt{30B-A3B}) on a frozen 150-question egocentric benchmark (\texttt{GroundVQA Test-150}) and a 28-item paired ambiguity set (\texttt{Ambiguity Test-28}). Enforcing strict clip causality ($c.\mathrm{end}\le t$), sampling the unfolding active clip, and allocating up to 25 visual frames across global context, reranked clips, and a 35\,s tail (\textbf{M3-Focus}) reaches \textbf{60.0\% accuracy} on \texttt{Qwen3-VL-8B} (90/150; 94.0\% evidence hit) versus 53.3\% for 64-frame uniform sampling (\textbf{M1}), using 2.1$\times$ fewer tokens and 3.0$\times$ lower median latency. On \texttt{Qwen3-VL-30B-A3B}, \textbf{M2-causal} reaches \textbf{59.3\%} versus 49.3\% for M1 ($p=0.024$) at 4.6$\times$ fewer tokens, while \texttt{4B} \textbf{M3-Focus-nr} matches \texttt{8B M1} (53.3\%) at 9.0$\times$ lower latency. On paired ambiguity queries, naive always-asking degrades \texttt{8B} accuracy from 57.1\% to 50.0\% with 100\% unnecessary follow-ups, whereas guarded clarification (\textbf{C2}) cuts unnecessary asks to 7.1\%--14.3\% while preserving accuracy (57.1\%--60.7\%). Counting repeated actions remains our core failure mode (40.0\%--53.3\% accuracy on $n=15$ counting items).
+Wearable visual assistants observe continuous first-person video streams, yet brute-force long-context prompting re-encodes dense history per query while unconstrained retrieval risks future leakage. We build \textbf{EgoMemory}, a causal episodic memory and selective clarification system evaluated identically across four open VLMs spanning two architectures---\texttt{Qwen3-VL} (\texttt{4B}, \texttt{8B}, \texttt{30B-A3B}) and cross-family \texttt{Google Gemma-3-12B-it}---on a frozen 150-question egocentric benchmark (\texttt{GroundVQA Test-150}) and a 28-item paired ambiguity set (\texttt{Ambiguity Test-28}). Enforcing strict clip causality ($c.\mathrm{end}\le t$), sampling the unfolding active clip, and allocating up to 25 frames across global context, reranked clips, and a 35\,s tail (\textbf{M3-Focus}) reaches \textbf{60.0\%} on \texttt{Qwen3-VL-8B} (90/150; 94.0\% evidence hit) vs.\ 53.3\% for 64-frame \textbf{M1} ($2.1\times$ fewer tokens, $3.0\times$ lower latency), lifts \texttt{4B} to \textbf{55.3\%} vs.\ 46.0\% M1 ($p=0.024$), and transfers cross-family to \texttt{Gemma-3-12B} (\textbf{50.0\%} vs.\ 44.0\% M1; $2.2\times$ fewer tokens, $6.5\times$ faster), while \texttt{30B-A3B} \textbf{M2-causal} hits \textbf{59.3\%} ($p=0.024$). On paired ambiguity queries, always-asking degrades \texttt{8B} from 57.1\% to 50.0\% with 100\% unnecessary follow-ups, whereas guarded clarification (\textbf{C2}) cuts unnecessary asks to 7.1\%--14.3\% across all four models (57.1\%--60.7\% accuracy). Counting repeated actions remains our core bottleneck (33.3\%--53.3\% on $n=15$).
 \end{abstract}
 
 \section{Introduction}
@@ -54,7 +54,7 @@ Both choices carry sharp trade-offs. Uniformly sampling 64 frames per query (\te
 We design, freeze on a 20-question development split, and evaluate \textbf{EgoMemory} under zero test leakage and 100\% verified temporal causality ($c.\mathrm{end}\le t$, frame timestamps floored via $\lfloor t \rfloor_{\mathrm{ms}}\le t$). Our contributions are:
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
   \item \textbf{Causal Active-Clip \& Focus Readout:} We fix sub-clip blind spots (\textbf{M2-causal}) and introduce \textbf{M3-Focus}, combining hybrid BM25 + dense Reciprocal Rank Fusion (RRF), listwise LLM reranking, and a bounded $\le\!25$-frame visual budget across global, retrieved, and recent-tail views.
-  \item \textbf{Multi-Scale Frozen Evaluation \& Amortization:} Across \texttt{Qwen3-VL-4B}, \texttt{8B}, and \texttt{30B-A3B} on \texttt{Test-150} (25 videos, 3.25\,h), memory retrieval improves the Pareto frontier at all scales and breaks even with M1 at 66.4--99.7 queries per video-hour. We also verify 7-day scaling on \texttt{EgoLifeQA Jake-500} (55.2\% vs.\ 31.4\% no-evidence baseline).
+  \item \textbf{Multi-Scale \& Cross-Family Evaluation:} Across \texttt{Qwen3-VL-4B}, \texttt{8B}, \texttt{30B-A3B}, and \texttt{Gemma-3-12B-it} on \texttt{Test-150} (25 videos, 3.25\,h), memory retrieval improves the Pareto frontier across all four models and breaks even at 66.4--99.7 queries/h; we also verify 7-day scaling on \texttt{EgoLifeQA Jake-500} (55.2\% vs.\ 31.4\% baseline).
   \item \textbf{Guarded Clarification \& Diagnostics:} On \texttt{Ambiguity Test-28}, we show when guarded clarification helps vs.\ hurts across scales, ship a zero-upload local-playback web demo, and trace counting and visual-attribution failures.
 \end{itemize}
 
@@ -63,10 +63,10 @@ We design, freeze on a 20-question development split, and evaluate \textbf{EgoMe
 
 \paragraph{Retrieval vs.\ Long-Context Video QA.} \textbf{GroundVQA}~\citep{di2024groundvqa} and streaming models like \textbf{VideoLLM-online}~\citep{chen2024videollmonline} show that temporal localization and visual token budgets strongly drive accuracy. Sparse \textbf{BM25}~\citep{robertson2009bm25}, dense \textbf{Qwen3-Embedding}~\citep{zhang2025qwen3embedding}, and \textbf{RRF}~\citep{cormack2009rrf} enable low-latency retrieval, but text captions miss fine-grained object colors and states. \textbf{M3-Focus} pairs causal retrieval with a bounded 25-frame pixel readout.
 
-\paragraph{Selective Clarification.} Clarifying questions resolve ambiguous requests~\citep{aliannejadi2019asking}, yet unnecessary follow-ups degrade user experience. Prior prototypes rely on heuristics or oracle rules. We evaluate VLM-driven policies directly against frozen \texttt{Qwen3-VL} scales on paired ambiguous/clear queries and uncover when naive always-asking harms mid-sized VLM accuracy.
+\paragraph{Selective Clarification.} Clarifying questions resolve ambiguous requests~\citep{aliannejadi2019asking}, yet unnecessary follow-ups degrade user experience. Prior prototypes rely on heuristics or oracle rules. We evaluate VLM-driven policies directly against frozen \texttt{Qwen3-VL} and \texttt{Gemma-3-12B} answerers on paired ambiguous/clear queries and uncover when naive always-asking harms accuracy.
 
 \section{Method}
-Figure~\ref{fig:arch} shows the end-to-end architecture of \textbf{EgoMemory}. A continuous video stream up to query time $t$ is split into 30\,s clips, indexed once into a JSON memory bank, and queried behind a strict causal wall ($c.\mathrm{end}\le t$). A guarded policy (\textbf{C2}) resolves referential ambiguity before the shared \texttt{Qwen3-VL} answerer predicts the answer from bounded visual frames (Sections~\ref{sec:causal}--\ref{sec:clarify}).
+Figure~\ref{fig:arch} shows the end-to-end architecture of \textbf{EgoMemory}. A continuous video stream up to query time $t$ is split into 30\,s clips, indexed once into a JSON memory bank, and queried behind a strict causal wall ($c.\mathrm{end}\le t$). A guarded policy (\textbf{C2}) resolves referential ambiguity before the shared open VLM answerer predicts the answer from bounded visual frames (Sections~\ref{sec:causal}--\ref{sec:clarify}).
 
 \begin{figure}[t]
 \centering
@@ -83,7 +83,7 @@ Figure~\ref{fig:arch} shows the end-to-end architecture of \textbf{EgoMemory}. A
 \node[box, right=of stream] (mem) {Hierarchical Memory\\(Captions, Entities, JSON)};
 \node[tealb, right=of mem] (ret) {Hybrid RRF +\\Listwise Rerank};
 \node[tealb, right=of ret] (focus) {\textbf{M3-Focus} Selector\\($\le$25 Causal Frames)};
-\node[box, below=5mm of focus, fill=NavyDark!8] (ans) {Shared \texttt{Qwen3-VL}\\Answerer (4B / 8B / 30B)};
+\node[box, below=5mm of focus, fill=NavyDark!8] (ans) {Shared Open VLM Answerer\\(Qwen3-VL + Gemma-3-12B)};
 \node[amberb, left=14mm of ans] (clar) {\textbf{C2} Guarded Trigger\\(Scope + Intent Gate)};
 
 \draw[arr] (stream) -- node[above, elbl]{16f / clip} (mem);
@@ -115,25 +115,26 @@ On under-specified prompts, \textbf{C0} (\texttt{guess}) errs and \textbf{C1} (\
 \section{Experimental Setup}
 \paragraph{Benchmarks \& Zero-Leakage Split.} All hyperparameters and guards were frozen on the 20-question development set (\texttt{GroundVQA Dev}) before any test run. Primary test evaluation uses \textbf{GroundVQA Test-150} (25 unseen Ego4D videos, 3.2526\,h, 398 native 30\,s clips, 150 multiple-choice questions: 15 counting, 135 non-counting) and \textbf{Ambiguity Test-28} (14 minimal pairs contrasting ambiguous and clear queries at identical timestamps). To test multi-day scaling beyond 8-min clips, we also report 7-day \textbf{EgoLifeQA A1\_JAKE} ($n=500$)~\citep{yang2025egolife} using public audio-visual captions and DeepSeek-V3.2.
 
-\paragraph{Fixed Backbones \& Metrics.} We serve \textbf{Qwen3-VL-4B-Instruct} (Edge), \textbf{8B-Instruct} (Mid), and \textbf{30B-A3B-Instruct} (MoE) locally via \texttt{vLLM 0.35.0} (\texttt{temperature=0}) over the same \texttt{8B}-built 398-clip memory bank. We report accuracy with 95\% Wilson confidence intervals, exact two-sided McNemar $p$-values, Memory Recall@3, Evidence Hit Rate, Temporal Validity, median latency, query tokens, and break-even queries $N^* = I / (L - R)$ ($I$ indexing tokens/h; $L, R$ M1 vs.\ retrieval tokens/query).
+\paragraph{Fixed Backbones \& Metrics.} We serve \textbf{Qwen3-VL-4B-Instruct}, \textbf{8B-Instruct}, \textbf{30B-A3B-Instruct}~\citep{bai2025qwen25vl}, and cross-family \textbf{Google Gemma-3-12B-it}~\citep{gemma3_2025} (SigLIP 896\,px @ 256 tok/frame) locally via \texttt{vLLM} (\texttt{temperature=0}) over the same \texttt{8B}-built 398-clip memory bank. We report accuracy with 95\% Wilson confidence intervals, exact two-sided McNemar $p$-values, Memory Recall@3, Evidence Hit Rate, Temporal Validity, median latency, query tokens, and break-even queries $N^* = I / (L - R)$ ($I$ indexing tokens/h; $L, R$ M1 vs.\ retrieval tokens/query).
 
 \section{Results and Analysis}
-\subsection{RQ1: Memory Retrieval vs.\ Long-Context Across Scales}
-Table~\ref{tab:test150} and Figure~\ref{fig:pareto} show all 18 frozen Test-150 runs (every run achieved \textbf{100.0\% temporal validity} and \textbf{0 errors}). Three findings emerge: (1) \textbf{Captions alone are insufficient} (\texttt{M2-text} stays at 41.3\%--46.7\%, losing 12--15\,pts vs.\ reading 11--25 frames). (2) \textbf{Focused memory beats 64-frame M1 at every scale}: on \texttt{8B}, \textbf{M3-Focus} reaches \textbf{60.0\%} (+6.7\,pts over M1, McNemar $p=0.064$; vs.\ M0 $p=0.0026$; vs.\ M2-text $p=0.0013$) at 2.1$\times$ fewer tokens and 3.0$\times$ lower latency. On \texttt{30B-A3B}, \textbf{M2-causal} jumps +10.0\,pts over M1 (\textbf{59.3\% vs.\ 49.3\%}, $p=0.024$) at 4.6$\times$ fewer tokens and 5.2$\times$ faster (\texttt{0.86s}), while \texttt{4B M3-Focus-nr} (53.3\%, \texttt{1.54s}) matches \texttt{8B M1} at 9.0$\times$ lower latency. (3) \textbf{8B Hit\&Correct nearly doubles} ($35\rightarrow 62$, Figure~\ref{fig:quad_cost}A), raising Evidence Hit from 44.0\% to \textbf{94.0\%}. Notably, on \texttt{30B-A3B} listwise reranking regresses slightly vs.\ \texttt{M2-causal} (56.7\% vs.\ 59.3\%) because aggressive reranking occasionally drops tail-adjacent frames that the stronger 30B answerer already exploits.
+\subsection{RQ1: Memory Retrieval vs.\ Long-Context Across Scales \& Families}
+Table~\ref{tab:test150} and Figure~\ref{fig:pareto} summarize all 25 frozen Test-150 runs (every run achieved \textbf{100.0\% temporal validity} and 0 API errors; one Gemma-3 \texttt{M2-causal} item emitted non-letter JSON \texttt{"right"} and is scored wrong). Three findings emerge: (1) \textbf{Captions alone are insufficient} (\texttt{M2-text} stays at 41.3\%--46.7\%). (2) \textbf{Focused memory beats 64-frame M1 across every model and family}: on \texttt{8B}, \textbf{M3-Focus} reaches \textbf{60.0\%} ($p=0.064$ vs.\ M1; $p=0.0026$ vs.\ M0; $p=0.0013$ vs.\ M2-text) at 2.1$\times$ fewer tokens and 3.0$\times$ lower latency. On \texttt{4B}, \textbf{M3-Focus} hits \textbf{55.3\%} ($p=0.0243$ vs.\ 4B M1, exceeding 8B M1), while \texttt{M3-Focus-nr} hits 54.0\% in \texttt{1.41s} ($p=0.0357$). On \texttt{30B-A3B}, \textbf{M2-causal} jumps +10.0\,pts over M1 (\textbf{59.3\% vs.\ 49.3\%}, $p=0.024$) in \texttt{0.86s} (reranking slightly regresses to 56.7\% when dropping tail frames). Cross-family \textbf{Gemma-3-12B} shows identical gains: \textbf{M3-Focus} reaches \textbf{50.0\%} vs.\ 44.0\% M1 ($p=0.175$; vs.\ M0 $p=0.0011$) with \textbf{2.2$\times$ fewer tokens} (7,909 vs.\ 17,476) and \textbf{6.5$\times$ lower latency} (\texttt{26.1s vs.\ 170.4s}). (3) \textbf{8B Hit\&Correct nearly doubles} ($35\rightarrow 62$, Figure~\ref{fig:quad_cost}A), raising Evidence Hit from 44.0\% to \textbf{94.0\%}.
 
 \begin{table}[t]
 \centering
-\caption{Frozen \texttt{GroundVQA Test-150} ($n=150$, 100\% causal validity). Shared 1.24\,MB JSON bank (647.9k tok/h).}
+\caption{Frozen \texttt{GroundVQA Test-150} ($n=150$, 100\% causal validity; 1.24\,MB bank). $^\dagger$1/150 JSON \texttt{"right"} scored wrong (0 API errors). Gemma-3 \texttt{M2-text}=42.7\%, \texttt{M3-Focus-nr}=48.7\%.}
 \label{tab:test150}
 \scriptsize
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.95}
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
 \textbf{Model} & \textbf{Method} & \textbf{Acc [95\% CI]} & \textbf{Rec@3} & \textbf{Evid Hit} & \textbf{Frames} & \textbf{Tok/Q} & \textbf{Med.\ Lat} \\
 \midrule
 4B (Edge) & M0 / M1 (64-frame) & 40.0\% / 46.0\% [38.2, 54.0] & 6.0\% / 96.0\% & 6.0\% / 96.0\% & 1.0 / 64.0 & 333 / 12,469 & 0.33 / 8.35\,s \\
-4B (Edge) & M2-text / M2-causal & 41.3\% / 49.3\% [41.4, 57.3] & 45.3\% / 43.3\% & 45.3\% / 70.7\% & 0.0 / 11.2 & 582 / 2,722 & 0.45 / 0.64\,s \\
-4B (Edge) & \textbf{M3-Focus-nr} & \textbf{53.3\%} [45.4, 61.1] & 53.3\% & 90.7\% & 24.5 & \textbf{5,275} & \textbf{1.54\,s} \\
+4B (Edge) & M2-text / M2-causal & 41.3\% / 49.3\% [41.4, 57.2] & 45.3\% / 43.3\% & 45.3\% / 70.7\% & 0.0 / 11.2 & 582 / 2,722 & 0.45 / 0.64\,s \\
+4B (Edge) & M3-Focus-nr / \textbf{M3-Focus} & 54.0\% / \textbf{55.3\%} [47.3, 63.1] & 53.3\% / \textbf{62.0\%} & 90.7\% / \textbf{94.7\%} & 24.5 / 24.6 & 5,274 / 5,990 & \textbf{1.41} / 4.79\,s \\
 \midrule
 8B (Mid) & M0 / M1 (64-frame) & 45.3\% / 53.3\% [45.4, 61.1] & 6.0\% / 96.0\% & 6.0\% / 96.0\% & 1.0 / 64.0 & 336 / 12,488 & 0.46 / 13.85\,s \\
 8B (Mid) & M2 (legacy) / M2-text & 54.0\% / 45.3\% [37.6, 53.3] & 43.3\% / 45.3\% & 44.0\% / 45.3\% & 7.5 / 0.0 & 3,870 / 581 & 2.45 / 0.74\,s \\
@@ -143,22 +144,25 @@ Table~\ref{tab:test150} and Figure~\ref{fig:pareto} show all 18 frozen Test-150 
 30B-A3B & M0 / M1 (64-frame) & 39.3\% / 49.3\% [41.4, 57.3] & 6.0\% / 96.0\% & 6.0\% / 96.0\% & 1.0 / 64.0 & 343 / 12,487 & 0.58 / 4.42\,s \\
 30B-A3B & M2-text / \textbf{M2-causal} & 46.7\% / \textbf{59.3\%} [51.3, 66.9] & 45.3\% / 43.3\% & 45.3\% / 70.7\% & 0.0 / 11.2 & 582 / \textbf{2,735} & 0.75 / \textbf{0.86\,s} \\
 30B-A3B & M3-Focus-nr / M3-Focus & 58.7\% / 56.7\% [48.7, 64.3] & 52.0\% / 54.7\% & 90.7\% / 92.0\% & 24.5 / 24.3 & 5,284 / 5,999 & 1.01 / 3.35\,s \\
+\midrule
+Gemma-3-12B & M0 / M1 (64-frame) & 36.0\% / 44.0\% [36.3, 52.0] & 6.0\% / 96.0\% & 6.0\% / 96.0\% & 1.0 / 64.0 & 401 / 17,476 & 2.09 / 170.4\,s \\
+Gemma-3-12B & M2-causal$^\dagger$ / \textbf{M3-Focus} & 48.0\% / \textbf{50.0\%} [42.1, 57.9] & 43.3\% / \textbf{60.0\%} & 70.7\% / \textbf{94.7\%} & 11.2 / 24.4 & 3,596 / \textbf{7,909} & 8.77 / \textbf{26.1\,s} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.90\linewidth]{../../results/groundvqa/test/figures/fig1_pareto_frontier.pdf}
-\caption{Frozen Test-150 accuracy--efficiency Pareto frontier across \texttt{Qwen3-VL-4B}, \texttt{8B}, and \texttt{30B-A3B}. Causal retrieval + bounded frames dominate uniform 64-frame \texttt{M1} on both tokens and latency.}
+\includegraphics[width=0.87\linewidth]{../../results/groundvqa/test/figures/fig1_pareto_frontier.pdf}
+\caption{Frozen Test-150 accuracy--efficiency Pareto frontier across 4 models (\texttt{Qwen3-VL-4B/8B/30B-A3B} and \texttt{Gemma-3-12B}). Causal retrieval + bounded frames dominate 64-frame \texttt{M1} across both VLM families.}
 \label{fig:pareto}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.90\linewidth]{../../results/groundvqa/test/figures/fig4_quadrant_breakdown.pdf}\\[1mm]
-\includegraphics[width=0.90\linewidth]{../../results/groundvqa/test/figures/fig3_breakeven_cost.pdf}
-\caption{\textbf{Top:} \texttt{8B} quadrants (Hit\&Correct $35\rightarrow 62$) and counting vs.\ non-counting accuracy. \textbf{Bottom:} Cumulative token break-even curves comparing offline indexing against M1.}
+\includegraphics[width=0.86\linewidth]{../../results/groundvqa/test/figures/fig4_quadrant_breakdown.pdf}\\[1mm]
+\includegraphics[width=0.86\linewidth]{../../results/groundvqa/test/figures/fig3_breakeven_cost.pdf}
+\caption{\textbf{Top:} Quadrants (\texttt{8B} Hit\&Correct $35\rightarrow 62$) and counting vs.\ non-counting across all 4 models. \textbf{Bottom:} Cumulative token break-even curves comparing offline indexing against M1.}
 \label{fig:quad_cost}
 \end{figure}
 
@@ -166,14 +170,15 @@ Table~\ref{tab:test150} and Figure~\ref{fig:pareto} show all 18 frozen Test-150 
 Building the 398-clip bank once uses 2,107,541 tokens (647,948 tok/h; 1,293.8\,s caption + 121.1\,s hierarchy) and 1.24\,MB JSON. Figure~\ref{fig:quad_cost} shows \textbf{M2-causal} breaks even vs.\ M1 at \textbf{66.4 queries/h} (8.6 q/clip) and \textbf{M3-Focus} at \textbf{99.7 queries/h} (13.0 q/clip). Across lookback age ($t-\mathrm{win\_end}$), \texttt{8B M2-causal} hit rate drops past 30\,s (42.4\% at 30--120\,s; 37.5\% at $>120\text{s}$), whereas \textbf{M3-Focus} retains \textbf{75.8\%--87.5\%} hit rate and \textbf{63.6\%} accuracy at 30--120\,s (vs.\ 54.5\% M1). On 7-day \texttt{EgoLifeQA Jake-500}, our fusion + event-window retrieval lifts DeepSeek-V3.2 from 31.4\% (no evidence) to 53.8\% and \textbf{55.2\%} (276/500; 100\% causal).
 
 \subsection{RQ2: Selective Clarification on Paired Ambiguity Queries}
-Table~\ref{tab:rq2} and Figure~\ref{fig:rq2} show that naive \texttt{always\_append} triggers 100\% unnecessary asks and \textbf{drops 8B accuracy from 57.1\% to 50.0\%}. By contrast, \textbf{guarded\_rewrite (C2)} slashes unnecessary asks to \textbf{7.1\% (4B)} and \textbf{14.3\% (8B/30B)} while matching or improving accuracy (\textbf{60.7\%} on 4B/30B; 57.1\% on 8B; 85.7\% ambiguity recall on 8B/30B). Grounded \textbf{C2+} reaches \textbf{0.0\%} unnecessary asks on 8B/30B, though conservatively missing 35.7\%--85.7\% of ambiguous items.
+Table~\ref{tab:rq2} and Figure~\ref{fig:rq2} show that naive \texttt{always\_append} triggers 100\% unnecessary asks and \textbf{drops 8B accuracy from 57.1\% to 50.0\%}. By contrast, \textbf{guarded\_rewrite (C2)} slashes unnecessary asks to \textbf{7.1\% (4B)} and \textbf{14.3\% (8B/30B/Gemma-3)} while matching or improving accuracy (\textbf{60.7\%} on 4B/30B; \textbf{57.1\%} on 8B and Gemma-3 vs.\ 53.6\% guess; 85.7\% ambiguity recall on 8B/30B/Gemma-3). Grounded \textbf{C2+} reaches \textbf{0.0\%} (8B/30B) and \textbf{7.1\%} (Gemma-3) unnecessary asks, though missing 28.6\%--85.7\% of ambiguous items.
 
 \begin{table}[t]
 \centering
 \caption{Frozen \texttt{Ambiguity Test-28} (14 ambiguous + 14 clear pairs). \texttt{guarded\_rewrite} cuts unnecessary asks by 86--93\,pts.}
 \label{tab:rq2}
 \scriptsize
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.95}
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
 \textbf{Model} & \textbf{Policy} & \textbf{Total Acc (/28)} & \textbf{Amb (/14)} & \textbf{Clear (/14)} & \textbf{Asked} & \textbf{Unnec.\ Ask} & \textbf{Missed Amb} \\
@@ -186,27 +191,30 @@ Table~\ref{tab:rq2} and Figure~\ref{fig:rq2} show that naive \texttt{always\_app
 \midrule
 30B-A3B & \texttt{guess} / \texttt{always\_append} & 57.1\% (16) / 67.9\% (19) & 50.0\% / 64.3\% & 64.3\% / 71.4\% & 0 / 28 & 0.0\% / 100\% & 100\% / 0.0\% \\
 30B-A3B & \textbf{\texttt{guarded\_rewrite} (C2)} / \texttt{C2+} & \textbf{60.7\%} (17) / 57.1\% (16) & \textbf{64.3\%} / 50.0\% & 57.1\% / 64.3\% & 14 / 9 & 14.3\% / \textbf{0.0\%} & \textbf{14.3\%} / 35.7\% \\
+\midrule
+Gemma-3 & \texttt{guess} / \texttt{always\_append} & 53.6\% (15) / 53.6\% (15) & 50.0\% / 50.0\% & 57.1\% / 57.1\% & 0 / 28 & 0.0\% / 100\% & 100\% / 0.0\% \\
+Gemma-3 & \textbf{\texttt{guarded\_rewrite} (C2)} / \texttt{C2+} & \textbf{57.1\%} (16) / 50.0\% (14) & \textbf{57.1\%} / 42.9\% & 57.1\% / 57.1\% & 14 / 11 & 14.3\% / \textbf{7.1\%} & \textbf{14.3\%} / 28.6\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.88\linewidth]{../../results/groundvqa/test/figures/fig6_rq2_clarification.pdf}
-\caption{Frozen paired \texttt{Ambiguity Test-28} across \texttt{4B}, \texttt{8B}, and \texttt{30B-A3B}: accuracy vs.\ unnecessary follow-up rate.}
+\includegraphics[width=0.84\linewidth]{../../results/groundvqa/test/figures/fig6_rq2_clarification.pdf}
+\caption{Frozen paired \texttt{Ambiguity Test-28} across all 4 models (\texttt{Qwen3-VL-4B/8B/30B-A3B} \& \texttt{Gemma-3-12B}): accuracy vs.\ unnecessary follow-up rate.}
 \label{fig:rq2}
 \end{figure}
 
 \section{Failure Analysis, Limitations, and Privacy}
 \paragraph{Concrete Cases \& Bottlenecks.} On Test Q4 (\texttt{test\_1}, $t=173\text{s}$, \emph{``What did I put in the dough?''}), uniform \texttt{M1} and legacy \texttt{M2} get distracted by an earlier mixer clip (60--90\,s) and predict \emph{sugar}; \textbf{M3-Focus} retrieves \texttt{clip\_0005} (120--150\,s, \emph{``spreads tomato sauce''}) + tail frames to select \emph{sauce}. Three real failure modes persist (Appendix Table~\ref{tab:cases}):
-(1) \textbf{Counting bottleneck (7/15 failures on 8B M3-Focus):} Discrete 25-frame sampling misses rapid cycles (Q15 towels, Q27 wires), capping counting accuracy at 33.3\%--53.3\%.
-(2) \textbf{Hit \& Wrong visual attribution (27 non-counting errors):} Small fine actions (Q6 sugar vs.\ yeast, Q9 cluttered floor) remain ambiguous at 640\,px.
+(1) \textbf{Counting bottleneck (7/15 failures on 8B M3-Focus):} Discrete 25-frame sampling misses rapid cycles (Q15 towels, Q27 wires), capping M3-Focus counting accuracy at 33.3\% (4B), 40.0\% (30B), 46.7\% (Gemma-3), and 53.3\% (8B).
+(2) \textbf{Visual attribution \& schema compliance:} Small fine actions (Q6 sugar vs.\ yeast, Q9 floor) remain hard at 640\,px (27 errors on 8B), and Gemma-3 had 1/900 JSON format slip (\texttt{"right"} in \texttt{M2-causal}).
 (3) \textbf{Horizon \& sample size:} \texttt{Test-150} clips average $\sim$8\,min (complemented by 7-day \texttt{Jake-500} at 55.2\%, though end-to-end 7-day M3-Focus readout remains future work), and $n=28$ RQ2 pairs have wide uncertainty ($p\ge 0.25$).
 
 \paragraph{Privacy \& Ethics.} Zero new human video was recorded; experiments use consented public \texttt{Ego4D}/\texttt{GroundVQA} and \texttt{EgoLife} datasets under local \texttt{vLLM} serving with zero third-party retention. No raw \texttt{.mp4} files or PII exist in GitHub: memory stores 1.24\,MB of text JSON (\texttt{clip\_memory.jsonl}), and browser preview plays local files via temporary \texttt{URL.createObjectURL} (\texttt{PRIVACY.md}).
 
 \subsection*{Author Contributions}
-\textbf{Bin Xu (\texttt{226040604}):} Pipeline integration, causal quantization (\texttt{\_floor\_ms}), \texttt{M2-causal}/\texttt{M3-Focus} hybrid RRF + rerank retrieval, multi-scale \texttt{vLLM} runs (4B/8B/30B-A3B), statistical/break-even analysis, web demo, poster, and report.
+\textbf{Bin Xu (\texttt{226040604}):} Pipeline integration, causal quantization (\texttt{\_floor\_ms}), \texttt{M2-causal}/\texttt{M3-Focus} hybrid RRF + rerank retrieval, multi-scale \& cross-family \texttt{vLLM} runs (4B/8B/30B-A3B \& Gemma-3-12B), statistical/break-even analysis, web demo, poster, and report.
 \textbf{Shaoyan Wang (\texttt{[ID]}):} \texttt{EgoLifeQA Jake-500} baseline \& event-window evaluation, official EgoRAG integration, clarification rewrite \& counting diagnostics, and qualitative validation.
 \textbf{Chen Wang (\texttt{[ID]}):} Memory schema, Ego4D/GroundVQA data preparation, timestamped QA \& paired ambiguity set curation, and privacy governance.
 

@@ -1,0 +1,7 @@
+﻿method,n,correct,accuracy,asked,asked_clear,ambiguous_correct,ambiguous_total,ambiguous_accuracy,clear_correct,clear_total,clear_accuracy,unnecessary_followup_rate,missed_ambiguity_rate
+guess,28,15,0.5357,0,0,7,14,0.5,8,14,0.5714,0.0,1.0
+always_append,28,15,0.5357,28,14,7,14,0.5,8,14,0.5714,1.0,0.0
+ask_if_proposed,28,15,0.5357,27,13,7,14,0.5,8,14,0.5714,0.9286,0.0
+guarded_rewrite,28,16,0.5714,14,2,8,14,0.5714,8,14,0.5714,0.1429,0.1429
+grounded_raw,28,13,0.4643,20,8,6,14,0.4286,7,14,0.5,0.5714,0.1429
+grounded_guarded,28,14,0.5,11,1,6,14,0.4286,8,14,0.5714,0.0714,0.2857

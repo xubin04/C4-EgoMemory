@@ -57,11 +57,24 @@
     "counts": {
       "retrieved_and_correct": 44,
       "retrieved_but_wrong": 36,
-      "missed_but_correct": 36,
-      "missed_and_wrong": 34
+      "missed_but_correct": 37,
+      "missed_and_wrong": 33
     },
     "memory_recall_at_3": 0.5333,
     "evidence_hit_rate": 0.9067,
-    "answer_accuracy": 0.5333
+    "answer_accuracy": 0.54
+  },
+  "M3-Focus": {
+    "method": "M3-Focus",
+    "questions": 150,
+    "counts": {
+      "retrieved_and_correct": 55,
+      "retrieved_but_wrong": 38,
+      "missed_but_correct": 28,
+      "missed_and_wrong": 29
+    },
+    "memory_recall_at_3": 0.62,
+    "evidence_hit_rate": 0.9467,
+    "answer_accuracy": 0.5533
   }
 }

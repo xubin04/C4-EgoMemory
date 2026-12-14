@@ -1,0 +1,60 @@
+{
+  "memory_construction": {
+    "caption_input_tokens": 1908964,
+    "caption_output_tokens": 100292,
+    "caption_elapsed_seconds": 1293.755,
+    "clips_total": 398,
+    "clips_ok": 398,
+    "clips_error": 0,
+    "summary_input_tokens": 79929,
+    "summary_output_tokens": 18356,
+    "summary_elapsed_seconds": 121.131,
+    "input_tokens": 1988893,
+    "output_tokens": 118648,
+    "video_hours": 3.252639,
+    "tokens_per_video_hour": 647948.02
+  },
+  "memory_storage_bytes": 1297573,
+  "semantic_retrieval": {
+    "enabled": true,
+    "model": "Qwen/Qwen3-Embedding-0.6B"
+  },
+  "query_time": {
+    "M0": {
+      "tokens_per_query": 400.81,
+      "total_tokens": 60122,
+      "input_tokens": 56066,
+      "output_tokens": 4056
+    },
+    "M1": {
+      "tokens_per_query": 17475.55,
+      "total_tokens": 2621333,
+      "input_tokens": 2617016,
+      "output_tokens": 4317
+    },
+    "M2-text": {
+      "tokens_per_query": 563.04,
+      "total_tokens": 84456,
+      "input_tokens": 79413,
+      "output_tokens": 5043
+    },
+    "M2-causal": {
+      "tokens_per_query": 3595.78,
+      "total_tokens": 539367,
+      "input_tokens": 534604,
+      "output_tokens": 4763
+    },
+    "M3-Focus-no-rerank": {
+      "tokens_per_query": 7198.29,
+      "total_tokens": 1079744,
+      "input_tokens": 1074720,
+      "output_tokens": 5024
+    },
+    "M3-Focus": {
+      "tokens_per_query": 7908.62,
+      "total_tokens": 1186293,
+      "input_tokens": 1171325,
+      "output_tokens": 14968
+    }
+  }
+}

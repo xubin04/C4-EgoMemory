@@ -75,8 +75,8 @@
     \textbf{Authors:} Bin Xu (226040604), Shaoyan Wang ([ID]), Chen Wang ([ID]) \quad
     \textbf{Email:} \texttt{binxu@link.cuhk.edu.cn}
   }\\[2mm]
-  {\color[HTML]{BAE6FD}\fontsize{11.5}{14}\selectfont
-    \textbf{Project Summary:} Question (RQ1+RQ2) \textbullet{} Baseline (M0 1-Frame / M1 64-Frame) \textbullet{} Main Result (60.0\% Test-150 @ 2.1$\times$ fewer tokens) \textbullet{} Limitation (Counting bottleneck)
+  {\color[HTML]{BAE6FD}\fontsize{11.3}{14}\selectfont
+    \textbf{Project Summary:} Question (RQ1+RQ2) \textbullet{} 4 Models (2 Families, 25 Frozen Runs) \textbullet{} Main Result (60.0\% 8B M3-Focus; Gemma-3-12B 50.0\% vs 44.0\% M1 @ 6.5$\times$ faster) \textbullet{} Counting Bottleneck
   }
 \end{minipage}\hfill
 \begin{minipage}[c]{0.245\textwidth}
@@ -100,17 +100,17 @@
 
 % --- BLOCK 1: RESEARCH QUESTION & MOTIVATION ---
 \begin{tcolorbox}[posterbox, title={1. Research Question \& Causal Motivation}]
-\fontsize{11.2}{14.8}\selectfont
-Wearable assistants see continuous first-person video, yet long-context frame sampling re-encodes dense video per query while unconstrained retrieval risks \textbf{future leakage}. We investigate two coupled design choices under fixed \texttt{Qwen3-VL} backbones:
-\begin{itemize}[leftmargin=5mm, itemsep=2.5pt, topsep=3pt, parsep=0pt]
-  \item \textbf{RQ1 (Episodic Memory vs.\ Long-Context):} Can a strictly causal 30s-clip index match or outperform 64-frame uniform sampling (\textbf{M1}) at a fraction of query tokens and latency across \textbf{4B (Edge)}, \textbf{8B (Mid)}, and \textbf{30B-A3B (MoE)} models?
+\fontsize{11.0}{14.4}\selectfont
+Wearable assistants see continuous first-person video, yet long-context frame sampling re-encodes dense video per query while unconstrained retrieval risks \textbf{future leakage}. We investigate two coupled design choices across \textbf{two open VLM families}: \texttt{Qwen3-VL} (\textbf{4B Edge}, \textbf{8B Mid}, \textbf{30B-A3B MoE}) and cross-family \texttt{Google Gemma-3-12B-it}:
+\begin{itemize}[leftmargin=5mm, itemsep=2.2pt, topsep=3pt, parsep=0pt]
+  \item \textbf{RQ1 (Episodic Memory vs.\ Long-Context):} Can a strictly causal 30s-clip index match or outperform 64-frame uniform sampling (\textbf{M1}) at a fraction of query tokens and latency across model scales and VLM architectures?
   \item \textbf{RQ2 (When to Clarify):} On under-specified queries vs.\ clear counterparts, does a \textbf{guarded trigger (C2)} avoid both blind guessing errors (\textbf{C0}) and irritating over-asking (\textbf{C1})?
 \end{itemize}
-\vspace{2mm}
-\begin{tcolorbox}[colback=SoftBlue,colframe=BlueAccent,boxrule=0.6pt,arc=2mm,left=3.5mm,right=3.5mm,top=2mm,bottom=2mm,after skip=0pt]
-  \centering\fontsize{11.2}{14}\selectfont
+\vspace{1.8mm}
+\begin{tcolorbox}[colback=SoftBlue,colframe=BlueAccent,boxrule=0.6pt,arc=2mm,left=3.5mm,right=3.5mm,top=1.8mm,bottom=1.8mm,after skip=0pt]
+  \centering\fontsize{11.0}{13.6}\selectfont
   \textbf{\color{BlueAccent}Strict Causal Invariant:} \quad $\text{Eligible}(t) = \{\,c \mid c.\text{end} \le t\,\}$ \quad with frame floor $\lfloor t \rfloor_{\text{ms}} \le t$\\
-  {\fontsize{10}{12.5}\selectfont Incomplete future clips never enter retrieval; \textbf{100.0\% temporal validity} verified across all 18 Test-150 runs.}
+  {\fontsize{9.8}{12.2}\selectfont Incomplete future clips never enter retrieval; \textbf{100.0\% temporal validity} verified across all 25 Test-150 runs.}
 \end{tcolorbox}
 \end{tcolorbox}
 
@@ -131,7 +131,7 @@ Wearable assistants see continuous first-person video, yet long-context frame sa
 \node[tealb, right=of mem] (ret) {Hybrid RRF +\\Listwise Rerank};
 \node[tealb, right=of ret] (foc) {M3-Focus Readout\\{\fontsize{7.8}{9.2}\selectfont $\le$25 Causal Frames}};
 \node[amberb, below=7.5mm of ret] (clar) {C2 Guarded Clarify\\{\fontsize{7.8}{9.2}\selectfont Lexical + Intent Gate}};
-\node[box, right=of clar, xshift=4mm, fill=NavyDark!8] (ans) {Shared Qwen3-VL\\{\fontsize{7.8}{9.2}\selectfont 4B / 8B / 30B-A3B}};
+\node[box, right=of clar, xshift=4mm, fill=NavyDark!8] (ans) {Shared Open VLM\\{\fontsize{7.5}{9}\selectfont Qwen3-VL + Gemma-3}};
 
 \draw[arr] (vid) -- node[above, elbl]{16f} (mem);
 \draw[arr] (mem) -- node[above, elbl]{$c.\text{end}\le t$} (ret);
@@ -150,19 +150,19 @@ Wearable assistants see continuous first-person video, yet long-context frame sa
 
 % --- BLOCK 3: MAIN FROZEN TEST TABLE ---
 \begin{tcolorbox}[posterbox, title={3. Frozen GroundVQA Test-150 Results (25 Videos, n = 150)}]
-\fontsize{10.2}{12.5}\selectfont
+\fontsize{9.6}{11.5}\selectfont
 \centering
+\renewcommand{\arraystretch}{0.96}
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
 \textbf{Model} & \textbf{Method} & \textbf{Acc} & \textbf{Rec@3} & \textbf{Hit} & \textbf{Frames} & \textbf{Tok/Q} & \textbf{Med.\ Lat} \\
 \midrule
-4B Edge & M0 (1-frame) & 40.0\% & 6.0\% & 6.0\% & 1.0 & 333 & 0.33s \\
 4B Edge & M1 (64-frame) & 46.0\% & 96.0\% & 96.0\% & 64.0 & 12,469 & 8.35s \\
-4B Edge & \textbf{M3-Focus-nr} & \textbf{53.3\%} & 53.3\% & 90.7\% & 24.5 & \textbf{5,275} & \textbf{1.54s} \\
+4B Edge & M3-Focus-nr & 54.0\% & 53.3\% & 90.7\% & 24.5 & \textbf{5,274} & \textbf{1.41s} \\
+4B Edge & \textbf{M3-Focus (+Rerank)} & \textbf{55.3\%} & \textbf{62.0\%} & \textbf{94.7\%} & 24.6 & 5,990 & 4.79s \\
 \midrule
 8B Mid & M0 (1-frame) & 45.3\% & 6.0\% & 6.0\% & 1.0 & 336 & 0.46s \\
 8B Mid & M1 (64-frame) & 53.3\% & 96.0\% & 96.0\% & 64.0 & 12,488 & 13.85s \\
-8B Mid & M2 (legacy) & 54.0\% & 43.3\% & 44.0\% & 7.5 & 3,870 & 2.45s \\
 8B Mid & M2-text (text only) & 45.3\% & 45.3\% & 45.3\% & 0.0 & 581 & 0.74s \\
 8B Mid & M2-causal & 55.3\% & 43.3\% & 70.7\% & 11.2 & 2,729 & 1.70s \\
 8B Mid & M3-Focus-nr & 58.7\% & 52.0\% & 90.0\% & 24.4 & 5,280 & 3.52s \\
@@ -171,12 +171,15 @@ Wearable assistants see continuous first-person video, yet long-context frame sa
 30B MoE & M1 (64-frame) & 49.3\% & 96.0\% & 96.0\% & 64.0 & 12,487 & 4.42s \\
 30B MoE & \textbf{M2-causal} & \textbf{59.3\%} & 43.3\% & 70.7\% & 11.2 & \textbf{2,735} & \textbf{0.86s} \\
 30B MoE & M3-Focus-nr & 58.7\% & 52.0\% & 90.7\% & 24.5 & 5,284 & 1.01s \\
+\midrule
+Gemma-3 12B & M1 (64-frame) & 44.0\% & 96.0\% & 96.0\% & 64.0 & 17,476 & 170.4s \\
+Gemma-3 12B & \textbf{M3-Focus (+Rerank)} & \textbf{50.0\%} & \textbf{60.0\%} & \textbf{94.7\%} & 24.4 & \textbf{7,909} & \textbf{26.1s} \\
 \bottomrule
 \end{tabular}
 
-\vspace{2.5mm}
-\raggedright\fontsize{9.8}{12.8}\selectfont
-\textbf{Key Takeaways:} (1) \textbf{8B M3-Focus (60.0\%)} beats M1 (53.3\%, McNemar $p=0.064$) and M0 ($p=0.0026$) at \textbf{2.1$\times$ fewer tokens} and \textbf{3.0$\times$ lower median latency}. (2) \textbf{30B M2-causal (59.3\%)} significantly beats M1 ($p=0.0237$) at \textbf{4.6$\times$ fewer tokens} and \textbf{5.2$\times$ faster}. (3) \textbf{4B Edge M3-Focus-nr (53.3\%)} matches 8B M1 accuracy while running \textbf{9.0$\times$ faster}.
+\vspace{2mm}
+\raggedright\fontsize{9.5}{12.3}\selectfont
+\textbf{Key Takeaways:} (1) \textbf{8B M3-Focus (60.0\%)} beats M1 (53.3\%, $p=0.064$) \& M0 ($p=0.0026$) at \textbf{2.1$\times$ fewer tokens} \& \textbf{3.0$\times$ lower latency}. (2) \textbf{30B M2-causal (59.3\%)} beats M1 ($p=0.0237$) at \textbf{4.6$\times$ fewer tokens} \& \textbf{5.2$\times$ faster}. (3) \textbf{4B M3-Focus (55.3\%)} significantly beats 4B M1 ($46.0\%$, $p=0.0243$) and surpasses 8B M1. (4) \textbf{Cross-family Gemma-3-12B M3-Focus (50.0\%)} beats M1 ($44.0\%$) at \textbf{2.2$\times$ fewer tokens} and \textbf{6.5$\times$ lower latency} ($p=0.0011$ vs.\ M0; 1/900 format slip on M2-causal).
 \end{tcolorbox}
 
 % --- BLOCK 4: CASE STUDY + LOOKBACK + HONEST LIMITATIONS ---
@@ -190,7 +193,7 @@ Wearable assistants see continuous first-person video, yet long-context frame sa
   \item \textbf{M3-Focus:} Retrieves \texttt{clip\_0005} $[120\text{--}150\text{s}]$ (\textit{``spreads tomato sauce onto dough''}) + tail frames $\rightarrow$ predicts \textbf{C (sauce)} \textcolor{TealAccent}{\textbf{[PASS]}}.
 \end{itemize}
 \vspace{1.2mm}
-\textbf{Honest Limitations:} (1) \textbf{Counting bottleneck:} On 15 counting questions, 8B M3-Focus drops to \textbf{53.3\%} (30B: 40.0\%, 4B: 33.3\%) because discrete 25-frame selection under-samples repetitive cycles. (2) \textbf{Lookback sensitivity:} Past $120\text{s}$, M2-causal hit rate drops to 37.5\%, while M3-Focus retains \textbf{87.5\%}. (3) \textbf{Reasoning ceiling:} 27/150 8B M3-Focus errors are \emph{Hit \& Wrong}.\\[1.2mm]
+\textbf{Honest Limitations:} (1) \textbf{Counting bottleneck:} On 15 counting questions, M3-Focus reaches \textbf{53.3\%} (8B), \textbf{46.7\%} (Gemma-3), \textbf{40.0\%} (30B), and \textbf{33.3\%} (4B) because discrete 25-frame selection under-samples repetitive cycles. (2) \textbf{Lookback sensitivity:} Past $120\text{s}$, M2-causal hit rate drops to 37.5\%, while M3-Focus retains \textbf{87.5\%}. (3) \textbf{Reasoning ceiling:} 27/150 8B M3-Focus errors are \emph{Hit \& Wrong}.\\[1.2mm]
 \textbf{Privacy \& Ethics:} Uses only public Ego4D/EgoLife benchmarks (zero unconsented recordings); memory stores 1.24\,MB text JSON (no faces/raw video in GitHub); browser playback is local-only via \texttt{ObjectURL} (\texttt{PRIVACY.md}).
 \end{tcolorbox}
 
@@ -198,11 +201,11 @@ Wearable assistants see continuous first-person video, yet long-context frame sa
 \begin{minipage}[t]{0.489\textwidth}
 
 % --- BLOCK 5: PARETO FRONTIER ---
-\begin{tcolorbox}[bluebox, title={5. Accuracy--Efficiency Pareto Frontier (4B / 8B / 30B-A3B)}]
+\begin{tcolorbox}[bluebox, title={5. Accuracy--Efficiency Pareto Frontier (4 Models \textbullet{} 2 VLM Families)}]
 \centering
 \includegraphics[width=\linewidth]{../../results/groundvqa/test/figures/fig1_pareto_frontier.pdf}\\[1.5mm]
 \raggedright\fontsize{10.3}{13.6}\selectfont
-\textbf{Memory beats brute-force long-context on both axes:} Focused retrieval + bounded visual frames ($\le$25) occupy the top-left Pareto frontier across all three Qwen3-VL scales, cutting query token volume by 52\%--78\% while improving answer accuracy.
+\textbf{Memory beats brute-force long-context on both axes:} Focused retrieval + bounded visual frames ($\le$25) occupy the top-left Pareto frontier across all three Qwen3-VL scales and cross-family Google Gemma-3-12B, cutting query tokens by 52\%--78\% while improving answer accuracy.
 \end{tcolorbox}
 
 % --- BLOCK 6: QUADRANTS & BREAKEVEN ---
@@ -222,7 +225,7 @@ Wearable assistants see continuous first-person video, yet long-context frame sa
 \raggedright\fontsize{10.3}{13.6}\selectfont
 \begin{itemize}[leftmargin=4.5mm, itemsep=1.5pt, topsep=1pt, parsep=0pt]
   \item \textbf{Naive asking hurts:} \texttt{always\_append} forces 100\% unnecessary asks on clear queries and \textbf{degrades 8B accuracy from 57.1\% to 50.0\%} (distracting clarification loops).
-  \item \textbf{Guarded Clarification (C2) wins the trade-off:} Cuts unnecessary asks from 100\% to \textbf{7.1\% (4B)} and \textbf{14.3\% (8B/30B)} while matching or improving accuracy (\textbf{60.7\%} on 4B \& 30B; 85.7\% ambiguity recall on 8B/30B). Grounded \texttt{C2+} reaches \textbf{0.0\%} unnecessary asks on 8B/30B.
+  \item \textbf{Guarded Clarification (C2) wins the trade-off:} Cuts unnecessary asks from 100\% to \textbf{7.1\% (4B)} and \textbf{14.3\% (8B/30B/Gemma-3)} while matching or improving accuracy (\textbf{60.7\%} on 4B/30B; \textbf{57.1\% vs.\ 53.6\%} on Gemma-3). Grounded \texttt{C2+} reaches \textbf{0.0\%} unnecessary asks on 8B/30B and \textbf{7.1\%} on Gemma-3.
   \item \textbf{Multi-Day Generalization (EgoLifeQA Jake 500, 7 days):} Complementary fusion + event-window retrieval reaches \textbf{55.2\% (276/500)} vs.\ 31.4\% no-evidence baseline (+23.8\,pts), strictly respecting causality on 500/500 items.
 \end{itemize}
 \end{tcolorbox}

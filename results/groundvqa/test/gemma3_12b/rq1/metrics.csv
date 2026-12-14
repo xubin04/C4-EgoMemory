@@ -1,0 +1,7 @@
+﻿experiment,method,questions,answer_accuracy,answer_success_rate,accuracy_on_success,memory_recall_at_3,evidence_hit_rate,avg_frames,temporal_validity,avg_retrieval_latency_ms,avg_answer_latency_ms,median_latency_ms,p95_latency_ms,avg_end_to_end_latency_ms,avg_query_tokens,total_input_tokens,total_output_tokens,answer_errors,memory_storage_bytes
+test-gemma3-12b-frozen,M0,150,0.36,1.0,0.36,0.06,0.06,1.0,1.0,0.02,2175.09,2088.52,3025.31,2175.1,400.81,56066,4056,0,0
+test-gemma3-12b-frozen,M1,150,0.44,1.0,0.44,0.96,0.96,64.0,1.0,0.03,165806.12,170431.53,186577.34,165806.15,17475.55,2617016,4317,0,0
+test-gemma3-12b-frozen,M2-text,150,0.4267,1.0,0.4267,0.4533,0.4533,0.0,1.0,0.6,1109.71,1099.88,1527.63,1110.32,563.04,79413,5043,0,1297573
+test-gemma3-12b-frozen,M2-causal,150,0.48,0.9933,0.4832,0.4333,0.7067,11.2,1.0,0.32,8457.18,8773.84,11128.37,8457.5,3595.78,534604,4763,1,1297573
+test-gemma3-12b-frozen,M3-Focus-no-rerank,150,0.4867,1.0,0.4867,0.52,0.9067,24.49,1.0,16.55,23385.44,24017.17,28298.65,23401.99,7198.29,1074720,5024,0,1297573
+test-gemma3-12b-frozen,M3-Focus,150,0.5,1.0,0.5,0.6,0.9467,24.43,1.0,29.35,24958.33,26100.62,29070.37,24987.68,7908.62,1171325,14968,0,1297573

@@ -280,12 +280,17 @@ def compute_breakdowns(
         "8b_M2_causal_vs_M1": mcnemar_exact(bool_vec("8B", "M2-causal"), bool_vec("8B", "M1")),
         "30b_M2_causal_vs_M1": mcnemar_exact(bool_vec("30B-A3B", "M2-causal"), bool_vec("30B-A3B", "M1")),
         "30b_M2_causal_vs_M0": mcnemar_exact(bool_vec("30B-A3B", "M2-causal"), bool_vec("30B-A3B", "M0")),
+        "4b_M3_Focus_vs_M1": mcnemar_exact(bool_vec("4B", "M3-Focus"), bool_vec("4B", "M1")),
+        "4b_M3_Focus_vs_M0": mcnemar_exact(bool_vec("4B", "M3-Focus"), bool_vec("4B", "M0")),
         "4b_M3_Focus_nr_vs_M1": mcnemar_exact(bool_vec("4B", "M3-Focus-no-rerank"), bool_vec("4B", "M1")),
-        "4b_M3_Focus_nr_vs_M0": mcnemar_exact(bool_vec("4B", "M3-Focus-no-rerank"), bool_vec("4B", "M0")),
+        "gemma3_M3_Focus_vs_M1": mcnemar_exact(bool_vec("Gemma-3-12B", "M3-Focus"), bool_vec("Gemma-3-12B", "M1")),
+        "gemma3_M3_Focus_vs_M0": mcnemar_exact(bool_vec("Gemma-3-12B", "M3-Focus"), bool_vec("Gemma-3-12B", "M0")),
+        "gemma3_M2_causal_vs_M1": mcnemar_exact(bool_vec("Gemma-3-12B", "M2-causal"), bool_vec("Gemma-3-12B", "M1")),
         "rq2_8b_always_vs_guess": mcnemar_exact(rq2_vec("8B", "always_append"), rq2_vec("8B", "guess")),
         "rq2_8b_guarded_vs_always": mcnemar_exact(rq2_vec("8B", "guarded_rewrite"), rq2_vec("8B", "always_append")),
         "rq2_30b_always_vs_guess": mcnemar_exact(rq2_vec("30B-A3B", "always_append"), rq2_vec("30B-A3B", "guess")),
         "rq2_4b_always_vs_guess": mcnemar_exact(rq2_vec("4B", "always_append"), rq2_vec("4B", "guess")),
+        "rq2_gemma3_guarded_vs_guess": mcnemar_exact(rq2_vec("Gemma-3-12B", "guarded_rewrite"), rq2_vec("Gemma-3-12B", "guess")),
     }
     return lookback_out, qtype_out, mcnemar_out
 
@@ -464,6 +469,7 @@ def plot_fig1_pareto(bundles: dict[str, dict[str, Any]]) -> None:
         "4B": ("Qwen3-VL-4B (Edge)", PAL["amber"], "s"),
         "8B": ("Qwen3-VL-8B (Mid)", PAL["blue"], "o"),
         "30B-A3B": ("Qwen3-VL-30B-A3B (MoE)", PAL["teal"], "^"),
+        "Gemma-3-12B": ("Gemma-3-12B (Cross-Family)", PAL["purple"], "D"),
     }
     short = {
         "M0": "M0",
@@ -475,14 +481,17 @@ def plot_fig1_pareto(bundles: dict[str, dict[str, Any]]) -> None:
         "M3-Focus": "M3-F",
     }
     offsets = {
-        ("4B", "M0"): (6, -9), ("4B", "M2-text"): (6, -3), ("4B", "M2-causal"): (6, -6),
-        ("4B", "M3-Focus-no-rerank"): (6, -8), ("4B", "M1"): (-28, 6),
+        ("4B", "M0"): (6, -9), ("4B", "M2-text"): (6, -3), ("4B", "M2-causal"): (6, -5),
+        ("4B", "M3-Focus-no-rerank"): (-38, -6), ("4B", "M3-Focus"): (6, -7), ("4B", "M1"): (-26, 6),
         ("8B", "M0"): (6, 4), ("8B", "M2-text"): (6, -8), ("8B", "M2"): (6, 4),
-        ("8B", "M2-causal"): (-28, 6), ("8B", "M3-Focus-no-rerank"): (-44, 6),
-        ("8B", "M3-Focus"): (6, 5), ("8B", "M1"): (-28, -11),
+        ("8B", "M2-causal"): (-28, 6), ("8B", "M3-Focus-no-rerank"): (-42, 6),
+        ("8B", "M3-Focus"): (6, 5), ("8B", "M1"): (-26, -11),
         ("30B-A3B", "M0"): (6, -10), ("30B-A3B", "M2-text"): (6, 6),
-        ("30B-A3B", "M2-causal"): (-28, 7), ("30B-A3B", "M3-Focus-no-rerank"): (6, -7),
-        ("30B-A3B", "M3-Focus"): (6, -8), ("30B-A3B", "M1"): (-28, 5),
+        ("30B-A3B", "M2-causal"): (-28, 7), ("30B-A3B", "M3-Focus-no-rerank"): (6, -6),
+        ("30B-A3B", "M3-Focus"): (6, 2), ("30B-A3B", "M1"): (6, 3),
+        ("Gemma-3-12B", "M0"): (6, -4), ("Gemma-3-12B", "M2-text"): (6, -5),
+        ("Gemma-3-12B", "M2-causal"): (-12, -13), ("Gemma-3-12B", "M3-Focus-no-rerank"): (6, -6),
+        ("Gemma-3-12B", "M3-Focus"): (-42, 6), ("Gemma-3-12B", "M1"): (-24, 6),
     }
 
     for ax, xkey, xlabel in [
@@ -509,13 +518,13 @@ def plot_fig1_pareto(bundles: dict[str, dict[str, Any]]) -> None:
                 )
         ax.set_xscale("log")
         ax.set_xlabel(xlabel)
-        ax.set_ylim(36, 64)
+        ax.set_ylim(34, 64)
 
     axes[0].set_ylabel("Frozen Test Accuracy (%, n = 150)")
     axes[0].set_title("A. Accuracy vs. Token Budget")
     axes[1].set_title("B. Accuracy vs. Response Latency")
-    axes[0].legend(loc="lower right", fontsize=8.2)
-    fig.suptitle("Frozen Test 150 Accuracy-Efficiency Pareto Frontier Across Qwen3-VL Scales", fontsize=11.5, fontweight="bold", y=1.02)
+    axes[0].legend(loc="lower right", fontsize=7.6)
+    fig.suptitle("Frozen Test 150 Accuracy-Efficiency Pareto Frontier Across 4 Models (2 Families)", fontsize=11.3, fontweight="bold", y=1.02)
     save_fig(fig, "fig1_pareto_frontier")
 
 
@@ -642,14 +651,16 @@ def plot_fig4_quadrants_and_counting(bundles: dict[str, dict[str, Any]], qtype_o
     ax1.set_title("A. 8B Retrieval x Answer Quadrant Breakdown")
     ax1.legend(loc="upper center", fontsize=7.6, ncol=2)
 
-    # Right: Counting vs Non-Counting across models (best RAG vs M1)
+    # Right: Counting vs Non-Counting across all 4 models (best RAG vs M1)
     groups = [
         ("4B\nM1", "4B", "M1"),
-        ("4B\nM3-nr", "4B", "M3-Focus-no-rerank"),
+        ("4B\nM3-F", "4B", "M3-Focus"),
         ("8B\nM1", "8B", "M1"),
         ("8B\nM3-F", "8B", "M3-Focus"),
         ("30B\nM1", "30B-A3B", "M1"),
         ("30B\nM2c", "30B-A3B", "M2-causal"),
+        ("G3-12B\nM1", "Gemma-3-12B", "M1"),
+        ("G3-12B\nM3-F", "Gemma-3-12B", "M3-Focus"),
     ]
     c_acc, nc_acc = [], []
     for _, mk, meth in groups:
@@ -663,9 +674,9 @@ def plot_fig4_quadrants_and_counting(bundles: dict[str, dict[str, Any]], qtype_o
     b2 = ax2.bar(gx + w / 2, c_acc, w, label="Counting (n = 15)", color=PAL["amber"], edgecolor="white")
     for bars in (b1, b2):
         for bar in bars:
-            ax2.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.0, f"{bar.get_height():.1f}", ha="center", va="bottom", fontsize=7.2)
+            ax2.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.0, f"{bar.get_height():.0f}", ha="center", va="bottom", fontsize=7.0)
     ax2.set_xticks(gx)
-    ax2.set_xticklabels([g[0] for g in groups], fontsize=8.2)
+    ax2.set_xticklabels([g[0] for g in groups], fontsize=7.5)
     ax2.set_ylim(0, 84)
     ax2.set_ylabel("Accuracy (%)")
     ax2.set_title("B. Counting vs. Non-Counting Accuracy Across Scales")
@@ -725,6 +736,7 @@ def plot_fig6_rq2(bundles: dict[str, dict[str, Any]]) -> None:
         "4B": ("Qwen3-VL-4B", PAL["amber"], "s"),
         "8B": ("Qwen3-VL-8B", PAL["blue"], "o"),
         "30B-A3B": ("Qwen3-VL-30B-A3B", PAL["teal"], "^"),
+        "Gemma-3-12B": ("Gemma-3-12B", PAL["purple"], "D"),
     }
     pol_short = {
         "guess": "guess",
@@ -734,11 +746,13 @@ def plot_fig6_rq2(bundles: dict[str, dict[str, Any]]) -> None:
     }
     off_map = {
         ("4B", "guess"): (6, -6), ("4B", "always_append"): (-36, -10),
-        ("4B", "guarded_rewrite"): (-18, 9), ("4B", "grounded_guarded"): (6, -5),
+        ("4B", "guarded_rewrite"): (-18, 9), ("4B", "grounded_guarded"): (6, -4),
         ("8B", "guess"): (6, 8), ("8B", "always_append"): (-36, 7),
-        ("8B", "guarded_rewrite"): (7, -3), ("8B", "grounded_guarded"): None,
+        ("8B", "guarded_rewrite"): (7, -2), ("8B", "grounded_guarded"): None,
         ("30B-A3B", "guess"): (6, -12), ("30B-A3B", "always_append"): (-36, 7),
         ("30B-A3B", "guarded_rewrite"): (7, 3), ("30B-A3B", "grounded_guarded"): None,
+        ("Gemma-3-12B", "guess"): None, ("Gemma-3-12B", "always_append"): (-52, 0),
+        ("Gemma-3-12B", "guarded_rewrite"): None, ("Gemma-3-12B", "grounded_guarded"): (6, -13),
     }
 
     for mk, (label, color, marker) in model_styles.items():
@@ -751,8 +765,19 @@ def plot_fig6_rq2(bundles: dict[str, dict[str, Any]]) -> None:
             if off is None:
                 continue
             dx, dy = off
-            txt = f"{mk.split('-')[0]} guess/C2+" if (mk != "4B" and r["method"] == "guess") else pol_short[r["method"]]
-            ax1.annotate(txt, (xv, yv), xytext=(dx, dy), textcoords="offset points", fontsize=7.5, color=color,
+            if mk != "4B" and mk != "Gemma-3-12B" and r["method"] == "guess":
+                txt = f"{mk.split('-')[0]} guess/C2+"
+            elif mk == "8B" and r["method"] == "guarded_rewrite":
+                txt = "8B/G3 guarded"
+            elif mk == "4B" and r["method"] == "guess":
+                txt = "4B/G3 guess"
+            elif mk == "Gemma-3-12B" and r["method"] == "always_append":
+                txt = "G3 always"
+            elif mk == "Gemma-3-12B":
+                txt = f"G3 {pol_short[r['method']]}"
+            else:
+                txt = pol_short[r["method"]]
+            ax1.annotate(txt, (xv, yv), xytext=(dx, dy), textcoords="offset points", fontsize=7.3, color=color,
                          fontweight="bold" if r["method"] == "guarded_rewrite" else "normal")
 
     ax1.set_xlim(-8, 108)
@@ -842,6 +867,7 @@ def main() -> None:
         "4B": load_model_bundle("4B", RES_DIR / "4b" / "rq1_memless", RES_DIR / "4b" / "rq2"),
         "8B": load_model_bundle("8B", RES_DIR / "8b" / "rq1", RES_DIR / "8b" / "rq2"),
         "30B-A3B": load_model_bundle("30B-A3B", RES_DIR / "30b_a3b" / "rq1", RES_DIR / "30b_a3b" / "rq2"),
+        "Gemma-3-12B": load_model_bundle("Gemma-3-12B", RES_DIR / "gemma3_12b" / "rq1", RES_DIR / "gemma3_12b" / "rq2"),
     }
     lookback_out, qtype_out, mcnemar_out = compute_breakdowns(questions, bundles)
     cases_bundle = extract_curated_cases(questions, bundles, clip_mem)

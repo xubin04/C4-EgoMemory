@@ -4,22 +4,26 @@
 
 > **Research Question:** Can a strictly causal episodic memory index (`clip.end <= query_time`) match or beat 64-frame long-context video QA (`M1`) at a fraction of query tokens and latency, and when should a visual assistant ask a clarifying question instead of guessing or always asking?
 >
-> **Headline Result (Frozen Test-150, zero future leakage):** With `Qwen/Qwen3-VL-8B-Instruct`, **M3-Focus** achieves **60.00% accuracy** (90/150; 94.0% evidence hit) vs. **53.33%** for `M1` (`12,488 -> 5,987` tok/q, **2.1x fewer tokens**, **3.0x lower median latency** `13.85s -> 4.58s`). On `Qwen3-VL-30B-A3B`, **M2-causal** reaches **59.33%** vs. **49.33%** `M1` (`p = 0.0237`, **4.6x fewer tokens**). On paired `ambiguity_test` (`n=28`), naive `always_append` drops 8B accuracy (`57.1% -> 50.0%`, 100% unnecessary asks), whereas `guarded_rewrite` maintains accuracy (`57.1%` 8B, `60.7%` 4B/30B) at `7.1%–14.3%` unnecessary asks. Counting remains the main limitation (`40.0%–53.3%` on `n=15` counting items).
+> **Headline Result (Frozen Test-150, zero future leakage):** Evaluated across **4 VLMs from 2 model families** (`Qwen3-VL-4B/8B/30B-A3B` and `Google Gemma-3-12B-it`). On `Qwen3-VL-8B-Instruct`, **M3-Focus** reaches **60.00%** (90/150; 94.0% evidence hit) vs. **53.33%** `M1` (`2.1x` fewer tokens, `3.0x` lower median latency). On `Qwen3-VL-4B` (Edge), **M3-Focus** reaches **55.33%** vs. **46.00%** `M1` (`p = 0.0243`, surpassing 8B `M1`). On `Qwen3-VL-30B-A3B`, **M2-causal** hits **59.33%** vs. **49.33%** `M1` (`p = 0.0237`, `4.6x` fewer tokens). On cross-family **`Gemma-3-12B-it`**, **M3-Focus** reaches **50.00%** vs. **44.00%** `M1` (`6.5x` lower latency, `2.2x` fewer tokens). On paired `ambiguity_test` (`n=28`), `guarded_rewrite (C2)` keeps **57.1%–60.7%** accuracy across all 4 models while cutting unnecessary asks from `100%` to `7.1%–14.3%`. Counting remains the main limitation (`33.3%–53.3%` on `n=15`).
 
-## Frozen Test-150 Summary (3 Qwen3-VL Scales, `temporal_validity = 100%`, `answer_errors = 0`)
+## Frozen Test-150 Summary (4 Models across 2 Families, `temporal_validity = 100%`)
 
 Memory bank built once with `Qwen/Qwen3-VL-8B-Instruct` over 25 videos (`3.2526 h`, `398` 30s clips, `1.24 MB` JSON, `647,948 tok/h`; amortized break-even vs `M1`: **66.4 queries/h** for `M2-causal`, **99.7 queries/h** for `M3-Focus`).
 
-| Model | Best Memory / M1 | Acc (n=150) | Mem Recall@3 | Evid Hit | Avg Frames | Tok / Q | Median Latency |
+| Model (Family) | Best Memory / M1 | Acc (n=150) | Mem Recall@3 | Evid Hit | Avg Frames | Tok / Q | Median Latency |
 |---|---|---:|---:|---:|---:|---:|---:|
 | `Qwen3-VL-4B` (Edge) | `M1` | 46.00% | 96.00% | 96.0% | 64.0 | 12,469 | 8,349 ms |
-| `Qwen3-VL-4B` (Edge) | **`M3-Focus-nr`** | **53.33%** | 53.33% | 90.7% | 24.5 | **5,275** | **1,542 ms** |
+| `Qwen3-VL-4B` (Edge) | `M3-Focus-nr` | 54.00% | 53.33% | 90.7% | 24.5 | **5,274** | **1,405 ms** |
+| `Qwen3-VL-4B` (Edge) | **`M3-Focus`** | **55.33%** | **62.00%** | **94.7%** | 24.6 | 5,990 | 4,791 ms |
 | `Qwen3-VL-8B` (Mid) | `M0` (1-frame) | 45.33% | 6.00% | 6.0% | 1.0 | 336 | 465 ms |
 | `Qwen3-VL-8B` (Mid) | `M1` (64-frame) | 53.33% | 96.00% | 96.0% | 64.0 | 12,488 | 13,849 ms |
 | `Qwen3-VL-8B` (Mid) | `M2-causal` | 55.33% | 43.33% | 70.7% | 11.2 | **2,729** | **1,696 ms** |
 | `Qwen3-VL-8B` (Mid) | **`M3-Focus`** | **60.00%** | 59.33% | **94.0%** | 24.5 | 5,987 | 4,584 ms |
 | `Qwen3-VL-30B-A3B` | `M1` (64-frame) | 49.33% | 96.00% | 96.0% | 64.0 | 12,487 | 4,419 ms |
 | `Qwen3-VL-30B-A3B` | **`M2-causal`** | **59.33%** | 43.33% | 70.7% | 11.2 | **2,735** | **855 ms** |
+| `Gemma-3-12B-it` (Google) | `M1` (64-frame) | 44.00% | 96.00% | 96.0% | 64.0 | 17,476 | 170,432 ms |
+| `Gemma-3-12B-it` (Google) | `M2-causal` | 48.00% | 43.33% | 70.7% | 11.2 | **3,596** | **8,774 ms** |
+| `Gemma-3-12B-it` (Google) | **`M3-Focus`** | **50.00%** | **60.00%** | **94.7%** | 24.4 | 7,909 | 26,101 ms |
 
 ### Environment & Reproduction Commands
 

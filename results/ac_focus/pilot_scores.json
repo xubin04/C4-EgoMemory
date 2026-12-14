@@ -1,0 +1,27 @@
+{
+  "ambiguous": {
+    "total": 5,
+    "direct": 3,
+    "appended": 3,
+    "auto_original": 3,
+    "final": 5,
+    "proposed_asked": 5,
+    "guarded_asked": 5
+  },
+  "explicit": {
+    "total": 5,
+    "direct": 5,
+    "appended": 5,
+    "auto_original": 5,
+    "final": 5,
+    "proposed_asked": 5,
+    "guarded_asked": 0
+  },
+  "count": {
+    "total": 2,
+    "direct": 1,
+    "recent_mcq": 0,
+    "units_full": 1,
+    "units_recent": 1
+  }
+}

@@ -353,6 +353,16 @@ def retrieve(module, agent, diary, public, lookup, api, model, unit):
     docs = ranges[0]["docs"]
     if not docs["ids"]:
         raise ValueError("Empty upstream result")
+    # Retain the initial Top-3 for a separate visual ablation. This never
+    # changes the official selection, cards, context or final answer prompt.
+    initial = []
+    if unit == "rerank":
+        for doc in docs["ids"][:3]:
+            candidate = lookup[doc.rsplit("_", 1)[0]]
+            if (candidate.video_id != public.video_id or candidate.date != "DAY1"
+                    or not 0 <= candidate.start_time < candidate.end_time <= public.query_time):
+                raise ValueError("Invalid initial retrieval")
+            initial.append((candidate.start_time, candidate.end_time))
     if unit == "rerank" and len(docs["ids"]) > 3:
         calls.stage = "rerank"
         docs = rerank(docs, public.question, lookup, calls)
@@ -374,7 +384,7 @@ def retrieve(module, agent, diary, public, lookup, api, model, unit):
                 evidence[-1][key] = docs[key][len(evidence)-1]
     return dict(question_id=public.question_id, video_id=public.video_id, question=question,
                 options=options, query_time=public.query_time, keywords=item["keywords"],
-                unit=unit, ranges=ranges, fallback=fallback, evidence=evidence,
+                unit=unit, ranges=ranges, fallback=fallback, evidence=evidence, initial_spans=initial,
                 retrieval_wall_ms=round((time.perf_counter()-start)*1000), calls=calls.log)
 
 
@@ -532,7 +542,8 @@ def as_selection(public, query, bank):
             seen.add(c.clip_id)
             clips.append(EvidenceClip.from_hit(ClipHit(c, e["cosine"], len(clips)+1)))
     bundle = EvidenceBundle("M2-Official", public.video_id, "DAY1", public.query_time, clips,
-                            [], [], query["retrieval_wall_ms"], {"unit": query["unit"]})
+                            [], [], query["retrieval_wall_ms"], {"unit": query["unit"],
+                              "initial_spans": query.get("initial_spans", [])})
     return EvidenceSelection("M2-Official", interval_timestamps=[(c.start_time, c.end_time) for c in clips],
                              evidence_bundle=bundle)
 

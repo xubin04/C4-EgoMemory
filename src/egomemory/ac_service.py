@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import time
 from typing import Callable, Literal
 
+from .focus import fits_three_clips, visual_readout
 from .egorag import HierarchicalEgoRAG
 from .retrieval import BM25Retriever
 from .strategies import (
@@ -17,7 +18,7 @@ from .time_utils import format_clock
 from .video_reader import VideoTimeline
 
 
-MemoryMode = Literal["M0", "M1", "M2", "M2+", "M2-Official"]
+MemoryMode = Literal["M0", "M1", "M2", "M2+", "M2-Official", "M2-Frames", "M2-Focus", "M2-Dual", "M2-Budget"]
 
 
 @dataclass(frozen=True)
@@ -85,6 +86,38 @@ class ACService:
                     self.video_id,
                     self.m2_top_k,
                 )
+        elif memory_mode in ("M2-Frames", "M2-Focus", "M2-Dual", "M2-Budget"):
+            if query_date not in (None, "DAY1"):
+                raise ValueError("Visual readout requires a single DAY1 timeline")
+            if memory_mode != "M2-Frames" and fits_three_clips(self.timeline, query_time):
+                return self.select_evidence(query_time, question, "M1")
+            if self.official_retriever is None and self.hierarchical_retriever is None:
+                raise RuntimeError("Visual readout requires timestamped clip memory")
+            base = self.select_evidence(
+                query_time, question,
+                "M2-Official" if self.official_retriever else "M2", "DAY1"
+            )
+            bundle = base.evidence_bundle
+            if bundle is None or any(c.date != "DAY1" or c.video_id != self.video_id
+                                     for c in bundle.clips):
+                raise ValueError("Expected same-source DAY1 clips")
+            if memory_mode == "M2-Budget":
+                return base
+            prior = bundle.trace.get("initial_spans") if memory_mode == "M2-Dual" else []
+            if memory_mode == "M2-Dual" and not prior:
+                raise ValueError("M2-Dual requires initial candidates from official reranking")
+            selection = visual_readout(
+                self.timeline, query_time, question,
+                [(c.start_time, c.end_time) for c in bundle.clips],
+                focus=memory_mode != "M2-Frames", budget=self.m1_frames, initial=prior
+            )
+            selection.source_bundle = replace(
+                bundle, trace={**bundle.trace, "readout": selection.strategy,
+                               "visual_frames": [
+                                   {"frame_id": f"frame_{i:03d}", "timestamp": t}
+                                   for i, t in enumerate(selection.point_timestamps)
+                               ]},
+            )
         elif memory_mode == "M2-Official":
             if self.official_retriever is None or query_date not in (None, "DAY1"):
                 raise RuntimeError("M2-Official requires a bound GroundVQA DAY1 retriever")
@@ -152,8 +185,8 @@ class ACService:
             latency_ms=round((time.perf_counter() - started) * 1000),
             status="ok" if responder is not None else "evidence_only",
             evidence_bundle=(
-                selection.evidence_bundle.to_dict()
-                if selection.evidence_bundle is not None
+                (selection.evidence_bundle or selection.source_bundle).to_dict()
+                if selection.evidence_bundle or selection.source_bundle
                 else None
             ),
         )

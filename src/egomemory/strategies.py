@@ -15,6 +15,9 @@ class EvidenceSelection:
     retrieval_hits: list[RetrievalHit] = field(default_factory=list)
     evidence_bundle: EvidenceBundle | None = None
 
+    # Retrieval provenance only. Never render this as observed frames or prompt text.
+    source_bundle: EvidenceBundle | None = None
+
     def contains(self, target_time: float, tolerance: float = 5.0) -> bool:
         if any(abs(timestamp - target_time) <= tolerance for timestamp in self.point_timestamps):
             return True

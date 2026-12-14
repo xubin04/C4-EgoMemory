@@ -1,5 +1,15 @@
 # PROJECT_CONTEXT
 
+## C4 A+C visual evidence policies · 2026-12-14
+
+See [development results](reports/AC_FOCUS.md) and [commands](docs/AC_FOCUS_RUN.md).
+A keeps the 30 s manifest and uses real presentation timestamps in offline frame checks.
+C adds optional M2-Frames, M2-Focus and M2-Dual selections; the last reuses the original
+pre-rerank Top-3 as a sampling safeguard. M2-Budget is a separate length-based routing
+ablation. The fixed visual answer experiment is pending valid SiliconFlow credentials.
+No change to the B memory schema, original baselines, demo or test labels.
+Only anonymous development fixtures and aggregate pilot outputs belong in results/ac_focus.
+
 ## Jake temporal retrieval ablations · 2026-12-12
 
 [Results, limitations and reproduction](reports/EGOLIFEQA_EVENTS.md)

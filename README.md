@@ -1,5 +1,7 @@
 # C4 EgoMemory
 
+**A+C 开发集更新** · [时间戳记忆的抽帧与查询成本对照](reports/AC_FOCUS.md) · [复现实验](docs/AC_FOCUS_RUN.md) · [脱敏结果](results/ac_focus)
+
 **M2+ 时间范围与重复事件检索** · [500 题对照与两张分析图](reports/EGOLIFEQA_EVENTS.md)
 
 相同的公开字幕和 DeepSeek-V3.2 下，主实验从 269 提高到 276 题，严格证据命中从 113 增至 125 题。多时刻题完整覆盖仍为 5/48。该结果来自扩展方法，原版 EgoGPT 的 GPU 实验仍需另跑。

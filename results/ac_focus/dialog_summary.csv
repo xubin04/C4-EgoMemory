@@ -1,0 +1,5 @@
+method,n,correct,asked,asked_clear,ambiguous_correct
+guess,10,8,0,0,3
+always_append,10,8,10,5,3
+ask_if_proposed,10,8,10,5,3
+guarded_rewrite,10,10,5,0,5

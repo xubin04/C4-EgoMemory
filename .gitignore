@@ -36,3 +36,15 @@ tmp/
 scratch/
 *.zip
 
+# C4 private replays and local source media
+*.mov
+*.mkv
+*.webm
+*.avi
+*.srt
+**/visual_1214/
+**/clarification.csv
+**/counting.csv
+**/dev_latest.json
+**/frames.json
+**/focus_private/

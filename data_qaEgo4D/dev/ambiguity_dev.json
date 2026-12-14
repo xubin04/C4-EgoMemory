@@ -4,7 +4,7 @@
     "pair_id": "dev_1_file",
     "input": {
       "video_path": "videos/dev_1.mp4",
-      "query_time_sec": 150,
+      "query_time_sec": 146,
       "question": "What color was the file?",
       "choices": [
         "red",
@@ -53,8 +53,8 @@
     "pair_id": "dev_1_file",
     "input": {
       "video_path": "videos/dev_1.mp4",
-      "query_time_sec": 150,
-      "question": "What color was the file I opened earlier?",
+      "query_time_sec": 146,
+      "question": "What color was the folder I was holding at 2:24?",
       "choices": [
         "red",
         "pink",
@@ -89,11 +89,11 @@
         }
       ],
       "plausible_candidate_ids": [
-        "file_earlier"
+        "file_later"
       ],
-      "intended_candidate_id": "file_earlier",
-      "answer": "red",
-      "clarification_reply": "I mean the one I opened earlier."
+      "intended_candidate_id": "file_later",
+      "answer": "yellow",
+      "clarification_reply": "I mean the folder I was holding at 2:24."
     }
   },
   {
@@ -101,7 +101,7 @@
     "pair_id": "dev_2_towel",
     "input": {
       "video_path": "videos/dev_2.mp4",
-      "query_time_sec": 369,
+      "query_time_sec": 397,
       "question": "What color was the towel?",
       "choices": [
         "red",
@@ -120,7 +120,7 @@
           "temporal_windows": [
             [
               338,
-              339
+              350
             ]
           ]
         },
@@ -150,7 +150,7 @@
     "pair_id": "dev_2_towel",
     "input": {
       "video_path": "videos/dev_2.mp4",
-      "query_time_sec": 369,
+      "query_time_sec": 397,
       "question": "What color was the towel I used?",
       "choices": [
         "red",
@@ -169,7 +169,7 @@
           "temporal_windows": [
             [
               338,
-              339
+              350
             ]
           ]
         },
@@ -198,7 +198,7 @@
     "pair_id": "dev_3_shoes",
     "input": {
       "video_path": "videos/dev_3.mp4",
-      "query_time_sec": 165,
+      "query_time_sec": 192,
       "question": "Where did I put the shoes?",
       "choices": [
         "on the floor",
@@ -216,7 +216,7 @@
           "answer": "on the shelf",
           "temporal_windows": [
             [
-              120,
+              117,
               121
             ]
           ]
@@ -247,7 +247,7 @@
     "pair_id": "dev_3_shoes",
     "input": {
       "video_path": "videos/dev_3.mp4",
-      "query_time_sec": 165,
+      "query_time_sec": 192,
       "question": "Where did I put the shoes I handled earlier, before sorting the other pairs?",
       "choices": [
         "on the floor",
@@ -265,7 +265,7 @@
           "answer": "on the shelf",
           "temporal_windows": [
             [
-              120,
+              117,
               121
             ]
           ]
@@ -385,6 +385,107 @@
       "intended_candidate_id": "towel_polka_dot",
       "answer": "on the floor",
       "clarification_reply": "I mean the black-and-white polka-dot towel."
+    }
+  },
+  {
+    "id": "dev_3_carpet_color_ambiguous",
+    "pair_id": "dev_3_carpet_color",
+    "input": {
+      "video_path": "videos/dev_3.mp4",
+      "query_time_sec": 29,
+      "question": "What color is the carpet on the floor?",
+      "choices": [
+        "brown",
+        "gray",
+        "beige",
+        "black"
+      ]
+    },
+    "annotation": {
+      "is_ambiguous": true,
+      "ambiguity_type": "attribute_scope",
+      "candidates": [
+        {
+          "id": "carpet_overall",
+          "description": "The overall color of the carpet",
+          "answer": "gray",
+          "temporal_windows": [
+            [
+              9,
+              17
+            ]
+          ]
+        },
+        {
+          "id": "carpet_pattern_background",
+          "description": "The background between the stone-shaped motifs",
+          "answer": "black",
+          "temporal_windows": [
+            [
+              11,
+              15
+            ]
+          ]
+        }
+      ],
+      "plausible_candidate_ids": [
+        "carpet_overall",
+        "carpet_pattern_background"
+      ],
+      "intended_candidate_id": "carpet_overall",
+      "answer": "gray",
+      "clarification_question": "Do you mean the overall color of the carpet or the background between the stone-shaped motifs?",
+      "clarification_reply": "I mean the overall color of the carpet."
+    }
+  },
+  {
+    "id": "dev_3_carpet_color_clear",
+    "pair_id": "dev_3_carpet_color",
+    "input": {
+      "video_path": "videos/dev_3.mp4",
+      "query_time_sec": 29,
+      "question": "What is the main color of the carpet on the floor?",
+      "choices": [
+        "brown",
+        "gray",
+        "beige",
+        "black"
+      ]
+    },
+    "annotation": {
+      "is_ambiguous": false,
+      "ambiguity_type": "attribute_scope",
+      "candidates": [
+        {
+          "id": "carpet_overall",
+          "description": "The overall color of the carpet",
+          "answer": "gray",
+          "temporal_windows": [
+            [
+              9,
+              17
+            ]
+          ]
+        },
+        {
+          "id": "carpet_pattern_background",
+          "description": "The background between the stone-shaped motifs",
+          "answer": "black",
+          "temporal_windows": [
+            [
+              11,
+              15
+            ]
+          ]
+        }
+      ],
+      "plausible_candidate_ids": [
+        "carpet_overall"
+      ],
+      "intended_candidate_id": "carpet_overall",
+      "answer": "gray",
+      "clarification_question": "Do you mean the overall color of the carpet or the background between the stone-shaped motifs?",
+      "clarification_reply": "I mean the overall color of the carpet."
     }
   }
 ]

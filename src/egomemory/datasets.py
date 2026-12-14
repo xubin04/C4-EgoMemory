@@ -96,9 +96,15 @@ def load_groundvqa_split(path: Path, split: str | None = None) -> list[GroundVQA
         for idx, conv in enumerate(entry.get("conversations", []), start=1):
             choices = tuple(str(c) for c in conv["choices"])
             answer = str(conv["answer"])
-            if answer not in choices:
-                raise ValueError(f"Answer {answer!r} missing from choices in {video_id} q{idx}")
-            letter = LETTERS[choices.index(answer)]
+            if answer in choices:
+                choice_idx = choices.index(answer)
+            else:
+                norm_ans = " ".join(answer.split())
+                norm_choices = [" ".join(c.split()) for c in choices]
+                if norm_ans not in norm_choices:
+                    raise ValueError(f"Answer {answer!r} missing from choices in {video_id} q{idx}")
+                choice_idx = norm_choices.index(norm_ans)
+            letter = LETTERS[choice_idx]
             query_time = min(duration, float(conv.get("query_time_sec", duration)))
             windows = tuple((float(s), float(e)) for s, e in conv.get("temporal_windows", []))
             qid = str(conv.get("question_id") or f"{video_id}_q{idx:02d}")

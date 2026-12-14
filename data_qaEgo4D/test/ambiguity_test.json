@@ -101,7 +101,7 @@
     "pair_id": "test_1_dough_ingredient",
     "input": {
       "video_path": "videos/test_1.mp4",
-      "query_time_sec": 298,
+      "query_time_sec": 173,
       "question": "What did I put in the dough?",
       "choices": [
         "herbs",
@@ -157,7 +157,7 @@
     "pair_id": "test_1_dough_ingredient",
     "input": {
       "video_path": "videos/test_1.mp4",
-      "query_time_sec": 298,
+      "query_time_sec": 173,
       "question": "What was the first thing I added to the dough?",
       "choices": [
         "herbs",
@@ -555,7 +555,7 @@
     "pair_id": "test_4_wire_cables_count",
     "input": {
       "video_path": "videos/test_4.mp4",
-      "query_time_sec": 130,
+      "query_time_sec": 140,
       "question": "How many wire cables were on the table?",
       "choices": [
         "three",
@@ -573,7 +573,7 @@
           "answer": "three",
           "temporal_windows": [
             [
-              126,
+              123,
               127
             ]
           ]
@@ -605,7 +605,7 @@
     "pair_id": "test_4_wire_cables_count",
     "input": {
       "video_path": "videos/test_4.mp4",
-      "query_time_sec": 130,
+      "query_time_sec": 140,
       "question": "How many wire cables were on the table initially?",
       "choices": [
         "three",
@@ -623,7 +623,7 @@
           "answer": "three",
           "temporal_windows": [
             [
-              126,
+              123,
               127
             ]
           ]
@@ -875,7 +875,7 @@
     "pair_id": "test_5_plate_location",
     "input": {
       "video_path": "videos/test_5.mp4",
-      "query_time_sec": 433,
+      "query_time_sec": 436,
       "question": "Where is the plate?",
       "choices": [
         "on top of the microwave",
@@ -925,7 +925,7 @@
     "pair_id": "test_5_plate_location",
     "input": {
       "video_path": "videos/test_5.mp4",
-      "query_time_sec": 433,
+      "query_time_sec": 436,
       "question": "Where is the brown plate?",
       "choices": [
         "on top of the microwave",
@@ -1271,7 +1271,7 @@
     "pair_id": "test_10_steel_bowl_pour",
     "input": {
       "video_path": "videos/test_10.mp4",
-      "query_time_sec": 436,
+      "query_time_sec": 425,
       "question": "What did I pour into the steel bowl?",
       "choices": [
         "salt",
@@ -1321,7 +1321,7 @@
     "pair_id": "test_10_steel_bowl_pour",
     "input": {
       "video_path": "videos/test_10.mp4",
-      "query_time_sec": 436,
+      "query_time_sec": 425,
       "question": "What did I pour into the steel bowl first?",
       "choices": [
         "salt",
@@ -1370,7 +1370,7 @@
     "pair_id": "test_13_container_tool",
     "input": {
       "video_path": "videos/test_13.mp4",
-      "query_time_sec": 138,
+      "query_time_sec": 150,
       "question": "What did I pick from the container?",
       "choices": [
         "hammer",
@@ -1391,8 +1391,8 @@
           ],
           "temporal_windows": [
             [
-              117,
-              118
+              116,
+              119
             ]
           ]
         },
@@ -1427,7 +1427,7 @@
     "pair_id": "test_13_container_tool",
     "input": {
       "video_path": "videos/test_13.mp4",
-      "query_time_sec": 138,
+      "query_time_sec": 150,
       "question": "What did I pick from the container first?",
       "choices": [
         "hammer",
@@ -1448,8 +1448,8 @@
           ],
           "temporal_windows": [
             [
-              117,
-              118
+              116,
+              119
             ]
           ]
         },

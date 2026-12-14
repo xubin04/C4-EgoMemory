@@ -13,10 +13,11 @@
           "desk drawer"
         ],
         "answer": "drawer",
+        "query_time_sec": 78,
         "temporal_windows": [
           [
             73,
-            114
+            115
           ]
         ]
       },
@@ -29,6 +30,7 @@
           "files"
         ],
         "answer": "files",
+        "query_time_sec": 100,
         "temporal_windows": [
           [
             74,
@@ -45,6 +47,7 @@
           "blue"
         ],
         "answer": "yellow",
+        "query_time_sec": 146,
         "temporal_windows": [
           [
             135,
@@ -61,6 +64,7 @@
           "sofa"
         ],
         "answer": "bed",
+        "query_time_sec": 155,
         "temporal_windows": [
           [
             140,
@@ -77,6 +81,7 @@
           "yes"
         ],
         "answer": "no",
+        "query_time_sec": 264,
         "temporal_windows": [
           [
             149,
@@ -93,6 +98,7 @@
           "floor"
         ],
         "answer": "floor",
+        "query_time_sec": 376,
         "temporal_windows": [
           [
             280,
@@ -109,6 +115,7 @@
           "dining room table"
         ],
         "answer": "pantry wall",
+        "query_time_sec": 380,
         "temporal_windows": [
           [
             373,
@@ -125,6 +132,7 @@
           "eight"
         ],
         "answer": "eight",
+        "query_time_sec": 458,
         "temporal_windows": [
           [
             424,
@@ -141,6 +149,7 @@
           "kitchen"
         ],
         "answer": "desk",
+        "query_time_sec": 478,
         "temporal_windows": [
           [
             466,
@@ -164,9 +173,10 @@
           "on the chair"
         ],
         "answer": "on the workbench",
+        "query_time_sec": 90,
         "temporal_windows": [
           [
-            85,
+            82,
             87
           ]
         ]
@@ -180,10 +190,11 @@
           "black and yellow"
         ],
         "answer": "black and red",
+        "query_time_sec": 252,
         "temporal_windows": [
           [
-            87,
-            88
+            86,
+            98
           ]
         ]
       },
@@ -196,22 +207,24 @@
           "on top of the tractor"
         ],
         "answer": "on top of the tractor",
+        "query_time_sec": 271,
         "temporal_windows": [
           [
-            251,
-            252
+            248,
+            255
           ]
         ]
       },
       {
         "question": "Where was the drill before I picked it up?",
         "choices": [
-          "pliers",
-          "saw",
-          "screwdriver",
-          "hammer"
+          "on the chair",
+          "on the floor",
+          "on the workbench",
+          "on top of the tractor"
         ],
-        "answer": "screwdriver",
+        "answer": "on the workbench",
+        "query_time_sec": 262,
         "temporal_windows": [
           [
             252,
@@ -228,10 +241,11 @@
           "an adaptor"
         ],
         "answer": "an adaptor",
+        "query_time_sec": 295,
         "temporal_windows": [
           [
             279,
-            286
+            290
           ]
         ]
       },
@@ -244,6 +258,7 @@
           "four"
         ],
         "answer": "two",
+        "query_time_sec": 302,
         "temporal_windows": [
           [
             281,
@@ -260,10 +275,11 @@
           "purple"
         ],
         "answer": "green",
+        "query_time_sec": 312,
         "temporal_windows": [
           [
-            294,
-            295
+            292,
+            301
           ]
         ]
       },
@@ -276,10 +292,11 @@
           "blue"
         ],
         "answer": "beige",
+        "query_time_sec": 397,
         "temporal_windows": [
           [
             338,
-            339
+            350
           ]
         ]
       }
@@ -299,9 +316,10 @@
           "black"
         ],
         "answer": "gray",
+        "query_time_sec": 29,
         "temporal_windows": [
           [
-            16,
+            9,
             17
           ]
         ]
@@ -315,10 +333,11 @@
           "from the shelf"
         ],
         "answer": "on the floor",
+        "query_time_sec": 90,
         "temporal_windows": [
           [
             41,
-            42
+            55
           ]
         ]
       },
@@ -331,9 +350,10 @@
           "under the bed"
         ],
         "answer": "on the shelf",
+        "query_time_sec": 192,
         "temporal_windows": [
           [
-            120,
+            117,
             121
           ]
         ]

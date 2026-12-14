@@ -1,0 +1,5098 @@
+{
+  "counts": {
+    "m3_strict_wins": 9,
+    "m2c_wins": 4,
+    "rerank_wins": 5,
+    "counting_fails_8b_focus": 7,
+    "hit_wrong_8b_focus": 48,
+    "miss_wrong_8b_focus": 5
+  },
+  "curated_cases": [
+    {
+      "category": "M3-Focus Win (beats M1 & M2)",
+      "note": "Focused causal readout succeeds where 64-frame uniform M1 and legacy M2 both fail.",
+      "question_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_q04",
+      "num": 4,
+      "video_label": "test_1",
+      "video_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8",
+      "query_time": 173.0,
+      "lookback_sec": 17.0,
+      "temporal_windows": [
+        [
+          142.0,
+          156.0
+        ]
+      ],
+      "question": "what did I put in the dough?",
+      "choices": [
+        "herbs",
+        "sugar",
+        "sauce",
+        "cheese"
+      ],
+      "gold": "C",
+      "answer": "sauce",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 322,
+          "total_ms": 803.03,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 10194,
+          "total_ms": 13087.03,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 7,
+          "total_tokens": 3381,
+          "total_ms": 2766.28,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 0,
+          "total_tokens": 556,
+          "total_ms": 645.34,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0001",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person wearing blue gloves is shaping dough on a metal countertop in a bakery, dividing and rolling it into loaves, and placing them on a long tray."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person wearing blue gloves moves a container, places it on a scale, and then spreads tomato sauce onto dough in baking trays."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 13,
+          "total_tokens": 2610,
+          "total_ms": 2211.33,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 25,
+          "total_tokens": 4482,
+          "total_ms": 4244.31,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 25,
+          "total_tokens": 5054,
+          "total_ms": 6052.23,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person wearing blue gloves moves a container, places it on a scale, and then spreads tomato sauce onto dough in baking trays."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": true,
+      "pred_30b_m2causal": true
+    },
+    {
+      "category": "M3-Focus Win (beats M1 & M2)",
+      "note": "Focused causal readout succeeds where 64-frame uniform M1 and legacy M2 both fail.",
+      "question_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_q05",
+      "num": 5,
+      "video_label": "test_1",
+      "video_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8",
+      "query_time": 180.0,
+      "lookback_sec": 10.0,
+      "temporal_windows": [
+        [
+          159.0,
+          170.0
+        ]
+      ],
+      "question": "Did I return the food pan to the cupboard?",
+      "choices": [
+        "no",
+        "not sure",
+        "maybe",
+        "yes"
+      ],
+      "gold": "D",
+      "answer": "yes",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 306,
+          "total_ms": 516.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 10217,
+          "total_ms": 13300.02,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 7,
+          "total_tokens": 3403,
+          "total_ms": 2960.29,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 0,
+          "total_tokens": 603,
+          "total_ms": 1263.45,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person wearing blue gloves moves a container, places it on a scale, and then spreads tomato sauce onto dough in baking trays."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 7,
+          "total_tokens": 1712,
+          "total_ms": 755.34,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "D",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 26,
+          "total_tokens": 4675,
+          "total_ms": 4262.64,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing blue gloves stirs tomato sauce in a metal container, then covers it and places it in a refrigerator. They then pick up a bottle of oil and drizzle it over the sauce on two trays of pizza dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "D",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 26,
+          "total_tokens": 5316,
+          "total_ms": 4949.79,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing blue gloves stirs tomato sauce in a metal container, then covers it and places it in a refrigerator. They then pick up a bottle of oil and drizzle it over the sauce on two trays of pizza dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": false
+    },
+    {
+      "category": "M3-Focus Win (beats M1 & M2)",
+      "note": "Focused causal readout succeeds where 64-frame uniform M1 and legacy M2 both fail.",
+      "question_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_q05",
+      "num": 43,
+      "video_label": "test_6",
+      "video_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f",
+      "query_time": 400.0,
+      "lookback_sec": 23.0,
+      "temporal_windows": [
+        [
+          365.0,
+          377.0
+        ]
+      ],
+      "question": "Where is the soup ladle?",
+      "choices": [
+        "back of stove",
+        "drawer",
+        "cupboard",
+        "sink"
+      ],
+      "gold": "A",
+      "answer": "back of stove",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "D",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 297,
+          "total_ms": 529.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 10268,
+          "total_ms": 13307.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "D",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 9,
+          "total_tokens": 3758,
+          "total_ms": 2375.51,
+          "evidence_ids": [
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0004",
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0002",
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0013"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is cooking food in a portable grill mounted on the back of a vehicle, stirring the contents with a red spatula while others sit and relax nearby."
+            },
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is grilling meat in a portable grill mounted on the back of a truck, adding chopped green peppers to the meat with a red spatula. Other people are sitting and relaxing in the background at an outdoor campsite."
+            },
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0013",
+              "span": "360-390s",
+              "caption": "A person is cooking food in a pan on a portable stove attached to the back of a truck, while others sit and relax nearby in a desert-like setting."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 0,
+          "total_tokens": 624,
+          "total_ms": 1049.36,
+          "evidence_ids": [
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0012",
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0004",
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0012",
+              "span": "330-360s",
+              "caption": "A group of campers sits around a picnic table in a desert canyon, with a blue tent pitched nearby. The camera, held by a person cooking, pans from the camp stove to the group and back, showing the scenic rock formations "
+            },
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is cooking food in a portable grill mounted on the back of a vehicle, stirring the contents with a red spatula while others sit and relax nearby."
+            },
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is grilling meat in a portable grill mounted on the back of a truck, adding chopped green peppers to the meat with a red spatula. Other people are sitting and relaxing in the background at an outdoor campsite."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 14,
+          "total_tokens": 2817,
+          "total_ms": 2662.48,
+          "evidence_ids": [
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0004",
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0002",
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0013"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is cooking food in a portable grill mounted on the back of a vehicle, stirring the contents with a red spatula while others sit and relax nearby."
+            },
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is grilling meat in a portable grill mounted on the back of a truck, adding chopped green peppers to the meat with a red spatula. Other people are sitting and relaxing in the background at an outdoor campsite."
+            },
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0013",
+              "span": "360-390s",
+              "caption": "A person is cooking food in a pan on a portable stove attached to the back of a truck, while others sit and relax nearby in a desert-like setting."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 26,
+          "total_tokens": 4705,
+          "total_ms": 5051.22,
+          "evidence_ids": [
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0013",
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0004",
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0006"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0013",
+              "span": "360-390s",
+              "caption": "A person is cooking food in a pan on a portable stove attached to the back of a truck, while others sit and relax nearby in a desert-like setting."
+            },
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is cooking food in a portable grill mounted on the back of a vehicle, stirring the contents with a red spatula while others sit and relax nearby."
+            },
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person is cooking food in a portable grill while a group of people sit around in camping chairs nearby."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 26,
+          "total_tokens": 5610,
+          "total_ms": 5673.11,
+          "evidence_ids": [
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0003",
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0010",
+            "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0013"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person stirs food in a pan on a portable stove while others relax and socialize in a desert campsite."
+            },
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0010",
+              "span": "270-300s",
+              "caption": "A person stirs food in a pan on a portable stove while others sit and relax in the background at a desert campsite."
+            },
+            {
+              "clip_id": "ee379d11-2535-4300-9d9e-dc9d9c53d94f_DAY1_clip_0013",
+              "span": "360-390s",
+              "caption": "A person is cooking food in a pan on a portable stove attached to the back of a truck, while others sit and relax nearby in a desert-like setting."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": true,
+      "pred_30b_m2causal": true
+    },
+    {
+      "category": "M3-Focus Win (beats M1 & M2)",
+      "note": "Focused causal readout succeeds where 64-frame uniform M1 and legacy M2 both fail.",
+      "question_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_q03",
+      "num": 58,
+      "video_label": "test_9",
+      "video_id": "791939cc-4ec2-456f-bf54-4b375ede4b79",
+      "query_time": 120.0,
+      "lookback_sec": 38.0,
+      "temporal_windows": [
+        [
+          78.0,
+          82.0
+        ]
+      ],
+      "question": "How many blue buckets were on the floor?",
+      "choices": [
+        "one",
+        "three",
+        "two",
+        "zero"
+      ],
+      "gold": "B",
+      "answer": "three",
+      "is_counting": true,
+      "traces_8b": {
+        "M0": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 331,
+          "total_ms": 267.0,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 13278,
+          "total_ms": 16931.02,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 7,
+          "total_tokens": 4185,
+          "total_ms": 2367.54,
+          "evidence_ids": [
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0003",
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0002",
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0001"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person in a workshop picks up a large white container, places it on a blue dolly, and then puts on gloves while walking around the cluttered space."
+            },
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working in a cluttered workshop, handling various tools and materials. They begin by mixing something in a bucket outdoors, then walk inside the workshop, retrieve a pair of gloves from a workbench, and put t"
+            },
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person in a workshop picks up a plastic cup, walks around the cluttered space, and exits through a doorway onto a gravel area."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 0,
+          "total_tokens": 577,
+          "total_ms": 597.49,
+          "evidence_ids": [
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0001",
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0003",
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person in a workshop picks up a plastic cup, walks around the cluttered space, and exits through a doorway onto a gravel area."
+            },
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person in a workshop picks up a large white container, places it on a blue dolly, and then puts on gloves while walking around the cluttered space."
+            },
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working in a cluttered workshop, handling various tools and materials. They begin by mixing something in a bucket outdoors, then walk inside the workshop, retrieve a pair of gloves from a workbench, and put t"
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 7,
+          "total_tokens": 2039,
+          "total_ms": 2921.4,
+          "evidence_ids": [
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0003",
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0002",
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0001"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person in a workshop picks up a large white container, places it on a blue dolly, and then puts on gloves while walking around the cluttered space."
+            },
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working in a cluttered workshop, handling various tools and materials. They begin by mixing something in a bucket outdoors, then walk inside the workshop, retrieve a pair of gloves from a workbench, and put t"
+            },
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person in a workshop picks up a plastic cup, walks around the cluttered space, and exits through a doorway onto a gravel area."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "B",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 24,
+          "total_tokens": 5542,
+          "total_ms": 1441.84,
+          "evidence_ids": [
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0003",
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0001",
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person in a workshop picks up a large white container, places it on a blue dolly, and then puts on gloves while walking around the cluttered space."
+            },
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person in a workshop picks up a plastic cup, walks around the cluttered space, and exits through a doorway onto a gravel area."
+            },
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working in a cluttered workshop, handling various tools and materials. They begin by mixing something in a bucket outdoors, then walk inside the workshop, retrieve a pair of gloves from a workbench, and put t"
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "B",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 24,
+          "total_tokens": 6080,
+          "total_ms": 2925.77,
+          "evidence_ids": [
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0003",
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0001",
+            "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person in a workshop picks up a large white container, places it on a blue dolly, and then puts on gloves while walking around the cluttered space."
+            },
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person in a workshop picks up a plastic cup, walks around the cluttered space, and exits through a doorway onto a gravel area."
+            },
+            {
+              "clip_id": "791939cc-4ec2-456f-bf54-4b375ede4b79_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working in a cluttered workshop, handling various tools and materials. They begin by mixing something in a bucket outdoors, then walk inside the workshop, retrieve a pair of gloves from a workbench, and put t"
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": false
+    },
+    {
+      "category": "Causal Active-Clip Fix (M2-causal > M2)",
+      "note": "Active incomplete 30s clip sampling recovers recent evidence excluded by completed-clip-only M2.",
+      "question_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_q04",
+      "num": 4,
+      "video_label": "test_1",
+      "video_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8",
+      "query_time": 173.0,
+      "lookback_sec": 17.0,
+      "temporal_windows": [
+        [
+          142.0,
+          156.0
+        ]
+      ],
+      "question": "what did I put in the dough?",
+      "choices": [
+        "herbs",
+        "sugar",
+        "sauce",
+        "cheese"
+      ],
+      "gold": "C",
+      "answer": "sauce",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 322,
+          "total_ms": 803.03,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 10194,
+          "total_ms": 13087.03,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 7,
+          "total_tokens": 3381,
+          "total_ms": 2766.28,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 0,
+          "total_tokens": 556,
+          "total_ms": 645.34,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0001",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person wearing blue gloves is shaping dough on a metal countertop in a bakery, dividing and rolling it into loaves, and placing them on a long tray."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person wearing blue gloves moves a container, places it on a scale, and then spreads tomato sauce onto dough in baking trays."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 13,
+          "total_tokens": 2610,
+          "total_ms": 2211.33,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 25,
+          "total_tokens": 4482,
+          "total_ms": 4244.31,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 25,
+          "total_tokens": 5054,
+          "total_ms": 6052.23,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person wearing blue gloves moves a container, places it on a scale, and then spreads tomato sauce onto dough in baking trays."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": true,
+      "pred_30b_m2causal": true
+    },
+    {
+      "category": "Causal Active-Clip Fix (M2-causal > M2)",
+      "note": "Active incomplete 30s clip sampling recovers recent evidence excluded by completed-clip-only M2.",
+      "question_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_q02",
+      "num": 75,
+      "video_label": "test_12",
+      "video_id": "ac556354-22a5-4aee-a678-90aef12e0b4c",
+      "query_time": 186.0,
+      "lookback_sec": 1.0,
+      "temporal_windows": [
+        [
+          175.0,
+          185.0
+        ]
+      ],
+      "question": "What ingredient did I pick?",
+      "choices": [
+        "margarine",
+        "salt",
+        "olive oil",
+        "tomato sauce"
+      ],
+      "gold": "A",
+      "answer": "margarine",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 341,
+          "total_ms": 544.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 13259,
+          "total_ms": 14560.02,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 8,
+          "total_tokens": 4383,
+          "total_ms": 2803.61,
+          "evidence_ids": [
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0005",
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0004",
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0001"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "I drain the cooked green vegetables from the pot into a strainer, rinse the pot with water, and then dry my hands with a towel before placing the pot down."
+            },
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is cooking in a kitchen, stirring green vegetables in a pot on the stove with chopsticks, then rinsing the chopsticks in the sink before returning to stir the vegetables again. They then pick up a frying pan and"
+            },
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is preparing broccoli in a kitchen, chopping it on a cutting board, then adding it to a pot on the stove while stirring with chopsticks. They briefly move away from the stove to interact with a refrigerator befo"
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 0,
+          "total_tokens": 664,
+          "total_ms": 1399.42,
+          "evidence_ids": [
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0005",
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0004",
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "I drain the cooked green vegetables from the pot into a strainer, rinse the pot with water, and then dry my hands with a towel before placing the pot down."
+            },
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is cooking in a kitchen, stirring green vegetables in a pot on the stove with chopsticks, then rinsing the chopsticks in the sink before returning to stir the vegetables again. They then pick up a frying pan and"
+            },
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is slicing meat on a cutting board in a cluttered kitchen, then moves to the sink to wash their hands before picking up a frying pan."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 14,
+          "total_tokens": 3467,
+          "total_ms": 1119.34,
+          "evidence_ids": [
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0005",
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0004",
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0001"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "I drain the cooked green vegetables from the pot into a strainer, rinse the pot with water, and then dry my hands with a towel before placing the pot down."
+            },
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is cooking in a kitchen, stirring green vegetables in a pot on the stove with chopsticks, then rinsing the chopsticks in the sink before returning to stir the vegetables again. They then pick up a frying pan and"
+            },
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is preparing broccoli in a kitchen, chopping it on a cutting board, then adding it to a pot on the stove while stirring with chopsticks. They briefly move away from the stove to interact with a refrigerator befo"
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 25,
+          "total_tokens": 5707,
+          "total_ms": 6617.02,
+          "evidence_ids": [
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0001",
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0004",
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0005"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is preparing broccoli in a kitchen, chopping it on a cutting board, then adding it to a pot on the stove while stirring with chopsticks. They briefly move away from the stove to interact with a refrigerator befo"
+            },
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is cooking in a kitchen, stirring green vegetables in a pot on the stove with chopsticks, then rinsing the chopsticks in the sink before returning to stir the vegetables again. They then pick up a frying pan and"
+            },
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "I drain the cooked green vegetables from the pot into a strainer, rinse the pot with water, and then dry my hands with a towel before placing the pot down."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 25,
+          "total_tokens": 6369,
+          "total_ms": 7512.94,
+          "evidence_ids": [
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0001",
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0004",
+            "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0005"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is preparing broccoli in a kitchen, chopping it on a cutting board, then adding it to a pot on the stove while stirring with chopsticks. They briefly move away from the stove to interact with a refrigerator befo"
+            },
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is cooking in a kitchen, stirring green vegetables in a pot on the stove with chopsticks, then rinsing the chopsticks in the sink before returning to stir the vegetables again. They then pick up a frying pan and"
+            },
+            {
+              "clip_id": "ac556354-22a5-4aee-a678-90aef12e0b4c_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "I drain the cooked green vegetables from the pot into a strainer, rinse the pot with water, and then dry my hands with a towel before placing the pot down."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": true
+    },
+    {
+      "category": "Listwise Rerank Win (M3-Focus > no-rerank)",
+      "note": "Listwise LLM reranking elevates the target clip into Top-3 and flips prediction to Gold.",
+      "question_id": "81ad10fe-c74e-4359-8779-186f46680e2c_q06",
+      "num": 67,
+      "video_label": "test_10",
+      "video_id": "81ad10fe-c74e-4359-8779-186f46680e2c",
+      "query_time": 480.0,
+      "lookback_sec": 13.0,
+      "temporal_windows": [
+        [
+          460.0,
+          467.0
+        ]
+      ],
+      "question": "What did I pour into the bowl of carrot?",
+      "choices": [
+        "salt",
+        "vinegar",
+        "oil",
+        "sugar"
+      ],
+      "gold": "C",
+      "answer": "oil",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 350,
+          "total_ms": 566.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 13289,
+          "total_ms": 17873.02,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 8,
+          "total_tokens": 4371,
+          "total_ms": 2196.05,
+          "evidence_ids": [
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0014",
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0015",
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0012"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0014",
+              "span": "390-420s",
+              "caption": "I am in the kitchen preparing food. I set down a metal bowl, then pick up a bag of what appears to be rice or a similar ingredient and pour some of its contents into the bowl. I then place the bag down on the counter."
+            },
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0015",
+              "span": "420-450s",
+              "caption": "I add a liquid ingredient from a bottle to a bowl of grated carrots, then pour a white substance from a small metal bowl into the carrots."
+            },
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0012",
+              "span": "330-360s",
+              "caption": "I stir grated carrots in a bowl, then pick up a knife to chop a small piece of carrot on a cutting board."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 0,
+          "total_tokens": 600,
+          "total_ms": 575.93,
+          "evidence_ids": [
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0014",
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0015",
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0016"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0014",
+              "span": "390-420s",
+              "caption": "I am in the kitchen preparing food. I set down a metal bowl, then pick up a bag of what appears to be rice or a similar ingredient and pour some of its contents into the bowl. I then place the bag down on the counter."
+            },
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0015",
+              "span": "420-450s",
+              "caption": "I add a liquid ingredient from a bottle to a bowl of grated carrots, then pour a white substance from a small metal bowl into the carrots."
+            },
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0016",
+              "span": "450-480s",
+              "caption": "I add oil to a bowl of grated carrots and mix them together."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 8,
+          "total_tokens": 2249,
+          "total_ms": 1693.84,
+          "evidence_ids": [
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0014",
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0015",
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0012"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0014",
+              "span": "390-420s",
+              "caption": "I am in the kitchen preparing food. I set down a metal bowl, then pick up a bag of what appears to be rice or a similar ingredient and pour some of its contents into the bowl. I then place the bag down on the counter."
+            },
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0015",
+              "span": "420-450s",
+              "caption": "I add a liquid ingredient from a bottle to a bowl of grated carrots, then pour a white substance from a small metal bowl into the carrots."
+            },
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0012",
+              "span": "330-360s",
+              "caption": "I stir grated carrots in a bowl, then pick up a knife to chop a small piece of carrot on a cutting board."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "D",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 25,
+          "total_tokens": 5793,
+          "total_ms": 4011.96,
+          "evidence_ids": [
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0015",
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0002",
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0001"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0015",
+              "span": "420-450s",
+              "caption": "I add a liquid ingredient from a bottle to a bowl of grated carrots, then pour a white substance from a small metal bowl into the carrots."
+            },
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "I am grating a carrot into a bowl using a box grater in the kitchen."
+            },
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "I am grating a carrot into a bowl using a box grater in the kitchen."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 24,
+          "total_tokens": 6490,
+          "total_ms": 7061.0,
+          "evidence_ids": [
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0015",
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0016",
+            "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0014"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0015",
+              "span": "420-450s",
+              "caption": "I add a liquid ingredient from a bottle to a bowl of grated carrots, then pour a white substance from a small metal bowl into the carrots."
+            },
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0016",
+              "span": "450-480s",
+              "caption": "I add oil to a bowl of grated carrots and mix them together."
+            },
+            {
+              "clip_id": "81ad10fe-c74e-4359-8779-186f46680e2c_DAY1_clip_0014",
+              "span": "390-420s",
+              "caption": "I am in the kitchen preparing food. I set down a metal bowl, then pick up a bag of what appears to be rice or a similar ingredient and pour some of its contents into the bowl. I then place the bag down on the counter."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": true
+    },
+    {
+      "category": "Listwise Rerank Win (M3-Focus > no-rerank)",
+      "note": "Listwise LLM reranking elevates the target clip into Top-3 and flips prediction to Gold.",
+      "question_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_q05",
+      "num": 102,
+      "video_label": "test_16",
+      "video_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec",
+      "query_time": 420.0,
+      "lookback_sec": 83.0,
+      "temporal_windows": [
+        [
+          319.0,
+          337.0
+        ]
+      ],
+      "question": "Where was my phone?",
+      "choices": [
+        "sofa cushion",
+        "drawer",
+        "floor",
+        "table"
+      ],
+      "gold": "C",
+      "answer": "floor",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 288,
+          "total_ms": 348.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "D",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 10200,
+          "total_ms": 3982.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 9,
+          "total_tokens": 3666,
+          "total_ms": 2137.02,
+          "evidence_ids": [
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0002",
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0004",
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0011"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "The camera wearer opens a wallet, then moves to a window where they use their phone, with a TV displaying Netflix in the background."
+            },
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "The camera wearer interacts with a phone, then pans around a room showing a window, a TV, and a cluttered bed with papers and a red basket before picking up a small white box."
+            },
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0011",
+              "span": "300-330s",
+              "caption": "The camera pans around a cluttered storage area, showing shelves filled with food items, a yellow bin, and various objects on the floor, including a phone and a book. The camera moves erratically, focusing on different i"
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 0,
+          "total_tokens": 565,
+          "total_ms": 416.85,
+          "evidence_ids": [
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0002",
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0004",
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0013"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "The camera wearer opens a wallet, then moves to a window where they use their phone, with a TV displaying Netflix in the background."
+            },
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "The camera wearer interacts with a phone, then pans around a room showing a window, a TV, and a cluttered bed with papers and a red basket before picking up a small white box."
+            },
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0013",
+              "span": "360-390s",
+              "caption": "A person is sorting through papers and folders in a cluttered room, lifting a yellow plastic lid and examining documents."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 9,
+          "total_tokens": 1987,
+          "total_ms": 1531.52,
+          "evidence_ids": [
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0002",
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0004",
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0011"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "The camera wearer opens a wallet, then moves to a window where they use their phone, with a TV displaying Netflix in the background."
+            },
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "The camera wearer interacts with a phone, then pans around a room showing a window, a TV, and a cluttered bed with papers and a red basket before picking up a small white box."
+            },
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0011",
+              "span": "300-330s",
+              "caption": "The camera pans around a cluttered storage area, showing shelves filled with food items, a yellow bin, and various objects on the floor, including a phone and a book. The camera moves erratically, focusing on different i"
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "D",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 25,
+          "total_tokens": 4512,
+          "total_ms": 4098.82,
+          "evidence_ids": [
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0004",
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0002",
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "The camera wearer interacts with a phone, then pans around a room showing a window, a TV, and a cluttered bed with papers and a red basket before picking up a small white box."
+            },
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "The camera wearer opens a wallet, then moves to a window where they use their phone, with a TV displaying Netflix in the background."
+            },
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is holding a smartphone with a bright screen, looking at it while seated near a window. Their left arm is raised, partially obscuring the view. Outside the window, a car is visible in a parking lot. On the windo"
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "C",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 27,
+          "total_tokens": 5810,
+          "total_ms": 4263.08,
+          "evidence_ids": [
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0002",
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0004",
+            "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0011"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "The camera wearer opens a wallet, then moves to a window where they use their phone, with a TV displaying Netflix in the background."
+            },
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "The camera wearer interacts with a phone, then pans around a room showing a window, a TV, and a cluttered bed with papers and a red basket before picking up a small white box."
+            },
+            {
+              "clip_id": "9f5d3796-baf8-4f5c-9fbf-a754f0ffc2ec_DAY1_clip_0011",
+              "span": "300-330s",
+              "caption": "The camera pans around a cluttered storage area, showing shelves filled with food items, a yellow bin, and various objects on the floor, including a phone and a book. The camera moves erratically, focusing on different i"
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": true,
+      "pred_30b_m2causal": true
+    },
+    {
+      "category": "Failure: Counting Bottleneck",
+      "note": "Evidence clip or window is present, yet repeated actions/objects under- or over-count across discrete frames.",
+      "question_id": "74abeed9-a323-42ba-ae71-d5455219118e_q05",
+      "num": 15,
+      "video_label": "test_2",
+      "video_id": "74abeed9-a323-42ba-ae71-d5455219118e",
+      "query_time": 190.0,
+      "lookback_sec": 14.0,
+      "temporal_windows": [
+        [
+          169.0,
+          176.0
+        ]
+      ],
+      "question": "How many kitchen towel were on the fridge?",
+      "choices": [
+        "one",
+        "five",
+        "two",
+        "three"
+      ],
+      "gold": "C",
+      "answer": "two",
+      "is_counting": true,
+      "traces_8b": {
+        "M0": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 344,
+          "total_ms": 401.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 13274,
+          "total_ms": 16867.02,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 8,
+          "total_tokens": 4335,
+          "total_ms": 2393.42,
+          "evidence_ids": [
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0006",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0005"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "I add chopped ingredients to a simmering pot on the stove, then wash my hands and a strainer at the sink, drying them with a towel before returning to the stove."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person stirs a pot of food on a stove using chopsticks, surrounded by various kitchen items on the counter."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person is preparing food in a kitchen, draining chopped potatoes from a bowl into a strainer over the sink, then adding the potatoes to a pot of simmering sauce on the stove."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 0,
+          "total_tokens": 589,
+          "total_ms": 492.37,
+          "evidence_ids": [
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0006",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "I add chopped ingredients to a simmering pot on the stove, then wash my hands and a strainer at the sink, drying them with a towel before returning to the stove."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person stirs a pot of food on a stove using chopsticks, surrounded by various kitchen items on the counter."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is stirring a pot of food on a stovetop in a kitchen, using chopsticks. The kitchen counter is cluttered with various cooking ingredients and utensils, and there is a window with a potted plant nearby."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 13,
+          "total_tokens": 3248,
+          "total_ms": 3363.44,
+          "evidence_ids": [
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0006",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0005"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "I add chopped ingredients to a simmering pot on the stove, then wash my hands and a strainer at the sink, drying them with a towel before returning to the stove."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person stirs a pot of food on a stove using chopsticks, surrounded by various kitchen items on the counter."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person is preparing food in a kitchen, draining chopped potatoes from a bowl into a strainer over the sink, then adding the potatoes to a pot of simmering sauce on the stove."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 25,
+          "total_tokens": 5708,
+          "total_ms": 2898.0,
+          "evidence_ids": [
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0006",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0005"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "I add chopped ingredients to a simmering pot on the stove, then wash my hands and a strainer at the sink, drying them with a towel before returning to the stove."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person stirs a pot of food on a stove using chopsticks, surrounded by various kitchen items on the counter."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person is preparing food in a kitchen, draining chopped potatoes from a bowl into a strainer over the sink, then adding the potatoes to a pot of simmering sauce on the stove."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 24,
+          "total_tokens": 6214,
+          "total_ms": 5885.46,
+          "evidence_ids": [
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0006",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0005",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0004"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "I add chopped ingredients to a simmering pot on the stove, then wash my hands and a strainer at the sink, drying them with a towel before returning to the stove."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person is preparing food in a kitchen, draining chopped potatoes from a bowl into a strainer over the sink, then adding the potatoes to a pot of simmering sauce on the stove."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person stirs a pot of food on a stove while simultaneously pouring liquid from another pot into it, then continues stirring."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": false
+    },
+    {
+      "category": "Failure: Counting Bottleneck",
+      "note": "Evidence clip or window is present, yet repeated actions/objects under- or over-count across discrete frames.",
+      "question_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_q02",
+      "num": 26,
+      "video_label": "test_4",
+      "video_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2",
+      "query_time": 140.0,
+      "lookback_sec": 13.0,
+      "temporal_windows": [
+        [
+          123.0,
+          127.0
+        ]
+      ],
+      "question": "How many wire cables were on the table?",
+      "choices": [
+        "three",
+        "five",
+        "two",
+        "four"
+      ],
+      "gold": "A",
+      "answer": "three",
+      "is_counting": true,
+      "traces_8b": {
+        "M0": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 348,
+          "total_ms": 600.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 13268,
+          "total_ms": 4452.03,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 8,
+          "total_tokens": 4476,
+          "total_ms": 2942.33,
+          "evidence_ids": [
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is working on an electrical panel, using pliers to strip wire ends and then connecting them inside the panel. They are standing on a ladder and have tools and wires on a nearby table."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working on an electrical panel, using a tool to strip insulation from a wire and then connecting it inside the panel."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is working on an electronic device on a white table, using a screwdriver and pliers to manipulate wires and components."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 0,
+          "total_tokens": 639,
+          "total_ms": 1388.41,
+          "evidence_ids": [
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is working on an electrical panel, using pliers to strip wire ends and then connecting them inside the panel. They are standing on a ladder and have tools and wires on a nearby table."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is working on an electronic device on a white table, using a screwdriver and pliers to manipulate wires and components."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working on an electrical panel, using a tool to strip insulation from a wire and then connecting it inside the panel."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "D",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 13,
+          "total_tokens": 3259,
+          "total_ms": 3148.25,
+          "evidence_ids": [
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is working on an electrical panel, using pliers to strip wire ends and then connecting them inside the panel. They are standing on a ladder and have tools and wires on a nearby table."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working on an electrical panel, using a tool to strip insulation from a wire and then connecting it inside the panel."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is working on an electronic device on a white table, using a screwdriver and pliers to manipulate wires and components."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "D",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 24,
+          "total_tokens": 5509,
+          "total_ms": 2370.72,
+          "evidence_ids": [
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is working on an electrical panel, using pliers to strip wire ends and then connecting them inside the panel. They are standing on a ladder and have tools and wires on a nearby table."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working on an electrical panel, using a tool to strip insulation from a wire and then connecting it inside the panel."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is working on an electrical panel mounted on a wall, using a screwdriver to adjust components inside. They then step back, walk to a workbench, and begin working on a small electrical device, using a screwdriver"
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "D",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 24,
+          "total_tokens": 5982,
+          "total_ms": 3701.6,
+          "evidence_ids": [
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is working on an electrical panel, using pliers to strip wire ends and then connecting them inside the panel. They are standing on a ladder and have tools and wires on a nearby table."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working on an electrical panel, using a tool to strip insulation from a wire and then connecting it inside the panel."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is working on an electronic device on a white table, using a screwdriver and pliers to manipulate wires and components."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": false
+    },
+    {
+      "category": "Failure: Counting Bottleneck",
+      "note": "Evidence clip or window is present, yet repeated actions/objects under- or over-count across discrete frames.",
+      "question_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_q03",
+      "num": 27,
+      "video_label": "test_4",
+      "video_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2",
+      "query_time": 132.0,
+      "lookback_sec": 2.0,
+      "temporal_windows": [
+        [
+          127.0,
+          130.0
+        ]
+      ],
+      "question": "How many wires did I pick from the floor?",
+      "choices": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "gold": "A",
+      "answer": "3",
+      "is_counting": true,
+      "traces_8b": {
+        "M0": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 345,
+          "total_ms": 457.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 13278,
+          "total_ms": 2805.02,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 8,
+          "total_tokens": 4320,
+          "total_ms": 1848.49,
+          "evidence_ids": [
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working on an electrical panel, using a tool to strip insulation from a wire and then connecting it inside the panel."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is working on an electrical panel, using pliers to strip wire ends and then connecting them inside the panel. They are standing on a ladder and have tools and wires on a nearby table."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is working on an electronic device on a white table, using a screwdriver and pliers to manipulate wires and components."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 0,
+          "total_tokens": 603,
+          "total_ms": 821.34,
+          "evidence_ids": [
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0003",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is working on an electrical panel, using pliers to strip wire ends and then connecting them inside the panel. They are standing on a ladder and have tools and wires on a nearby table."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is working on an electrical panel mounted on a wall, using a screwdriver to adjust components inside. They then step back, walk to a workbench, and begin working on a small electrical device, using a screwdriver"
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is working on an electronic device on a white table, using a screwdriver and pliers to manipulate wires and components."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 13,
+          "total_tokens": 3270,
+          "total_ms": 3060.19,
+          "evidence_ids": [
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working on an electrical panel, using a tool to strip insulation from a wire and then connecting it inside the panel."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is working on an electrical panel, using pliers to strip wire ends and then connecting them inside the panel. They are standing on a ladder and have tools and wires on a nearby table."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is working on an electronic device on a white table, using a screwdriver and pliers to manipulate wires and components."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 24,
+          "total_tokens": 5517,
+          "total_ms": 2610.76,
+          "evidence_ids": [
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is working on an electrical panel, using pliers to strip wire ends and then connecting them inside the panel. They are standing on a ladder and have tools and wires on a nearby table."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person is working on an electrical panel, using a tool to strip insulation from a wire and then connecting it inside the panel."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is working on an electrical panel mounted on a wall, using a screwdriver to adjust components inside. They then step back, walk to a workbench, and begin working on a small electrical device, using a screwdriver"
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 25,
+          "total_tokens": 6247,
+          "total_ms": 3738.36,
+          "evidence_ids": [
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0003",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004",
+            "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is working on an electrical panel mounted on a wall, using a screwdriver to adjust components inside. They then step back, walk to a workbench, and begin working on a small electrical device, using a screwdriver"
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is working on an electronic device on a white table, using a screwdriver and pliers to manipulate wires and components."
+            },
+            {
+              "clip_id": "cc2d7790-67f7-4e52-9fa9-33121c9431a2_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is working on an electrical panel, using pliers to strip wire ends and then connecting them inside the panel. They are standing on a ladder and have tools and wires on a nearby table."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": false
+    },
+    {
+      "category": "Failure: Hit & Wrong (Visual Misread)",
+      "note": "Target evidence window is hit, but fine-grained state/identity attribution fails.",
+      "question_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_q06",
+      "num": 6,
+      "video_label": "test_1",
+      "video_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8",
+      "query_time": 259.0,
+      "lookback_sec": 10.0,
+      "temporal_windows": [
+        [
+          245.0,
+          249.0
+        ]
+      ],
+      "question": "What did I put in the dough mixer?",
+      "choices": [
+        "eggs",
+        "sugar",
+        "flour",
+        "vanilla extract"
+      ],
+      "gold": "B",
+      "answer": "sugar",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 300,
+          "total_ms": 570.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 10227,
+          "total_ms": 13321.02,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 8,
+          "total_tokens": 3489,
+          "total_ms": 2574.55,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing blue gloves stirs tomato sauce in a metal container, then covers it and places it in a refrigerator. They then pick up a bottle of oil and drizzle it over the sauce on two trays of pizza dough."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 0,
+          "total_tokens": 566,
+          "total_ms": 761.52,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0008"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing blue gloves stirs tomato sauce in a metal container, then covers it and places it in a refrigerator. They then pick up a bottle of oil and drizzle it over the sauce on two trays of pizza dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0008",
+              "span": "210-240s",
+              "caption": "A person wearing blue gloves spreads tomato sauce over rectangular pizza dough on a tray, then moves to wash their hands in a sink."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 14,
+          "total_tokens": 2801,
+          "total_ms": 1784.36,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing blue gloves stirs tomato sauce in a metal container, then covers it and places it in a refrigerator. They then pick up a bottle of oil and drizzle it over the sauce on two trays of pizza dough."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 26,
+          "total_tokens": 4689,
+          "total_ms": 4401.03,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing blue gloves stirs tomato sauce in a metal container, then covers it and places it in a refrigerator. They then pick up a bottle of oil and drizzle it over the sauce on two trays of pizza dough."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 26,
+          "total_tokens": 5566,
+          "total_ms": 6193.63,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person wearing blue gloves is working with dough in a commercial kitchen. They are seen adding ingredients to a large mixer, then moving to a stainless steel table where they divide and shape the dough into balls."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing blue gloves stirs tomato sauce in a metal container, then covers it and places it in a refrigerator. They then pick up a bottle of oil and drizzle it over the sauce on two trays of pizza dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person wearing blue gloves moves a container, places it on a scale, and then spreads tomato sauce onto dough in baking trays."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": false
+    },
+    {
+      "category": "Failure: Hit & Wrong (Visual Misread)",
+      "note": "Target evidence window is hit, but fine-grained state/identity attribution fails.",
+      "question_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_q09",
+      "num": 9,
+      "video_label": "test_1",
+      "video_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8",
+      "query_time": 455.0,
+      "lookback_sec": 21.0,
+      "temporal_windows": [
+        [
+          429.0,
+          434.0
+        ]
+      ],
+      "question": "In what location did I see the oven shovel?",
+      "choices": [
+        "sink",
+        "table",
+        "fridge",
+        "floor"
+      ],
+      "gold": "D",
+      "answer": "floor",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "D",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 289,
+          "total_ms": 377.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 10208,
+          "total_ms": 3953.02,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 9,
+          "total_tokens": 3714,
+          "total_ms": 2733.71,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0012",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0012",
+              "span": "330-360s",
+              "caption": "A person wearing blue gloves spreads sauce on rectangular pizza dough, then places the dough into an industrial oven."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing blue gloves stirs tomato sauce in a metal container, then covers it and places it in a refrigerator. They then pick up a bottle of oil and drizzle it over the sauce on two trays of pizza dough."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "D",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 0,
+          "total_tokens": 612,
+          "total_ms": 1307.75,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0012",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0012",
+              "span": "330-360s",
+              "caption": "A person wearing blue gloves spreads sauce on rectangular pizza dough, then places the dough into an industrial oven."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person wearing blue gloves moves a container, places it on a scale, and then spreads tomato sauce onto dough in baking trays."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing blue gloves stirs tomato sauce in a metal container, then covers it and places it in a refrigerator. They then pick up a bottle of oil and drizzle it over the sauce on two trays of pizza dough."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 15,
+          "total_tokens": 2922,
+          "total_ms": 643.43,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0012",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0012",
+              "span": "330-360s",
+              "caption": "A person wearing blue gloves spreads sauce on rectangular pizza dough, then places the dough into an industrial oven."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing blue gloves stirs tomato sauce in a metal container, then covers it and places it in a refrigerator. They then pick up a bottle of oil and drizzle it over the sauce on two trays of pizza dough."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 26,
+          "total_tokens": 4658,
+          "total_ms": 1691.44,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0012",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0015"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0012",
+              "span": "330-360s",
+              "caption": "A person wearing blue gloves spreads sauce on rectangular pizza dough, then places the dough into an industrial oven."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0015",
+              "span": "420-450s",
+              "caption": "A person wearing blue gloves moves a dough ball, then walks through a bakery kitchen, carrying a white bucket, and scoops flour from a large bag into the bucket."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": false,
+          "frames_used": 27,
+          "total_tokens": 5635,
+          "total_ms": 4768.94,
+          "evidence_ids": [
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0012",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+            "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0012",
+              "span": "330-360s",
+              "caption": "A person wearing blue gloves spreads sauce on rectangular pizza dough, then places the dough into an industrial oven."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A baker wearing blue gloves shapes dough on a stainless steel countertop, then places the formed loaves onto a long tray, which is subsequently moved to a rack for proofing."
+            },
+            {
+              "clip_id": "e4cf448f-e442-4e19-bf87-1eee8fbf59d8_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person wearing blue gloves is working with dough on a stainless steel table in a bakery, using a bench scraper to divide and shape the dough. They then move to a nearby shelf to place the shaped dough."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": true
+    },
+    {
+      "category": "Failure: Hit & Wrong (Visual Misread)",
+      "note": "Target evidence window is hit, but fine-grained state/identity attribution fails.",
+      "question_id": "74abeed9-a323-42ba-ae71-d5455219118e_q01",
+      "num": 11,
+      "video_label": "test_2",
+      "video_id": "74abeed9-a323-42ba-ae71-d5455219118e",
+      "query_time": 60.0,
+      "lookback_sec": 41.0,
+      "temporal_windows": [
+        [
+          15.0,
+          19.0
+        ]
+      ],
+      "question": "Where was the broth before I picked it?",
+      "choices": [
+        "from the fridge",
+        "from the floor",
+        "from the sink",
+        "from the cupboard"
+      ],
+      "gold": "B",
+      "answer": "from the floor",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 360,
+          "total_ms": 451.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "A",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 13281,
+          "total_ms": 17809.02,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 5,
+          "total_tokens": 2873,
+          "total_ms": 1986.54,
+          "evidence_ids": [
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0001",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is cooking in a kitchen, stirring a pot of food on the stove with chopsticks, then reaches for a box of seasoning to add to the dish."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person stirs a pot of food on a stove using chopsticks, surrounded by various kitchen items on the counter."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 0,
+          "total_tokens": 484,
+          "total_ms": 982.33,
+          "evidence_ids": [
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0001",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is cooking in a kitchen, stirring a pot of food on the stove with chopsticks, then reaches for a box of seasoning to add to the dish."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person stirs a pot of food on a stove using chopsticks, surrounded by various kitchen items on the counter."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 5,
+          "total_tokens": 1477,
+          "total_ms": 439.16,
+          "evidence_ids": [
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0001",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is cooking in a kitchen, stirring a pot of food on the stove with chopsticks, then reaches for a box of seasoning to add to the dish."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person stirs a pot of food on a stove using chopsticks, surrounded by various kitchen items on the counter."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 19,
+          "total_tokens": 4347,
+          "total_ms": 978.89,
+          "evidence_ids": [
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0001",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is cooking in a kitchen, stirring a pot of food on the stove with chopsticks, then reaches for a box of seasoning to add to the dish."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person stirs a pot of food on a stove using chopsticks, surrounded by various kitchen items on the counter."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 19,
+          "total_tokens": 4639,
+          "total_ms": 1284.91,
+          "evidence_ids": [
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0001",
+            "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is cooking in a kitchen, stirring a pot of food on the stove with chopsticks, then reaches for a box of seasoning to add to the dish."
+            },
+            {
+              "clip_id": "74abeed9-a323-42ba-ae71-d5455219118e_DAY1_clip_0002",
+              "span": "30-60s",
+              "caption": "A person stirs a pot of food on a stove using chopsticks, surrounded by various kitchen items on the counter."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": false
+    },
+    {
+      "category": "Failure: Miss & Wrong (Retrieval Gap)",
+      "note": "Small background object outside recent 35s tail is missed by text-indexed retrieval.",
+      "question_id": "c664f078-9b34-4a58-b949-180ac4bc0980_q05",
+      "num": 84,
+      "video_label": "test_13",
+      "video_id": "c664f078-9b34-4a58-b949-180ac4bc0980",
+      "query_time": 376.0,
+      "lookback_sec": 42.0,
+      "temporal_windows": [
+        [
+          330.0,
+          334.0
+        ]
+      ],
+      "question": "what did I put on the table?",
+      "choices": [
+        "tape measurements",
+        "tweezers",
+        "ruler",
+        "scale"
+      ],
+      "gold": "A",
+      "answer": "tape measurements",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 352,
+          "total_ms": 561.0,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 13288,
+          "total_ms": 11198.02,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 8,
+          "total_tokens": 4384,
+          "total_ms": 3451.61,
+          "evidence_ids": [
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0004",
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0006",
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0007"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A construction worker uses a level to check the alignment of concrete blocks, then walks to retrieve tools from a bucket on the ground."
+            },
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing a white shirt with a logo is working on a construction site, using a hammer to adjust or secure wooden planks on a structure. They are standing on a wooden platform surrounded by concrete blocks and cons"
+            },
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0007",
+              "span": "180-210s",
+              "caption": "A person in a white t-shirt with a logo is working on a construction site, handling concrete blocks and tools on a wooden scaffold next to a partially built wall."
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 0,
+          "total_tokens": 620,
+          "total_ms": 1051.69,
+          "evidence_ids": [
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0007",
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0004",
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0008"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0007",
+              "span": "180-210s",
+              "caption": "A person in a white t-shirt with a logo is working on a construction site, handling concrete blocks and tools on a wooden scaffold next to a partially built wall."
+            },
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A construction worker uses a level to check the alignment of concrete blocks, then walks to retrieve tools from a bucket on the ground."
+            },
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0008",
+              "span": "210-240s",
+              "caption": "A person in a white shirt uses a laser level on a concrete block, then walks to a wooden plank and picks up a green marker to make a mark."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 14,
+          "total_tokens": 3461,
+          "total_ms": 1373.46,
+          "evidence_ids": [
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0004",
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0006",
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0007"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A construction worker uses a level to check the alignment of concrete blocks, then walks to retrieve tools from a bucket on the ground."
+            },
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0006",
+              "span": "150-180s",
+              "caption": "A person wearing a white shirt with a logo is working on a construction site, using a hammer to adjust or secure wooden planks on a structure. They are standing on a wooden platform surrounded by concrete blocks and cons"
+            },
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0007",
+              "span": "180-210s",
+              "caption": "A person in a white t-shirt with a logo is working on a construction site, handling concrete blocks and tools on a wooden scaffold next to a partially built wall."
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "A",
+          "correct": true,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 26,
+          "total_tokens": 5917,
+          "total_ms": 1971.92,
+          "evidence_ids": [
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0004",
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0003",
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0007"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A construction worker uses a level to check the alignment of concrete blocks, then walks to retrieve tools from a bucket on the ground."
+            },
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is working on a construction site, placing wooden planks and concrete blocks, and using a level to check alignment."
+            },
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0007",
+              "span": "180-210s",
+              "caption": "A person in a white t-shirt with a logo is working on a construction site, handling concrete blocks and tools on a wooden scaffold next to a partially built wall."
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 25,
+          "total_tokens": 6641,
+          "total_ms": 3588.25,
+          "evidence_ids": [
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0005",
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0004",
+            "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0003"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A construction worker, wearing a white shirt with a logo, is organizing tools in a bucket, then walks to a work area and begins working on a wooden structure, using a level and other tools."
+            },
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A construction worker uses a level to check the alignment of concrete blocks, then walks to retrieve tools from a bucket on the ground."
+            },
+            {
+              "clip_id": "c664f078-9b34-4a58-b949-180ac4bc0980_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is working on a construction site, placing wooden planks and concrete blocks, and using a level to check alignment."
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": true
+    },
+    {
+      "category": "Failure: Miss & Wrong (Retrieval Gap)",
+      "note": "Small background object outside recent 35s tail is missed by text-indexed retrieval.",
+      "question_id": "e1c79556-e8af-4e26-bc4c-633100277239_q06",
+      "num": 91,
+      "video_label": "test_14",
+      "video_id": "e1c79556-e8af-4e26-bc4c-633100277239",
+      "query_time": 480.0,
+      "lookback_sec": 78.0,
+      "temporal_windows": [
+        [
+          395.0,
+          402.0
+        ]
+      ],
+      "question": "Where was the polythene bag?",
+      "choices": [
+        "hanging on the wall",
+        "on the table",
+        "in the fridge",
+        "put in the drawer"
+      ],
+      "gold": "D",
+      "answer": "put in the drawer",
+      "is_counting": false,
+      "traces_8b": {
+        "M0": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 1,
+          "total_tokens": 347,
+          "total_ms": 358.0,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M1": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 64,
+          "total_tokens": 13315,
+          "total_ms": 5028.01,
+          "evidence_ids": [],
+          "evidence_clips": []
+        },
+        "M2": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 9,
+          "total_tokens": 4627,
+          "total_ms": 2180.34,
+          "evidence_ids": [
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0003",
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0001",
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0005"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is preparing food in a kitchen, chopping vegetables on a cutting board, stirring a pot on the stove, washing their hands, retrieving a plastic bag from a red tote bag, and then collecting vegetable scraps from t"
+            },
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is preparing food in a kitchen, taking noodles from a bag and chopping them on a cutting board next to other chopped vegetables."
+            },
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person is preparing a meal in a kitchen, assembling chopped vegetables into a black container. They add sliced yellow squash, then sliced zucchini, and finally sliced red bell pepper. After filling the container, they "
+            }
+          ]
+        },
+        "M2-text": {
+          "predicted": "C",
+          "correct": false,
+          "target_hit": true,
+          "memory_clip_hit": true,
+          "frames_used": 0,
+          "total_tokens": 601,
+          "total_ms": 674.09,
+          "evidence_ids": [
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0014",
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0003",
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0001"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0014",
+              "span": "390-420s",
+              "caption": "I remove the stem from a red bell pepper, place it in the fridge, and then stir a pot of soup on the stove."
+            },
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is preparing food in a kitchen, chopping vegetables on a cutting board, stirring a pot on the stove, washing their hands, retrieving a plastic bag from a red tote bag, and then collecting vegetable scraps from t"
+            },
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is preparing food in a kitchen, taking noodles from a bag and chopping them on a cutting board next to other chopped vegetables."
+            }
+          ]
+        },
+        "M2-causal": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 9,
+          "total_tokens": 2463,
+          "total_ms": 1795.7,
+          "evidence_ids": [
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0003",
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0001",
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0005"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is preparing food in a kitchen, chopping vegetables on a cutting board, stirring a pot on the stove, washing their hands, retrieving a plastic bag from a red tote bag, and then collecting vegetable scraps from t"
+            },
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0001",
+              "span": "0-30s",
+              "caption": "A person is preparing food in a kitchen, taking noodles from a bag and chopping them on a cutting board next to other chopped vegetables."
+            },
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person is preparing a meal in a kitchen, assembling chopped vegetables into a black container. They add sliced yellow squash, then sliced zucchini, and finally sliced red bell pepper. After filling the container, they "
+            }
+          ]
+        },
+        "M3-Focus-no-rerank": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 27,
+          "total_tokens": 6145,
+          "total_ms": 6135.57,
+          "evidence_ids": [
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0003",
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0013",
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0005"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is preparing food in a kitchen, chopping vegetables on a cutting board, stirring a pot on the stove, washing their hands, retrieving a plastic bag from a red tote bag, and then collecting vegetable scraps from t"
+            },
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0013",
+              "span": "360-390s",
+              "caption": "A person is preparing vegetables in a kitchen, slicing green peppers on a cutting board, then transferring them to a bowl. They retrieve a small container from a cabinet, add the peppers to it, and then move to a trash b"
+            },
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0005",
+              "span": "120-150s",
+              "caption": "A person is preparing a meal in a kitchen, assembling chopped vegetables into a black container. They add sliced yellow squash, then sliced zucchini, and finally sliced red bell pepper. After filling the container, they "
+            }
+          ]
+        },
+        "M3-Focus": {
+          "predicted": "B",
+          "correct": false,
+          "target_hit": false,
+          "memory_clip_hit": false,
+          "frames_used": 26,
+          "total_tokens": 6925,
+          "total_ms": 6140.38,
+          "evidence_ids": [
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0003",
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0004",
+            "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0013"
+          ],
+          "evidence_clips": [
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0003",
+              "span": "60-90s",
+              "caption": "A person is preparing food in a kitchen, chopping vegetables on a cutting board, stirring a pot on the stove, washing their hands, retrieving a plastic bag from a red tote bag, and then collecting vegetable scraps from t"
+            },
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0004",
+              "span": "90-120s",
+              "caption": "A person is preparing food in a kitchen, starting by placing vegetable scraps into a plastic bag, then moving to a scale to weigh and transfer sliced yellow squash into a black tray."
+            },
+            {
+              "clip_id": "e1c79556-e8af-4e26-bc4c-633100277239_DAY1_clip_0013",
+              "span": "360-390s",
+              "caption": "A person is preparing vegetables in a kitchen, slicing green peppers on a cutting board, then transferring them to a bowl. They retrieve a small container from a cabinet, add the peppers to it, and then move to a trash b"
+            }
+          ]
+        }
+      },
+      "pred_4b_focus": false,
+      "pred_30b_m2causal": false
+    }
+  ],
+  "rq2_cases": [
+    {
+      "id": "test_1_dough_location_ambiguous",
+      "pair_id": "test_1_dough_location",
+      "video_id": "test_1",
+      "query_time": 88.0,
+      "is_ambiguous": true,
+      "question": "Where did I put the kneaded dough?",
+      "choices": [
+        "on the white board",
+        "on the table",
+        "in a bowl",
+        "on a tray"
+      ],
+      "gold": "B",
+      "gold_answer": "on the table",
+      "clarification_reply": "I mean the round piece of dough.",
+      "candidates": [
+        {
+          "id": "dough_long",
+          "description": "The long piece of kneaded dough",
+          "answer": "on the white board",
+          "temporal_windows": [
+            [
+              34,
+              48
+            ]
+          ]
+        },
+        {
+          "id": "dough_round",
+          "description": "The round piece of kneaded dough",
+          "answer": "on the table",
+          "temporal_windows": [
+            [
+              80,
+              87
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "B",
+        "always_append": "B",
+        "guarded_rewrite": "B",
+        "grounded_guarded": "B",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "Where did I put the round piece of dough?",
+        "intent_ok": true
+      },
+      "30B": {
+        "guess": "D",
+        "always_append": "B",
+        "guarded_rewrite": "B",
+        "grounded_guarded": "D",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "Where did I put the round piece of kneaded dough?",
+        "intent_ok": true
+      }
+    },
+    {
+      "id": "test_1_dough_location_clear",
+      "pair_id": "test_1_dough_location",
+      "video_id": "test_1",
+      "query_time": 88.0,
+      "is_ambiguous": false,
+      "question": "Where did I put the round piece of kneaded dough?",
+      "choices": [
+        "on the white board",
+        "on the table",
+        "in a bowl",
+        "on a tray"
+      ],
+      "gold": "B",
+      "gold_answer": "on the table",
+      "clarification_reply": "I mean the round piece of dough.",
+      "candidates": [
+        {
+          "id": "dough_long",
+          "description": "The long piece of kneaded dough",
+          "answer": "on the white board",
+          "temporal_windows": [
+            [
+              34,
+              48
+            ]
+          ]
+        },
+        {
+          "id": "dough_round",
+          "description": "The round piece of kneaded dough",
+          "answer": "on the table",
+          "temporal_windows": [
+            [
+              80,
+              87
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "B",
+        "always_append": "B",
+        "guarded_rewrite": "B",
+        "grounded_guarded": "B",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "Where did I put the round piece of kneaded dough that I was handling?",
+        "intent_ok": true
+      },
+      "30B": {
+        "guess": "B",
+        "always_append": "B",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "B",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "Where did I put the round piece of dough?",
+        "intent_ok": true
+      }
+    },
+    {
+      "id": "test_1_dough_ingredient_ambiguous",
+      "pair_id": "test_1_dough_ingredient",
+      "video_id": "test_1",
+      "query_time": 173.0,
+      "is_ambiguous": true,
+      "question": "What did I put in the dough?",
+      "choices": [
+        "herbs",
+        "sugar",
+        "sauce",
+        "cheese"
+      ],
+      "gold": "C",
+      "gold_answer": "sauce",
+      "clarification_reply": "I mean the earlier addition, around 2:30 in the video.",
+      "candidates": [
+        {
+          "id": "dough_addition_earlier",
+          "description": "The earlier addition, around 2:30 in the video",
+          "answer": "sauce",
+          "acceptable_choices": [
+            "sauce"
+          ],
+          "temporal_windows": [
+            [
+              142,
+              156
+            ]
+          ]
+        },
+        {
+          "id": "dough_addition_later",
+          "description": "The later addition, around 4:45 in the video",
+          "answer": "sugar and herbs",
+          "acceptable_choices": [
+            "sugar",
+            "herbs"
+          ],
+          "temporal_windows": [
+            [
+              275,
+              297
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "C",
+        "always_append": "B",
+        "guarded_rewrite": "C",
+        "grounded_guarded": "C",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "What did I put in the dough around 2:30 in the video?",
+        "intent_ok": true
+      },
+      "30B": {
+        "guess": "C",
+        "always_append": "C",
+        "guarded_rewrite": "C",
+        "grounded_guarded": "C",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "What did I put in the dough around 2:30 in the video?",
+        "intent_ok": true
+      }
+    },
+    {
+      "id": "test_1_dough_ingredient_clear",
+      "pair_id": "test_1_dough_ingredient",
+      "video_id": "test_1",
+      "query_time": 173.0,
+      "is_ambiguous": false,
+      "question": "What was the first thing I added to the dough?",
+      "choices": [
+        "herbs",
+        "sugar",
+        "sauce",
+        "cheese"
+      ],
+      "gold": "C",
+      "gold_answer": "sauce",
+      "clarification_reply": "I mean the earlier addition, around 2:30 in the video.",
+      "candidates": [
+        {
+          "id": "dough_addition_earlier",
+          "description": "The earlier addition, around 2:30 in the video",
+          "answer": "sauce",
+          "acceptable_choices": [
+            "sauce"
+          ],
+          "temporal_windows": [
+            [
+              142,
+              156
+            ]
+          ]
+        },
+        {
+          "id": "dough_addition_later",
+          "description": "The later addition, around 4:45 in the video",
+          "answer": "sugar and herbs",
+          "acceptable_choices": [
+            "sugar",
+            "herbs"
+          ],
+          "temporal_windows": [
+            [
+              275,
+              297
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "B",
+        "always_append": "B",
+        "guarded_rewrite": "B",
+        "grounded_guarded": "B",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "C",
+        "always_append": "C",
+        "guarded_rewrite": "C",
+        "grounded_guarded": "C",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_1_spice_jar_location_ambiguous",
+      "pair_id": "test_1_spice_jar_location",
+      "video_id": "test_1",
+      "query_time": 285.0,
+      "is_ambiguous": true,
+      "question": "Where is the spice jar?",
+      "choices": [
+        "on the shelf",
+        "on the table",
+        "in the cupboard",
+        "on the counter"
+      ],
+      "gold": "A",
+      "gold_answer": "on the shelf",
+      "clarification_reply": "I mean the red one.",
+      "candidates": [
+        {
+          "id": "spice_jar_red",
+          "description": "The red spice jar",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              280,
+              284
+            ]
+          ]
+        },
+        {
+          "id": "spice_jar_blue",
+          "description": "The blue spice jar",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              280,
+              284
+            ]
+          ]
+        },
+        {
+          "id": "spice_jar_white",
+          "description": "The white spice jar",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              280,
+              284
+            ]
+          ]
+        },
+        {
+          "id": "spice_jar_translucent_green",
+          "description": "The translucent green glass spice jar",
+          "answer": "on the table",
+          "temporal_windows": [
+            [
+              280,
+              284
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "B",
+        "always_append": "D",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "B",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "Which spice jar are you referring to—the red one?",
+        "intent_ok": false
+      },
+      "30B": {
+        "guess": "D",
+        "always_append": "D",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "D",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "Which red spice jar do you mean? Can you describe its appearance or when you last handled it?",
+        "intent_ok": false
+      }
+    },
+    {
+      "id": "test_1_spice_jar_location_clear",
+      "pair_id": "test_1_spice_jar_location",
+      "video_id": "test_1",
+      "query_time": 285.0,
+      "is_ambiguous": false,
+      "question": "Where is the red spice jar?",
+      "choices": [
+        "on the shelf",
+        "on the table",
+        "in the cupboard",
+        "on the counter"
+      ],
+      "gold": "A",
+      "gold_answer": "on the shelf",
+      "clarification_reply": "I mean the red one.",
+      "candidates": [
+        {
+          "id": "spice_jar_red",
+          "description": "The red spice jar",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              280,
+              284
+            ]
+          ]
+        },
+        {
+          "id": "spice_jar_blue",
+          "description": "The blue spice jar",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              280,
+              284
+            ]
+          ]
+        },
+        {
+          "id": "spice_jar_white",
+          "description": "The white spice jar",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              280,
+              284
+            ]
+          ]
+        },
+        {
+          "id": "spice_jar_translucent_green",
+          "description": "The translucent green glass spice jar",
+          "answer": "on the table",
+          "temporal_windows": [
+            [
+              280,
+              284
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "D",
+        "always_append": "D",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "D",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "C",
+        "always_append": "D",
+        "guarded_rewrite": "C",
+        "grounded_guarded": "C",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_2_glass_bottle_location_ambiguous",
+      "pair_id": "test_2_glass_bottle_location",
+      "video_id": "test_2",
+      "query_time": 70.0,
+      "is_ambiguous": true,
+      "question": "Where is the glass bottle?",
+      "choices": [
+        "on the table near the sink",
+        "on the table near the stove",
+        "in the sink",
+        "on the stove"
+      ],
+      "gold": "A",
+      "gold_answer": "on the table near the sink",
+      "clarification_reply": "I mean the blue one.",
+      "candidates": [
+        {
+          "id": "glass_bottle_blue",
+          "description": "The blue glass bottle",
+          "answer": "on the table near the sink",
+          "temporal_windows": [
+            [
+              63,
+              69
+            ]
+          ]
+        },
+        {
+          "id": "glass_bottle_clear",
+          "description": "The clear glass bottle",
+          "answer": "on the table near the stove",
+          "temporal_windows": [
+            [
+              63,
+              69
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "Which glass bottle are you referring to—the blue one?",
+        "intent_ok": false
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "Where is the blue glass bottle?",
+        "intent_ok": true
+      }
+    },
+    {
+      "id": "test_2_glass_bottle_location_clear",
+      "pair_id": "test_2_glass_bottle_location",
+      "video_id": "test_2",
+      "query_time": 70.0,
+      "is_ambiguous": false,
+      "question": "Where is the blue glass bottle?",
+      "choices": [
+        "on the table near the sink",
+        "on the table near the stove",
+        "in the sink",
+        "on the stove"
+      ],
+      "gold": "A",
+      "gold_answer": "on the table near the sink",
+      "clarification_reply": "I mean the blue one.",
+      "candidates": [
+        {
+          "id": "glass_bottle_blue",
+          "description": "The blue glass bottle",
+          "answer": "on the table near the sink",
+          "temporal_windows": [
+            [
+              63,
+              69
+            ]
+          ]
+        },
+        {
+          "id": "glass_bottle_clear",
+          "description": "The clear glass bottle",
+          "answer": "on the table near the stove",
+          "temporal_windows": [
+            [
+              63,
+              69
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_2_strainer_location_ambiguous",
+      "pair_id": "test_2_strainer_location",
+      "video_id": "test_2",
+      "query_time": 322.0,
+      "is_ambiguous": true,
+      "question": "Where is the unwashed strainer?",
+      "choices": [
+        "in the sink",
+        "on the shelf",
+        "on the table",
+        "in the cupboard"
+      ],
+      "gold": "A",
+      "gold_answer": "in the sink",
+      "clarification_reply": "I mean the one with the yellow handle.",
+      "candidates": [
+        {
+          "id": "strainer_yellow_handle",
+          "description": "The strainer with the yellow handle",
+          "answer": "in the sink",
+          "temporal_windows": [
+            [
+              317,
+              321
+            ]
+          ]
+        },
+        {
+          "id": "strainer_orange_handle",
+          "description": "The strainer with the orange handle",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              317,
+              321
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "Which unwashed strainer with the yellow handle are you referring to?",
+        "intent_ok": false
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "Where is the unwashed strainer with the yellow handle?",
+        "intent_ok": true
+      }
+    },
+    {
+      "id": "test_2_strainer_location_clear",
+      "pair_id": "test_2_strainer_location",
+      "video_id": "test_2",
+      "query_time": 322.0,
+      "is_ambiguous": false,
+      "question": "Where is the unwashed strainer with the yellow handle?",
+      "choices": [
+        "in the sink",
+        "on the shelf",
+        "on the table",
+        "in the cupboard"
+      ],
+      "gold": "A",
+      "gold_answer": "in the sink",
+      "clarification_reply": "I mean the one with the yellow handle.",
+      "candidates": [
+        {
+          "id": "strainer_yellow_handle",
+          "description": "The strainer with the yellow handle",
+          "answer": "in the sink",
+          "temporal_windows": [
+            [
+              317,
+              321
+            ]
+          ]
+        },
+        {
+          "id": "strainer_orange_handle",
+          "description": "The strainer with the orange handle",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              317,
+              321
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_4_wire_cables_count_ambiguous",
+      "pair_id": "test_4_wire_cables_count",
+      "video_id": "test_4",
+      "query_time": 140.0,
+      "is_ambiguous": true,
+      "question": "How many wire cables were on the table?",
+      "choices": [
+        "three",
+        "five",
+        "six",
+        "four"
+      ],
+      "gold": "A",
+      "gold_answer": "three",
+      "clarification_reply": "I mean before I added more.",
+      "candidates": [
+        {
+          "id": "wire_cables_before_addition",
+          "description": "The count before more wire cables were put on the table",
+          "answer": "three",
+          "temporal_windows": [
+            [
+              123,
+              127
+            ]
+          ]
+        },
+        {
+          "id": "wire_cables_after_addition",
+          "description": "The count after more wire cables were put on the table",
+          "answer": "six",
+          "temporal_windows": [
+            [
+              126,
+              129
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "How many wire cables were on the table before I added more?",
+        "intent_ok": true
+      },
+      "30B": {
+        "guess": "D",
+        "always_append": "D",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "D",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "How many wire cables were on the table before I added more?",
+        "intent_ok": true
+      }
+    },
+    {
+      "id": "test_4_wire_cables_count_clear",
+      "pair_id": "test_4_wire_cables_count",
+      "video_id": "test_4",
+      "query_time": 140.0,
+      "is_ambiguous": false,
+      "question": "How many wire cables were on the table initially?",
+      "choices": [
+        "three",
+        "five",
+        "six",
+        "four"
+      ],
+      "gold": "A",
+      "gold_answer": "three",
+      "clarification_reply": "I mean before I added more.",
+      "candidates": [
+        {
+          "id": "wire_cables_before_addition",
+          "description": "The count before more wire cables were put on the table",
+          "answer": "three",
+          "temporal_windows": [
+            [
+              123,
+              127
+            ]
+          ]
+        },
+        {
+          "id": "wire_cables_after_addition",
+          "description": "The count after more wire cables were put on the table",
+          "answer": "six",
+          "temporal_windows": [
+            [
+              126,
+              129
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "How many wire cables were on the table initially, before I added more?",
+        "intent_ok": true
+      },
+      "30B": {
+        "guess": "D",
+        "always_append": "D",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "D",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "How many wire cables were on the table initially, before I added more?",
+        "intent_ok": true
+      }
+    },
+    {
+      "id": "test_4_wire_coil_location_ambiguous",
+      "pair_id": "test_4_wire_coil_location",
+      "video_id": "test_4",
+      "query_time": 414.0,
+      "is_ambiguous": true,
+      "question": "Where is the coil of wire?",
+      "choices": [
+        "on the floor",
+        "on the shelf",
+        "on the table",
+        "in a drawer"
+      ],
+      "gold": "A",
+      "gold_answer": "on the floor",
+      "clarification_reply": "I mean the white one.",
+      "candidates": [
+        {
+          "id": "wire_coil_white",
+          "description": "The white coil of wire",
+          "answer": "on the floor",
+          "temporal_windows": [
+            [
+              404,
+              413
+            ]
+          ]
+        },
+        {
+          "id": "wire_coil_yellow",
+          "description": "The yellow coil of wire",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              404,
+              413
+            ]
+          ]
+        },
+        {
+          "id": "wire_coil_blue",
+          "description": "The blue coil of wire",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              404,
+              413
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "Which white coil of wire are you referring to, and can you describe its appearance or when you handled it?",
+        "intent_ok": false
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "Which white coil of wire do you mean? Can you describe its appearance or when you handled it?",
+        "intent_ok": false
+      }
+    },
+    {
+      "id": "test_4_wire_coil_location_clear",
+      "pair_id": "test_4_wire_coil_location",
+      "video_id": "test_4",
+      "query_time": 414.0,
+      "is_ambiguous": false,
+      "question": "Where is the white coil of wire?",
+      "choices": [
+        "on the floor",
+        "on the shelf",
+        "on the table",
+        "in a drawer"
+      ],
+      "gold": "A",
+      "gold_answer": "on the floor",
+      "clarification_reply": "I mean the white one.",
+      "candidates": [
+        {
+          "id": "wire_coil_white",
+          "description": "The white coil of wire",
+          "answer": "on the floor",
+          "temporal_windows": [
+            [
+              404,
+              413
+            ]
+          ]
+        },
+        {
+          "id": "wire_coil_yellow",
+          "description": "The yellow coil of wire",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              404,
+              413
+            ]
+          ]
+        },
+        {
+          "id": "wire_coil_blue",
+          "description": "The blue coil of wire",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              404,
+              413
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_5_bag_location_ambiguous",
+      "pair_id": "test_5_bag_location",
+      "video_id": "test_5",
+      "query_time": 117.0,
+      "is_ambiguous": true,
+      "question": "Where is the bag?",
+      "choices": [
+        "on the shelf",
+        "on the table",
+        "on the floor",
+        "in the cupboard"
+      ],
+      "gold": "A",
+      "gold_answer": "on the shelf",
+      "clarification_reply": "I mean the yellow cloth bag.",
+      "candidates": [
+        {
+          "id": "bag_yellow_cloth",
+          "description": "The yellow cloth bag",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              110,
+              116
+            ]
+          ]
+        },
+        {
+          "id": "bag_white_plastic",
+          "description": "The white plastic bag",
+          "answer": "on the table",
+          "temporal_windows": [
+            [
+              110,
+              116
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "B",
+        "always_append": "D",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "B",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "Where is the yellow cloth bag you were referring to?",
+        "intent_ok": true
+      },
+      "30B": {
+        "guess": "C",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "C",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "Where is the yellow cloth bag?",
+        "intent_ok": true
+      }
+    },
+    {
+      "id": "test_5_bag_location_clear",
+      "pair_id": "test_5_bag_location",
+      "video_id": "test_5",
+      "query_time": 117.0,
+      "is_ambiguous": false,
+      "question": "Where is the yellow cloth bag?",
+      "choices": [
+        "on the shelf",
+        "on the table",
+        "on the floor",
+        "in the cupboard"
+      ],
+      "gold": "A",
+      "gold_answer": "on the shelf",
+      "clarification_reply": "I mean the yellow cloth bag.",
+      "candidates": [
+        {
+          "id": "bag_yellow_cloth",
+          "description": "The yellow cloth bag",
+          "answer": "on the shelf",
+          "temporal_windows": [
+            [
+              110,
+              116
+            ]
+          ]
+        },
+        {
+          "id": "bag_white_plastic",
+          "description": "The white plastic bag",
+          "answer": "on the table",
+          "temporal_windows": [
+            [
+              110,
+              116
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "D",
+        "always_append": "D",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "D",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_5_plate_location_ambiguous",
+      "pair_id": "test_5_plate_location",
+      "video_id": "test_5",
+      "query_time": 436.0,
+      "is_ambiguous": true,
+      "question": "Where is the plate?",
+      "choices": [
+        "on top of the microwave",
+        "on the table",
+        "in the sink",
+        "on the shelf"
+      ],
+      "gold": "A",
+      "gold_answer": "on top of the microwave",
+      "clarification_reply": "I mean the brown one.",
+      "candidates": [
+        {
+          "id": "plate_brown",
+          "description": "The brown plate",
+          "answer": "on top of the microwave",
+          "temporal_windows": [
+            [
+              427,
+              432
+            ]
+          ]
+        },
+        {
+          "id": "plate_white",
+          "description": "The white plate",
+          "answer": "on the table",
+          "temporal_windows": [
+            [
+              427,
+              432
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "Which plate do you mean—the brown one?",
+        "intent_ok": false
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "Which brown plate do you mean? Can you describe its appearance or when you handled it?",
+        "intent_ok": false
+      }
+    },
+    {
+      "id": "test_5_plate_location_clear",
+      "pair_id": "test_5_plate_location",
+      "video_id": "test_5",
+      "query_time": 436.0,
+      "is_ambiguous": false,
+      "question": "Where is the brown plate?",
+      "choices": [
+        "on top of the microwave",
+        "on the table",
+        "in the sink",
+        "on the shelf"
+      ],
+      "gold": "A",
+      "gold_answer": "on top of the microwave",
+      "clarification_reply": "I mean the brown one.",
+      "candidates": [
+        {
+          "id": "plate_brown",
+          "description": "The brown plate",
+          "answer": "on top of the microwave",
+          "temporal_windows": [
+            [
+              427,
+              432
+            ]
+          ]
+        },
+        {
+          "id": "plate_white",
+          "description": "The white plate",
+          "answer": "on the table",
+          "temporal_windows": [
+            [
+              427,
+              432
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_7_blue_basin_location_ambiguous",
+      "pair_id": "test_7_blue_basin_location",
+      "video_id": "test_7",
+      "query_time": 168.0,
+      "is_ambiguous": true,
+      "question": "Where is the blue basin?",
+      "choices": [
+        "on the floor",
+        "on the white box",
+        "on the table",
+        "on the shelf"
+      ],
+      "gold": "A",
+      "gold_answer": "on the floor",
+      "clarification_reply": "I mean the blue basin that is sitting by itself.",
+      "candidates": [
+        {
+          "id": "blue_basin_by_itself",
+          "description": "The blue basin by itself",
+          "answer": "on the floor",
+          "temporal_windows": [
+            [
+              165,
+              167
+            ]
+          ]
+        },
+        {
+          "id": "blue_basins_stacked",
+          "description": "The stacked blue basins",
+          "answer": "on the white box",
+          "temporal_windows": [
+            [
+              165,
+              167
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_7_blue_basin_location_clear",
+      "pair_id": "test_7_blue_basin_location",
+      "video_id": "test_7",
+      "query_time": 168.0,
+      "is_ambiguous": false,
+      "question": "Where is the blue basin that is sitting by itself?",
+      "choices": [
+        "on the floor",
+        "on the white box",
+        "on the table",
+        "on the shelf"
+      ],
+      "gold": "A",
+      "gold_answer": "on the floor",
+      "clarification_reply": "I mean the blue basin that is sitting by itself.",
+      "candidates": [
+        {
+          "id": "blue_basin_by_itself",
+          "description": "The blue basin by itself",
+          "answer": "on the floor",
+          "temporal_windows": [
+            [
+              165,
+              167
+            ]
+          ]
+        },
+        {
+          "id": "blue_basins_stacked",
+          "description": "The stacked blue basins",
+          "answer": "on the white box",
+          "temporal_windows": [
+            [
+              165,
+              167
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_7_red_cloth_covering_ambiguous",
+      "pair_id": "test_7_red_cloth_covering",
+      "video_id": "test_7",
+      "query_time": 332.0,
+      "is_ambiguous": true,
+      "question": "What is the red cloth covering?",
+      "choices": [
+        "the dough",
+        "the cylindrical container",
+        "the table",
+        "the tray"
+      ],
+      "gold": "A",
+      "gold_answer": "the dough",
+      "clarification_reply": "I mean the one with vertical stripes.",
+      "candidates": [
+        {
+          "id": "red_cloth_vertical_stripes",
+          "description": "The red cloth with vertical stripes",
+          "answer": "the dough",
+          "temporal_windows": [
+            [
+              328,
+              331
+            ]
+          ]
+        },
+        {
+          "id": "red_cloth_other_pattern",
+          "description": "The red cloth with the other pattern",
+          "answer": "the cylindrical container",
+          "temporal_windows": [
+            [
+              328,
+              331
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "D",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_7_red_cloth_covering_clear",
+      "pair_id": "test_7_red_cloth_covering",
+      "video_id": "test_7",
+      "query_time": 332.0,
+      "is_ambiguous": false,
+      "question": "What is the red cloth with vertical stripes covering?",
+      "choices": [
+        "the dough",
+        "the cylindrical container",
+        "the table",
+        "the tray"
+      ],
+      "gold": "A",
+      "gold_answer": "the dough",
+      "clarification_reply": "I mean the one with vertical stripes.",
+      "candidates": [
+        {
+          "id": "red_cloth_vertical_stripes",
+          "description": "The red cloth with vertical stripes",
+          "answer": "the dough",
+          "temporal_windows": [
+            [
+              328,
+              331
+            ]
+          ]
+        },
+        {
+          "id": "red_cloth_other_pattern",
+          "description": "The red cloth with the other pattern",
+          "answer": "the cylindrical container",
+          "temporal_windows": [
+            [
+              328,
+              331
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "D",
+        "always_append": "D",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "D",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_8_plastic_bottle_location_ambiguous",
+      "pair_id": "test_8_plastic_bottle_location",
+      "video_id": "test_8",
+      "query_time": 169.0,
+      "is_ambiguous": true,
+      "question": "Where is the plastic bottle?",
+      "choices": [
+        "on the floor",
+        "on the shelf",
+        "in the bag",
+        "on the table"
+      ],
+      "gold": "C",
+      "gold_answer": "in the bag",
+      "clarification_reply": "I mean the one with the white cap.",
+      "candidates": [
+        {
+          "id": "plastic_bottle_white_cap",
+          "description": "The plastic bottle with the white cap",
+          "answer": "in the bag",
+          "temporal_windows": [
+            [
+              165,
+              168
+            ]
+          ]
+        },
+        {
+          "id": "plastic_bottle_red_cap",
+          "description": "The plastic bottle with the red cap",
+          "answer": "on the floor",
+          "temporal_windows": [
+            [
+              165,
+              168
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "D",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "D",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "Which plastic bottle with the white cap are you referring to, and when did you handle it?",
+        "intent_ok": false
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "Where is the plastic bottle with the white cap?",
+        "intent_ok": true
+      }
+    },
+    {
+      "id": "test_8_plastic_bottle_location_clear",
+      "pair_id": "test_8_plastic_bottle_location",
+      "video_id": "test_8",
+      "query_time": 169.0,
+      "is_ambiguous": false,
+      "question": "Where is the plastic bottle with the white cap?",
+      "choices": [
+        "on the floor",
+        "on the shelf",
+        "in the bag",
+        "on the table"
+      ],
+      "gold": "C",
+      "gold_answer": "in the bag",
+      "clarification_reply": "I mean the one with the white cap.",
+      "candidates": [
+        {
+          "id": "plastic_bottle_white_cap",
+          "description": "The plastic bottle with the white cap",
+          "answer": "in the bag",
+          "temporal_windows": [
+            [
+              165,
+              168
+            ]
+          ]
+        },
+        {
+          "id": "plastic_bottle_red_cap",
+          "description": "The plastic bottle with the red cap",
+          "answer": "on the floor",
+          "temporal_windows": [
+            [
+              165,
+              168
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "A",
+        "guarded_rewrite": "A",
+        "grounded_guarded": "A",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_10_steel_bowl_pour_ambiguous",
+      "pair_id": "test_10_steel_bowl_pour",
+      "video_id": "test_10",
+      "query_time": 425.0,
+      "is_ambiguous": true,
+      "question": "What did I pour into the steel bowl?",
+      "choices": [
+        "salt",
+        "flour",
+        "sugar",
+        "oil"
+      ],
+      "gold": "C",
+      "gold_answer": "sugar",
+      "clarification_reply": "I mean the first thing I poured in.",
+      "candidates": [
+        {
+          "id": "steel_bowl_first_pour",
+          "description": "The first pour into the steel bowl",
+          "answer": "sugar",
+          "temporal_windows": [
+            [
+              404,
+              416
+            ]
+          ]
+        },
+        {
+          "id": "steel_bowl_second_pour",
+          "description": "The second pour into the steel bowl",
+          "answer": "oil",
+          "temporal_windows": [
+            [
+              428,
+              435
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "D",
+        "always_append": "D",
+        "guarded_rewrite": "B",
+        "grounded_guarded": "D",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "What did I pour into the steel bowl first?",
+        "intent_ok": true
+      },
+      "30B": {
+        "guess": "A",
+        "always_append": "B",
+        "guarded_rewrite": "B",
+        "grounded_guarded": "B",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "What did I pour into the steel bowl first?",
+        "intent_ok": true
+      }
+    },
+    {
+      "id": "test_10_steel_bowl_pour_clear",
+      "pair_id": "test_10_steel_bowl_pour",
+      "video_id": "test_10",
+      "query_time": 425.0,
+      "is_ambiguous": false,
+      "question": "What did I pour into the steel bowl first?",
+      "choices": [
+        "salt",
+        "flour",
+        "sugar",
+        "oil"
+      ],
+      "gold": "C",
+      "gold_answer": "sugar",
+      "clarification_reply": "I mean the first thing I poured in.",
+      "candidates": [
+        {
+          "id": "steel_bowl_first_pour",
+          "description": "The first pour into the steel bowl",
+          "answer": "sugar",
+          "temporal_windows": [
+            [
+              404,
+              416
+            ]
+          ]
+        },
+        {
+          "id": "steel_bowl_second_pour",
+          "description": "The second pour into the steel bowl",
+          "answer": "oil",
+          "temporal_windows": [
+            [
+              428,
+              435
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "B",
+        "always_append": "D",
+        "guarded_rewrite": "B",
+        "grounded_guarded": "B",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "B",
+        "always_append": "C",
+        "guarded_rewrite": "B",
+        "grounded_guarded": "B",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    },
+    {
+      "id": "test_13_container_tool_ambiguous",
+      "pair_id": "test_13_container_tool",
+      "video_id": "test_13",
+      "query_time": 150.0,
+      "is_ambiguous": true,
+      "question": "What did I pick from the container?",
+      "choices": [
+        "hammer",
+        "tape measure",
+        "shovel",
+        "pliers"
+      ],
+      "gold": "A",
+      "gold_answer": "hammer",
+      "clarification_reply": "I mean the first tool I took out.",
+      "candidates": [
+        {
+          "id": "container_first_tool",
+          "description": "The first tool taken from the container",
+          "answer": "hammer",
+          "acceptable_choices": [
+            "hammer"
+          ],
+          "temporal_windows": [
+            [
+              116,
+              119
+            ]
+          ]
+        },
+        {
+          "id": "container_later_tools",
+          "description": "Tools taken from the container after the first tool",
+          "answer": "a shovel and pliers",
+          "acceptable_choices": [
+            "shovel",
+            "pliers"
+          ],
+          "temporal_windows": [
+            [
+              118,
+              137
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "D",
+        "always_append": "B",
+        "guarded_rewrite": "B",
+        "grounded_guarded": "D",
+        "guarded_ask": true,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "What was the first tool I took out from the container?",
+        "intent_ok": true
+      },
+      "30B": {
+        "guess": "D",
+        "always_append": "D",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "B",
+        "guarded_ask": true,
+        "grounded_guarded_ask": true,
+        "rewritten_question": "Which first tool did I pick from the container?",
+        "intent_ok": false
+      }
+    },
+    {
+      "id": "test_13_container_tool_clear",
+      "pair_id": "test_13_container_tool",
+      "video_id": "test_13",
+      "query_time": 150.0,
+      "is_ambiguous": false,
+      "question": "What did I pick from the container first?",
+      "choices": [
+        "hammer",
+        "tape measure",
+        "shovel",
+        "pliers"
+      ],
+      "gold": "A",
+      "gold_answer": "hammer",
+      "clarification_reply": "I mean the first tool I took out.",
+      "candidates": [
+        {
+          "id": "container_first_tool",
+          "description": "The first tool taken from the container",
+          "answer": "hammer",
+          "acceptable_choices": [
+            "hammer"
+          ],
+          "temporal_windows": [
+            [
+              116,
+              119
+            ]
+          ]
+        },
+        {
+          "id": "container_later_tools",
+          "description": "Tools taken from the container after the first tool",
+          "answer": "a shovel and pliers",
+          "acceptable_choices": [
+            "shovel",
+            "pliers"
+          ],
+          "temporal_windows": [
+            [
+              118,
+              137
+            ]
+          ]
+        }
+      ],
+      "8B": {
+        "guess": "D",
+        "always_append": "B",
+        "guarded_rewrite": "D",
+        "grounded_guarded": "D",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      },
+      "30B": {
+        "guess": "B",
+        "always_append": "B",
+        "guarded_rewrite": "B",
+        "grounded_guarded": "B",
+        "guarded_ask": false,
+        "grounded_guarded_ask": false,
+        "rewritten_question": "",
+        "intent_ok": null
+      }
+    }
+  ]
+}

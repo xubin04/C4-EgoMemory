@@ -1,0 +1,62 @@
+{
+  "M0": {
+    "method": "M0",
+    "questions": 20,
+    "counts": {
+      "retrieved_and_correct": 1,
+      "retrieved_but_wrong": 2,
+      "missed_but_correct": 6,
+      "missed_and_wrong": 11
+    },
+    "retrieval_recall": 0.15,
+    "answer_accuracy": 0.35
+  },
+  "M1": {
+    "method": "M1",
+    "questions": 20,
+    "counts": {
+      "retrieved_and_correct": 12,
+      "retrieved_but_wrong": 8,
+      "missed_but_correct": 0,
+      "missed_and_wrong": 0
+    },
+    "retrieval_recall": 1.0,
+    "answer_accuracy": 0.6
+  },
+  "M2": {
+    "method": "M2",
+    "questions": 20,
+    "counts": {
+      "retrieved_and_correct": 6,
+      "retrieved_but_wrong": 3,
+      "missed_but_correct": 5,
+      "missed_and_wrong": 6
+    },
+    "retrieval_recall": 0.45,
+    "answer_accuracy": 0.55
+  },
+  "M2+": {
+    "method": "M2+",
+    "questions": 20,
+    "counts": {
+      "retrieved_and_correct": 5,
+      "retrieved_but_wrong": 2,
+      "missed_but_correct": 5,
+      "missed_and_wrong": 8
+    },
+    "retrieval_recall": 0.35,
+    "answer_accuracy": 0.5
+  },
+  "M2-text": {
+    "method": "M2-text",
+    "questions": 20,
+    "counts": {
+      "retrieved_and_correct": 5,
+      "retrieved_but_wrong": 2,
+      "missed_but_correct": 4,
+      "missed_and_wrong": 9
+    },
+    "retrieval_recall": 0.35,
+    "answer_accuracy": 0.45
+  }
+}

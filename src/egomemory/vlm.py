@@ -278,6 +278,7 @@ class EgoRAGQueryRewriter:
         self.provider = provider
         self.model = model
         self.base_url = base_url
+        self.image_max_side = 512
         self._client = client
 
     def rewrite(self, query: str) -> QueryRewriteResult:
@@ -363,6 +364,7 @@ class QwenEvidenceVerifier:
         provider: str = "siliconflow",
         model: str = "Qwen/Qwen3-VL-8B-Instruct",
         base_url: str | None = None,
+        image_max_side: int = 512,
         client: OpenAI | None = None,
     ) -> None:
         self.cache_dir = Path(cache_dir)
@@ -370,6 +372,7 @@ class QwenEvidenceVerifier:
         self.provider = provider
         self.model = model
         self.base_url = base_url
+        self.image_max_side = int(image_max_side)
         self._client = client
 
     def verify_clip(
@@ -419,7 +422,7 @@ class QwenEvidenceVerifier:
         if timeline is not None:
             for ts in timeline.sample_uniform(float(clip.start_time), float(clip.end_time), 3):
                 frame = timeline.read_frame(ts)
-                content.append({"type": "image_url", "image_url": {"url": _data_url(frame, 512), "detail": "low"}})
+                content.append({"type": "image_url", "image_url": {"url": _data_url(frame, self.image_max_side), "detail": "low"}})
         started = time.perf_counter()
         resp = client.chat.completions.create(
             model=self.model,
@@ -505,6 +508,7 @@ class QwenACAnswerer:
         model: str = "Qwen/Qwen3-VL-8B-Instruct",
         verify_evidence: bool = True,
         base_url: str | None = None,
+        image_max_side: int = 512,
         client: OpenAI | None = None,
     ) -> None:
         self.cache_dir = Path(cache_dir)
@@ -513,6 +517,7 @@ class QwenACAnswerer:
         self.model = model
         self.verify_evidence = verify_evidence
         self.base_url = base_url
+        self.image_max_side = int(image_max_side)
         self._client = client
         self._verifier = (
             QwenEvidenceVerifier(
@@ -548,7 +553,7 @@ class QwenACAnswerer:
                 "item": {k: item.get(k) for k in ("ID", "question", "choice_a", "choice_b", "choice_c", "choice_d")},
                 "points": points,
                 "clip_ids": clip_ids,
-                "verify_evidence": self.verify_evidence,
+                "verify_evidence": self.verify_evidence, "image_max_side": self.image_max_side,
             },
             sort_keys=True,
         )

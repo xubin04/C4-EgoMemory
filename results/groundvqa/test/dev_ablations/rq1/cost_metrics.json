@@ -1,0 +1,53 @@
+{
+  "memory_construction": {
+    "caption_input_tokens": 519240,
+    "caption_output_tokens": 10978,
+    "caption_elapsed_seconds": 270.338,
+    "clips_total": 42,
+    "clips_ok": 42,
+    "clips_error": 0,
+    "summary_input_tokens": 8949,
+    "summary_output_tokens": 2055,
+    "summary_elapsed_seconds": 13.631,
+    "input_tokens": 528189,
+    "output_tokens": 13033,
+    "video_hours": 0.335546,
+    "tokens_per_video_hour": 1612959.18
+  },
+  "memory_storage_bytes": 175469,
+  "semantic_retrieval": {
+    "enabled": false
+  },
+  "query_time": {
+    "M0": {
+      "tokens_per_query": 331.2,
+      "total_tokens": 6624,
+      "input_tokens": 5732,
+      "output_tokens": 892
+    },
+    "M1": {
+      "tokens_per_query": 11904.35,
+      "total_tokens": 238087,
+      "input_tokens": 236816,
+      "output_tokens": 1271
+    },
+    "M2": {
+      "tokens_per_query": 3780.5,
+      "total_tokens": 75610,
+      "input_tokens": 71912,
+      "output_tokens": 3698
+    },
+    "M2+": {
+      "tokens_per_query": 3732.55,
+      "total_tokens": 74651,
+      "input_tokens": 70736,
+      "output_tokens": 3915
+    },
+    "M2-text": {
+      "tokens_per_query": 592.7,
+      "total_tokens": 11854,
+      "input_tokens": 10600,
+      "output_tokens": 1254
+    }
+  }
+}

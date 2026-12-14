@@ -1,4 +1,4 @@
-"""Unified evaluation CLI: GroundVQA (M0/M1/M2/M2+), AC Focus, EgoLife QA, and Data Audit."""
+"""Unified evaluation CLI: GroundVQA ablations, AC Focus, EgoLife QA, and Data Audit."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from egomemory.clarify import VisualReview, needs_count, select_interval
 from egomemory.datasets import (
     evidence_window_hit,
     iter_samples,
@@ -22,9 +23,9 @@ from egomemory.datasets import (
 )
 from egomemory.egolife import EXPECTED, TABLE5, TABLE6, TABLE7, digest, score as score_egolife, summarize as summarize_egolife
 from egomemory.memory import HierarchicalMemoryBank, is_complete_before
-from egomemory.retrieval import HierarchicalEgoRAG, SemanticEmbeddingClient
+from egomemory.retrieval import ClipListwiseReranker, HierarchicalEgoRAG, SemanticEmbeddingClient
 from egomemory.service import ACService
-from egomemory.strategies import visual_readout
+from egomemory.strategies import EvidenceSelection, select_m3_focus, visual_readout
 from egomemory.video import VideoTimeline, build_clip_manifest
 from egomemory.vlm import QwenACAnswerer
 
@@ -64,15 +65,87 @@ def _memory_storage_bytes(memory_dir: Path | None) -> int:
     return total
 
 
+def _memory_clip_hit(bundle, windows: tuple[tuple[float, float], ...], tolerance: float = 0.5) -> bool:
+    if bundle is None or not windows:
+        return False
+    for clip in getattr(bundle, "clips", ()) or ():
+        a, b = float(clip.start_time), float(clip.end_time)
+        for s, e in windows:
+            if min(b, e + tolerance) > max(a, s - tolerance):
+                return True
+    return False
+
+
 def cmd_groundvqa(args: argparse.Namespace) -> None:
     videos = load_groundvqa_split(args.qa_json, split=args.split)
     bank = HierarchicalMemoryBank.from_directory(args.memory_dir) if args.memory_dir else None
-    semantic = SemanticEmbeddingClient(args.output_dir / "emb_cache") if args.semantic_retrieval else None
-    egorag = HierarchicalEgoRAG(bank, semantic_client=semantic) if bank else None
     mem_bytes = _memory_storage_bytes(args.memory_dir)
     timelines = {v.video_id: VideoTimeline.from_video(v.video_path) for v in videos}
 
-    answerer_vis = (
+    semantic = (
+        SemanticEmbeddingClient(
+            args.output_dir / "emb_cache",
+            provider=args.emb_provider,
+            model=args.emb_model,
+            base_url=args.emb_base_url,
+        )
+        if (args.semantic_retrieval or args.emb_base_url)
+        else None
+    )
+    reranker = ClipListwiseReranker(
+        args.output_dir / "rerank_cache",
+        provider=args.provider,
+        model=args.model,
+        base_url=args.base_url,
+    )
+
+    def make_egorag(method: str):
+        if bank is None:
+            return None
+        if method in ("M2", "M2+", "M2-text", "M2-causal"):
+            return HierarchicalEgoRAG(
+                bank,
+                semantic_client=semantic if args.semantic_retrieval else None,
+            )
+        if method == "M2-hybrid":
+            return HierarchicalEgoRAG(
+                bank,
+                semantic_client=semantic,
+                use_rrf=True,
+                expand_queries=True,
+            )
+        if method in ("M2-rerank", "M3-Focus", "M3-Focus+Count", "M3-Focus-no-bg", "M3-Focus-no-tail"):
+            return HierarchicalEgoRAG(
+                bank,
+                semantic_client=semantic,
+                reranker=reranker,
+                use_rrf=True,
+                expand_queries=True,
+                anchor_recent=True,
+                candidate_pool=8,
+            )
+        if method == "M3-Focus-no-emb":
+            return HierarchicalEgoRAG(
+                bank,
+                semantic_client=None,
+                reranker=reranker,
+                use_rrf=False,
+                expand_queries=True,
+                anchor_recent=True,
+                candidate_pool=8,
+            )
+        if method == "M3-Focus-no-rerank":
+            return HierarchicalEgoRAG(
+                bank,
+                semantic_client=semantic,
+                reranker=None,
+                use_rrf=True,
+                expand_queries=True,
+                anchor_recent=True,
+            )
+        return HierarchicalEgoRAG(bank, semantic_client=semantic)
+
+    answerer_vis_512 = (
         None
         if args.retrieval_only
         else QwenACAnswerer(
@@ -81,6 +154,7 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
             model=args.model,
             verify_evidence=not args.no_verify_evidence,
             base_url=args.base_url,
+            image_max_side=512,
         )
     )
     answerer_text = (
@@ -92,6 +166,19 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
             model=args.model,
             verify_evidence=False,
             base_url=args.base_url,
+            image_max_side=512,
+        )
+    )
+    answerer_focus_640 = (
+        None
+        if args.retrieval_only
+        else QwenACAnswerer(
+            args.output_dir / "ans_cache",
+            provider=args.provider,
+            model=args.model,
+            verify_evidence=False,
+            base_url=args.base_url,
+            image_max_side=640,
         )
     )
 
@@ -102,7 +189,17 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
     query_costs: dict[str, dict] = {}
 
     for method in args.methods:
-        ans_client = answerer_text if method == "M2-text" else answerer_vis
+        egorag = make_egorag(method)
+        if method == "M2-text":
+            ans_client = answerer_text
+        elif method in ("M2-causal", "M2-hybrid", "M2-rerank"):
+            ans_client = answerer_text  # consolidated single-call answer without verify_clip
+        elif method.startswith("M3-"):
+            ans_client = answerer_focus_640
+        else:
+            ans_client = answerer_vis_512
+
+        base_mode = "M3-Focus" if method == "M3-Focus+Count" else ("M3-Focus" if method == "M3-Focus-no-emb" or method == "M3-Focus-no-rerank" else method)
 
         def eval_one(pair: tuple) -> dict:
             video, sample = pair
@@ -110,12 +207,44 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
             tl = timelines[video.video_id]
             svc = ACService(video.video_id, tl, egorag=egorag, answerer=ans_client)
             t_ret0 = time.perf_counter()
-            sel = svc.select_evidence(q.query_time, q.question, mode=method)
-            ret_ms = (
-                float(getattr(sel.evidence_bundle, "retrieval_latency_ms", 0) or 0)
-                if sel.evidence_bundle is not None
-                else round((time.perf_counter() - t_ret0) * 1000.0, 3)
-            )
+            sel = svc.select_evidence(q.query_time, q.question, mode=base_mode)
+            ret_wall_ms = round((time.perf_counter() - t_ret0) * 1000.0, 2)
+
+            extra_in = 0
+            extra_out = 0
+            extra_ms = 0
+            if sel.evidence_bundle is not None:
+                extra_in += int(sel.evidence_bundle.trace.get("rerank_input_tokens", 0) or 0)
+                extra_out += int(sel.evidence_bundle.trace.get("rerank_output_tokens", 0) or 0)
+                extra_ms += int(sel.evidence_bundle.trace.get("rerank_latency_ms", 0) or 0)
+
+            # Optional causal counting specialist
+            if method == "M3-Focus+Count" and needs_count(q.question) and ans_client is not None:
+                review = VisualReview(
+                    tl,
+                    args.output_dir / "count_cache",
+                    provider=args.provider,
+                    model=args.model,
+                    base_url=args.base_url,
+                )
+                try:
+                    bounds, loc_parsed = review.locate_count(q)
+                    cnt_pts = select_interval(tl, q.query_time, bounds, count=32)
+                    cnt_res = review.count_events(q, bounds, count=32)
+                    merged_pts = sorted({*cnt_pts, *tl.sample_uniform(tl.start, min(tl.end, q.query_time), 4)})
+                    merged_pts = [t for t in merged_pts if t <= q.query_time + 1e-6][:32]
+                    sel = EvidenceSelection(
+                        strategy="M3-Focus+Count",
+                        point_timestamps=merged_pts,
+                        interval_timestamps=[bounds, *sel.interval_timestamps],
+                        evidence_bundle=sel.evidence_bundle,
+                        trace={**sel.trace, "count_bounds": bounds, "specialist_count": cnt_res["count"]},
+                    )
+                    # Add locate tokens
+                    extra_ms += int(loc_parsed.get("latency_ms", 0) or 0)
+                except Exception:
+                    pass
+
             ok_time = all(t <= q.query_time + 1e-6 for t in sel.point_timestamps)
             if sel.evidence_bundle is not None:
                 ok_time = ok_time and all(
@@ -123,6 +252,7 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
                     for c in sel.evidence_bundle.clips
                 )
             hit = evidence_window_hit(sel, truth.temporal_windows, tolerance=0.5)
+            mem_hit = _memory_clip_hit(sel.evidence_bundle, truth.temporal_windows, tolerance=0.5) if sel.evidence_bundle is not None else hit
             ans = None
             err_msg = None
             if ans_client is not None:
@@ -133,8 +263,9 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
             is_valid_ans = bool(ans and ans.answer in ("A", "B", "C", "D"))
             is_correct = bool(is_valid_ans and ans.answer == truth.answer_letter)
             ans_ms = float(ans.latency_ms) if ans else 0.0
-            in_tok = int(ans.input_tokens) if ans else 0
-            out_tok = int(ans.output_tokens) if ans else 0
+            in_tok = (int(ans.input_tokens) if ans else 0) + extra_in
+            out_tok = (int(ans.output_tokens) if ans else 0) + extra_out
+            ret_ms = ret_wall_ms
             return {
                 "method": method,
                 "question_id": q.question_id,
@@ -144,13 +275,13 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
                 "correct": is_correct if ans_client else None,
                 "valid_answer": is_valid_ans if ans_client else None,
                 "target_hit": hit,
+                "memory_clip_hit": mem_hit,
                 "temporal_valid": ok_time,
-                "evidence_ids": list(sel.evidence_bundle.clips[i].clip_id for i in range(len(sel.evidence_bundle.clips)))
-                if sel.evidence_bundle is not None
-                else [],
+                "frames_used": len(sel.point_timestamps),
+                "evidence_ids": [c.clip_id for c in sel.evidence_bundle.clips] if sel.evidence_bundle is not None else [],
                 "retrieval_ms": round(ret_ms, 2),
-                "answer_ms": round(ans_ms, 2),
-                "total_ms": round(ret_ms + ans_ms, 2),
+                "answer_ms": round(ans_ms + extra_ms, 2),
+                "total_ms": round(ret_ms + ans_ms + extra_ms, 2),
                 "input_tokens": in_tok,
                 "output_tokens": out_tok,
                 "total_tokens": in_tok + out_tok,
@@ -163,6 +294,7 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
         preds.extend(method_rows)
         n = len(method_rows)
         hits = sum(int(r["target_hit"]) for r in method_rows)
+        mem_hits = sum(int(r["memory_clip_hit"]) for r in method_rows)
         valid = sum(int(r["temporal_valid"]) for r in method_rows)
         correct = sum(int(bool(r["correct"])) for r in method_rows)
         valid_ans_count = sum(int(bool(r["valid_answer"])) for r in method_rows)
@@ -175,18 +307,20 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
         total_out = sum(int(r["output_tokens"]) for r in method_rows)
         total_tok = total_in + total_out
         avg_tok = total_tok / n if n else 0.0
+        avg_frames = sum(int(r["frames_used"]) for r in method_rows) / n if n else 0.0
 
         quadrants = {
-            "retrieved_and_correct": sum(1 for r in method_rows if r["target_hit"] and r["correct"]),
-            "retrieved_but_wrong": sum(1 for r in method_rows if r["target_hit"] and not r["correct"]),
-            "missed_but_correct": sum(1 for r in method_rows if not r["target_hit"] and r["correct"]),
-            "missed_and_wrong": sum(1 for r in method_rows if not r["target_hit"] and not r["correct"]),
+            "retrieved_and_correct": sum(1 for r in method_rows if r["memory_clip_hit"] and r["correct"]),
+            "retrieved_but_wrong": sum(1 for r in method_rows if r["memory_clip_hit"] and not r["correct"]),
+            "missed_but_correct": sum(1 for r in method_rows if not r["memory_clip_hit"] and r["correct"]),
+            "missed_and_wrong": sum(1 for r in method_rows if not r["memory_clip_hit"] and not r["correct"]),
         }
         error_summary[method] = {
             "method": method,
             "questions": n,
             "counts": quadrants,
-            "retrieval_recall": round(hits / n, 4) if n else 0.0,
+            "memory_recall_at_3": round(mem_hits / n, 4) if n else 0.0,
+            "evidence_hit_rate": round(hits / n, 4) if n else 0.0,
             "answer_accuracy": round(correct / n, 4) if (n and ans_client) else None,
         }
         query_costs[method] = {
@@ -204,7 +338,9 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
                 "answer_accuracy": round(correct / n, 4) if (n and ans_client) else "",
                 "answer_success_rate": round(valid_ans_count / n, 4) if (n and ans_client) else "",
                 "accuracy_on_success": round(correct / valid_ans_count, 4) if valid_ans_count else "",
-                "evidence_recall_at_3": round(hits / n, 4) if n else 0.0,
+                "memory_recall_at_3": round(mem_hits / n, 4) if n else 0.0,
+                "evidence_hit_rate": round(hits / n, 4) if n else 0.0,
+                "avg_frames": round(avg_frames, 2),
                 "temporal_validity": round(valid / n, 4) if n else 1.0,
                 "avg_retrieval_latency_ms": round(ret_avg, 2),
                 "avg_answer_latency_ms": round(ans_avg, 2) if ans_client else "",
@@ -215,7 +351,7 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
                 "total_input_tokens": total_in if ans_client else "",
                 "total_output_tokens": total_out if ans_client else "",
                 "answer_errors": ans_errors if ans_client else "",
-                "memory_storage_bytes": mem_bytes if method in ("M2", "M2+", "M2-text") else 0,
+                "memory_storage_bytes": 0 if method in ("M0", "M1") else mem_bytes,
             }
         )
 
@@ -259,7 +395,10 @@ def cmd_groundvqa(args: argparse.Namespace) -> None:
     cost_metrics = {
         "memory_construction": mem_construction,
         "memory_storage_bytes": mem_bytes,
-        "semantic_retrieval": {"enabled": bool(args.semantic_retrieval)},
+        "semantic_retrieval": {
+            "enabled": bool(semantic is not None),
+            "model": args.emb_model if semantic is not None else None,
+        },
         "query_time": query_costs,
     }
     (args.output_dir / "cost_metrics.json").write_text(
@@ -346,7 +485,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_gvqa = sub.add_parser("groundvqa", help="Evaluate M0/M1/M2/M2+/M2-text on GroundVQA")
+    p_gvqa = sub.add_parser("groundvqa", help="Evaluate GroundVQA modes and ablations")
     p_gvqa.add_argument("--qa-json", type=Path, required=True)
     p_gvqa.add_argument("--split")
     p_gvqa.add_argument("--memory-dir", type=Path)
@@ -356,6 +495,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_gvqa.add_argument("--provider", default="siliconflow")
     p_gvqa.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct")
     p_gvqa.add_argument("--base-url")
+    p_gvqa.add_argument("--emb-provider", default="local")
+    p_gvqa.add_argument("--emb-model", default="Qwen/Qwen3-Embedding-0.6B")
+    p_gvqa.add_argument("--emb-base-url")
     p_gvqa.add_argument("--workers", type=int, default=4)
     p_gvqa.add_argument("--no-verify-evidence", action="store_true")
     p_gvqa.add_argument("--semantic-retrieval", action="store_true")

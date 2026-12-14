@@ -49,3 +49,14 @@ scratch/
 **/dev_latest.json
 **/frames.json
 **/focus_private/
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc

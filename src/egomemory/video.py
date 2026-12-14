@@ -4,12 +4,17 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 import json
+import math
 from pathlib import Path
 import threading
 from typing import Any, Sequence
 
 import cv2
 import numpy as np
+
+
+def _floor_ms(value: float) -> float:
+    return math.floor(float(value) * 1000.0 + 1e-9) / 1000.0
 
 
 def parse_clock(value: str | int | float) -> float:
@@ -157,8 +162,8 @@ class VideoTimeline:
         if hi < lo:
             raise ValueError(f"Invalid sampling range [{start}, {end}]")
         if count == 1 or abs(hi - lo) <= 1e-9:
-            return [round(hi, 3)]
-        return [round(lo + (hi - lo) * i / (count - 1), 3) for i in range(count)]
+            return [_floor_ms(hi)]
+        return [_floor_ms(lo + (hi - lo) * i / (count - 1)) for i in range(count)]
 
     def frame_manifest(self, timestamps: Sequence[float]) -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = []

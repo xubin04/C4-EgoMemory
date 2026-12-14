@@ -1,0 +1,9 @@
+{
+  "clips": 398,
+  "clips_ok": 398,
+  "clips_error": 0,
+  "caption_input_tokens": 1908964,
+  "caption_output_tokens": 100292,
+  "image_max_side": 640,
+  "elapsed_seconds": 1293.755
+}

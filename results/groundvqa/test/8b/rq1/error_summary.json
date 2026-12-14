@@ -1,0 +1,93 @@
+{
+  "M0": {
+    "method": "M0",
+    "questions": 150,
+    "counts": {
+      "retrieved_and_correct": 4,
+      "retrieved_but_wrong": 5,
+      "missed_but_correct": 64,
+      "missed_and_wrong": 77
+    },
+    "memory_recall_at_3": 0.06,
+    "evidence_hit_rate": 0.06,
+    "answer_accuracy": 0.4533
+  },
+  "M1": {
+    "method": "M1",
+    "questions": 150,
+    "counts": {
+      "retrieved_and_correct": 77,
+      "retrieved_but_wrong": 67,
+      "missed_but_correct": 3,
+      "missed_and_wrong": 3
+    },
+    "memory_recall_at_3": 0.96,
+    "evidence_hit_rate": 0.96,
+    "answer_accuracy": 0.5333
+  },
+  "M2": {
+    "method": "M2",
+    "questions": 150,
+    "counts": {
+      "retrieved_and_correct": 35,
+      "retrieved_but_wrong": 30,
+      "missed_but_correct": 46,
+      "missed_and_wrong": 39
+    },
+    "memory_recall_at_3": 0.4333,
+    "evidence_hit_rate": 0.44,
+    "answer_accuracy": 0.54
+  },
+  "M2-text": {
+    "method": "M2-text",
+    "questions": 150,
+    "counts": {
+      "retrieved_and_correct": 32,
+      "retrieved_but_wrong": 36,
+      "missed_but_correct": 36,
+      "missed_and_wrong": 46
+    },
+    "memory_recall_at_3": 0.4533,
+    "evidence_hit_rate": 0.4533,
+    "answer_accuracy": 0.4533
+  },
+  "M2-causal": {
+    "method": "M2-causal",
+    "questions": 150,
+    "counts": {
+      "retrieved_and_correct": 37,
+      "retrieved_but_wrong": 28,
+      "missed_but_correct": 46,
+      "missed_and_wrong": 39
+    },
+    "memory_recall_at_3": 0.4333,
+    "evidence_hit_rate": 0.7067,
+    "answer_accuracy": 0.5533
+  },
+  "M3-Focus-no-rerank": {
+    "method": "M3-Focus-no-rerank",
+    "questions": 150,
+    "counts": {
+      "retrieved_and_correct": 51,
+      "retrieved_but_wrong": 27,
+      "missed_but_correct": 37,
+      "missed_and_wrong": 35
+    },
+    "memory_recall_at_3": 0.52,
+    "evidence_hit_rate": 0.9,
+    "answer_accuracy": 0.5867
+  },
+  "M3-Focus": {
+    "method": "M3-Focus",
+    "questions": 150,
+    "counts": {
+      "retrieved_and_correct": 62,
+      "retrieved_but_wrong": 27,
+      "missed_but_correct": 28,
+      "missed_and_wrong": 33
+    },
+    "memory_recall_at_3": 0.5933,
+    "evidence_hit_rate": 0.94,
+    "answer_accuracy": 0.6
+  }
+}

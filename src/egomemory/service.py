@@ -1,14 +1,24 @@
-"""High-level A+C service interface over M0, M1, and hierarchical EgoRAG M2/M2+."""
+"""High-level A+C service interface over M0, M1, M2, and M3-Focus causal readout."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
-from .strategies import EvidenceSelection, select_m0, select_m1, select_m2_egorag
+from .strategies import (
+    EvidenceSelection,
+    select_m0,
+    select_m1,
+    select_m2_causal,
+    select_m2_egorag,
+    select_m3_focus,
+)
 from .video import VideoTimeline
 
-MemoryMode = Literal["M0", "M1", "M2", "M2+", "M2-text"]
+MemoryMode = Literal[
+    "M0", "M1", "M2", "M2+", "M2-text", "M2-causal", "M2-hybrid", "M2-rerank",
+    "M3-Focus", "M3-Focus-no-bg", "M3-Focus-no-tail",
+]
 
 
 @dataclass
@@ -63,6 +73,37 @@ class ACService:
             )
             frames_per_clip = 0 if mode == "M2-text" else 3
             return select_m2_egorag(bundle, self.timeline, query_time, frames_per_clip=frames_per_clip)
+        if mode in ("M2-causal", "M2-hybrid", "M2-rerank"):
+            if self.egorag is None:
+                raise ValueError(f"Mode {mode} requires a HierarchicalEgoRAG instance")
+            bundle = self.egorag.retrieve(
+                query=question,
+                video_id=self.video_id,
+                query_date=self.query_date,
+                query_time=query_time,
+                use_structured=False,
+            )
+            return select_m2_causal(bundle, self.timeline, query_time)
+        if mode in ("M3-Focus", "M3-Focus-no-bg", "M3-Focus-no-tail"):
+            if self.egorag is None:
+                raise ValueError(f"Mode {mode} requires a HierarchicalEgoRAG instance")
+            bundle = self.egorag.retrieve(
+                query=question,
+                video_id=self.video_id,
+                query_date=self.query_date,
+                query_time=query_time,
+                use_structured=False,
+            )
+            return select_m3_focus(
+                bundle,
+                self.timeline,
+                query_time,
+                bg_frames=0 if mode == "M3-Focus-no-bg" else 6,
+                clip_frames=5,
+                tail_seconds=0.0 if mode == "M3-Focus-no-tail" else 35.0,
+                tail_frames=0 if mode == "M3-Focus-no-tail" else 7,
+                max_budget=28,
+            )
         raise ValueError(f"Unsupported memory mode: {mode!r}")
 
     def answer(

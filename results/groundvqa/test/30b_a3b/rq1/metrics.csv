@@ -1,0 +1,7 @@
+﻿experiment,method,questions,answer_accuracy,answer_success_rate,accuracy_on_success,memory_recall_at_3,evidence_hit_rate,avg_frames,temporal_validity,avg_retrieval_latency_ms,avg_answer_latency_ms,median_latency_ms,p95_latency_ms,avg_end_to_end_latency_ms,avg_query_tokens,total_input_tokens,total_output_tokens,answer_errors,memory_storage_bytes
+test-30b-a3b-frozen,M0,150,0.3933,1.0,0.3933,0.06,0.06,1.0,1.0,0.02,681.68,578.51,1436.87,681.7,343.2,44490,6990,0,0
+test-30b-a3b-frozen,M1,150,0.4933,1.0,0.4933,0.96,0.96,64.0,1.0,0.04,5172.97,4418.53,9893.74,5173.01,12487.29,1863804,9290,0,0
+test-30b-a3b-frozen,M2-text,150,0.4667,1.0,0.4667,0.4533,0.4533,0.0,1.0,0.86,854.51,748.74,1549.73,855.37,581.83,77122,10152,0,1297573
+test-30b-a3b-frozen,M2-causal,150,0.5933,1.0,0.5933,0.4333,0.7067,11.2,1.0,0.57,905.21,854.62,1634.44,905.78,2735.15,399603,10670,0,1297573
+test-30b-a3b-frozen,M3-Focus-no-rerank,150,0.5867,1.0,0.5867,0.52,0.9067,24.45,1.0,52.86,1199.9,1011.11,2384.95,1252.76,5283.95,782768,9824,0,1297573
+test-30b-a3b-frozen,M3-Focus,150,0.5667,1.0,0.5667,0.5467,0.92,24.34,1.0,835.74,2510.79,3352.0,6063.9,3346.53,5998.84,877106,22720,0,1297573

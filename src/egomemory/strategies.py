@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 from typing import Any, Sequence
 
 from .clarify import needs_count
@@ -18,11 +19,15 @@ class EvidenceSelection:
     trace: dict[str, Any] = field(default_factory=dict)
 
 
+def _floor_ms(value: float) -> float:
+    return math.floor(float(value) * 1000.0 + 1e-9) / 1000.0
+
+
 def select_m0(timeline: VideoTimeline, query_time: float) -> EvidenceSelection:
     cutoff = min(max(timeline.start, query_time), timeline.end)
     return EvidenceSelection(
         strategy="M0",
-        point_timestamps=[round(cutoff, 3)],
+        point_timestamps=[_floor_ms(cutoff)],
         trace={"cutoff": cutoff},
     )
 
@@ -55,7 +60,7 @@ def select_m2(
         hi = min(timeline.end, float(end), query_time)
         if hi <= lo:
             continue
-        valid_intervals.append((round(lo, 3), round(hi, 3)))
+        valid_intervals.append((round(lo, 3), _floor_ms(hi)))
         points.extend(timeline.sample_uniform(lo, hi, frames_per_interval))
     if not points:
         return select_m0(timeline, query_time)
@@ -80,7 +85,7 @@ def select_m2_egorag(
     ]
     if frames_per_clip <= 0:
         valid_intervals = [
-            (round(max(timeline.start, s), 3), round(min(timeline.end, e, query_time), 3))
+            (round(max(timeline.start, s), 3), _floor_ms(min(timeline.end, e, query_time)))
             for s, e in intervals
             if min(timeline.end, e, query_time) > max(timeline.start, s)
         ]
@@ -174,4 +179,101 @@ def visual_readout(
         point_timestamps=pts,
         interval_timestamps=[(round(s, 3), round(e, 3)) for s, e in combined],
         trace={"tail_seconds": tail if focus else 0.0, "spans": len(combined)},
+    )
+
+
+def select_m2_causal(
+    bundle: Any,
+    timeline: VideoTimeline,
+    query_time: float,
+    frames_per_clip: int = 3,
+    active_frames: int = 6,
+    fallback_frames: int = 16,
+    clip_duration: float = 30.0,
+) -> EvidenceSelection:
+    cutoff = min(max(timeline.start, query_time), timeline.end)
+    clips = list(getattr(bundle, "clips", ()) or ()) if bundle is not None else []
+    if not clips:
+        pts = timeline.sample_uniform(timeline.start, cutoff, fallback_frames)
+        return EvidenceSelection(
+            strategy="M2-causal-fallback",
+            point_timestamps=pts,
+            interval_timestamps=[(round(timeline.start, 3), _floor_ms(cutoff))],
+            evidence_bundle=bundle,
+            trace=dict(getattr(bundle, "trace", {}) or {}),
+        )
+    intervals = [
+        (float(c.start_time), min(float(c.end_time), cutoff))
+        for c in clips
+        if float(c.end_time) <= cutoff + 1e-6
+    ]
+    pts: list[float] = []
+    for s, e in intervals:
+        if e > s:
+            pts.extend(timeline.sample_uniform(s, e, frames_per_clip))
+    active_start = max(timeline.start, (cutoff // clip_duration) * clip_duration)
+    if cutoff - active_start >= 2.0 and active_frames > 0:
+        intervals.append((round(active_start, 3), _floor_ms(cutoff)))
+        pts.extend(timeline.sample_uniform(active_start, cutoff, active_frames))
+    merged = sorted({t for t in pts if timeline.start - 1e-6 <= t <= cutoff + 1e-6})
+    return EvidenceSelection(
+        strategy="M2-causal",
+        point_timestamps=merged,
+        interval_timestamps=intervals,
+        evidence_bundle=bundle,
+        trace=dict(getattr(bundle, "trace", {}) or {}),
+    )
+
+
+def select_m3_focus(
+    bundle: Any,
+    timeline: VideoTimeline,
+    query_time: float,
+    bg_frames: int = 6,
+    clip_frames: int = 5,
+    tail_seconds: float = 35.0,
+    tail_frames: int = 7,
+    max_budget: int = 28,
+) -> EvidenceSelection:
+    cutoff = min(max(timeline.start, query_time), timeline.end)
+    clips = list(getattr(bundle, "clips", ()) or ()) if bundle is not None else []
+    if not clips or (cutoff - timeline.start) <= 30.0 + 1e-6:
+        pts = timeline.sample_uniform(timeline.start, cutoff, min(24, max_budget))
+        return EvidenceSelection(
+            strategy="M3-Focus-short",
+            point_timestamps=pts,
+            interval_timestamps=[(round(timeline.start, 3), _floor_ms(cutoff))],
+            evidence_bundle=bundle,
+            trace={"mode": "short_causal_buffer", **(getattr(bundle, "trace", {}) or {})},
+        )
+
+    intervals: list[tuple[float, float]] = []
+    pts: list[float] = []
+    for c in clips:
+        s = max(timeline.start, float(c.start_time))
+        e = min(cutoff, float(c.end_time))
+        if e > s:
+            intervals.append((round(s, 3), round(e, 3)))
+            pts.extend(timeline.sample_uniform(s, e, clip_frames))
+
+    if tail_seconds > 0 and tail_frames > 0:
+        t_lo = max(timeline.start, cutoff - tail_seconds)
+        if cutoff > t_lo:
+            intervals.append((round(t_lo, 3), _floor_ms(cutoff)))
+            pts.extend(timeline.sample_uniform(t_lo, cutoff, tail_frames))
+
+    if bg_frames > 0:
+        pts.extend(timeline.sample_uniform(timeline.start, cutoff, bg_frames))
+
+    merged = sorted({t for t in pts if timeline.start - 1e-6 <= t <= cutoff + 1e-6})
+    if len(merged) > max_budget:
+        # Uniformly thin while preserving last frame <= cutoff
+        step_idx = [round(i * (len(merged) - 1) / (max_budget - 1)) for i in range(max_budget)]
+        merged = [merged[i] for i in step_idx]
+    return EvidenceSelection(
+        strategy="M3-Focus",
+        point_timestamps=merged,
+        interval_timestamps=intervals,
+        evidence_bundle=bundle,
+        trace={"frames": len(merged), **(getattr(bundle, "trace", {}) or {})},
     )

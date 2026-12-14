@@ -1,0 +1,9 @@
+{
+  "hours": 25,
+  "days": 25,
+  "calls": 50,
+  "summary_input_tokens": 79929,
+  "summary_output_tokens": 18356,
+  "elapsed_seconds": 121.131,
+  "mode": "qwen"
+}

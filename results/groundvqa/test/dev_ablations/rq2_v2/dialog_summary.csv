@@ -1,0 +1,7 @@
+﻿method,n,correct,accuracy,asked,asked_clear,ambiguous_correct,ambiguous_total,ambiguous_accuracy,clear_correct,clear_total,clear_accuracy,unnecessary_followup_rate,missed_ambiguity_rate
+guess,10,8,0.8,0,0,3,5,0.6,5,5,1.0,0.0,1.0
+always_append,10,8,0.8,10,5,3,5,0.6,5,5,1.0,1.0,0.0
+ask_if_proposed,10,8,0.8,10,5,3,5,0.6,5,5,1.0,1.0,0.0
+guarded_rewrite,10,9,0.9,5,0,4,5,0.8,5,5,1.0,0.0,0.0
+grounded_raw,10,8,0.8,1,0,3,5,0.6,5,5,1.0,0.0,0.8
+grounded_guarded,10,8,0.8,1,0,3,5,0.6,5,5,1.0,0.0,0.8

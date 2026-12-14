@@ -1,0 +1,10 @@
+﻿experiment,method,questions,answer_accuracy,answer_success_rate,accuracy_on_success,memory_recall_at_3,evidence_hit_rate,avg_frames,temporal_validity,avg_retrieval_latency_ms,avg_answer_latency_ms,median_latency_ms,p95_latency_ms,avg_end_to_end_latency_ms,avg_query_tokens,total_input_tokens,total_output_tokens,answer_errors,memory_storage_bytes
+dev-8b-ablations,M2-causal,20,0.65,1.0,0.65,0.45,0.9,12.75,1.0,0.56,873.35,792.01,1420.55,873.91,2915.75,57046,1269,0,175469
+dev-8b-ablations,M2-hybrid,20,0.65,1.0,0.65,0.45,0.9,12.9,1.0,126.82,934.2,1065.19,1558.28,1061.02,2944.5,57614,1276,0,175469
+dev-8b-ablations,M2-rerank,20,0.5,1.0,0.5,0.55,0.95,12.25,1.0,685.35,1609.5,2354.07,3031.39,2294.85,3557.95,68732,2427,0,175469
+dev-8b-ablations,M3-Focus,20,0.55,1.0,0.55,0.55,1.0,24.8,1.0,10.72,2161.6,1805.36,3610.36,2172.32,5878.3,115147,2419,0,175469
+dev-8b-ablations,M3-Focus+Count,20,0.55,1.0,0.55,0.55,1.0,25.4,1.0,27.6,2062.6,1828.61,3050.68,2090.2,5988.25,117367,2398,0,175469
+dev-8b-ablations,M3-Focus-no-emb,20,0.55,1.0,0.55,0.65,1.0,25.0,1.0,505.45,2582.25,2321.23,6402.42,3087.7,5920.65,116085,2328,0,175469
+dev-8b-ablations,M3-Focus-no-rerank,20,0.7,1.0,0.7,0.45,0.95,25.1,1.0,7.4,1424.6,1297.22,2149.63,1432.0,5204.65,102813,1280,0,175469
+dev-8b-ablations,M3-Focus-no-bg,20,0.5,1.0,0.5,0.55,1.0,20.35,1.0,8.93,1982.05,1659.97,3740.7,1990.98,5066.95,98870,2469,0,175469
+dev-8b-ablations,M3-Focus-no-tail,20,0.5,1.0,0.5,0.55,0.7,19.25,1.0,9.76,1328.25,1322.97,1803.47,1338.01,4873.0,94840,2620,0,175469

@@ -21,7 +21,9 @@ from egomemory.clarify import (
     guarded_followup,
     needs_count,
     rewrite_clarified_question,
+    select_candidate_span,
 )
+from egomemory.strategies import EvidenceSelection
 from egomemory.datasets import LETTERS, PublicGroundVQAQuestion, load_groundvqa_split
 from egomemory.service import ACService
 from egomemory.video import VideoTimeline
@@ -164,6 +166,14 @@ def cmd_ambiguity_eval(args: argparse.Namespace) -> None:
         verify_evidence=False,
         base_url=args.base_url,
     )
+    answerer_640 = QwenACAnswerer(
+        args.output_dir / "ans_cache",
+        provider=args.provider,
+        model=args.model,
+        verify_evidence=False,
+        base_url=args.base_url,
+        image_max_side=640,
+    )
 
     def run_one(pack: tuple[dict, PublicGroundVQAQuestion, VideoTimeline]) -> dict:
         entry, q, tl = pack
@@ -221,6 +231,37 @@ def cmd_ambiguity_eval(args: argparse.Namespace) -> None:
             rewrite_tokens = 0
             rewrite_ms = 0
 
+        # C2+: Candidate-grounded router + span-focused resolution
+        g_ask, g_meta = review.clarify_grounded(q)
+        g_cands = g_meta.get("candidates", [])
+        g_guarded = guarded_followup(q.question, g_ask)
+        # Apply C2+ focus when ambiguity confirmed & reply resolves candidate
+        if g_ask and reply_text:
+            rw_g = rewrite_clarified_question(
+                q,
+                g_guarded or g_ask,
+                reply_text,
+                args.output_dir / "rewrite_cache",
+                provider=args.provider,
+                model=args.model,
+                base_url=args.base_url,
+            )
+            q_g = replace(q, question=rw_g["question"]) if rw_g["intent_ok"] else q_appended
+            span = select_candidate_span(g_cands, reply_text)
+            if span is not None:
+                lo = max(tl.start, span[0] - 3.0)
+                hi = min(tl.end, q_g.query_time, span[1] + 3.0)
+                span_pts = tl.sample_uniform(lo, hi, 24) if hi > lo else []
+                ctx_pts = tl.sample_uniform(tl.start, min(tl.end, q_g.query_time), 4)
+                pts_g = sorted({t for t in [*span_pts, *ctx_pts] if t <= q_g.query_time + 1e-6})
+                sel_g = EvidenceSelection(strategy="C2+-span", point_timestamps=pts_g, interval_timestamps=[(lo, hi)])
+            else:
+                sel_g = ACService(q.video_id, tl, m1_frames=64).select_evidence(q_g.query_time, q_g.question, "M1")
+            ans_g_raw = answerer_640.answer(q_g.answerer_item(), sel_g, tl)
+        else:
+            ans_g_raw = ans_direct
+        ans_g_guarded = ans_g_raw if g_guarded else ans_direct
+
         norm_choices = [" ".join(c.split()) for c in q.choices]
         gold_text = " ".join(str(ann["answer"]).split())
         gold_letter = LETTERS[norm_choices.index(gold_text)]
@@ -238,6 +279,10 @@ def cmd_ambiguity_eval(args: argparse.Namespace) -> None:
             "always_append": ans_app.answer,
             "ask_if_proposed": ans_app.answer if ask else ans_direct.answer,
             "guarded_rewrite": ans_res.answer,
+            "grounded_raw": ans_g_raw.answer,
+            "grounded_ask": bool(g_ask),
+            "grounded_guarded": ans_g_guarded.answer,
+            "grounded_guarded_ask": bool(g_guarded),
             "proposed_ask": bool(ask),
             "proposed_followup": ask or "",
             "guarded_ask": bool(guarded),
@@ -273,6 +318,8 @@ def cmd_ambiguity_eval(args: argparse.Namespace) -> None:
         ("always_append", "always_append", lambda r: True),
         ("ask_if_proposed", "ask_if_proposed", lambda r: bool(r["proposed_ask"])),
         ("guarded_rewrite", "guarded_rewrite", lambda r: bool(r["guarded_ask"])),
+        ("grounded_raw", "grounded_raw", lambda r: bool(r["grounded_ask"])),
+        ("grounded_guarded", "grounded_guarded", lambda r: bool(r["grounded_guarded_ask"])),
     ]
     summary_rows = []
     for name, pred_key, asked_fn in summary_methods:

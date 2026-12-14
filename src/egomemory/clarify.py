@@ -193,6 +193,60 @@ def rewrite_clarified_question(
     return data
 
 
+
+
+def _parse_candidates(payload: dict[str, Any], query_time: float) -> list[dict[str, Any]]:
+    raw_cands = payload.get("candidates")
+    if not isinstance(raw_cands, list):
+        return []
+    out: list[dict[str, Any]] = []
+    for idx, c in enumerate(raw_cands, 1):
+        if not isinstance(c, dict):
+            continue
+        try:
+            s = max(0.0, min(float(query_time), float(c.get("start_sec", 0.0))))
+            e = max(s, min(float(query_time), float(c.get("end_sec", query_time))))
+        except (TypeError, ValueError):
+            continue
+        out.append({
+            "id": str(c.get("id") or f"c{idx}"),
+            "desc": str(c.get("desc") or "").strip(),
+            "start_sec": round(s, 3),
+            "end_sec": round(e, 3),
+        })
+    out.sort(key=lambda item: (item["start_sec"], item["end_sec"]))
+    return out
+
+
+def select_candidate_span(
+    candidates: Sequence[dict[str, Any]],
+    reply: str,
+) -> tuple[float, float] | None:
+    if not candidates:
+        return None
+    low = (reply or "").lower()
+    ordered = sorted(candidates, key=lambda c: (float(c["start_sec"]), float(c["end_sec"])))
+    if re.search(r"\b(later|second|last|recent|newer|after)\b", low):
+        chosen = ordered[-1]
+        return float(chosen["start_sec"]), float(chosen["end_sec"])
+    if re.search(r"\b(earlier|first|initial|older|before)\b", low):
+        chosen = ordered[0]
+        return float(chosen["start_sec"]), float(chosen["end_sec"])
+    # Overlap with keywords in description
+    reply_words = {w for w in re.findall(r"[a-z0-9]+", low) if len(w) >= 3}
+    best = None
+    best_overlap = 0
+    for c in ordered:
+        desc_words = {w for w in re.findall(r"[a-z0-9]+", c.get("desc", "").lower()) if len(w) >= 3}
+        ov = len(reply_words & desc_words)
+        if ov > best_overlap:
+            best_overlap = ov
+            best = c
+    if best is not None:
+        return float(best["start_sec"]), float(best["end_sec"])
+    return None
+
+
 class VisualReview:
     """Cached OpenAI-compatible VLM helper for ambiguity clarification and event counting."""
 
@@ -321,6 +375,34 @@ class VisualReview:
         return ask, {
             "raw": record["raw"],
             "parsed": parsed,
+            "times": record["times"],
+            "input_tokens": int(record.get("input_tokens", 0)),
+            "output_tokens": int(record.get("output_tokens", 0)),
+            "latency_ms": int(record.get("latency_ms", 0)),
+        }
+
+    def clarify_grounded(self, question: PublicGroundVQAQuestion) -> tuple[str | None, dict[str, Any]]:
+        times = self.timeline.sample_uniform(self.timeline.start, question.query_time, 24)
+        prompt = (
+            "Step 1: List distinct candidate episodes or objects up to current time that could match the question, with [start_sec, end_sec] from the visible timestamps.\n"
+            "Step 2: Check whether the user's question ALREADY distinguishes one unique candidate (via an explicit timestamp like 2:24, color, order word like first/last/earlier/later, specific object, or specific action).\n"
+            "Only ask for clarification if TWO OR MORE distinct plausible candidates remain ambiguous AFTER applying all constraints in the question.\n"
+            "Return JSON only:\n"
+            '{"candidates": [{"id": "c1", "desc": "short", "start_sec": 0.0, "end_sec": 10.0}], "ambiguous_after_constraints": true or false, "followup": "one neutral question or empty"}'
+        )
+        record = self.inspect(question, prompt, times, side=512, limit=450)
+        parsed = record["result"]
+        cands = _parse_candidates(parsed, question.query_time)
+        amb_flag = bool(parsed.get("ambiguous_after_constraints"))
+        followup = str(parsed.get("followup") or "").strip()
+        if not amb_flag or not followup or len(cands) < 2:
+            ask = None
+        else:
+            ask = followup
+        return ask, {
+            "raw": record["raw"],
+            "parsed": parsed,
+            "candidates": cands,
             "times": record["times"],
             "input_tokens": int(record.get("input_tokens", 0)),
             "output_tokens": int(record.get("output_tokens", 0)),

@@ -1,6 +1,42 @@
 # C4 EgoMemory
 
-**在线演示** · [GitHub Pages Demo](https://xubin04.github.io/C4-EgoMemory/)
+**Live Demo** · [GitHub Pages Demo](https://xubin04.github.io/C4-EgoMemory/) · **Privacy** · [PRIVACY.md](PRIVACY.md) · **Deliverables** · [Poster (A2 PDF)](deliverables/poster/C4_EgoMemory_Poster_A2.pdf) · [Final Report (PDF)](deliverables/report/main.pdf)
+
+> **Research Question:** Can a strictly causal episodic memory index (`clip.end <= query_time`) match or beat 64-frame long-context video QA (`M1`) at a fraction of query tokens and latency, and when should a visual assistant ask a clarifying question instead of guessing or always asking?
+>
+> **Headline Result (Frozen Test-150, zero future leakage):** With `Qwen/Qwen3-VL-8B-Instruct`, **M3-Focus** achieves **60.00% accuracy** (90/150; 94.0% evidence hit) vs. **53.33%** for `M1` (`12,488 -> 5,987` tok/q, **2.1x fewer tokens**, **3.0x lower median latency** `13.85s -> 4.58s`). On `Qwen3-VL-30B-A3B`, **M2-causal** reaches **59.33%** vs. **49.33%** `M1` (`p = 0.0237`, **4.6x fewer tokens**). On paired `ambiguity_test` (`n=28`), naive `always_append` drops 8B accuracy (`57.1% -> 50.0%`, 100% unnecessary asks), whereas `guarded_rewrite` maintains accuracy (`57.1%` 8B, `60.7%` 4B/30B) at `7.1%–14.3%` unnecessary asks. Counting remains the main limitation (`40.0%–53.3%` on `n=15` counting items).
+
+## Frozen Test-150 Summary (3 Qwen3-VL Scales, `temporal_validity = 100%`, `answer_errors = 0`)
+
+Memory bank built once with `Qwen/Qwen3-VL-8B-Instruct` over 25 videos (`3.2526 h`, `398` 30s clips, `1.24 MB` JSON, `647,948 tok/h`; amortized break-even vs `M1`: **66.4 queries/h** for `M2-causal`, **99.7 queries/h** for `M3-Focus`).
+
+| Model | Best Memory / M1 | Acc (n=150) | Mem Recall@3 | Evid Hit | Avg Frames | Tok / Q | Median Latency |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `Qwen3-VL-4B` (Edge) | `M1` | 46.00% | 96.00% | 96.0% | 64.0 | 12,469 | 8,349 ms |
+| `Qwen3-VL-4B` (Edge) | **`M3-Focus-nr`** | **53.33%** | 53.33% | 90.7% | 24.5 | **5,275** | **1,542 ms** |
+| `Qwen3-VL-8B` (Mid) | `M0` (1-frame) | 45.33% | 6.00% | 6.0% | 1.0 | 336 | 465 ms |
+| `Qwen3-VL-8B` (Mid) | `M1` (64-frame) | 53.33% | 96.00% | 96.0% | 64.0 | 12,488 | 13,849 ms |
+| `Qwen3-VL-8B` (Mid) | `M2-causal` | 55.33% | 43.33% | 70.7% | 11.2 | **2,729** | **1,696 ms** |
+| `Qwen3-VL-8B` (Mid) | **`M3-Focus`** | **60.00%** | 59.33% | **94.0%** | 24.5 | 5,987 | 4,584 ms |
+| `Qwen3-VL-30B-A3B` | `M1` (64-frame) | 49.33% | 96.00% | 96.0% | 64.0 | 12,487 | 4,419 ms |
+| `Qwen3-VL-30B-A3B` | **`M2-causal`** | **59.33%** | 43.33% | 70.7% | 11.2 | **2,735** | **855 ms** |
+
+### Environment & Reproduction Commands
+
+Tested with Python 3.12, `vllm 0.35.0`, `torch 2.14.0`, `transformers 5.25.1`, `Qwen/Qwen3-Embedding-0.6B` (dense embeddings), and OpenAI-compatible local `vLLM` endpoints (`--base-url`).
+
+```bash
+# 1. Build memory (398 clips) + run frozen Test-150 (RQ1)
+python scripts/evaluate.py groundvqa --qa-json data_qaEgo4D/test/groundvqa-c4-short-test-150.json --memory-dir results/groundvqa/test/8b/memory --output-dir results/groundvqa/test/8b/rq1 --methods M0,M1,M2-text,M2,M2-causal,M3-Focus-no-rerank,M3-Focus --embedding-model Qwen/Qwen3-Embedding-0.6B --use-rerank --model Qwen/Qwen3-VL-8B-Instruct --base-url http://127.0.0.1:8150/v1
+
+# 2. Run paired Ambiguity Test-28 (RQ2)
+python scripts/run_clarify_and_count.py ambiguity-eval --cases-json data_qaEgo4D/test/ambiguity_test.json --output-dir results/groundvqa/test/8b/rq2 --model Qwen/Qwen3-VL-8B-Instruct --base-url http://127.0.0.1:8150/v1
+
+# 3. Recompute statistical tests, lookback/counting breakdowns, 6 figures & demo export (no GPU needed)
+python scripts/build_final_artifacts.py
+```
+
+---
 
 **A+C 开发集更新** · [时间戳记忆的抽帧与查询成本对照](reports/AC_FOCUS.md) · [复现实验](docs/AC_FOCUS_RUN.md) · [脱敏结果](results/ac_focus)
 

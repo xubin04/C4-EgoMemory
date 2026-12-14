@@ -1,0 +1,6 @@
+﻿experiment,method,questions,answer_accuracy,answer_success_rate,accuracy_on_success,evidence_recall_at_3,temporal_validity,avg_retrieval_latency_ms,avg_answer_latency_ms,median_latency_ms,p95_latency_ms,avg_end_to_end_latency_ms,avg_query_tokens,total_input_tokens,total_output_tokens,answer_errors,memory_storage_bytes
+dev-8b-base,M0,20,0.35,1.0,0.35,0.15,1.0,0.01,460.4,416.51,756.12,460.41,331.2,5732,892,0,0
+dev-8b-base,M1,20,0.6,1.0,0.6,1.0,1.0,0.1,8922.9,9972.05,11973.47,8923.0,11904.35,236816,1271,0,0
+dev-8b-base,M2,20,0.55,1.0,0.55,0.45,1.0,0.3,1830.65,1805.5,2477.15,1830.95,3780.5,71912,3698,0,175469
+dev-8b-base,M2+,20,0.5,1.0,0.5,0.35,1.0,0.8,2022.7,1990.5,3035.6,2023.5,3732.55,70736,3915,0,175469
+dev-8b-base,M2-text,20,0.45,1.0,0.45,0.35,1.0,0.6,690.15,623.5,1206.15,690.75,592.7,10600,1254,0,175469

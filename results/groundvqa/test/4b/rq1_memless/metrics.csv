@@ -1,0 +1,6 @@
+﻿experiment,method,questions,answer_accuracy,answer_success_rate,accuracy_on_success,memory_recall_at_3,evidence_hit_rate,avg_frames,temporal_validity,avg_retrieval_latency_ms,avg_answer_latency_ms,median_latency_ms,p95_latency_ms,avg_end_to_end_latency_ms,avg_query_tokens,total_input_tokens,total_output_tokens,answer_errors,memory_storage_bytes
+test-4b-frozen,M0,150,0.4,1.0,0.4,0.06,0.06,1.0,1.0,0.0,355.8,334.0,565.95,355.8,333.21,44490,5491,0,0
+test-4b-frozen,M1,150,0.46,1.0,0.46,0.96,0.96,64.0,1.0,0.04,8237.53,8348.54,18715.74,8237.58,12468.6,1863804,6486,0,0
+test-4b-frozen,M2-text,150,0.4133,1.0,0.4133,0.4533,0.4533,0.0,1.0,0.9,539.11,449.69,924.25,540.02,581.95,77122,10170,0,1297573
+test-4b-frozen,M2-causal,150,0.4933,1.0,0.4933,0.4333,0.7067,11.2,1.0,0.68,765.35,635.62,1540.6,766.03,2721.53,399603,8627,0,1297573
+test-4b-frozen,M3-Focus-no-rerank,150,0.5333,1.0,0.5333,0.5333,0.9067,24.47,1.0,68.86,1629.55,1541.78,3403.19,1698.42,5275.07,783343,7918,0,1297573

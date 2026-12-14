@@ -1,0 +1,13 @@
+# Extra imports for the upstream GPU model, RagAgent, and the A+C media adapter.
+# Install together with the pinned ../EgoLife/EgoGPT[train] checkout.
+numpy==1.26.4
+opencv-python>=4.8,<4.12
+huggingface-hub==0.35.3
+openai==1.109.0
+azure-ai-inference==1.0.0b9
+PyYAML
+librosa==0.10.2.post1
+imageio-ffmpeg>=0.5
+chromadb==0.5.20
+posthog<4
+openai-whisper==20250625

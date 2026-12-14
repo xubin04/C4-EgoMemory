@@ -1,5 +1,76 @@
 # PROJECT_CONTEXT
 
+## C4 A+C visual evidence policies · 2026-12-14
+
+See [development results](reports/AC_FOCUS.md) and [commands](docs/AC_FOCUS_RUN.md).
+A keeps the 30 s manifest and uses real presentation timestamps in offline frame checks.
+C adds optional M2-Frames, M2-Focus and M2-Dual selections; the last reuses the original
+pre-rerank Top-3 as a sampling safeguard. M2-Budget is a separate length-based routing
+ablation. The fixed visual answer experiment is pending valid SiliconFlow credentials.
+No change to the B memory schema, original baselines, demo or test labels.
+Only anonymous development fixtures and aggregate pilot outputs belong in results/ac_focus.
+
+## Jake temporal retrieval ablations · 2026-12-12
+
+[Results, limitations and reproduction](reports/EGOLIFEQA_EVENTS.md)
+
+The event_window extension adds a search bound derived from the public upstream prompt,
+relative day and period preferences, and a penalty for repeated views on habit/count queries.
+Native and paper3 are unchanged. Both DeepSeek-V3.2 choice orders were run on exactly the same
+three clips per question. Accuracy increased from 269/500 to 276/500 (paired p=0.265).
+Strict hit counts rose from 113 to 125, with joint correctness and hit counts rising from 88 to 97.
+The hard window excludes all available annotated points on four questions. event_soft retains
+these points before day selection but reaches 123 strict hits. Within the selected hours, 343
+questions still contain at least one annotated point. Only 125 survive Top-3 selection.
+The GPU path accepts results/egolifeqa/jake_events/event_window as a frozen retrieval-only input.
+These results use the public caption bank and have no bearing on the untouched course test split.
+
+## EgoGPT video QA and fixed Top-3 · 2026-12-12
+
+[Runbook](docs/EGOGPT_VIDEO_QA.md) · [Retrieval and media traces](results/egolifeqa/videoqa_smoke)
+
+The paper3 policy shares upstream rewrite prompts, RagAgent.get_range and Chroma.custom_query.
+It keeps three clips even for last-time questions, while native keeps upstream query behavior.
+A three-query English transcript smoke run used Qwen on SiliconFlow and local OpenCLIP.
+All nine selected Jake MP4s were verified against their LFS digests and decoded at about 1 FPS.
+The full 500-question mix output is also usable as frozen input (980 distinct clips, 1,500 reads).
+The new GPU stage binds RagAgent.extract_evidence in video mode and RagAgent.get_answer
+to a local checkpoint. Captions and video controls share the same fallback prompt.
+Run both modes on a fixed trace and score them with --paired-modes on the trusted host.
+No CUDA generation accuracy is available yet. The Linux solver passed, with a separate Torch 2.1.2
+environment. Never mix these preflight traces into the published 500-question experiment.
+
+## EgoLifeQA · A1_JAKE · 2026-12-12
+
+[500-question analysis](reports/EGOLIFEQA_JAKE.md) · [Setup, offline replay and GPU steps](docs/EGOLIFEQA_JAKE_RUN.md)
+
+This benchmark is separate from the course development and test splits. The pinned Jake inventory
+spans seven days and yields 6,263 clip intervals. The public query file excludes gold answers,
+target times, annotated keywords and question categories. Only offline scoring reads those labels.
+The search adapter restricts upstream Chroma to completed clips before scoring. End-aligned
+captions and the diary prefix prevent future text from entering short, hourly or daily context.
+
+The public-caption experiments use RagAgent.get_answer with direct captions or an empty evidence
+dictionary. The agent policy calls upstream get_range for date and hour selection. The mix policy
+is a local Chinese BGE extension combining sentence and clip vectors. With DeepSeek-V3.2 it scores
+269/500 vs 157/500 without evidence, with strict Top-3 target coverage on 113 questions.
+The native policy uses RagAgent.query, OpenCLIP, and the upstream last-time branch. A separate
+GPU pipeline builds a model-only bank from raw media. Its full EgoGPT run is pending. Keep model
+outputs and public captions separate. Do not infer paper-equivalent results from public captions.
+
+## M2-Official · 2026-12-12
+
+[Dev findings and figures](reports/M2_OFFICIAL_DEV.md) · [Local and GPU instructions](docs/M2_OFFICIAL_RUN.md)
+
+The optional bridge loads EgoLife revision `7a97157908757cc898c26835b718653055ecc5f5`.
+It calls upstream RagAgent and Chroma in isolated per-video, per-cutoff stores.
+The upstream sentence Top-3 and the paper-aligned distinct clip Top-3 are separate rows.
+SiliconFlow Qwen and DeepSeek share routing. The GPU EgoGPT caption path is unverified
+on CUDA. The local runs used the existing v3 captions. No test questions were evaluated.
+The best exploratory dev score was 15/20, falling to 12/20 after permuting choices.
+The v3 reference still has the most jointly correct and temporally matched predictions.
+Keep the original v3 pipeline for paired comparisons.
+
 ## Current A+C architecture
 
 This repository implements the course C4 A+C scope around EgoLife/EgoButler:

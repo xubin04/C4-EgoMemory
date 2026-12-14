@@ -1,0 +1,15 @@
+﻿run,min_s,max_s,n,correct,prior_correct
+mix_deepseek,0,0,113,88,38
+mix_deepseek,1,30,27,17,7
+mix_deepseek,31,60,23,14,8
+mix_deepseek,61,300,66,35,16
+mix_deepseek,301,3600,104,51,44
+mix_deepseek,3601,86400,107,49,29
+mix_deepseek,86401,604800,60,15,15
+agent_qwen,0,0,84,61,32
+agent_qwen,1,30,22,15,7
+agent_qwen,31,60,16,9,6
+agent_qwen,61,300,48,21,15
+agent_qwen,301,3600,78,29,31
+agent_qwen,3601,86400,179,63,48
+agent_qwen,86401,604800,73,21,27

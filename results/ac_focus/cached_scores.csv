@@ -1,0 +1,7 @@
+method,n,correct,avg_query_tokens
+M0,20,6,574.2
+M1,20,16,14116.2
+M2-text,20,14,2877.1
+M2-Budget,20,16,5444.1
+M2-grounded,20,8,10042.8
+M2-short-grounded,20,10,11298.0

@@ -1,5 +1,21 @@
 # C4 EgoMemory
 
+**A+C 开发集更新** · [时间戳记忆的抽帧与查询成本对照](reports/AC_FOCUS.md) · [复现实验](docs/AC_FOCUS_RUN.md) · [脱敏结果](results/ac_focus)
+
+**M2+ 时间范围与重复事件检索** · [500 题对照与两张分析图](reports/EGOLIFEQA_EVENTS.md)
+
+相同的公开字幕和 DeepSeek-V3.2 下，主实验从 269 提高到 276 题，严格证据命中从 113 增至 125 题。多时刻题完整覆盖仍为 5/48。该结果来自扩展方法，原版 EgoGPT 的 GPU 实验仍需另跑。
+
+**EgoGPT 视频问答** · [租卡前先用三题试跑](docs/EGOGPT_VIDEO_QA.md) · [已验证的检索与视频时间记录](results/egolifeqa/videoqa_smoke)
+
+新增 paper3 固定三段检索，保留 native 上游分支。GPU 入口支持同一候选、同一模型下的纯字幕和原视频取证对照。CUDA 权重推理尚待验证。
+
+**EgoLifeQA · Jake 500 题** · [检索消融、模型对照与证据分析](reports/EGOLIFEQA_JAKE.md) · [复跑与多卡建库步骤](docs/EGOLIFEQA_JAKE_RUN.md)
+
+在公开视听字幕上，DeepSeek-V3.2 用句子和片段融合检索答对 269/500 题。无证据对照答对 157 题。仅 88 题同时答对并严格命中标注时刻。官方 EgoGPT 从视频生成描述的完整运行仍待 GPU 验证。
+
+**M2-Official** · [20 题实验报告与图表](reports/M2_OFFICIAL_DEV.md) · [官方 EgoRAG 接入和租卡运行步骤](docs/M2_OFFICIAL_RUN.md)
+
 面向课程 Track C4 的三人完整项目仓库。当前首批提交集中交付 **A（视频片段索引）+ C（分层检索与问答）**，并预留了 B（记忆构建）和 D（演示/系统集成）的协作接口与分支规范。
 
 面向课程 C4 EgoMemory 项目的 A（视频索引）与 C（检索问答）模块。实现以

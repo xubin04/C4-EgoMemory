@@ -1,0 +1,23 @@
+{
+  "upstream": "7a97157908757cc898c26835b718653055ecc5f5",
+  "policy": "hierarchy",
+  "kind": "audio",
+  "model": null,
+  "rotation": 0,
+  "count": 500,
+  "workers": 6,
+  "elapsed_s": 4.35,
+  "index": {
+    "encoder": "openclip",
+    "revision": "ViT-B-32/laion2b_s34b_b79k",
+    "kind": "audio",
+    "n": 6263,
+    "queries": 500,
+    "device": "cpu",
+    "seconds": 96.7,
+    "fingerprint": "a86e042f232bcec01b3126a02b705e07c69b34aa14f7a2e19401dabfd3677e2a",
+    "ids": "fcebda0222e77b5f1eca11661520464eb60e8011ecb4564e9e245aef74d6035a",
+    "vector_bytes": 13850752,
+    "audit": {}
+  }
+}

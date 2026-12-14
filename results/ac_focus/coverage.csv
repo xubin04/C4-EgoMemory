@@ -1,0 +1,6 @@
+method,n,hit,at_least_two,frames,clock
+M0,20,3,0,20,decoded
+M1,20,19,14,1280,decoded
+M2-Frames,20,16,15,1280,decoded
+M2-Focus,20,19,18,1275,decoded
+M2-Dual,20,20,19,1273,decoded

@@ -163,7 +163,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-当前版本运行 `python -m pytest -q` 通过（17 passed，无 torch 环境 1 skipped）。
+当前版本运行 `python -m pytest -q` 通过（22 passed，无 torch 环境 1 skipped）。
 
 ## 数据目录
 

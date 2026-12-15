@@ -15,7 +15,7 @@ This repository implements **C4-EgoMemory**, an academic course project for **CS
 - **UI walkthrough**: `docs/assets/egomemory_demo.mp4` is a self-contained rendering made strictly from cropped, non-identifiable hand and object keyframes and offline JSON metrics. It contains no raw video or audio.
 
 ## 3. Local-Only Inference & Browser Demo Privacy
-- **Local open-weight evaluation**: All frozen benchmark evaluations (`Qwen3-VL-4B-Instruct`, `Qwen3-VL-8B-Instruct`, `Qwen3-VL-30B-A3B-Instruct`, and `Qwen3-Embedding-0.6B`) ran locally on an isolated research server (`vllm 0.35.0`) with zero external commercial API data retention.
+- **Local open-weight evaluation**: All frozen benchmark evaluations (`Qwen3-VL-4B-Instruct`, `Qwen3-VL-8B-Instruct`, `Qwen3-VL-30B-A3B-Instruct`, `Gemma-3-12B-it`, and `Qwen3-Embedding-0.6B`) ran locally on an isolated research server (`vllm 0.35.0`) with zero external commercial API data retention.
 - **Zero-upload browser playback (`docs/`)**: The static [GitHub Pages Demo](https://xubin04.github.io/C4-EgoMemory/) renders pre-computed JSON exports in the client browser. When users optionally load a local `.mp4` file for synchronized causal preview, playback uses `URL.createObjectURL` purely in browser memory—**no video bytes, queries, or cookies leave the user's machine**.
 
 ## 4. Release, Blurring & Deletion Policy

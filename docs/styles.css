@@ -13,14 +13,14 @@
 #method .equation{margin:16px 0 24px}
 .diagnostics>div{min-width:0}
 .paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;margin-top:32px}
-.paper-grid figure{margin:0;border-top:2px solid var(--line)}
-.paper-grid a{display:grid;background:white;padding:10px;aspect-ratio:16/9;align-items:center}
+.paper-grid figure{margin:0;border-top:2px solid var(--line);display:flex;flex-direction:column}
+.paper-grid a{flex:1;display:flex;align-items:center;justify-content:center;background:white;padding:10px;aspect-ratio:16/9}
 #results .paper-grid a{aspect-ratio:auto;padding:10px 0}
 @media(min-width:761px){
  #results .paper-grid a{aspect-ratio:5/2}
  #results .paper-grid figure:nth-child(n+3) a{aspect-ratio:3/1}
 }
-.paper-grid img{width:100%;display:block}
+.paper-grid img{width:100%;height:auto;max-height:100%;object-fit:contain;display:block}
 .paper-grid figcaption{padding:10px 0;color:var(--muted);font-size:14px}
 @media(max-width:940px){
  .screening{grid-template-columns:minmax(0,1fr);gap:14px}

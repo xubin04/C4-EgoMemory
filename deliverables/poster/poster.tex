@@ -38,7 +38,7 @@
   \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3mm]{figures/#4.pdf}};}
 \newcommand{\linkqr}[4]{%
   \node[anchor=north] at (#1,512) {\href{#4}{\includegraphics[width=46mm]{figures/#2.png}}};
-  \txt{center}{#1}{566}{15}{Plum}{\textbf{#3}}}
+  \txt{center}{#1}{565}{16}{Plum}{\textbf{#3}}}
 \newcommand{\score}[5]{#1 & #2 & #3 & \textbf{#4} & #5\\}
 \begin{document}
 \noindent\begin{tikzpicture}[remember picture,overlay]
@@ -81,28 +81,28 @@
 \fill[Mist] (284,86) rectangle (408,243);
 \fill[Plum] (284,86) rectangle (408,87);
 \txt{west}{290}{96}{19}{Plum}{\textbf{What can the model see at time t?}}
-\txt{west}{290}{108}{17}{Ink}{Eligible(t): c.end $\leq$ t}
-\txt{west}{290}{117}{17}{Ink}{Frames: $\tau \leq$ t, including the active clip}
-\txt{west}{290}{126}{16}{Ink}{M3-Focus averages $<$ 25 frames per query.}
-\fill[Rule] (290,133) rectangle (402,133.4);
-\txt{west}{290}{145}{32}{Plum}{\textbf{60.0\%}}
-\txt{west}{290}{156}{16}{Ink}{8B M3-Focus accuracy on Test-150}
-\txt{west}{290}{164}{16}{Ink}{+6.67 pts vs. 64-frame M1}
-\fill[Rule] (290,171) rectangle (402,171.4);
-\txt{west}{290}{182}{24}{Teal}{\textbf{2.1$\times$--4.6$\times$ fewer tokens}}
-\txt{west}{290}{193}{18}{Teal}{\textbf{3.0$\times$--6.5$\times$ lower median latency}}
-\txt{west}{290}{203}{16}{Ink}{Across 4 VLMs from 2 model families}
-\fill[Rule] (290,210) rectangle (402,210.4);
-\txt{west}{290}{221}{26}{Plum}{\textbf{7.1\%--14.3\%}}
-\txt{west}{290}{232}{16}{Ink}{Unnecessary follow-ups with C2,}
-\txt{west}{290}{239}{16}{Ink}{down from 100\% with unconditional asking}
+\txt{west}{290}{107}{17}{Ink}{Eligible(t): c.end $\leq$ t}
+\txt{west}{290}{116}{17}{Ink}{Frames: $\tau \leq$ t, including the active clip}
+\txt{west}{290}{125}{16}{Ink}{M3-Focus averages $<$ 25 frames per query.}
+\fill[Rule] (290,132) rectangle (402,132.4);
+\txt{west}{290}{143}{32}{Plum}{\textbf{60.0\%}}
+\txt{west}{290}{154}{16}{Ink}{8B M3-Focus accuracy on Test-150}
+\txt{west}{290}{162}{16}{Ink}{+6.67 pts vs. 64-frame M1}
+\fill[Rule] (290,169) rectangle (402,169.4);
+\txt{west}{290}{180}{24}{Teal}{\textbf{2.1$\times$--4.6$\times$ fewer tokens}}
+\txt{west}{290}{190}{18}{Teal}{\textbf{3.0$\times$--6.5$\times$ lower median latency}}
+\txt{west}{290}{200}{16}{Ink}{Across 4 VLMs from 2 model families}
+\fill[Rule] (290,207) rectangle (402,207.4);
+\txt{west}{290}{217}{26}{Plum}{\textbf{7.1\%--14.3\%}}
+\txt{west}{290}{227}{16}{Ink}{Unnecessary follow-ups with C2,}
+\txt{west}{290}{235}{16}{Ink}{down from 100\% with unconditional asking}
 
 \strip{12}{248}{230}{Multi-Scale \& Cross-Family Pareto Frontier}
 \strip{252}{248}{156}{Selective Clarification Under Ambiguity}
-\plot{24}{261}{206}{fig1_pareto_frontier}
-\plot{252}{265}{156}{fig6_rq2_clarification}
-\node[anchor=north west] at (14,360) {%
-  \sffamily\sizeat{15bp}{18bp}\color{Ink}\setlength{\tabcolsep}{0pt}%
+\plot{14}{265}{226}{fig1_pareto_frontier}
+\plot{252}{264}{156}{fig6_rq2_clarification}
+\node[anchor=north west] at (14,357) {%
+  \sffamily\sizeat{16bp}{19bp}\color{Ink}\setlength{\tabcolsep}{0pt}%
   \renewcommand{\arraystretch}{1.10}%
   \begin{tabular*}{226mm}{@{\extracolsep{\fill}}llrrr@{}}
   \toprule
@@ -116,13 +116,13 @@
   \end{tabular*}};
 \txt{west}{14}{406}{16}{Navy}{\textbf{8B M3-Focus breaks even at 99.7 queries per video hour.}}
 
-\txt{west}{254}{341}{18}{Plum}{\textbf{When does a follow-up help?}}
-\txt{west}{254}{353}{16}{Ink}{C2 checks whether the question already identifies}
-\txt{west}{254}{361}{16}{Ink}{the object. It preserves the user's intent when it}
-\txt{west}{254}{369}{16}{Ink}{rewrites a question after clarification.}
-\txt{west}{254}{380}{16}{Ink}{C2 reaches 57.1\%--60.7\% accuracy on Test-28.}
-\txt{west}{254}{388}{16}{Ink}{Always asking drops 8B accuracy to 50.0\%.}
-\txt{west}{254}{399}{16}{Navy}{\textbf{On 4B, C2 misses 85.7\% of ambiguous requests.}}
+\txt{west}{254}{323}{18}{Plum}{\textbf{When does a follow-up help?}}
+\txt{west}{254}{338}{16}{Ink}{C2 checks whether the question already identifies}
+\txt{west}{254}{348}{16}{Ink}{the object. It preserves the user's intent when it}
+\txt{west}{254}{358}{16}{Ink}{rewrites a question after clarification.}
+\txt{west}{254}{374}{16}{Ink}{C2 reaches 57.1\%--60.7\% accuracy on Test-28.}
+\txt{west}{254}{384}{16}{Ink}{Always asking drops 8B accuracy to 50.0\%.}
+\txt{west}{254}{406}{16}{Navy}{\textbf{On 4B, C2 misses 85.7\% of ambiguous requests.}}
 
 \strip{12}{416}{256}{What the Camera Saw (Cropped Ego4D Keyframes)}
 \plot{14}{431}{252}{fig_qualitative_cases}

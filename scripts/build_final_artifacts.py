@@ -451,18 +451,18 @@ def extract_curated_cases(
 
 def configure_style() -> None:
     plt.rcParams.update({
-        "font.family": "DejaVu Sans", "font.size": 11, "pdf.fonttype": 42,
+        "font.family": "DejaVu Sans", "font.size": 12, "pdf.fonttype": 42,
         "figure.facecolor": PAL["white"], "axes.facecolor": "#FAFBFD",
         "text.color": PAL["ink"], "axes.labelcolor": PAL["slate"],
-        "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlepad": 10,
+        "axes.titlesize": 13, "axes.titleweight": "bold", "axes.titlepad": 6, "savefig.pad_inches": .045,
         "axes.edgecolor": PAL["gray"], "axes.linewidth": 0.8,
         "axes.spines.top": False, "axes.spines.right": False,
         "xtick.color": PAL["slate"], "ytick.color": PAL["slate"],
         "xtick.major.size": 0, "ytick.major.size": 0,
-        "xtick.major.pad": 6, "ytick.major.pad": 5,
+        "xtick.major.pad": 4, "ytick.major.pad": 5,
         "axes.axisbelow": True, "axes.grid": True, "axes.grid.axis": "y",
         "grid.color": PAL["grid"], "grid.linestyle": "--", "grid.linewidth": 0.85,
-        "legend.frameon": False, "legend.fontsize": 10, "legend.columnspacing": 1.5,
+        "legend.frameon": False, "legend.fontsize": 11.5, "legend.columnspacing": 1.5,
         "legend.handletextpad": 0.5,
     })
 
@@ -471,18 +471,21 @@ def save_fig(fig: plt.Figure, stem: str) -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=300, bbox_inches="tight")
+    assets = ROOT / "docs" / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    fig.savefig(assets / f"{stem}.png", dpi=2 * 96, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_fig1_pareto(bundles: dict[str, dict[str, Any]], tests: dict[str, Any]) -> None:
     """Pair uniform sampling with the most accurate memory readout per model."""
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.2), sharey=True, gridspec_kw={"wspace": 0.10})
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 2.55), sharey=True, gridspec_kw={"wspace": 0.10})
     for ax, field, title, unit in [
         (axes[0], "avg_query_tokens", "A   Query budget", "Mean tokens per question (thousands)"),
         (axes[1], "median_latency_ms", "B   Response time", "Median latency (seconds, log scale)"),
     ]:
         ax.set_title(title, loc="left")
-        ax.set_xlabel(unit, labelpad=7)
+        ax.set_xlabel(unit, labelpad=4)
         points = []
         for key, (name, color, marker) in MODELS.items():
             rows = {r["method"]: r for r in bundles[key]["metrics"]}
@@ -502,7 +505,7 @@ def plot_fig1_pareto(bundles: dict[str, dict[str, Any]], tests: dict[str, Any]) 
                 front.append((x, y))
         ax.plot(*zip(*front), color=PAL["slate"], lw=1.25, ls=(0, (3, 2)), zorder=1)
         ax.annotate("Better", xy=(.045, .51), xytext=(.14, .24), xycoords="axes fraction",
-                    ha="center", color=PAL["slate"], weight="bold", fontsize=10,
+                    ha="center", color=PAL["slate"], weight="bold", fontsize=11,
                     arrowprops=dict(arrowstyle="-|>", color=PAL["slate"], lw=1.4))
         ax.set_ylim(41.5, 62.5)
         ax.set_yticks([44, 48, 52, 56, 60])
@@ -510,8 +513,8 @@ def plot_fig1_pareto(bundles: dict[str, dict[str, Any]], tests: dict[str, Any]) 
     axes[1].set(xscale="log", xlim=(0.55, 270))
     axes[1].set_xticks([1, 3, 10, 30, 100, 200], ["1", "3", "10", "30", "100", "200"])
     axes[1].minorticks_off()
-    fig.text(.52, 1.075, "Open: M1 (64 frames)      Filled: best memory method      Dashed: Pareto frontier",
-             ha="center", weight="bold", fontsize=11, color=PAL["slate"])
+    fig.text(.52, 1.065, "Open: M1 (64 frames)      Filled: best memory method      Dashed: Pareto frontier",
+             ha="center", weight="bold", fontsize=12, color=PAL["slate"])
     for i, key in enumerate(["8B", "30B-A3B", "4B", "Gemma-3-12B"]):
         name, color, marker = MODELS[key]
         rows = {r["method"]: r for r in bundles[key]["metrics"]}
@@ -526,13 +529,13 @@ def plot_fig1_pareto(bundles: dict[str, dict[str, Any]], tests: dict[str, Any]) 
             detail = f"{tok:.1f}× tok · " + detail
         if key == "4B":
             detail = f"p = {tests['4b_M3_Focus_vs_M1']['p_value']:.3f}"
-        x, y = .055 + .484 * (i % 2), -.165 - .112 * (i // 2)
-        fig.add_artist(plt.Rectangle((x, y - .045), .47, .095, transform=fig.transFigure,
+        x, y = .055 + .484 * (i % 2), -.20 - .13 * (i // 2)
+        fig.add_artist(plt.Rectangle((x, y - .055), .47, .11, transform=fig.transFigure,
                                      facecolor=color, alpha=.08, lw=0))
         fig.add_artist(plt.Line2D([x + .019], [y], marker=marker, ms=8, color=color,
                                   transform=fig.transFigure))
-        fig.text(x + .036, y, name, va="center", weight="bold", fontsize=10)
-        fig.text(x + .452, y, f"+{gain:.1f} pts · {detail}", va="center", ha="right", fontsize=10)
+        fig.text(x + .036, y, name, va="center", weight="bold", fontsize=11)
+        fig.text(x + .452, y, f"+{gain:.1f} pts · {detail}", va="center", ha="right", fontsize=11)
     save_fig(fig, "fig1_pareto_frontier")
 
 
@@ -544,15 +547,15 @@ def plot_fig2_ablation(dev_base: list[dict[str, Any]], dev_abl: list[dict[str, A
         "M2": "Completed\nclips", "M2-causal": "Active\nclip",
         "M3-Focus-no-rerank": "Focus w/o\nreranking", "M3-Focus": "Focus with\nreranking",
     }
-    fig, ax = plt.subplots(figsize=(10.2, 3.5))
+    fig, ax = plt.subplots(figsize=(10.2, 2.87))
     x = np.arange(len(methods))
     for split, offset, label, color in [
         (dev, -0.20, "Development (n = 20)", PAL["navy_light"]),
         (test, 0.20, "Frozen test (n = 150)", PAL["navy"]),
     ]:
         bars = ax.bar(x + offset, [100 * split[m] for m in methods], 0.38, label=label, color=color)
-        ax.bar_label(bars, fmt="%.1f", padding=3, fontsize=9)
-    ax.set_xticks(x, list(methods.values()), fontsize=10)
+        ax.bar_label(bars, fmt="%.1f", padding=2, fontsize=10.5)
+    ax.set_xticks(x, list(methods.values()), fontsize=11)
     ax.set(ylabel="QA accuracy (%)", ylim=(0, 85))
     ax.set_title("Qwen3-VL-8B", loc="left")
     ax.legend(loc="lower right", ncol=2, bbox_to_anchor=(1, 1))
@@ -572,7 +575,7 @@ def plot_fig3_breakeven(b8: dict[str, Any]) -> dict[str, Any]:
         ("M2-text", "M2-text (Caption Only)", "ochre", ":", "s"),
     ]
     breakeven = {}
-    fig, axes = plt.subplots(1, 2, figsize=(9.8, 3.3), gridspec_kw={"wspace": 0.34})
+    fig, axes = plt.subplots(1, 2, figsize=(9.8, 1.66), gridspec_kw={"wspace": 0.34})
     for method, key, hue, style, marker in curves:
         rate = tokens[method]
         saving = tokens["M1"] - rate
@@ -595,23 +598,24 @@ def plot_fig3_breakeven(b8: dict[str, Any]) -> dict[str, Any]:
                 ax.plot(crossing, y, marker, color=PAL[hue], ms=9, mec="white", mew=.9, zorder=4)
                 if method == "M3-Focus":
                     ax.axvspan(crossing, xmax, color=PAL["teal"], alpha=.065, lw=0)
-                dx, dy = {"M2-text": (-36, -12), "M2-causal": (29, -32), "M3-Focus": (-8, 19)}[method]
+                dx, dy = {"M2-text": (-6, -19), "M2-causal": (27, -24), "M3-Focus": (-15, 15)}[method]
                 ax.annotate(f"{crossing:.1f}", (crossing, y), xytext=(dx, dy), ha="center",
-                            va="center", textcoords="offset points", fontsize=11, weight="bold",
+                            va="center", textcoords="offset points", fontsize=12, weight="bold",
                             bbox=dict(fc="white", ec="none", pad=1.2),
                             arrowprops={"arrowstyle": "-", "color": PAL["gray"], "shrinkB": 5})
-    axes[0].set(xlabel="Queries per video hour", ylabel="Tokens (millions)", xticks=[0, 50, 100, 150])
+    axes[0].set(xlabel="Queries per video hour", ylabel="Tokens (millions)", xticks=[0, 50, 100, 150],
+                yticks=[0, .5, 1, 1.5])
     axes[1].set(xlabel="Queries per video", ylabel="Tokens (thousands)", xticks=[0, 5, 10, 15, 20])
     axes[0].set_title("A   One hour of video", loc="left")
     axes[1].set_title("B   Average test video", loc="left")
-    fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.5, 1.02))
+    fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.5, 1.01))
     save_fig(fig, "fig3_breakeven_cost")
     return {"index_tokens_per_hour": round(i_hour, 2), "index_tokens_per_video": round(i_video, 2),
             "m1_tokens_per_query": tokens["M1"], "methods": breakeven}
 
 
 def plot_fig4_quadrants_and_counting(bundles: dict[str, dict[str, Any]], qtype_out: dict[str, Any]) -> None:
-    fig, (left, right) = plt.subplots(1, 2, figsize=(10, 3.25), gridspec_kw={"wspace": 0.31})
+    fig, (left, right) = plt.subplots(1, 2, figsize=(10, 1.79), gridspec_kw={"wspace": 0.31})
     methods = ["M1", "M2-text", "M2", "M2-causal", "M3-Focus-no-rerank", "M3-Focus"]
     errors = bundles["8B"]["error_summary"]
     x = np.arange(len(methods))
@@ -626,12 +630,12 @@ def plot_fig4_quadrants_and_counting(bundles: dict[str, dict[str, Any]], qtype_o
         bars = left.bar(x, counts, bottom=base, label=label, color=PAL[hue], width=0.76,
                         hatch=hatch, edgecolor="white", linewidth=0.7)
         if key == "retrieved_and_correct":
-            left.bar_label(bars, label_type="center", color="white", fontsize=10, weight="bold")
+            left.bar_label(bars, label_type="center", color="white", fontsize=11, weight="bold")
         base += counts
-    left.set_xticks(x, ["M1", "Text", "M2", "Active", "No RR", "Focus"], fontsize=9)
+    left.set_xticks(x, ["M1", "Text", "M2", "Active", "No RR", "Focus"], fontsize=10.5)
     left.set(ylabel="Questions", ylim=(0, 150), yticks=[0, 50, 100, 150])
     left.set_title("A   Retrieval and answers (8B)", loc="left")
-    left.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, handlelength=1.3)
+    left.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2, handlelength=1.3)
 
     x = np.arange(len(MODELS))
     for category, offset, color, label in [
@@ -646,12 +650,12 @@ def plot_fig4_quadrants_and_counting(bundles: dict[str, dict[str, Any]], qtype_o
         right.errorbar(x + offset, scores, yerr=[scores - ci[:, 0], ci[:, 1] - scores],
                        color=PAL["ink"], fmt=".", capsize=3.5, lw=1.35)
         for rect, score, upper in zip(bars, scores, ci[:, 1]):
-            right.text(rect.get_x() + rect.get_width()/2, upper + 1.8, f"{score:.1f}", ha="center",
-                       fontsize=8.5, color=PAL["ink"], weight="bold")
-    right.set_xticks(x, ["4B", "8B", "30B-A3B", "Gemma 12B"], fontsize=9)
-    right.set(ylabel="QA accuracy (%)", ylim=(0, 90))
+            right.text(rect.get_x() + rect.get_width()/2, upper + 3.5, f"{score:.1f}", ha="center",
+                       fontsize=10, color=PAL["ink"], weight="bold")
+    right.set_xticks(x, ["4B", "8B", "30B-A3B", "Gemma 12B"], fontsize=10.5)
+    right.set(ylabel="QA accuracy (%)", ylim=(0, 95), yticks=[0, 25, 50, 75])
     right.set_title("B   Counting with M3-Focus", loc="left")
-    right.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), handlelength=1.3)
+    right.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), handlelength=1.3)
     save_fig(fig, "fig4_quadrant_breakdown")
 
 
@@ -660,7 +664,7 @@ def plot_fig5_lookback(lookback_out: dict[str, Any]) -> None:
     b8 = lookback_out["8B"]
     ns = {r["bucket"]: r["n"] for r in b8["M3-Focus"]}
     x = np.arange(len(buckets))
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.5), sharey=True, gridspec_kw={"wspace": 0.13})
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.22), sharey=True, gridspec_kw={"wspace": 0.13})
     for ax, field, title in [
         (axes[0], "accuracy", "A   QA accuracy"),
         (axes[1], "evidence_hit_rate", "B   Evidence coverage"),
@@ -675,7 +679,7 @@ def plot_fig5_lookback(lookback_out: dict[str, Any]) -> None:
             shift = {"M0": -.15, "M1": -.05, "M2-causal": .05, "M3-Focus": .15}[method]
             ax.plot(x + shift, [scores[b] for b in buckets], marker=marker, lw=2, ls=ls, color=PAL[hue],
                     label=label if ax is axes[0] else None)
-        ax.set_xticks(x, [f"{b[:-1]}\n(n = {ns[b]})" for b in buckets], fontsize=10)
+        ax.set_xticks(x, [f"{b[:-1]}\n(n = {ns[b]})" for b in buckets], fontsize=11)
         ax.axvspan(len(x) - 1.5, len(x) - .6, color=PAL["ochre"], alpha=.09, lw=0)
         ax.set(ylim=(-4, 105), xlim=(-.35, len(x)-.6), xlabel="Time since evidence ended (seconds)")
         ax.set_title(title, loc="left")
@@ -688,7 +692,7 @@ def plot_fig6_rq2(bundles: dict[str, dict[str, Any]]) -> None:
     # Aligned categories keep equal scores and zero follow-up rates visible.
     policies = ["guess", "always_append", "guarded_rewrite", "grounded_guarded"]
     x = np.arange(len(policies))
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.1), gridspec_kw={"wspace": 0.27})
+    fig, axes = plt.subplots(1, 2, figsize=(10, 1.78), gridspec_kw={"wspace": 0.27})
     for ax, field, title, limits in [
         (axes[0], "accuracy", "A   QA accuracy (28 questions)", (44, 72)),
         (axes[1], "unnecessary_followup_rate", "B   Follow-ups on 14 clear queries", (-6, 106)),
@@ -697,17 +701,17 @@ def plot_fig6_rq2(bundles: dict[str, dict[str, Any]]) -> None:
             values = {r["method"]: r[field] * 100 for r in bundles[mk]["rq2_summary"]}
             ax.plot(x + (i - 1.5) * 0.17, [values[p] for p in policies], marker, color=color,
                     ms=8, mec="white", mew=0.6, label=label if ax is axes[0] else None)
-        ax.set_xticks(x, ["Guess", "Always", "Guarded", "Grounded"], fontsize=10)
+        ax.set_xticks(x, ["Guess", "Always", "Guarded", "Grounded"], fontsize=11)
         ax.set(ylim=limits, xlim=(-0.5, 3.5), ylabel="Rate (%)")
-        ax.set_title(title, loc="left", fontsize=11.5)
+        ax.set_title(title, loc="left", fontsize=12.5)
         ax.axvspan(1.53, 2.47, color=PAL["ochre_light"], alpha=0.27, lw=0, zorder=0)
         guarded = [100 * r[field] for mk in MODELS for r in bundles[mk]["rq2_summary"]
                    if r["method"] == "guarded_rewrite"]
         ax.text(2, max(guarded) + .11 * (limits[1]-limits[0]),
-                f"{min(guarded):.1f}–{max(guarded):.1f}%", ha="center", weight="bold", fontsize=10,
+                f"{min(guarded):.1f}–{max(guarded):.1f}%", ha="center", weight="bold", fontsize=11.5,
                 color=PAL["ink"])
         ax.get_xticklabels()[2].set_weight("bold")
-    fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.51, 1.03), handlelength=1)
+    fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.51, 1.01), handlelength=1)
     save_fig(fig, "fig6_rq2_clarification")
 
 

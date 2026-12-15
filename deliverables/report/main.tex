@@ -92,7 +92,7 @@ The current frame (M0) and 64 uniform frames (M1) require no index. The caption 
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.68\linewidth]{figures/fig2_method_ablation.pdf}
+\includegraphics[width=.78\linewidth]{figures/fig2_method_ablation.pdf}
 \caption{Qwen3-VL-8B accuracy by evidence source. Reranking improves the focused readout on the frozen test set, although the development split favors the variant without reranking.}
 \label{fig:ablation}
 \end{figure}
@@ -149,7 +149,7 @@ Gemma 12B & M0 & 36.00 & [0.2876, 0.4394] & 6.00 & 6.00 & 1.00 & 400.81 & 2,088.
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.68\linewidth]{figures/fig1_pareto_frontier.pdf}
+\includegraphics[width=.80\linewidth]{figures/fig1_pareto_frontier.pdf}
 \caption{M1 versus the best memory method per model (M2-causal on 30B, M3-Focus otherwise). Ratios divide M1 tokens and median latency by the respective memory costs.}
 \label{fig:pareto}
 \end{figure}
@@ -163,14 +163,14 @@ Memory improved accuracy and lowered both token and latency costs on every evalu
 On 8B, one-time index construction consumes $647{,}948$ tokens per video hour. Amortizing this cost against per-question token savings yields break-even horizons of $66.4$ queries per video hour for \textsc{M2-causal} and $99.7$ for \textsc{M3-Focus} (Figure~\ref{fig:cost}), or $8.6$ and $13.0$ queries on an 8-minute recording. Across lookback age (Appendix Figure~\ref{fig:lookback}), \textsc{M2-causal} coverage falls from $91.07\%$ within $10\text{ s}$ to $37.50\%$ beyond $120\text{ s}$, whereas \textsc{M3-Focus} preserves $87.50\%$ coverage via hybrid RRF and reranking.\par
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.48\linewidth]{figures/fig3_breakeven_cost}
+\includegraphics[width=.80\linewidth]{figures/fig3_breakeven_cost}
 \caption{Cumulative 8B costs. Shading marks queries where M3-Focus breaks even with M1.}
 \label{fig:cost}
 \end{figure}
 \subsection{Error decomposition and the counting bottleneck}
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.49\linewidth]{figures/fig4_quadrant_breakdown}
+\includegraphics[width=.80\linewidth]{figures/fig4_quadrant_breakdown}
 \caption{8B retrieval-and-answer quadrants (left) and counting vs.\ non-counting accuracy (right, 95\% Wilson CIs).}
 \label{fig:quad_cost}
 \end{figure}
@@ -222,16 +222,16 @@ Gemma 12B & Guess & 53.57 & 7 & 8 & 0 & 0.00 & 100.00 \\
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.45\linewidth]{figures/fig6_rq2_clarification.pdf}
+\includegraphics[width=.80\linewidth]{figures/fig6_rq2_clarification.pdf}
 \caption{The guarded policy (shaded) interrupted one or two clear requests per model.}
 \label{fig:rq2}
 \end{figure}
 
-Guarded clarification cuts unnecessary follow-ups from $100\%$ under \emph{Always} to $7.1\%$--$14.3\%$ across all four backbones while preserving $57.1\%$--$60.7\%$ accuracy (Table~\ref{tab:rq2}, Figure~\ref{fig:rq2}). Unconditional asking aids 30B-A3B ($67.9\%$) yet lowers 8B accuracy relative to guessing ($50.0\%$ vs.\ $57.1\%$, $p=0.5$), showing unguarded rewrites distract mid-scale answerers on clear queries. Grounded clarification (\textsc{C2+}) eliminates false triggers on 8B and 30B-A3B ($0.0\%$ extra asks) via timestamped candidates, at higher missed-ambiguity rates ($35.7\%$--$85.7\%$).
+Guarded clarification cuts extra asks from $100\%$ under \emph{Always} to $7.1\%$--$14.3\%$ at $57.1\%$--$60.7\%$ accuracy (Table~\ref{tab:rq2}, Figure~\ref{fig:rq2}). Always asking helps 30B-A3B ($67.9\%$) but lowers 8B accuracy relative to guessing ($50.0\%$ vs.\ $57.1\%$, $p=0.5$). With timestamped candidates, \textsc{C2+} eliminates unnecessary asks on 8B and 30B-A3B but misses more ambiguous requests ($35.7\%$--$85.7\%$).
 
 \section{Conclusion, Limitations, and Ethics}
 \paragraph{Summary and Scope Boundaries.}
-EgoMemory pairs causal episode indexing with active-clip and recent-tail readouts to outperform 64-frame prompting in accuracy and cost across four VLM scales and two families. Three boundaries remain: (1) discrete frame budgets under-sample rapid counting ($33.3\%$--$53.3\%$, $n=15$); (2) seven-day recall on \textsc{EgoLifeQA Jake-500} ($55.2\%$ vs.\ $31.4\%$ baseline with DeepSeek-V3.2) uses pre-extracted captions; and (3) \textsc{Ambiguity Test-28} ($n=28$) evaluates policy rates rather than user trials, while one Gemma-3 \textsc{M2-causal} prediction emitted non-letter JSON (\quoted{right}, $99.33\%$ validity).
+Across four VLMs in two families, causal indexing with active-clip and recent-tail frames improves accuracy and lowers cost over 64-frame prompting. Limitations: (1) sparse frames miss rapid events ($33.3\%$--$53.3\%$, $n=15$); (2) seven-day recall on \textsc{EgoLifeQA Jake-500} ($55.2\%$ vs.\ $31.4\%$ baseline with DeepSeek-V3.2) uses pre-extracted captions; and (3) \textsc{Ambiguity Test-28} ($n=28$) evaluates policy rates rather than user trials, while one Gemma-3 \textsc{M2-causal} prediction emitted non-letter JSON (\quoted{right}, $99.33\%$ validity).
 
 \paragraph{Privacy and Ethics.}
 All runs use public benchmarks (\textsc{Ego4D}/\textsc{GroundVQA}, \textsc{EgoLife}) locally without external data retention; the repository stores text-only logs without raw video, the demo reads local files in browser memory, and figures show only cropped hand/object views.
@@ -240,7 +240,7 @@ All runs use public benchmarks (\textsc{Ego4D}/\textsc{GroundVQA}, \textsc{EgoLi
 \textbf{Shaoyan Wang} evaluated EgoLifeQA, integrated EgoRAG, and analyzed counting/clarification failures. \textbf{Chen Wang} designed the memory schema, curated test videos and paired questions, and led privacy governance. \textbf{Bin Xu} implemented causal retrieval and frame sampling, ran multi-model evaluations and statistical tests, and built the demo, poster, and report.
 
 \paragraph{Generative-AI Use Statement.}
-AI assistants supported code refactoring, unit-test drafting, plot layout, and copy-editing; all causal logic, model runs, statistical tests, figures, and error analyses were directly verified by the authors.
+AI assisted with refactoring, unit-test drafts, plot layout, and copy-editing. The authors verified all causal logic, runs, statistical tests, figures, and error analyses.
 
 \clearpage
 \bibliographystyle{plainnat}
@@ -257,6 +257,7 @@ We measure evidence age from the end of the annotated window to the question tim
 \chart{fig5_lookback_distance}
 \caption{Qwen3-VL-8B on Test-150. For evidence older than 120 seconds, coverage reaches 87.5\% with focused retrieval and 37.5\% with active-clip sampling. The oldest group contains eight questions.}
 \label{fig:lookback}
+\vspace{8pt}
 \end{figure}
 
 \begin{table}[!ht]

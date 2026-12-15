@@ -280,9 +280,21 @@ function updateChapter(){
   else button.removeAttribute('aria-current');
  });
 }
+let pendingChapter=null;
+function seekChapter(){
+ if(pendingChapter===null||walkthrough.readyState<1)return;
+ walkthrough.currentTime=pendingChapter;
+ pendingChapter=null;
+ updateChapter();
+}
+walkthrough.addEventListener('loadedmetadata',seekChapter);
 chapters.forEach(button=>button.addEventListener('click',()=>{
- walkthrough.currentTime=Number(button.dataset.seek);
- walkthrough.play().catch(()=>walkthrough.focus());
+ pendingChapter=Number(button.dataset.seek);
+ seekChapter();
+ // Start loading within the click gesture, even before metadata is available.
+ if(walkthrough.paused)walkthrough.play().catch(error=>{
+  if(error.name!=='AbortError')walkthrough.focus({preventScroll:true});
+ });
 }));
 walkthrough.addEventListener('timeupdate',updateChapter);
 updateChapter();

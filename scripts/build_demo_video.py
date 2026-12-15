@@ -92,7 +92,7 @@ def overview():
     label(im, 96, 177, "CUHK-Shenzhen   /   NLP Track C4", 35, GOLD)
     label(im, 86, 304, "EgoMemory", 138, WHITE)
     label(im, 96, 428, "What can a wearable assistant see at query time?", 47, WHITE)
-    label(im, 96, 516, AUTHORS, 36, "#bfcee8", "segoeui")
+    label(im, 96, 516, AUTHORS, 36, "#d2def2", "segoeui")
     im.paste(photo("test1_145s_sauce", 560, 315), (1264, 189))
     label(im, 1264, 547, "Retrieved evidence   /   145 s", 30, GOLD)
     box(im, 96, 635, 1728, 2, "#526686")
@@ -101,10 +101,10 @@ def overview():
     label(im, 96, 908, "Spread across the visible past", 34, WHITE, "segoeui")
     scene.reveal(2, (850, 660, 1840, 990))
     label(im, 884, 720, "M3-Focus   /   Causal retrieval", 37, GOLD)
-    label(im, 884, 813, "Eligible(t): c.end ≤ t", 48, WHITE)
-    label(im, 884, 905, "Frames: τ ≤ t", 48, WHITE)
-    label(im, 1360, 813, "Completed clips", 33, "#bfcee8")
-    label(im, 1360, 905, "Plus the visible prefix", 33, "#bfcee8")
+    label(im, 884, 811, "Eligible(t): c.end ≤ t", 48, WHITE)
+    label(im, 884, 908, "Frames: τ ≤ t", 48, WHITE)
+    label(im, 1360, 811, "Completed clips", 33, "#d2def2")
+    label(im, 1360, 908, "Plus the visible prefix", 33, "#d2def2")
     return scene
 
 
@@ -169,15 +169,15 @@ def clarify():
         im.paste(photo("amb_dough_"+name, 488, 275), (x+183, 329))
         label(im, x+32, 646, caption, 34, GRAY, width=814)
     for at, x, y, line, color in [
-            (2, 122, 722, "Ambiguous   /   “the dough”", BLUE),
-            (4, 122, 792, "Which piece?", INK),
-            (6, 122, 858, "“The long one.”     On the board.", TEAL),
-            (8, 1007, 722, "Clear   /   “the round piece”", BLUE),
-            (10, 1007, 792, "The lexical guard keeps the question.", INK),
-            (12, 1007, 858, "On the counter.     0 extra turns on 4B", TEAL)]:
+            (1, 122, 722, "Ambiguous   /   “the dough”", BLUE),
+            (3, 122, 792, "Which piece?", INK),
+            (5, 122, 858, "“The long one.”     On the board.", TEAL),
+            (1, 1007, 722, "Clear   /   “the round piece”", BLUE),
+            (7, 1007, 792, "The lexical guard keeps the question.", INK),
+            (9, 1007, 858, "On the counter.     0 extra turns on 4B", TEAL)]:
         scene.reveal(at, (x, y-32, x+813, y+32))
         label(im, x, y, line, 36, color, width=813)
-    scene.reveal(13.5, (80, 922, 1840, 1034))
+    scene.reveal(12, (80, 922, 1840, 1034))
     box(im, 90, 932, 1740, 88, DARK)
     label(im, 125, 973, "Test-28   /   Unnecessary follow-ups on clear questions:   100%  →  7.1%–14.3%", 38, WHITE)
     return scene
@@ -189,13 +189,12 @@ def pareto():
     label(im, 90, 150, "Frozen Test-150   /   4 VLMs   /   2 families", 33, BLUE)
     label(im, 87, 230, "Accuracy rises as query cost falls", 65)
     box(im, 90, 308, 1030, 660, WHITE)
-    label(im, 123, 371, "Uniform M1 vs. best memory readout", 38)
-    scene.reveal(.4, (90, 420, 1120, 965))
-    im.paste(chart("fig1_pareto_frontier", 990), (110, 444))
+    label(im, 123, 400, "Uniform M1 vs. best memory readout", 38)
+    im.paste(chart("fig1_pareto_frontier", 990), (110, 485))
     for i, key in enumerate(DATA["models"]):
         base, best = scores(key)
         y = 308 + i*171
-        scene.reveal(1+i*1.6, (1140, y, 1840, y+150))
+        scene.reveal(.12 + i*.54, (1140, y, 1840, y+150))
         box(im, 1150, y, 680, 147, WHITE)
         name = key if key.startswith("Gemma") else "Qwen3-VL-"+key
         label(im, 1172, y+39, f"{name}   /   {best['method']}", 31, GRAY, width=635)
@@ -211,9 +210,9 @@ def pareto():
     scene.reveal(8.5, (90, 308, 1120, 968))
     box(im, 90, 308, 1030, 660, WHITE)
     threshold = DATA["breakeven"]["methods"]["M3-Focus (Causal + Rerank)"]["break_even_queries_per_hour"]
-    label(im, 122, 360, "8B M3-Focus   /   Indexing breaks even at", 34, GRAY)
-    label(im, 122, 428, f"{threshold} queries per video hour", 46, BLUE)
-    im.paste(chart("fig3_breakeven_cost", 972), (119, 489))
+    label(im, 122, 416, "8B M3-Focus   /   Indexing breaks even at", 34, GRAY)
+    label(im, 122, 484, f"{threshold} queries per video hour", 46, BLUE)
+    im.paste(chart("fig3_breakeven_cost", 972), (119, 558))
     return scene
 
 
@@ -224,7 +223,8 @@ def counting():
     label(im, 86, 246, "How many wires did I pick up?", 70)
     for i, name in enumerate(["125s_cables", "128s_wire1", "129s_wire2"]):
         x = 90+i*588
-        scene.reveal(i*.55, (x, 320, x+564, 750))
+        if i:
+            scene.reveal((i-1)*.55, (x, 320, x+564, 750))
         im.paste(photo("count_test4_"+name, 564, 423), (x, 320))
         box(im, x+16, 337, 116, 54, DARK)
         label(im, x+31, 362, name[:3]+" s", 31, WHITE)

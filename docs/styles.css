@@ -7,7 +7,7 @@
 .screening{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:center}
 #walkthrough-video{width:100%;max-height:none;display:block;aspect-ratio:16/9;background:#142542;border-radius:8px}
 .chapters{display:grid;gap:12px}
-.chapters button{display:flex;align-items:center;gap:14px;border-radius:30px;padding:14px 18px;font-size:14px;background:white;color:var(--ink)}
+.chapters button{display:flex;align-items:center;justify-content:flex-start;gap:14px;border-radius:30px;padding:14px 18px;font-size:14px;background:white;color:var(--ink)}
 .chapters button span{font:600 14px var(--mono);color:var(--blue)}
 .chapters button[aria-current=true],.chapters button:hover{background:var(--pale);color:var(--blue);border-color:var(--blue)}
 #method .equation{margin:16px 0 24px}
@@ -15,6 +15,11 @@
 .paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;margin-top:32px}
 .paper-grid figure{margin:0;border-top:2px solid var(--line)}
 .paper-grid a{display:grid;background:white;padding:10px;aspect-ratio:16/9;align-items:center}
+#results .paper-grid a{aspect-ratio:auto;padding:10px 0}
+@media(min-width:761px){
+ #results .paper-grid a{aspect-ratio:5/2}
+ #results .paper-grid figure:nth-child(n+3) a{aspect-ratio:3/1}
+}
 .paper-grid img{width:100%;display:block}
 .paper-grid figcaption{padding:10px 0;color:var(--muted);font-size:14px}
 @media(max-width:940px){

@@ -60,3 +60,6 @@ scratch/
 *.fdb_latexmk
 *.synctex.gz
 *.toc
+
+# Local Overleaf Git mirror clones
+.overleaf_git/

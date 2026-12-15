@@ -29,8 +29,10 @@ function Sync-OneOverleafProject {
         if (Test-Path $CloneDir) { Remove-Item -Recurse -Force $CloneDir }
         git clone $RemoteUrl $CloneDir
         if ($LASTEXITCODE -ne 0) { throw "git clone failed for $Name" }
+        $Branch = (git -C $CloneDir rev-parse --abbrev-ref HEAD).Trim()
     } else {
-        git -C $CloneDir pull --ff-only origin master
+        $Branch = (git -C $CloneDir rev-parse --abbrev-ref HEAD).Trim()
+        git -C $CloneDir pull --ff-only origin $Branch
         if ($LASTEXITCODE -ne 0) { throw "git pull --ff-only failed for $Name" }
     }
 
@@ -68,16 +70,13 @@ function Sync-OneOverleafProject {
 
     git -C $CloneDir add -A
     $pending = git -C $CloneDir status --porcelain
-    if (-not $pending) {
-        Write-Host "No changes to push for $Name." -ForegroundColor Yellow
-        return
+    if ($pending) {
+        git -C $CloneDir commit -m $CommitMessage
+        if ($LASTEXITCODE -ne 0) { throw "git commit failed for $Name" }
     }
-
-    git -C $CloneDir commit -m $CommitMessage
-    if ($LASTEXITCODE -ne 0) { throw "git commit failed for $Name" }
-    git -C $CloneDir push origin master
+    git -C $CloneDir push origin $Branch
     if ($LASTEXITCODE -ne 0) { throw "git push failed for $Name" }
-    Write-Host "Pushed $Name cleanly to Overleaf!" -ForegroundColor Green
+    Write-Host "Pushed $Name cleanly to Overleaf ($Branch)!" -ForegroundColor Green
 }
 
 Sync-OneOverleafProject `

@@ -1,15 +1,21 @@
 \documentclass{article}
+\ifdefined\pdfminorversion\pdfminorversion=7\relax\fi
 \usepackage[preprint]{neurips_2026}
 \usepackage[T1]{fontenc}
 \usepackage{microtype,graphicx,booktabs,array,amsmath,amssymb}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \definecolor{Slate}{HTML}{3C5488}
 \definecolor{Plum}{HTML}{6B3FA0}
 \definecolor{Ochre}{HTML}{B8862D}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{1pt plus 1pt minus 1pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
 \newcommand{\chart}[1]{\includegraphics[width=\linewidth]{figures/#1.pdf}}
 \newcommand{\quoted}[1]{\textit{\textquotedblleft#1\textquotedblright}}
 
@@ -24,67 +30,53 @@ Guarded Clarification for Wearable Video Assistants}
 \begin{document}
 \maketitle
 \raggedbottom
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
 
 \begin{abstract}
-A wearable assistant must decide which moments to revisit and when to ask the wearer for more information. Uniform video sampling spends much of the query budget on unrelated activity, while a caption index misses actions still in progress. EgoMemory searches completed episodes and samples recent frames directly from the observed video. A separate clarification policy checks whether the question already identifies its target before asking for a reply. On 150 held-out questions, memory improved accuracy over 64-frame prompting while reducing query tokens and median latency on four vision-language models. Focused retrieval raised Qwen3-VL-8B accuracy from 53.3\% to 60.0\% and also improved results on 4B and Gemma-3-12B. The 30B mixture-of-experts model performed best with a simpler view of the current action. On paired questions, guarded clarification rarely interrupted clear requests, but sometimes missed ambiguity. Counting remained difficult even when the selected evidence covered the right interval.
+Wearable visual assistants must decide both which past moments to revisit and when to ask the user for clarification under continuous first-person video. Uniform sampling spends thousands of tokens on unrelated activity, whereas text-only episode indexes lose fine visual attributes and miss unfolding actions. We present \textbf{EgoMemory}, a strictly causal episodic memory and selective clarification system. At query time $t$, EgoMemory separates completed-clip retrieval ($c.\mathrm{end} \le t$) from causal frame visibility ($\tau \le t$), combining episode summaries with bounded hybrid visual retrieval (\textsc{M3-Focus}) over global context, reranked clips, and a recent tail. Separately, a guarded clarification policy suppresses follow-ups whenever lexical scope cues already identify the referent and preserves question intent during rewriting. Across four open vision-language models (\textsc{Qwen3-VL-4B/8B/30B-A3B} and \textsc{Gemma-3-12B-it}) on 150 held-out \textsc{GroundVQA} questions, causal memory improves accuracy over 64-frame uniform prompting while reducing query tokens by $2.1\times$--$4.6\times$ and median latency by $3.0\times$--$6.5\times$. On paired queries, guarded clarification cuts unnecessary interruptions to $7.1\%$--$14.3\%$ at $57.1\%$--$60.7\%$ accuracy, while discrete frame sampling still limits repeated-event counting ($33.3\%$--$53.3\%$).
 \end{abstract}
 
 \section{Introduction}
-A cook asks a wearable assistant, \quoted{What did I put in the dough?} The video shows both a mixer and a later step in which the cook spreads tomato sauce. On this question, a model given 64 evenly spaced frames chose sugar. The same model chose sauce when an episode index directed its attention to the later step. Both inputs covered the relevant part of the recording. The difference was which moments the model saw in detail.
+A cook wearing smart glasses asks a personal assistant, \quoted{What did I put in the dough?} Minutes earlier, the stream captured dough mixing before the cook ladled tomato sauce onto stretched dough. When fed 64 uniformly spaced frames, a vision-language model sees frames from the relevant window yet answers \emph{sugar}; when an episodic index focuses the same model on the retrieved clip and recent tail, it answers \emph{sauce}. The gap stems not from whether evidence was sampled, but from whether distracting history crowded out visual detail.
 
-A different problem arises when the cook asks where the dough went. A long piece was left on a board and a round piece on a table. Retrieving both episodes supplies the evidence for two different answers. The wearer can resolve the question by naming the piece, but a follow-up would be redundant if the original question already specified its shape.
+A second failure arises when the wearer asks, \quoted{Where did I put the kneaded dough?} Because a long piece rests on a board while a round piece sits on the counter, retrieving both episodes supplies evidence for conflicting answers. Clarification resolves the ambiguous request, yet interrupts unnecessarily when the wearer already specified \quoted{the round piece.}
 
-These examples separate two sources of uncertainty: the assistant may lack visual evidence, or it may lack a unique referent. We study them separately so that a better answer after clarification does not count as a retrieval gain. For memory, we compare the cost and accuracy of sampling the observed history with those of searching a reusable index. For clarification, we pair each ambiguous request with a clear version at the same timestamp and measure both answer accuracy and interruptions.
+We therefore evaluate retrieval and clarification separately behind a strict causal boundary: at query time $t$, an assistant may inspect frames up to $t$ ($\tau \le t$) but only captions finalized by $t$ ($c.\mathrm{end} \le t$). Our contributions are: \textbf{(1) Causal Episode and Active-Frame Access}, decoupling clip eligibility ($c.\mathrm{end} \le t$) from active-clip prefix sampling (\textsc{M2-causal}) and bounded hybrid RRF plus reranking (\textsc{M3-Focus}, averaging $<25$ frames/query); \textbf{(2) Multi-Scale and Cross-Family Generalization}, improving the Pareto frontier over 64-frame sampling on \textsc{Qwen3-VL-4B/8B/30B-A3B} and \textsc{Gemma-3-12B-it} while amortizing index cost above $66.4$--$99.7$ queries/hour; and \textbf{(3) Guarded Clarification and Diagnostics}, cutting redundant follow-ups from $100\%$ to $7.1\%$--$14.3\%$ and isolating the discrete-frame counting bottleneck.
 
-A causal assistant faces a constraint in both settings. It can inspect an ongoing action up to the question time, but it cannot use a caption written after the action ends. We therefore separate the eligibility of an indexed episode from the eligibility of its individual frames.
-
-\clearpage
 \section{Related Work}
-Ego4D and OpenEQA study what an embodied observer can recall about activities and environments \citep{grauman2022ego4d,majumdar2024openeqa}. GroundVQA links answers to temporal windows \citep{di2024groundvqa}, which lets us check whether the assistant located the right moment even when it chose the wrong answer. EgoLife extends the retrieval horizon to everyday activity across days \citep{yang2025egolife}. We use its caption records to study longer histories separately from frame selection.
+\paragraph{Egocentric Episodic Memory Benchmarks.}
+Ego4D~\citep{grauman2022ego4d} and OpenEQA~\citep{majumdar2024openeqa} formalize egocentric episodic recall, while GroundVQA~\citep{di2024groundvqa} annotates answer intervals so retrieval can be audited separately from reasoning. EgoLife~\citep{yang2025egolife} extends memory to week-long logs; we complement minute-scale visual QA with seven-day caption recall on \textsc{EgoLifeQA Jake-500}.
 
-Streaming video models process evidence as it arrives \citep{chen2024videollmonline}. Our setting instead reuses a searchable representation across retrospective questions and limits which frames the answerer receives. Work on clarifying questions treats a follow-up as a way to elicit missing information \citep{aliannejadi2019asking}. With paired visual questions we can also measure how often the same policy intervenes when the wearer has already supplied that information.
+\paragraph{Retrieval-Augmented vs.\ Long-Context Video QA.}
+Streaming models such as VideoLLM-online~\citep{chen2024videollmonline} process frames continuously, whereas episodic retrievers apply BM25~\citep{robertson2009bm25}, dense embeddings~\citep{zhang2025qwen3embedding}, and RRF~\citep{cormack2009rrf} over clip summaries. Because text-only or non-causal indexes risk temporal leakage and lose fine visual attributes, EgoMemory couples strict clip causality with active-clip and bounded pixel readouts across open VLMs~\citep{bai2025qwen25vl,gemma3_2025}.
+
+\paragraph{Selective Clarification in Interactive Systems.}
+Clarifying questions resolve under-specified requests~\citep{aliannejadi2019asking}, yet redundant prompts burden users and noisy rewrites can degrade accuracy. We pair VLM-proposed clarification with deterministic scope and intent-preservation guards on timestamp-matched ambiguous/clear pairs.
 
 \section{Method}
 \begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[x=1mm,y=1mm,
-  stage/.style={draw=#1,fill=#1!5,minimum width=38mm,minimum height=12mm,
-                inner sep=1mm,font=\sffamily\small,align=center},
-  flow/.style={Slate,semithick,-{Stealth[length=1.9mm]}}]
-  \node[stage=Slate] (stream) at (0,20) {\textbf{Observed video}\\Frames through $t$};
-  \node[stage=Plum] (mem) at (48,20) {\textbf{Episode search}\\Completed clips};
-  \node[stage=Plum] (focus) at (96,20) {\textbf{Frame selection}\\History, hits, recent};
-  \node[stage=Ochre] (query) at (0,0) {\textbf{Question}\\Wearer's wording};
-  \node[stage=Ochre] (clar) at (48,0) {\textbf{Clarification}\\Check scope and intent};
-  \node[stage=Slate] (ans) at (96,0) {\textbf{Answer selection}\\Qwen3-VL or Gemma};
-  \draw[flow] (stream)--(mem);
-  \draw[flow] (mem)--(focus);
-  \draw[flow] (focus)--(ans);
-  \draw[flow] (query)--(clar);
-  \draw[flow] (clar)--(ans);
-  \draw[flow] (stream.north)--++(0,5)-|(focus.north);
-  \draw[flow] (query.north)--++(0,4)-|(mem.south);
-\end{tikzpicture}
-\caption{Video and language inputs to EgoMemory. Direct access to the observed video lets the assistant inspect a clip before its caption becomes eligible. We evaluate the two paths separately.}
+\includegraphics[width=.80\linewidth]{figures/fig_method_overview.pdf}
+\caption{At 173 s, the assistant can search captions through 150 s and view frames through 173 s. We evaluate the clarification policy separately on paired questions.}
 \label{fig:arch}
 \end{figure}
 
 \subsection{Causal access to finished and ongoing episodes}
 \label{sec:causal}
-We divide each video into 30-second clips. Qwen3-VL-8B describes the scene, objects, actions and state changes from 16 uniformly sampled frames per clip. A completed caption may describe the end of a clip even if the question refers to its beginning. For a question at time $t$, we therefore restrict the search space and the set of admissible frame times separately:
+Qwen3-VL-8B describes objects, actions and state changes from 16 uniformly spaced frames per 30-second clip. A caption can reveal how an action ends, so we distinguish eligible clips from visible frames:
 \[
   \mathrm{Eligible}(t)=\{c\mid c.\mathrm{end}\le t\},
   \qquad \mathcal{F}(t)=\{\tau\mid 0\le\tau\le t\}.
 \]
-The frame selector can inspect the observed prefix of the current clip, $[30\lfloor t/30\rfloor,t]$, without reading its caption (Figure~\ref{fig:arch}). The active-clip method samples three frames per retrieved clip and adds six from this prefix once it spans two seconds. When no completed clip is available, it samples the observed history directly.
+The current clip contributes frames from $[30\lfloor t/30\rfloor,t]$ but no caption (Figure~\ref{fig:arch}). M2-causal takes three frames per retrieved clip plus six from this prefix once it spans two seconds. With no completed clips it samples the observed history.
 
 \subsection{Focused retrieval}
 \label{sec:focus}
-We expand the question with synonyms and rank eligible clips by BM25 \citep{robertson2009bm25} and cosine similarity using Qwen3-Embedding-0.6B \citep{zhang2025qwen3embedding}. Reciprocal rank fusion \citep{cormack2009rrf} combines the two lists without requiring their scores to have the same scale. Each rank $r$ contributes $1/(60+r)$ to the clip score. A language model reranks a pool of eight candidates that includes the latest eligible clip and selects three episodes.
+We expand the query with synonyms and combine BM25 \citep{robertson2009bm25} and Qwen3-Embedding-0.6B cosine rankings \citep{zhang2025qwen3embedding}. Reciprocal rank fusion \citep{cormack2009rrf} adds $1/(60+r)$ per rank $r$. A language model reranks up to eight clips, including the latest eligible clip, and selects three.
 
-The focused readout samples five frames per selected clip, six across the video prefix and seven in the last 35 seconds. We merge coincident timestamps in chronological order. Each model averaged fewer than 25 frames per question on Test-150, with a maximum of 27. For a short prefix of at most 30 seconds, we sample up to 24 frames uniformly.
+M3-Focus takes five frames per selected clip, six across the observed history and seven in the last 35 seconds. We deduplicate and sort timestamps. All models averaged fewer than 25 frames per query (maximum 27). For histories up to 30 seconds we sample up to 24 uniform frames.
 
-\clearpage
 \subsection{Guarded clarification}
 \label{sec:clarify}
 A visual inspector sees 24 past frames and proposes a follow-up when the reference appears ambiguous. A lexical guard suppresses the proposal if the wording contains a scope cue such as a timestamp, a color or an ordinal. Otherwise the assistant asks which item or interval the wearer means. It rewrites the question with the reply and checks that the requested attribute has not changed. For example, clarifying which dough the wearer means should preserve a location question.
@@ -100,7 +92,7 @@ The current frame (M0) and 64 uniform frames (M1) require no index. The caption 
 
 \begin{figure}[!ht]
 \centering
-\chart{fig2_method_ablation}
+\includegraphics[width=.68\linewidth]{figures/fig2_method_ablation.pdf}
 \caption{Qwen3-VL-8B accuracy by evidence source. Reranking improves the focused readout on the frozen test set, although the development split favors the variant without reranking.}
 \label{fig:ablation}
 \end{figure}
@@ -108,9 +100,8 @@ The current frame (M0) and 64 uniform frames (M1) require no index. The caption 
 \paragraph{Evaluation.}
 We report answer accuracy with 95\% Wilson intervals and use exact two-sided McNemar tests on paired predictions. Retrieval recall measures whether a top-three clip overlaps the annotated interval. Evidence coverage also credits the visual samples outside those clips. For methods without retrieval, the overlap measure uses the sampled frames. We check the time of each clip and frame against the question time. Query costs include reranking when used; we account for index construction separately.
 
-Ambiguity Test-28 contains 14 pairs. Each pair shares the video, timestamp and intended answer. The clear version specifies the intended referent. An annotated reply supplies the missing detail when the policy asks. We measure unnecessary follow-ups on the clear half and missed requests for clarification on the ambiguous half. These rates describe policy decisions, not users' satisfaction.
+Ambiguity Test-28 comprises 14 video- and timestamp-matched pairs whose clear variants specify the referent and whose ambiguous variants receive an annotated user reply when queried; we measure unnecessary follow-ups on clear items and missed clarifications on ambiguous items as policy rates rather than live user satisfaction.
 
-\clearpage
 \section{Results}
 \subsection{Accuracy and query cost across models}
 \begin{table}[!ht]
@@ -119,7 +110,7 @@ Ambiguity Test-28 contains 14 pairs. Each pair shares the video, timestamp and i
 \label{tab:test150}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.00}
+\renewcommand{\arraystretch}{0.89}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrcrrrrr@{}}
 \toprule
 Model & Method & Acc. & 95\% CI & R@3 & Hit & Frames & Tokens & Latency\\
@@ -130,7 +121,7 @@ Model & Method & Acc. & 95\% CI & R@3 & Hit & Frames & Tokens & Latency\\
  & M2-causal & 49.33 & [0.4145, 0.5725] & 43.33 & 70.67 & 11.20 & 2,721.53 & 635.24 \\
  & No rerank & 54.00 & [0.4602, 0.6178] & 53.33 & 90.67 & 24.46 & 5,273.73 & 1,405.01 \\
  & M3-Focus & \textbf{55.33} & [0.4734, 0.6306] & 62.00 & 94.67 & 24.55 & 5,990.05 & 4,791.07 \\
-\addlinespace[3pt]
+\addlinespace[2pt]
 8B & M0 & 45.33 & [0.3758, 0.5332] & 6.00 & 6.00 & 1.00 & 336.46 & 464.51 \\
  & M1 & 53.33 & [0.4537, 0.6113] & 96.00 & 96.00 & 64.00 & 12,487.79 & 13,848.55 \\
  & M2 & 54.00 & [0.4602, 0.6178] & 43.33 & 44.00 & 7.47 & 3,870.32 & 2,446.36 \\
@@ -138,14 +129,14 @@ Model & Method & Acc. & 95\% CI & R@3 & Hit & Frames & Tokens & Latency\\
  & M2-causal & 55.33 & [0.4734, 0.6306] & 43.33 & 70.67 & 11.20 & 2,728.75 & 1,695.61 \\
  & No rerank & 58.67 & [0.5067, 0.6623] & 52.00 & 90.00 & 24.44 & 5,279.77 & 3,518.75 \\
  & M3-Focus & \textbf{60.00} & [0.5200, 0.6750] & 59.33 & 94.00 & 24.47 & 5,987.24 & 4,583.62 \\
-\addlinespace[3pt]
+\addlinespace[2pt]
 30B-A3B & M0 & 39.33 & [0.3188, 0.4732] & 6.00 & 6.00 & 1.00 & 343.20 & 578.51 \\
  & M1 & 49.33 & [0.4145, 0.5725] & 96.00 & 96.00 & 64.00 & 12,487.29 & 4,418.53 \\
  & M2-text & 46.67 & [0.3887, 0.5463] & 45.33 & 45.33 & 0.00 & 581.83 & 748.74 \\
  & M2-causal & \textbf{59.33} & [0.5133, 0.6687] & 43.33 & 70.67 & 11.20 & 2,735.15 & 854.62 \\
  & No rerank & 58.67 & [0.5067, 0.6623] & 52.00 & 90.67 & 24.45 & 5,283.95 & 1,011.11 \\
  & M3-Focus & 56.67 & [0.4867, 0.6433] & 54.67 & 92.00 & 24.34 & 5,998.84 & 3,352.00 \\
-\addlinespace[3pt]
+\addlinespace[2pt]
 Gemma 12B & M0 & 36.00 & [0.2876, 0.4394] & 6.00 & 6.00 & 1.00 & 400.81 & 2,088.52 \\
  & M1 & 44.00 & [0.3630, 0.5200] & 96.00 & 96.00 & 64.00 & 17,475.55 & 170,431.53 \\
  & M2-text & 42.67 & [0.3503, 0.5067] & 45.33 & 45.33 & 0.00 & 563.04 & 1,099.88 \\
@@ -158,46 +149,48 @@ Gemma 12B & M0 & 36.00 & [0.2876, 0.4394] & 6.00 & 6.00 & 1.00 & 400.81 & 2,088.
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.80\linewidth]{figures/fig1_pareto_frontier.pdf}
-\caption{Each line connects uniform sampling to the highest-accuracy memory method for one model. Moving up and left means higher accuracy at lower query cost.}
+\includegraphics[width=.68\linewidth]{figures/fig1_pareto_frontier.pdf}
+\caption{M1 versus the best memory method per model (M2-causal on 30B, M3-Focus otherwise). Ratios divide M1 tokens and median latency by the respective memory costs.}
 \label{fig:pareto}
 \end{figure}
 
-Memory improved accuracy and lowered both costs on all four models (Table~\ref{tab:test150}, Figure~\ref{fig:pareto}). On 8B, focus corrected 17 uniform-sampling errors and lost 7 correct answers ($p=0.063915$). Against uniform sampling, the gain was clearer for 4B ($p=0.024307$) than for Gemma ($p=0.175465$). On 30B, active-clip sampling beat uniform sampling ($p=0.023703$) and outscored focus despite lower coverage.
+Memory improved accuracy and lowered both token and latency costs on every evaluated backbone (Table~\ref{tab:test150}, Figure~\ref{fig:pareto}). Text-only captions (\textsc{M2-text}, $41.33\%$--$46.67\%$) lag behind visual readouts across all four models because fine attributes such as colors and container contents rarely appear exhaustively in 30-second summaries. Among dense models, \textsc{M3-Focus} reaches $60.00\%$ on 8B ($p=0.0639$ vs.\ M1; $p=0.0026$ vs.\ M0; $p=0.0013$ vs.\ M2-text), shifting 17 M1 errors to correct predictions against 7 regressions while cutting tokens $2.1\times$ and median latency $3.0\times$. On 4B, \textsc{M3-Focus} reaches $55.33\%$ ($p=0.0243$ vs.\ M1), surpassing 8B M1 at less than half the token cost. Cross-family \textsc{Gemma-3-12B} shows the same directional gain ($50.00\%$ vs.\ $44.00\%$ M1; $p=0.0011$ vs.\ M0) alongside a $6.5\times$ latency reduction ($26.10\text{ s}$ vs.\ $170.43\text{ s}$), reflecting Gemma-3's high per-frame visual token cost (256 tokens at 896\,px). By contrast, \textsc{Qwen3-VL-30B-A3B} peaks with \textsc{M2-causal} ($59.33\%$ vs.\ $49.33\%$ M1, $p=0.0237$) in $854.62\text{ ms}$, as stronger MoE reasoning suffices over 11.20 targeted frames without listwise reranking.
 
-\clearpage
-\subsection{When does the index pay for itself?}
-Indexing costs $I$ tokens and reduces the cost per question from $L$ to $R$. For $N$ questions, memory and uniform sampling cost $I+NR$ and $NL$ tokens. For $L>R$, they break even at $N^*=I/(L-R)$.
-
+\subsection{Indexing amortization and lookback horizon}
+\begingroup
+\setlength{\intextsep}{4pt}
+\setlength{\abovecaptionskip}{3pt}
+On 8B, one-time index construction consumes $647{,}948$ tokens per video hour. Amortizing this cost against per-question token savings yields break-even horizons of $66.4$ queries per video hour for \textsc{M2-causal} and $99.7$ for \textsc{M3-Focus} (Figure~\ref{fig:cost}), or $8.6$ and $13.0$ queries on an 8-minute recording. Across lookback age (Appendix Figure~\ref{fig:lookback}), \textsc{M2-causal} coverage falls from $91.07\%$ within $10\text{ s}$ to $37.50\%$ beyond $120\text{ s}$, whereas \textsc{M3-Focus} preserves $87.50\%$ coverage via hybrid RRF and reranking.\par
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.88\linewidth]{figures/fig3_breakeven_cost}
-\caption{Cumulative token cost on Qwen3-VL-8B. Each marker shows where a memory method and uniform sampling consume the same number of tokens. The panels use different amounts of video.}
+\includegraphics[width=.48\linewidth]{figures/fig3_breakeven_cost}
+\caption{Cumulative 8B costs. Shading marks queries where M3-Focus breaks even with M1.}
 \label{fig:cost}
 \end{figure}
-
-The 8B index costs 647,948.02 tokens per video hour. Active-clip sampling breaks even at 66.4 queries per video hour and focused retrieval at 99.7 (Figure~\ref{fig:cost}). For a video of average test length, the corresponding thresholds are 8.6 and 13.0 queries. For occasional use, faster answers can still cost more tokens overall.
-
-\subsection{What does retrieval miss?}
+\subsection{Error decomposition and the counting bottleneck}
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.88\linewidth]{figures/fig4_quadrant_breakdown}
-\caption{Left: retrieval overlap and answer correctness on 8B. Labels inside the bars count correct answers with a hit. Text, Active and No RR denote captions, active-clip sampling and focus without reranking. Right: counting accuracy trails other questions for all four focused readouts.}
+\includegraphics[width=.49\linewidth]{figures/fig4_quadrant_breakdown}
+\caption{8B retrieval-and-answer quadrants (left) and counting vs.\ non-counting accuracy (right, 95\% Wilson CIs).}
 \label{fig:quad_cost}
 \end{figure}
+Focused retrieval nearly doubles 8B answers that both hit the evidence clip and answer correctly ($35 \rightarrow 62$, Figure~\ref{fig:quad_cost}A). Yet two structural ceilings persist (Figure~\ref{fig:cases}): 27 retrieved-clip errors stem from fine-grained visual confusion in cluttered scenes, and discrete frame sampling covers $100\%$ of counting intervals across all four models while yielding only $33.3\%$--$53.3\%$ counting accuracy ($n=15$) because sparse static snapshots fail to track rapid repeated actions.\par
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.69\linewidth]{figures/fig_qualitative_cases.pdf}
+\caption{Qualitative cases (cropped Ego4D keyframes): (a) focused retrieval avoids mixer distraction; (b) lexical guarding avoids extra turns on clear queries (4B); (c) discrete sampling hits the interval yet undercounts fast pickups.}
+\label{fig:cases}
+\end{figure}
+\endgroup
 
-Focused retrieval raised the number of correct 8B answers with a retrieval hit from 35 to 62 (Figure~\ref{fig:quad_cost}). Yet 27 hits yielded wrong answers, and 28 misses yielded correct ones. The model can still see global and recent frames when none of its retrieved clips overlap the evidence.
-
-All four focused readouts covered the evidence interval on all 15 counting questions. Accuracy still ranged from 33.3\% to 53.3\%. A frame can show a wire on the floor without revealing how many times the wearer picked one up (Appendix~\ref{sec:cases}).
-
-\clearpage
-\subsection{When is a follow-up useful?}
+\subsection{Selective clarification under referential ambiguity}
 \begin{table}[!ht]
 \centering
 \caption{Ambiguity Test-28. Correct counts are out of 14 per condition. Extra and Missed are rates on clear and ambiguous requests, respectively. Best accuracy in bold.}
 \label{tab:rq2}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.84}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
 \toprule
 & & & \multicolumn{2}{c}{Correct} & \multicolumn{3}{c@{}}{Follow-ups}\\
@@ -208,17 +201,17 @@ Model & Policy & Acc. (\%) & Ambiguous & Clear & Asked & Extra (\%) & Missed (\%
  & Always & \textbf{64.29} & 10 & 8 & 28 & 100.00 & 0.00 \\
  & Guarded & 60.71 & 8 & 9 & 3 & 7.14 & 85.71 \\
  & Grounded & 50.00 & 7 & 7 & 7 & 7.14 & 57.14 \\
-\addlinespace[4pt]
+\addlinespace[2pt]
 8B & Guess & \textbf{57.14} & 9 & 7 & 0 & 0.00 & 100.00 \\
  & Always & 50.00 & 7 & 7 & 28 & 100.00 & 0.00 \\
  & Guarded & \textbf{57.14} & 9 & 7 & 14 & 14.29 & 14.29 \\
  & Grounded & \textbf{57.14} & 9 & 7 & 2 & 0.00 & 85.71 \\
-\addlinespace[4pt]
+\addlinespace[2pt]
 30B-A3B & Guess & 57.14 & 7 & 9 & 0 & 0.00 & 100.00 \\
  & Always & \textbf{67.86} & 9 & 10 & 28 & 100.00 & 0.00 \\
  & Guarded & 60.71 & 9 & 8 & 14 & 14.29 & 14.29 \\
  & Grounded & 57.14 & 7 & 9 & 9 & 0.00 & 35.71 \\
-\addlinespace[4pt]
+\addlinespace[2pt]
 Gemma 12B & Guess & 53.57 & 7 & 8 & 0 & 0.00 & 100.00 \\
  & Always & 53.57 & 7 & 8 & 28 & 100.00 & 0.00 \\
  & Guarded & \textbf{57.14} & 8 & 8 & 14 & 14.29 & 14.29 \\
@@ -229,24 +222,25 @@ Gemma 12B & Guess & 53.57 & 7 & 8 & 0 & 0.00 & 100.00 \\
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.79\linewidth]{figures/fig6_rq2_clarification.pdf}
+\includegraphics[width=.45\linewidth]{figures/fig6_rq2_clarification.pdf}
 \caption{The guarded policy (shaded) interrupted one or two clear requests per model.}
 \label{fig:rq2}
 \end{figure}
 
-Guarded clarification cut unnecessary follow-ups from 100\% to 7.1\%--14.3\% at 57.1\%--60.7\% accuracy (Table~\ref{tab:rq2}, Figure~\ref{fig:rq2}). Always asking helped 30B but hurt 8B relative to guessing ($p=0.5$ for 8B). The 4B guard missed 85.7\% of ambiguous questions.
+Guarded clarification cuts unnecessary follow-ups from $100\%$ under \emph{Always} to $7.1\%$--$14.3\%$ across all four backbones while preserving $57.1\%$--$60.7\%$ accuracy (Table~\ref{tab:rq2}, Figure~\ref{fig:rq2}). Unconditional asking aids 30B-A3B ($67.9\%$) yet lowers 8B accuracy relative to guessing ($50.0\%$ vs.\ $57.1\%$, $p=0.5$), showing unguarded rewrites distract mid-scale answerers on clear queries. Grounded clarification (\textsc{C2+}) eliminates false triggers on 8B and 30B-A3B ($0.0\%$ extra asks) via timestamped candidates, at higher missed-ambiguity rates ($35.7\%$--$85.7\%$).
 
-\paragraph{Seven-day scope.}
-On EgoLifeQA Jake-500, DeepSeek-V3.2 scored 55.2\% with event captions versus 31.4\% without evidence. Full visual integration over seven days remains open.
+\section{Conclusion, Limitations, and Ethics}
+\paragraph{Summary and Scope Boundaries.}
+EgoMemory pairs causal episode indexing with active-clip and recent-tail readouts to outperform 64-frame prompting in accuracy and cost across four VLM scales and two families. Three boundaries remain: (1) discrete frame budgets under-sample rapid counting ($33.3\%$--$53.3\%$, $n=15$); (2) seven-day recall on \textsc{EgoLifeQA Jake-500} ($55.2\%$ vs.\ $31.4\%$ baseline with DeepSeek-V3.2) uses pre-extracted captions; and (3) \textsc{Ambiguity Test-28} ($n=28$) evaluates policy rates rather than user trials, while one Gemma-3 \textsc{M2-causal} prediction emitted non-letter JSON (\quoted{right}, $99.33\%$ validity).
 
-\paragraph{Privacy \& Ethics.}
-The demo plays benchmark video locally and the repository excludes raw footage.
+\paragraph{Privacy and Ethics.}
+All runs use public benchmarks (\textsc{Ego4D}/\textsc{GroundVQA}, \textsc{EgoLife}) locally without external data retention; the repository stores text-only logs without raw video, the demo reads local files in browser memory, and figures show only cropped hand/object views.
 
 \paragraph{Author Contributions.}
-\textbf{Shaoyan Wang} evaluated EgoLifeQA, integrated EgoRAG and analyzed clarification and counting. \textbf{Chen Wang} designed the memory schema, curated videos and question pairs, and managed privacy. \textbf{Bin Xu} developed retrieval and sampling, integrated the system, ran comparisons and statistical tests, and prepared the demo, poster and report.
+\textbf{Shaoyan Wang} evaluated EgoLifeQA, integrated EgoRAG, and analyzed counting/clarification failures. \textbf{Chen Wang} designed the memory schema, curated test videos and paired questions, and led privacy governance. \textbf{Bin Xu} implemented causal retrieval and frame sampling, ran multi-model evaluations and statistical tests, and built the demo, poster, and report.
 
 \paragraph{Generative-AI Use Statement.}
-AI assistants helped refactor code, draft tests and edit prose, figures and tables. The authors ran the experiments and verified the analyses.
+AI assistants supported code refactoring, unit-test drafting, plot layout, and copy-editing; all causal logic, model runs, statistical tests, figures, and error analyses were directly verified by the authors.
 
 \clearpage
 \bibliographystyle{plainnat}

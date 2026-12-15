@@ -1,13 +1,14 @@
 \documentclass[12pt]{article}
+\ifdefined\pdfminorversion\pdfminorversion=7\relax\fi
 \usepackage[paperwidth=420mm,paperheight=594mm,margin=0pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[scaled=.95]{helvet}
+\usepackage[scaled=1.0]{helvet}
 \usepackage{microtype,graphicx,amsmath,booktabs,array,tikz}
-\usetikzlibrary{arrows.meta}
+
 \usepackage[hidelinks]{hyperref}
-\usepackage{qrcode}
 \pagestyle{empty}
+\hypersetup{pdfauthor={Shaoyan Wang, Chen Wang, Bin Xu}}
 \setlength{\parindent}{0pt}
 \definecolor{Paper}{HTML}{FFFFFF}
 \definecolor{Purple}{HTML}{6E359B}
@@ -23,35 +24,23 @@
 \definecolor{Rule}{HTML}{D7D8DC}
 \pagecolor{Paper}
 \newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
-\newcommand{\lead}[1]{{\sffamily\bfseries\color{Navy}\sizeat{14}{17}#1\par}}
-\newcommand{\key}[1]{\textbf{\sffamily\color{Navy}#1}}
-\newcommand{\spaceout}{\par\vfill}
-\newcommand{\plot}[1]{\centerline{\includegraphics[width=.96\linewidth]{figures/#1.pdf}}}
-\newcommand{\qr}[2]{\begin{minipage}[b]{.48\linewidth}\centering
-  \qrcode[height=32mm,level=M]{#2}\par\vspace{3mm}
-  \href{#2}{\sffamily\bfseries\color{Plum}\sizeat{14}{16}#1}
-\end{minipage}}
-
-% Coordinates are in millimetres from the upper left.
-\newsavebox{\bodybox}
-\newcommand{\panel}[5]{%
-  \begin{lrbox}{\bodybox}
-    \begin{minipage}[t][\dimexpr#3mm-26mm\relax][s]{185mm}
-      \raggedright\color{Ink}\sizeat{12}{16.2}#5\par
-    \end{minipage}
-  \end{lrbox}%
-  \begin{tikzpicture}[remember picture,overlay]
-    \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,shift={(#1,#2)}]
-      \fill[Parchment] (0,0) rectangle (196,15);
-      \node[font=\sffamily\bfseries\sizeat{17}{20},text=Bronze] at (98,7.5) {#4};
-      \draw[Frame,line width=.9pt] (0,15) rectangle (196,#3);
-      \node[anchor=north west,inner sep=0pt] at (5.5,20.5) {\usebox{\bodybox}};
-    \end{scope}
-  \end{tikzpicture}\ignorespaces}
-
+% Positions in millimetres, sizes in big points. The native PowerPoint builder
+% reads the same panel, type, image, QR and table rows below.
+\newcommand{\panel}[4]{%
+  \draw[Frame,line width=1pt] (#1,#2) rectangle ++(196,#3);
+  \filldraw[fill=Parchment,draw=Frame,line width=1pt] (#1,#2) rectangle ++(196,16);
+  \node[text=Bronze,font=\sffamily\bfseries\sizeat{22bp}{25bp}] at (#1+98,#2+8) {#4};}
+\newcommand{\txt}[6]{%
+  \node[anchor=#1,text=#5,font=\sffamily\sizeat{#4bp}{#4bp}] at (#2,#3) {#6};}
+\newcommand{\plot}[4]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3mm]{figures/#4.pdf}};}
+\newcommand{\linkqr}[4]{%
+  \node[anchor=north] at (#1,515) {\href{#4}{\includegraphics[width=40mm]{figures/#2.png}}};
+  \txt{center}{#1}{562}{16}{Plum}{\textbf{#3}}}
+\newcommand{\score}[5]{#1 & #2 & #3 & \textbf{#4} & #5\\}
 \begin{document}
 \noindent\begin{tikzpicture}[remember picture,overlay]
-\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,inner sep=0pt]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
 % Feather motif within a double-lined shield.
 \begin{scope}[shift={(13,10)},y=1mm]
   \path[fill=Purple,draw=Gold,line width=1pt] (-6,7)--(6,7)--(6,0)
@@ -69,141 +58,82 @@
     ..controls (0,4.6) and (1.6,5.4)..(2.4,4.6)--(3.8,4.3);
   \fill[Paper] (1.7,4.55) circle (.25);
 \end{scope}
-\node[anchor=west,align=left] at (23,10) {
-  \sizeat{12}{14}\bfseries The Chinese University of Hong Kong, Shenzhen\\[1mm]
-  \sffamily\sizeat{11.5}{13}\color{Plum}School of Data Science};
 \fill[Purple] (132,3) rectangle (420,17);
-\node[text=Paper,font=\sffamily\bfseries\itshape\sizeat{17}{20}] at (276,10)
-  {CSC5051 / CSC6052 / MDS5110 \quad$\cdot$\quad Natural Language Processing $\cdot$ Track C4};
-\node[align=center,font=\sffamily\bfseries\sizeat{34}{39}] at (210,37)
-  {EgoMemory: Causal Episodic Memory and\\Guarded Clarification for Wearable Video Assistants};
-\node[font=\sffamily\sizeat{17}{20}] at (210,60)
-  {\textbf{Authors:} Shaoyan Wang, Chen Wang, Bin Xu};
-\node[font=\sffamily\sizeat{15}{18}] at (210,71)
-  {\textbf{Student IDs:} [Shaoyan Wang ID], [Chen Wang ID], 226040604};
 \fill[Rule] (0,80) rectangle (420,81.4);
 \fill[Purple] (352,80) rectangle (420,81.4);
 \fill[Gray] (0,581) rectangle (153,594);
 \fill[Purple] (153,581) rectangle (420,594);
-\node[font=\sffamily\bfseries\sizeat{15}{17},text=Paper] at (286.5,587.5)
-  {NLP Course of CUHK-SZ \quad$\cdot$\quad Dec 18 Poster Session};
+\txt{west}{23}{7}{12}{Ink}{\textbf{The Chinese University of Hong Kong, Shenzhen}}
+\txt{west}{23}{13.5}{11.5}{Plum}{School of Data Science}
+\txt{center}{276}{10}{16}{Paper}{\textbf{CSC5051 / CSC6052 / MDS5110    Natural Language Processing    Track C4}}
+\txt{center}{210}{32}{34}{Ink}{\textbf{EgoMemory: Causal Episodic Memory and}}
+\txt{center}{210}{46}{34}{Ink}{\textbf{Guarded Clarification for Wearable Video Assistants}}
+\txt{center}{210}{60}{18}{Ink}{\textbf{Authors:} Shaoyan Wang, Chen Wang, Bin Xu}
+\txt{center}{210}{71}{16}{Slate}{\textbf{Student IDs:} [Shaoyan Wang ID], [Chen Wang ID], 226040604}
+\txt{center}{286.5}{587.5}{15}{Paper}{\textbf{Natural Language Processing at CUHK-SZ}}
+\txt{center}{76.5}{587.5}{15}{Paper}{\textbf{C4-EgoMemory}}
+
+\panel{10}{88}{224}{Causal episodic memory}
+\panel{214}{88}{224}{What the camera saw}
+\panel{10}{320}{253}{Accuracy and query cost}
+\panel{214}{320}{253}{When to ask a follow-up}
+
+\txt{west}{16}{116}{18}{Navy}{\textbf{Which moments should the assistant revisit?}}
+\txt{west}{16}{127}{16}{Ink}{A wearable camera records hours of activity. A question may}
+\txt{west}{16}{135}{16}{Ink}{depend on seconds of footage, including an unfinished action.}
+\plot{15}{145}{186}{fig_method_overview}
+\txt{west}{16}{262}{17}{Navy}{\textbf{Search finished clips and watch the current action}}
+\txt{west}{16}{273}{16}{Ink}{At 173 s, the index ends at 150 s. Recent frames show the}
+\txt{west}{16}{281}{16}{Ink}{rest of the sauce step without exposing a future caption.}
+\txt{west}{16}{295}{16}{Ink}{After removing duplicate timestamps, M3-Focus uses fewer}
+\txt{west}{16}{303}{16}{Ink}{than 25 frames on average, with at most 27 per question.}
+
+\txt{west}{220}{116}{18}{Navy}{\textbf{The same kitchen can suggest different answers}}
+\txt{west}{220}{127}{16}{Ink}{For the dough question, uniform sampling yields sugar.}
+\txt{west}{220}{135}{16}{Ink}{The retrieved clip shows tomato sauce going onto the dough.}
+\plot{219}{145}{186}{fig_qualitative_cases}
+\txt{west}{220}{262}{17}{Navy}{\textbf{Seeing a pickup does not establish the count}}
+\txt{west}{220}{273}{16}{Ink}{All four models saw the relevant interval on all 15 counting}
+\txt{west}{220}{281}{16}{Ink}{questions. Their accuracy ranged from 33.3\% to 53.3\%.}
+\txt{west}{220}{295}{16}{Ink}{The wire pickups take place over three seconds. The 8B}
+\txt{west}{220}{303}{16}{Ink}{model counted two wires instead of three.}
+
+\txt{west}{16}{348}{18}{Navy}{\textbf{Memory improves accuracy on all four models}}
+\txt{west}{16}{359}{16}{Ink}{We compare each model's best memory method with 64}
+\txt{west}{16}{367}{16}{Ink}{uniform frames (M1) on 150 held-out GroundVQA questions.}
+\plot{15}{375}{186}{fig1_pareto_frontier}
+\txt{west}{16}{471}{14}{Slate}{Ratios compare M1 with memory for tokens and median latency.}
+
+\node[anchor=north west] at (16,480) {%
+  \sffamily\sizeat{14bp}{17bp}\color{Ink}\setlength{\tabcolsep}{0pt}%
+  \renewcommand{\arraystretch}{1.58}%
+  \begin{tabular*}{184mm}{@{\extracolsep{\fill}}llrrr@{}}
+  \toprule
+  \textbf{Model} & \textbf{Readout} & \textbf{M1 (\%)} & \textbf{Best (\%)} & \textbf{Gain (pts)}\\
+  \midrule
+\score{Qwen3-VL-4B}{M3-Focus}{46.00}{55.33}{+9.33}
+\score{Qwen3-VL-8B}{M3-Focus}{53.33}{60.00}{+6.67}
+\score{Qwen3-VL-30B-A3B}{M2-causal}{49.33}{59.33}{+10.00}
+\score{Gemma-3-12B}{M3-Focus}{44.00}{50.00}{+6.00}
+  \bottomrule
+  \end{tabular*}};
+\txt{west}{16}{543}{16}{Navy}{\textbf{Indexing pays off with repeated use}}
+\txt{west}{16}{554}{16}{Ink}{On 8B, focused retrieval recovers its indexing cost at 99.7}
+\txt{west}{16}{562}{16}{Ink}{questions per video hour. Shorter sessions can cost more.}
+
+\txt{west}{220}{348}{18}{Navy}{\textbf{A clear question rarely needs another turn}}
+\txt{west}{220}{359}{16}{Ink}{Each of 14 pairs describes the same scene twice. One question}
+\txt{west}{220}{367}{16}{Ink}{leaves the target ambiguous and the other specifies it.}
+\plot{219}{375}{186}{fig6_rq2_clarification}
+\txt{west}{220}{462}{17}{Navy}{\textbf{The guard interrupts fewer clear requests}}
+\txt{west}{220}{473}{16}{Ink}{Always asking interrupts all 14 clear requests. The C2 guard}
+\txt{west}{220}{481}{16}{Ink}{interrupts only one or two per model, with overall accuracy}
+\txt{west}{220}{489}{16}{Ink}{between 57.1\% and 60.7\% across the 28 questions.}
+\txt{west}{220}{500}{16}{Ink}{The trade-off is missed ambiguity. The 4B model skipped}
+\txt{west}{220}{508}{16}{Ink}{a needed follow-up on 85.7\% of ambiguous questions.}
+\draw[Rule,line width=1pt] (220,513) -- (404,513);
+\linkqr{266}{qr_demo}{Live demo}{https://xubin04.github.io/C4-EgoMemory/}
+\linkqr{358}{qr_github}{GitHub repository}{https://github.com/xubin04/C4-EgoMemory}
 \end{scope}
-\end{tikzpicture}%
-\panel{10}{87}{238}{1. Motivation \& Research Questions}{
-  {\sizeat{17}{21}\bfseries Which moments should a wearable assistant revisit?\par}
-  \vspace{3mm}
-  A cook mixes dough, moves it to a tray and adds a topping. A question about the dough could refer to any of those moments. Replaying the whole sequence costs time, but asking the cook to clarify every question interrupts the task.
-  \spaceout
-  \lead{What should the assistant remember?}
-  Can a searchable index of past episodes outperform 64 uniformly sampled frames while using fewer tokens and answering sooner?
-  \spaceout
-  \lead{When should it ask?}
-  Compared with asking every time, can a guarded policy reduce unnecessary follow-ups without losing accuracy on ambiguous questions?
-  \spaceout
-  {\setlength{\fboxsep}{4mm}\colorbox{Plum!6}{\begin{minipage}{\dimexpr\linewidth-8mm\relax}
-    \centering\sizeat{14}{18}\textbf{\sffamily\color{Plum}Causal retrieval}\qquad
-    $\mathrm{Eligible}(t)=\{c\mid c.\mathrm{end}\le t\}$\par\vspace{2mm}
-    \sizeat{12}{15}Only completed clips enter the search. Every frame is at or before the question time $t$. All test runs achieved 100\% temporal validity.
-  \end{minipage}}\par}
-  \spaceout
-  \lead{Test Q4 \quad\textcolor{Slate}{Qwen3-VL-8B}}
-  \vspace{2mm}
-  {\sizeat{19}{23}\itshape \textquotedblleft What did I put in the dough?\textquotedblright\par}
-  \vspace{3mm}
-  \centerline{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\sizeat{11.5}{14}]
-    \draw[Slate,-{Stealth[length=2.5mm]}] (0,0)--(179,0);
-    \fill[Rule] (3,2) rectangle (47,14);
-    \node at (25,8) {Mixer};
-    \fill[Plum!12] (91,2) rectangle (135,14);
-    \node[Plum] at (113,8) {\texttt{clip\_0005}};
-    \draw[Gold,line width=3pt] (123.3,-8)--(143.8,-8);
-    \node[Bronze] at (133.5,-13) {Evidence: 142--156\,s};
-    \foreach \x/\t in {3/60,47/90,91/120,135/150}{
-      \draw[Slate] (\x,0)--(\x,-1.5);
-      \node[below=1.5mm] at (\x,0) {\t\,s};}
-    \draw[Navy,line width=1.1pt] (168.7,-1)--(168.7,15);
-    \node[Navy] at (163,21) {Query at 173\,s};
-  \end{tikzpicture}}
-  \spaceout
-  \key{Uniform sampling (M1)} selects \emph{sugar}. \key{M3-Focus} retrieves \texttt{clip\_0005}, where the cook spreads tomato sauce on the dough, and selects the correct option, \emph{sauce}.
-}
-\panel{10}{332}{243}{2. Methodology}{
-  \lead{Two paths to the answer}
-  \vspace{4mm}
-  \centerline{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\sizeat{11.5}{14},
-    stage/.style={draw=#1,fill=#1!5,text=Ink,align=center,minimum height=19mm,
-      minimum width=49mm,line width=.85pt,inner sep=1.5mm},
-    flow/.style={Navy,line width=.95pt,-{Stealth[length=2.5mm]}}]
-    \node[stage=Navy] (a) at (25,30) {\textbf{Video up to $t$}\\30\,s clips};
-    \node[stage=Plum] (b) at (91,30) {\textbf{Hybrid retrieval}\\RRF and reranking};
-    \node[stage=Plum] (c) at (157,30) {\textbf{Focus readout}\\$\leq 25$ frames on average};
-    \node[stage=Gold] (d) at (25,0) {\textbf{Question}\\Wearer's wording};
-    \node[stage=Gold] (e) at (91,0) {\textbf{Clarification}\\Ask if needed};
-    \node[stage=Navy] (f) at (157,0) {\textbf{VLM answer}\\Qwen3-VL or Gemma};
-    \draw[flow] (a)--(b);
-    \draw[flow] (b)--(c);
-    \draw[flow] (c)--(f);
-    \draw[flow] (d)--(e);
-    \draw[flow] (e)--(f);
-    \draw[flow] (d.north)--++(0,5.5)-|(b.south);
-    \draw[flow] (a.north)--++(0,5)-|(c.north);
-  \end{tikzpicture}}
-  \spaceout
-  \lead{Keep the current action in view}
-  \key{M2-causal} combines the three highest-ranked past clips with frames from the observed part of the current clip. The wearer can ask about an action before its caption is available.
-  \spaceout
-  \lead{Spend the frame budget on relevant moments}
-  \key{M3-Focus} combines BM25 and dense rankings by reciprocal rank fusion (RRF). A language model reranks the candidates. We sample the top three clips, the wider history and the most recent 35 seconds. After merging repeated timestamps, each model averaged fewer than 25 frames per question.
-  \spaceout
-  \lead{Ask only when the target is unclear}
-  \key{Guarded clarification (C2)} checks the question for cues such as a time, color or ordering word. If the assistant asks a follow-up, it uses the reply to narrow the reference while preserving the original intent.
-  \spaceout
-  \textit{\textquotedblleft Where did I put the kneaded dough?\textquotedblright}\quad
-  The long piece went on the white board and the round piece on the table. Specifying \emph{the round piece} resolves the ambiguity.
-  \spaceout
-  \key{Privacy.} We use benchmark recordings and keep video playback local to the browser.
-  \spaceout
-  {\color{Frame}\hrule height .7pt}\vspace{5mm}
-  \centerline{\qr{Live Demo}{https://xubin04.github.io/C4-EgoMemory/}\hfill
-    \qr{GitHub Code}{https://github.com/xubin04/C4-EgoMemory}}\par\vspace{0pt}
-}
-\panel{214}{87}{238}{3. Main Results: Frozen Test-150 Across 4 Models}{
-  \plot{fig1_pareto_frontier}
-  \spaceout
-  \lead{Memory improves accuracy on all four models}
-  On GroundVQA Test-150, each line links uniform sampling (M1) to the most accurate memory method for that model across 25 videos.\par
-  \vspace{3mm}
-  {\sffamily\sizeat{11.5}{14}\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{3pt}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
-    \toprule
-    & & \multicolumn{2}{c}{Accuracy (\%)} & \multicolumn{2}{c@{}}{Mean tokens per query}\\
-    \cmidrule(lr){3-4}\cmidrule(l){5-6}
-    Model & Memory method & M1 & Memory & M1 & Memory\\
-    \midrule
-    Qwen3-VL-4B & M3-Focus & 46.0 & \textbf{55.3} & 12,468.60 & 5,990.05\\
-    Qwen3-VL-8B & M3-Focus & 53.3 & \textbf{60.0} & 12,487.79 & 5,987.24\\
-    Qwen3-VL-30B-A3B & M2-causal & 49.3 & \textbf{59.3} & 12,487.29 & 2,735.15\\
-    Gemma-3-12B & M3-Focus & 44.0 & \textbf{50.0} & 17,475.55 & 7,908.62\\
-    \bottomrule
-  \end{tabular*}\par}
-  \spaceout
-  \key{Which questions changed?} On 8B, focused retrieval corrected 17 mistakes from uniform sampling but lost 7 answers that uniform sampling got right.
-  \spaceout
-  \key{Which readout works best?} The 30B mixture-of-experts model favored active-clip sampling. Both smaller Qwen models and Gemma favored focused retrieval.
-  \spaceout
-  \key{When does indexing pay off?} For 8B, the token savings offset the cost of building the index at \textbf{66.4 queries per video hour} for active-clip sampling and \textbf{99.7} for focused retrieval.
-}
-\panel{214}{332}{243}{4. Clarification, Error Diagnostics \& Scope}{
-  \plot{fig6_rq2_clarification}
-  \spaceout
-  \key{Fewer interruptions.} On 14 ambiguous and 14 clear questions, guarded clarification reduced follow-ups on clear questions from 100\% to \textbf{7.1\%--14.3\%}. Overall accuracy ranged from \textbf{57.1\% to 60.7\%}. Asking every time helped the 30B model but hurt the 8B model.
-  \spaceout
-  \plot{fig4_quadrant_breakdown}
-  \spaceout
-  \key{Finding the clip is not enough.} With focused retrieval, 8B answered 27 questions incorrectly even though a retrieved clip overlapped the evidence. The no-RR variant omits reranking.
-  \spaceout
-  \key{Counting remains difficult.} M3-Focus scored \textbf{33.3\%--53.3\%} on 15 counting questions. Discrete frames can miss a brief pickup or show the same object more than once.
-  \spaceout
-  \key{Seven-day scope.} On EgoLifeQA Jake-500, DeepSeek-V3.2 scored \textbf{55.2\%} with retrieved event captions versus \textbf{31.4\%} without evidence. This test used captions, not a week of raw frames.
-}
+\end{tikzpicture}
 \end{document}

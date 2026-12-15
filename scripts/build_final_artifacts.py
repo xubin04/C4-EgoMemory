@@ -29,6 +29,8 @@ DELIVERABLE_FIGS = [
     "fig4_quadrant_breakdown.pdf",
     "fig5_lookback_distance.pdf",
     "fig6_rq2_clarification.pdf",
+    "fig_method_overview.pdf",
+    "fig_qualitative_cases.pdf",
 ]
 
 COUNT_RE = re.compile(r"\b(how many|how often|number of|count)\b", re.I)
@@ -450,7 +452,7 @@ def extract_curated_cases(
 def configure_style() -> None:
     plt.rcParams.update({
         "font.family": "DejaVu Sans", "font.size": 11, "pdf.fonttype": 42,
-        "figure.facecolor": PAL["white"], "axes.facecolor": PAL["white"],
+        "figure.facecolor": PAL["white"], "axes.facecolor": "#FAFBFD",
         "text.color": PAL["ink"], "axes.labelcolor": PAL["slate"],
         "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlepad": 10,
         "axes.edgecolor": PAL["gray"], "axes.linewidth": 0.8,
@@ -472,34 +474,65 @@ def save_fig(fig: plt.Figure, stem: str) -> None:
     plt.close(fig)
 
 
-def plot_fig1_pareto(bundles: dict[str, dict[str, Any]]) -> None:
+def plot_fig1_pareto(bundles: dict[str, dict[str, Any]], tests: dict[str, Any]) -> None:
     """Pair uniform sampling with the most accurate memory readout per model."""
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.8), sharey=True, gridspec_kw={"wspace": 0.10})
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.2), sharey=True, gridspec_kw={"wspace": 0.10})
     for ax, field, title, unit in [
         (axes[0], "avg_query_tokens", "A   Query budget", "Mean tokens per question (thousands)"),
         (axes[1], "median_latency_ms", "B   Response time", "Median latency (seconds, log scale)"),
     ]:
         ax.set_title(title, loc="left")
         ax.set_xlabel(unit, labelpad=7)
+        points = []
         for key, (name, color, marker) in MODELS.items():
             rows = {r["method"]: r for r in bundles[key]["metrics"]}
             best = max((r for m, r in rows.items() if m.startswith(("M2", "M3"))),
                        key=lambda r: r["accuracy"])
             xs = [r[field] / 1000 for r in (best, rows["M1"])]
             ys = [r["accuracy"] * 100 for r in (best, rows["M1"])]
-            ax.plot(xs, ys, color=color, lw=1.6, alpha=0.8)
+            points.extend(zip(xs, ys))
+            ax.plot(xs, ys, color=color, lw=2.1, alpha=0.88)
             ax.plot(xs[1], ys[1], marker, ms=8, color=color, mfc="white", mew=1.8)
             ax.plot(xs[0], ys[0], marker, ms=9, color=color, mec="white",
                     label=name if ax is axes[0] else None)
+        # Only the eight plotted operating points enter this frontier.
+        front = []
+        for x, y in sorted(points, key=lambda xy: (xy[0], -xy[1])):
+            if not front or y > front[-1][1]:
+                front.append((x, y))
+        ax.plot(*zip(*front), color=PAL["slate"], lw=1.25, ls=(0, (3, 2)), zorder=1)
+        ax.annotate("Better", xy=(.045, .51), xytext=(.14, .24), xycoords="axes fraction",
+                    ha="center", color=PAL["slate"], weight="bold", fontsize=10,
+                    arrowprops=dict(arrowstyle="-|>", color=PAL["slate"], lw=1.4))
         ax.set_ylim(41.5, 62.5)
         ax.set_yticks([44, 48, 52, 56, 60])
     axes[0].set(xlim=(1, 19), xticks=[3, 6, 9, 12, 15, 18], ylabel="QA accuracy (%)")
     axes[1].set(xscale="log", xlim=(0.55, 270))
     axes[1].set_xticks([1, 3, 10, 30, 100, 200], ["1", "3", "10", "30", "100", "200"])
     axes[1].minorticks_off()
-    fig.legend(loc="lower center", bbox_to_anchor=(0.51, 1.01), ncol=4, handlelength=1)
-    fig.text(0.51, 0.993, "Filled: best memory readout     /     Open: uniform sampling (64 frames)",
-             ha="center", color=PAL["slate"], fontsize=10)
+    fig.text(.52, 1.075, "Open: M1 (64 frames)      Filled: best memory method      Dashed: Pareto frontier",
+             ha="center", weight="bold", fontsize=11, color=PAL["slate"])
+    for i, key in enumerate(["8B", "30B-A3B", "4B", "Gemma-3-12B"]):
+        name, color, marker = MODELS[key]
+        rows = {r["method"]: r for r in bundles[key]["metrics"]}
+        m1 = rows["M1"]
+        best = max((r for m, r in rows.items() if m.startswith(("M2", "M3"))),
+                   key=lambda r: r["accuracy"])
+        gain = (best["accuracy"] - m1["accuracy"]) * 100
+        lat = m1["median_latency_ms"] / best["median_latency_ms"]
+        tok = m1["avg_query_tokens"] / best["avg_query_tokens"]
+        detail = f"{lat:.1f}× lat"
+        if key == "8B":
+            detail = f"{tok:.1f}× tok · " + detail
+        if key == "4B":
+            detail = f"p = {tests['4b_M3_Focus_vs_M1']['p_value']:.3f}"
+        x, y = .055 + .484 * (i % 2), -.165 - .112 * (i // 2)
+        fig.add_artist(plt.Rectangle((x, y - .045), .47, .095, transform=fig.transFigure,
+                                     facecolor=color, alpha=.08, lw=0))
+        fig.add_artist(plt.Line2D([x + .019], [y], marker=marker, ms=8, color=color,
+                                  transform=fig.transFigure))
+        fig.text(x + .036, y, name, va="center", weight="bold", fontsize=10)
+        fig.text(x + .452, y, f"+{gain:.1f} pts · {detail}", va="center", ha="right", fontsize=10)
     save_fig(fig, "fig1_pareto_frontier")
 
 
@@ -558,10 +591,14 @@ def plot_fig3_breakeven(b8: dict[str, Any]) -> dict[str, Any]:
             if saving > 0:
                 crossing = index / saving
                 y = crossing * tokens["M1"] / scale
-                ax.plot(crossing, y, marker, color=PAL[hue], ms=8, zorder=4)
+                ax.vlines(crossing, 0, y, color=PAL[hue], lw=1, alpha=.55, ls=":")
+                ax.plot(crossing, y, marker, color=PAL[hue], ms=9, mec="white", mew=.9, zorder=4)
+                if method == "M3-Focus":
+                    ax.axvspan(crossing, xmax, color=PAL["teal"], alpha=.065, lw=0)
                 dx, dy = {"M2-text": (-36, -12), "M2-causal": (29, -32), "M3-Focus": (-8, 19)}[method]
                 ax.annotate(f"{crossing:.1f}", (crossing, y), xytext=(dx, dy), ha="center",
-                            va="center", textcoords="offset points", fontsize=10, weight="bold",
+                            va="center", textcoords="offset points", fontsize=11, weight="bold",
+                            bbox=dict(fc="white", ec="none", pad=1.2),
                             arrowprops={"arrowstyle": "-", "color": PAL["gray"], "shrinkB": 5})
     axes[0].set(xlabel="Queries per video hour", ylabel="Tokens (millions)", xticks=[0, 50, 100, 150])
     axes[1].set(xlabel="Queries per video", ylabel="Tokens (thousands)", xticks=[0, 5, 10, 15, 20])
@@ -598,15 +635,21 @@ def plot_fig4_quadrants_and_counting(bundles: dict[str, dict[str, Any]], qtype_o
 
     x = np.arange(len(MODELS))
     for category, offset, color, label in [
-        ("Counting", -0.19, "ochre", "Counting (n = 15)"),
-        ("Non-Counting", 0.19, "navy", "Other (n = 135)"),
+        ("Counting", -0.22, "ochre", "Counting (n = 15)"),
+        ("Non-Counting", 0.22, "navy", "Other (n = 135)"),
     ]:
         scores = [100 * r["accuracy"] for m in MODELS for r in qtype_out[m]["M3-Focus"]
                   if r["category"] == category]
+        ci = np.array([wilson_ci(r["correct"], r["n"]) for m in MODELS
+                       for r in qtype_out[m]["M3-Focus"] if r["category"] == category]) * 100
         bars = right.bar(x + offset, scores, 0.35, label=label, color=PAL[color])
-        right.bar_label(bars, fmt="%.1f", padding=3, fontsize=9)
+        right.errorbar(x + offset, scores, yerr=[scores - ci[:, 0], ci[:, 1] - scores],
+                       color=PAL["ink"], fmt=".", capsize=3.5, lw=1.35)
+        for rect, score, upper in zip(bars, scores, ci[:, 1]):
+            right.text(rect.get_x() + rect.get_width()/2, upper + 1.8, f"{score:.1f}", ha="center",
+                       fontsize=8.5, color=PAL["ink"], weight="bold")
     right.set_xticks(x, ["4B", "8B", "30B-A3B", "Gemma 12B"], fontsize=9)
-    right.set(ylabel="QA accuracy (%)", ylim=(0, 71))
+    right.set(ylabel="QA accuracy (%)", ylim=(0, 90))
     right.set_title("B   Counting with M3-Focus", loc="left")
     right.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), handlelength=1.3)
     save_fig(fig, "fig4_quadrant_breakdown")
@@ -629,10 +672,12 @@ def plot_fig5_lookback(lookback_out: dict[str, Any]) -> None:
             ("M3-Focus", "M3-Focus", "navy", "-", "o"),
         ]:
             scores = {r["bucket"]: 100 * r[field] for r in b8[method]}
-            ax.plot(x, [scores[b] for b in buckets], marker=marker, lw=2, ls=ls, color=PAL[hue],
+            shift = {"M0": -.15, "M1": -.05, "M2-causal": .05, "M3-Focus": .15}[method]
+            ax.plot(x + shift, [scores[b] for b in buckets], marker=marker, lw=2, ls=ls, color=PAL[hue],
                     label=label if ax is axes[0] else None)
         ax.set_xticks(x, [f"{b[:-1]}\n(n = {ns[b]})" for b in buckets], fontsize=10)
-        ax.set(ylim=(-4, 105), xlabel="Time since evidence ended (seconds)")
+        ax.axvspan(len(x) - 1.5, len(x) - .6, color=PAL["ochre"], alpha=.09, lw=0)
+        ax.set(ylim=(-4, 105), xlim=(-.35, len(x)-.6), xlabel="Time since evidence ended (seconds)")
         ax.set_title(title, loc="left")
     axes[0].set_ylabel("Rate (%)")
     fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.51, 1.02))
@@ -655,7 +700,13 @@ def plot_fig6_rq2(bundles: dict[str, dict[str, Any]]) -> None:
         ax.set_xticks(x, ["Guess", "Always", "Guarded", "Grounded"], fontsize=10)
         ax.set(ylim=limits, xlim=(-0.5, 3.5), ylabel="Rate (%)")
         ax.set_title(title, loc="left", fontsize=11.5)
-        ax.axvspan(1.55, 2.45, color=PAL["ochre_light"], alpha=0.19, lw=0, zorder=0)
+        ax.axvspan(1.53, 2.47, color=PAL["ochre_light"], alpha=0.27, lw=0, zorder=0)
+        guarded = [100 * r[field] for mk in MODELS for r in bundles[mk]["rq2_summary"]
+                   if r["method"] == "guarded_rewrite"]
+        ax.text(2, max(guarded) + .11 * (limits[1]-limits[0]),
+                f"{min(guarded):.1f}–{max(guarded):.1f}%", ha="center", weight="bold", fontsize=10,
+                color=PAL["ink"])
+        ax.get_xticklabels()[2].set_weight("bold")
     fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.51, 1.03), handlelength=1)
     save_fig(fig, "fig6_rq2_clarification")
 
@@ -737,7 +788,7 @@ def main() -> None:
     dev_base = read_csv_rows(RES_DIR / "dev_ablations" / "rq1" / "metrics.csv")
     dev_abl = read_csv_rows(RES_DIR / "dev_ablations" / "rq1_ablations" / "metrics.csv")
 
-    plot_fig1_pareto(bundles)
+    plot_fig1_pareto(bundles, mcnemar_out)
     plot_fig2_ablation(dev_base, dev_abl, bundles["8B"])
     breakeven = plot_fig3_breakeven(bundles["8B"])
     plot_fig4_quadrants_and_counting(bundles, qtype_out)

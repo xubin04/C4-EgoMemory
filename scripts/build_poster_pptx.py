@@ -1,6 +1,6 @@
 """Build the native A2 poster from poster.tex after compiling its PDF.
 
-Requires python-pptx, pypdf, Pillow, PyMuPDF and qrcode. The four figure
+Requires python-pptx, pypdf, Pillow, and PyMuPDF. The four figure
 pictures come from the synced PDFs. All other text and the table stay native.
 """
 from io import BytesIO
@@ -8,8 +8,8 @@ import json
 import re
 
 import pymupdf
-import qrcode
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Pt, Mm
 
 from build_ppt_diagrams import Canvas, ROOT, RES, presentation, rgb, WHITE
@@ -34,9 +34,9 @@ def summary(canvas, rows, colors):
         if row[1:] != expected:
             raise ValueError(f"Check poster.tex score for {key}: expected {expected}")
 
-    table = canvas.s.add_table(5, 5, Mm(16), Mm(480), Mm(184), Mm(52)).table
+    table = canvas.s.add_table(5, 5, Mm(14), Mm(360), Mm(226), Mm(39)).table
     table.first_row = table.horz_banding = False
-    for col, width in zip(table.columns, (58, 36, 27, 29, 34)):
+    for col, width in zip(table.columns, (70, 46, 34, 36, 40)):
         col.width = Mm(width)
     header = ["Model", "Readout", "M1 (%)", "Best (%)", "Gain (pts)"]
     for i, values in enumerate([header] + rows):
@@ -47,15 +47,27 @@ def summary(canvas, rows, colors):
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             cell.fill.solid()
             cell.fill.fore_color.rgb = rgb(WHITE)
+            # Suppress PowerPoint theme borders; use only the three booktabs rules.
+            props = cell._tc.get_or_add_tcPr()
+            for side in ("L", "R", "T", "B"):
+                line = OxmlElement("a:ln" + side)
+                line.append(OxmlElement("a:noFill"))
+                props.insert(0, line)
             cell.text = value
             para = cell.text_frame.paragraphs[0]
             para.alignment = PP_ALIGN.LEFT if j < 2 else PP_ALIGN.RIGHT
             para.font.name = "Arial"
-            para.font.size = Pt(14)
+            para.font.size = Pt(15)
             para.font.bold = i == 0 or j == 3
             para.font.color.rgb = rgb(colors["Ink"])
-    for y in (480, 490.4, 532):
-        canvas.line(16*MM, y*MM, 200*MM, y*MM, colors["Ink"], 1 if y != 490.4 else .6)
+    for y in (360, 367.8, 399):
+        canvas.line(14*MM, y*MM, 240*MM, y*MM, colors["Ink"], 1 if y != 367.8 else .6)
+
+
+def plain(label):
+    return (label.replace(r"\%", "%").replace(r"\&", "&").replace("--", "–")
+            .replace(r"$\times$", "×").replace(r"$\tau \leq$", "τ ≤")
+            .replace(r"$\leq$", "≤").replace("$<$", "<"))
 
 
 def main():
@@ -72,16 +84,17 @@ def main():
     with pymupdf.open(STEM.with_suffix(".pdf")) as pdf:
         clip = pymupdf.Rect(6*MM, 2*MM, 20*MM, 18.5*MM)
         d.s.add_picture(picture(pdf[0], clip, 720), Mm(6), Mm(2), Mm(14))
-    for x, y, height, title in re.findall(r"^\\panel{(\d+)}{(\d+)}{(\d+)}{(.+)}", src, re.M):
-        x, y, h = [int(v)*MM for v in (x, y, height)]
-        d.box(x, y, 196*MM, h, WHITE, colors["Frame"])
-        d.box(x, y, 196*MM, 16*MM, colors["Parchment"], colors["Frame"])
-        d.label(x, y+8*MM, 196*MM, title, 22, colors["Bronze"], True, "center")
+    for x, y, width, title in re.findall(r"^\\strip{(\d+)}{(\d+)}{(\d+)}{(.+)}", src, re.M):
+        x, y, w = [int(v)*MM for v in (x, y, width)]
+        d.box(x, y, w, 12*MM, colors["Parchment"])
+        d.box(x, y, 1.5*MM, 12*MM, colors["Frame"])
+        d.label(x+5*MM, y+6*MM, w-5*MM, plain(title), 20, colors["Bronze"], True)
     for anchor, xx, yy, size, color, raw in re.findall(
             r"^\\txt{(\w+)}{([\d.]+)}{([\d.]+)}{([\d.]+)}{(\w+)}{(.+)}$", src, re.M):
         x, y = float(xx), float(yy)
-        width = min(x, 420-x)*2 if anchor == "center" else (108 if y < 20 else 184)
-        label = raw.replace(r"\%", "%")
+        width = min(x, 420-x)*2 if anchor == "center" else (
+            (132 if y < 20 else 242 if x < 242 else 408) - x)
+        label = plain(raw)
         strong = re.fullmatch(r"\\textbf{([^}]+)}(.*)", label)
         if strong:
             label = "".join(strong.groups())
@@ -101,13 +114,11 @@ def main():
             shape.name = name
     rows = [re.findall(r"{([^}]+)}", line) for line in src.splitlines() if line.startswith(r"\score{")]
     summary(d, rows, colors)
-    d.line(220*MM, 513*MM, 404*MM, 513*MM, colors["Rule"], 1)
     for x, name, label, url in re.findall(r"^\\linkqr{(\d+)}{(\w+)}{([^}]+)}{([^}]+)}", src, re.M):
         path = FIG / (name + ".png")
-        qrcode.make(url, box_size=16).save(path)
-        pic = d.s.add_picture(str(path), Mm(int(x)-20), Mm(515), Mm(40))
+        pic = d.s.add_picture(str(path), Mm(int(x)-23), Mm(512), Mm(46))
         pic.click_action.hyperlink.address = url
-        d.label((int(x)-45)*MM, 562*MM, 90*MM, label, 16, colors["Plum"], True, "center")
+        d.label((int(x)-31)*MM, 566*MM, 62*MM, plain(label), 15, colors["Plum"], True, "center")
     deck.save(STEM.with_suffix(".pptx"))
 
 

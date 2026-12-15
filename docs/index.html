@@ -22,22 +22,87 @@
 <symbol id='i-shield' viewBox='0 0 24 24'><path d='m12 3 8 3v6c0 5-5 8-8 10-3-2-8-5-8-10V6Z'/><path d='m8 12 3 3 5-6'/></symbol>
 <symbol id='i-upload' viewBox='0 0 24 24'><path d='M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6'/></symbol>
 </defs></svg>
-<header class='topbar'><div class='wrap nav'><a class='brand' href='#top'><svg><use href='#i-logo'/></svg>EgoMemory</a><span class='badge blue' id='dataset-badge'>GroundVQA Dev</span><nav aria-label='Sections'><a href='#demo'>Demo</a><a href='#method'>Method</a><a href='#results'>Results</a><a href='#privacy'>Privacy</a></nav><a class='github' href='https://github.com/xubin04/C4-EgoMemory' target='_blank' rel='noopener noreferrer'><svg class='icon'><use href='#i-git'/></svg>GitHub ↗</a></div></header>
+<header class='topbar'><div class='wrap nav'><a class='brand' href='#top'><svg><use href='#i-logo'/></svg>EgoMemory</a><span class='badge blue' id='dataset-badge'>Frozen Test-150 · 4 VLMs</span><nav aria-label='Sections'><a href='#walkthrough'>Walkthrough</a><a href='#demo'>Demo</a><a href='#method'>Method</a><a href='#results'>Results</a><a href='#privacy'>Privacy</a></nav><a class='github' href='https://github.com/xubin04/C4-EgoMemory' target='_blank' rel='noopener noreferrer'><svg class='icon'><use href='#i-git'/></svg>GitHub ↗</a></div></header>
 <main id='top'>
-<section class='hero wrap'><div class='eyebrow'><span class='dot'></span> CUHK-Shenzhen · NLP Final Project · Track C4</div><h1>EgoMemory</h1><p class='subtitle'>Strictly Causal Episodic Memory &amp; Active Clarification for Visual Personal Assistants</p><p class='abstract'>What can a wearable assistant remember <em>right now</em>? Retrieve only completed observations (<code>clip.end ≤ t</code>), allocate a focused visual budget, and ask for clarification only when ambiguity survives grounding.</p><div class='findings'><div><strong>60.0% <small>Test-150 acc</small></strong><span>8B M3-Focus vs 53.3% M1</span><span>94.0% evidence hit · 0 errors</span></div><div><strong>2.1–4.6× <small>fewer tokens</small></strong><span>3.0–6.5× lower median latency</span><span>Across Qwen3-VL &amp; Gemma-3-12B</span></div><div><strong class='green'>100% <small>causal validity</small></strong><span>Zero future frame leakage</span><span>All 25 Test-150 runs verified</span></div><div><strong class='amber'>C2 <small>guarded ask</small></strong><span>57.1%–60.7% on 28-pair Test</span><span>Cuts naive asks 100% → 7–14%</span></div></div></section>
+<section class='hero wrap'>
+  <div class='eyebrow'><span class='dot'></span> CUHK-Shenzhen · NLP Final Project · Track C4</div>
+  <h1>EgoMemory</h1>
+  <p class='subtitle'>Causal Episodic Memory and Guarded Clarification for Wearable Video Assistants</p>
+  <p class='byline'>Shaoyan Wang · Chen Wang · Bin Xu · School of Data Science, CUHK-Shenzhen</p>
+  <div class='actions'>
+    <a href='#demo'>Workbench <svg class='icon'><use href='#i-arrow'/></svg></a>
+    <a href='https://github.com/xubin04/C4-EgoMemory/blob/main/deliverables/poster/C4_EgoMemory_Poster_A2.pdf'>A2 Poster PDF</a>
+    <a href='https://github.com/xubin04/C4-EgoMemory/blob/main/deliverables/report/main.pdf'>Final Report PDF</a>
+    <a href='https://github.com/xubin04/C4-EgoMemory'>GitHub Repo</a>
+  </div>
+  <div class='findings'>
+    <div><strong>60.0% <small>Test-150 accuracy</small></strong><span>8B M3-Focus vs. 53.3% M1</span></div>
+    <div><strong>2.1×–4.6× <small>fewer tokens</small></strong><span>3.0×–6.5× lower median latency</span></div>
+    <div><strong class='green'>100% <small>causal validity</small></strong><span>No frames after the query</span></div>
+    <div><strong>7.1%–14.3% <small>extra asks</small></strong><span>C2 on clear Test-28 questions</span></div>
+  </div>
+</section>
+<section class='wrap section' id='walkthrough'>
+  <div class='section-head'><h2>Walkthrough</h2><a href='assets/egomemory_demo.mp4'>Open MP4 ↗</a></div>
+  <div class='screening'>
+    <video id='walkthrough-video' controls playsinline preload='metadata' poster='assets/egomemory_demo_poster.jpg' src='assets/egomemory_demo.mp4'></video>
+    <div class='chapters' role='group' aria-label='Walkthrough chapters'>
+      <button type='button' data-seek='0'><span>0:00</span> Overview</button>
+      <button type='button' data-seek='10'><span>0:10</span> Causal Retrieval</button>
+      <button type='button' data-seek='28'><span>0:28</span> C2 Clarification</button>
+      <button type='button' data-seek='46'><span>0:46</span> 4-Model Pareto</button>
+      <button type='button' data-seek='60'><span>1:00</span> Counting Boundary</button>
+    </div>
+  </div>
+</section>
 <section class='wrap section' id='demo'><div class='section-head'><div><div class='eyebrow'>01 / Interactive demo</div><h2>Memory workbench</h2></div><span class='live'><span class='dot'></span> In-browser · offline data</span></div>
 <div class='workbench'><div id='datasets' class='datasets' aria-label='Demo dataset'></div><div id='modes' class='modes' aria-label='Workbench mode'></div>
 <div class='timeline'><div class='row spread'><div id='videos' class='row'></div><div class='row' id='clock-label'></div></div><div class='track-area'><div id='wall-tag'></div><div id='track' aria-label='Causal clip timeline'></div><div id='wall'></div><div id='windows'></div></div><input id='clock' type='range' step='any' aria-label='Causal query time'><div class='row spread ticks' id='ticks'></div><div class='row spread timeline-bottom'><div class='legend'><span><i class='swatch'></i>Accessible</span><span><i class='swatch retrieved'></i>Evidence</span><span><i class='swatch gold'></i>Target</span><span><i class='swatch locked'></i>Locked future</span></div><div class='row' id='jumps'></div></div><div id='clip-status' class='mono muted' aria-live='polite'></div></div>
 <div id='notice' role='status'></div><div class='workspace'><div id='main-panel' class='panel'></div><aside id='evidence' class='panel' aria-label='Grounded evidence'></aside></div>
 <details class='preview' id='preview'><summary><svg class='icon'><use href='#i-film'/></svg> Local video preview <span class='muted'>· Optional · stays in this browser</span></summary><div class='preview-body'><div><label class='upload'><svg class='icon'><use href='#i-upload'/></svg>Choose local video<input id='local-file' type='file' accept='video/*'></label><button type='button' id='remove-video' hidden>Remove video</button><p class='muted' id='video-status'>Select a local MP4 aligned with the active timeline. No upload or network request.</p><div id='video-controls' hidden><button type='button' id='play-video'>Play</button> <button type='button' id='seek-video'>Seek to evidence</button><input type='range' id='video-scrub' min='0' max='0' step='0.01' value='0' aria-label='Local preview position'><output id='video-time' class='mono'></output></div></div><video id='local-video' playsinline muted preload='metadata' hidden></video></div></details></div></section>
-<section class='wrap section' id='method'><div class='eyebrow'>02 / Method</div><h2>From video to grounded answers</h2><p class='section-intro'>A single causal boundary connects ingestion, memory, retrieval and answering.</p><div class='architecture'>
-<article><div class='stage'><svg class='icon'><use href='#i-film'/></svg>01 · Ingest</div><h3>Observe the stream</h3><p>Sample at 1 FPS in 30-second clips. SenseVoice supplies speech context alongside visual observations.</p></article>
-<article><div class='stage'><svg class='icon'><use href='#i-memory'/></svg>02 · Organize</div><h3>Build hierarchical memory</h3><p>Structure clip, hour and day memory with captions, tracked objects, fine-grained segments and state changes.</p></article>
-<article><div class='stage'><svg class='icon'><use href='#i-search'/></svg>03 · Retrieve</div><h3>Focus or clarify</h3><p>Hybrid BM25+embedding RRF, listwise rerank, and M3-Focus (≤25 frames). C2 asks only when disambiguation is unresolved.</p></article>
-<article><div class='stage'><svg class='icon'><use href='#i-chat'/></svg>04 · Answer</div><h3>Reason across families</h3><p>Evaluated identically across Qwen3-VL (4B / 8B / 30B-A3B) and Google Gemma-3-12B with offline vLLM serving.</p></article></div><div class='equation'><span class='badge green'>Causal invariant</span><code>Eligible(t) = { clip | clip.end ≤ t }</code><span>Incomplete clips remain inaccessible; active clip frames are floored strictly to ⌊t⌋<sub>ms</sub>.</span></div></section>
-<section class='wrap section' id='results'><div class='eyebrow'>03 / Evaluation</div><div class='section-head'><h2>Frozen Test 150, Ambiguity &amp; Dev</h2><div id='result-tabs' class='row'></div></div><div id='result-body'></div></section>
+<section class='wrap section' id='method'>
+  <div class='eyebrow'>02 / Method</div>
+  <h2>From video to grounded answers</h2>
+  <div class='equation'><span class='badge green'>Causal invariant</span><code>Eligible(t) = {c | c.end ≤ t}</code><span>Only completed clips enter retrieval. Frames from the active clip must satisfy <code>τ ≤ t</code>.</span></div>
+  <div class='architecture'>
+    <article><h3>Index completed clips</h3><p>Qwen3-VL-8B-Instruct captions each 30-second clip from 16 uniformly spaced frames.</p></article>
+    <article><h3>Rank the evidence</h3><p>Reciprocal rank fusion (RRF) combines BM25 and Qwen3-Embedding-0.6B results before listwise reranking.</p></article>
+    <article><h3>Focus the readout</h3><p>M3-Focus combines global context, retrieved clips and recent frames. It averages &lt;25 frames per query.</p></article>
+    <article><h3>Clarify selectively</h3><p>C2 checks lexical cues such as “round” before asking which object. A rewrite must preserve the original intent.</p></article>
+  </div>
+<div class='paper-grid'>
+  <figure>
+    <a href='assets/fig_method_overview.png'><img loading='lazy' src='assets/fig_method_overview.png' alt='Causal timeline, hybrid retrieval and frame selection at 173 seconds'></a>
+    <figcaption>The index ends at 150 seconds. Recent frames show the rest of the action up to the query at 173 seconds.</figcaption>
+  </figure>
+  <figure>
+    <a href='assets/fig_qualitative_cases.png'><img loading='lazy' src='assets/fig_qualitative_cases.png' alt='Cropped Ego4D frames showing sauce, two pieces of dough and wire pickups'></a>
+    <figcaption>Visual evidence separates sauce from sugar. The dough pair tests ambiguity, while the wire pickups test counting.</figcaption>
+  </figure>
+</div>
+</section>
+<section class='wrap section' id='results'><div class='eyebrow'>03 / Evaluation</div><div class='section-head'><h2>Frozen Test 150, Ambiguity &amp; Dev</h2><div id='result-tabs' class='row'></div></div><div id='result-body'></div>
+<div class='paper-grid'>
+  <figure>
+    <a href='assets/fig1_pareto_frontier.png'><img loading='lazy' src='assets/fig1_pareto_frontier.png' alt='Accuracy against query tokens and median latency for four models'></a>
+    <figcaption>Each model’s best memory readout improves accuracy over uniform M1. The 30B-A3B model peaks with M2-causal.</figcaption>
+  </figure>
+  <figure>
+    <a href='assets/fig6_rq2_clarification.png'><img loading='lazy' src='assets/fig6_rq2_clarification.png' alt='Accuracy and unnecessary follow-up rates by clarification policy'></a>
+    <figcaption>On Test-28, C2 reaches 57.1%–60.7% accuracy. On 4B it misses 85.7% of ambiguous questions.</figcaption>
+  </figure>
+  <figure>
+    <a href='assets/fig3_breakeven_cost.png'><img loading='lazy' src='assets/fig3_breakeven_cost.png' alt='Token cost including indexing as queries accumulate'></a>
+    <figcaption>On 8B, M3-Focus recovers the indexing cost at 99.7 queries per video hour.</figcaption>
+  </figure>
+  <figure>
+    <a href='assets/fig4_quadrant_breakdown.png'><img loading='lazy' src='assets/fig4_quadrant_breakdown.png' alt='Evidence hits and misses split by answer correctness'></a>
+    <figcaption>An interval hit does not guarantee a correct answer. The breakdown separates retrieval misses from errors despite coverage.</figcaption>
+  </figure>
+</div>
+</section>
 <section id='privacy' class='privacy'><div class='wrap'><div class='eyebrow'>04 / Privacy &amp; scope</div><h2>Local by design</h2><div class='privacy-grid'><div><h3>Private video stays local</h3><p>Selected files play through a temporary browser object URL capped at the causal wall. No upload, analytics, cookies, or persistent media storage exist. See <a href='https://github.com/xubin04/C4-EgoMemory/blob/main/PRIVACY.md' target='_blank' rel='noopener noreferrer'>PRIVACY.md ↗</a>.</p></div><div><h3>What the demo computes</h3><p>Live search runs a local lexical index over eligible clip text. Test-150 (4 models / 2 families), Ambiguity-Test-28, and Dev measurements come from frozen offline vLLM experiments.</p></div><div><h3>Evaluation scope</h3><p>Primary benchmarks: Frozen GroundVQA Test-150 (n=150) &amp; paired Ambiguity Test-28 (n=28) across Qwen3-VL-4B/8B/30B-A3B + Gemma-3-12B, plus Dev (n=20) &amp; EgoLife DAY1 / Jake-500.</p></div></div></div></section>
-</main><footer><div class='wrap row spread'><span>EgoMemory · CUHK-Shenzhen NLP · Track C4</span><a href='#top'>Back to top ↑</a></div></footer>
+</main><footer><div class='wrap row spread'><span>Shaoyan Wang · Chen Wang · Bin Xu · School of Data Science, CUHK-Shenzhen</span><a href='#top'>Back to top ↑</a></div></footer>
 <noscript>This interactive research demo requires JavaScript.</noscript>
 <script src='demo_data.js'></script><script src='groundvqa_data.js'></script><script src='test_benchmark_data.js'></script><script src='app.js'></script>
 </body>

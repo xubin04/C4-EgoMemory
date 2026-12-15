@@ -92,7 +92,6 @@ function evidenceModel(){
  return {cards,ranked,focus,windows,terms,live,allowed,safe};
 }
 function renderNavigation(){
- $('dataset-badge').textContent=state.ds?'EgoLife DAY1':'GroundVQA Dev';
  const g=data[0],e=data[1];const count=(d)=>d.metric('M2')?.questions??d.questions.length;
  set('datasets',btn('ds',0,`<span>GroundVQA / Ego4D Dev</span><small>Primary · ${g.clips.length} 1-FPS clips · ${esc(count(g))} Qs · ${cases.length} cases / ${pairs.length} pairs</small>`,!state.ds)+btn('ds',1,`<span>EgoLife DAY1 Stream</span><small>1.14h · ${e.clips.length} clips · ${esc(count(e))} pilot Qs</small>`,!!state.ds));
  set('modes',['1. Causal Memory Retrieval','2. Active Clarification (C0 / C1 / C2)','3. Benchmark QA Replay & Diagnostics'].map((name,i)=>btn('mode',i,esc(name),state.mode===i,'',i===1&&state.ds?`title='Open paired GroundVQA cases'`:'')).join(''));
@@ -272,6 +271,21 @@ document.addEventListener('click',e=>{
  renderWorkbench();
  if(keyboard){const next=[...document.querySelectorAll('button[data-act]')].find(x=>x.dataset.act===a&&x.dataset.v===v);next?.focus({preventScroll:true});}
 });
+const walkthrough=$('walkthrough-video');
+const chapters=[...document.querySelectorAll('#walkthrough [data-seek]')];
+function updateChapter(){
+ const active=chapters.filter(button=>Number(button.dataset.seek)<=walkthrough.currentTime).pop();
+ chapters.forEach(button=>{
+  if(button===active)button.setAttribute('aria-current','true');
+  else button.removeAttribute('aria-current');
+ });
+}
+chapters.forEach(button=>button.addEventListener('click',()=>{
+ walkthrough.currentTime=Number(button.dataset.seek);
+ walkthrough.play().catch(()=>walkthrough.focus());
+}));
+walkthrough.addEventListener('timeupdate',updateChapter);
+updateChapter();
 defaultLive();
 if(!window.GROUNDVQA_DATA||!window.EGOMEMORY_DATA)state.notice='A local data export is missing. Check demo_data.js and groundvqa_data.js.';
 renderWorkbench();renderResults();

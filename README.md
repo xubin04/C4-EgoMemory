@@ -1,6 +1,6 @@
 # C4 EgoMemory
 
-**Live Demo** · [GitHub Pages Demo](https://xubin04.github.io/C4-EgoMemory/) · **Privacy** · [PRIVACY.md](PRIVACY.md) · **Deliverables** · [Poster (A2 PDF)](deliverables/poster/C4_EgoMemory_Poster_A2.pdf) · [Final Report (PDF)](deliverables/report/main.pdf)
+**Live Demo** · [GitHub Pages Demo](https://xubin04.github.io/C4-EgoMemory/) · **Privacy** · [PRIVACY.md](PRIVACY.md) · **Deliverables** · [Poster (A2 PDF)](deliverables/poster/C4_EgoMemory_Poster_A2.pdf) · [Final Report (PDF)](deliverables/report/main.pdf) · [Walkthrough Video (MP4)](docs/assets/egomemory_demo.mp4)
 
 > **Research Question:** Can a strictly causal episodic memory index (`clip.end <= query_time`) match or beat 64-frame long-context video QA (`M1`) at a fraction of query tokens and latency, and when should a visual assistant ask a clarifying question instead of guessing or always asking?
 >

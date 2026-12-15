@@ -11,6 +11,7 @@ vedio_test_20/
 **/cache/
 **/summary_cache/
 *.mp4
+!docs/assets/egomemory_demo.mp4
 *.wav
 *.m4a
 

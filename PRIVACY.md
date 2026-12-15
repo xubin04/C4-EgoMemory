@@ -12,6 +12,7 @@ This repository implements **C4-EgoMemory**, an academic course project for **CS
 ## 2. What Memory Artifacts Are Stored
 - **Text-only episodic index**: The frozen Test-150 hierarchical memory bank (`results/groundvqa/test/8b/memory/clip_memory.jsonl`, `1,297,573 bytes` / `1.24 MB` across `398` 30-second clips) stores only third-person visual scene descriptions, object tags, structural state changes, and `[start_sec, end_sec]` timestamps.
 - **Illustrations**: While `clip_memory.jsonl` stores text-only JSON, the figures display cropped, non-identifiable object and hand keyframes from public Ego4D clips.
+- **UI walkthrough**: `docs/assets/egomemory_demo.mp4` is a self-contained rendering made strictly from cropped, non-identifiable hand and object keyframes and offline JSON metrics. It contains no raw video or audio.
 
 ## 3. Local-Only Inference & Browser Demo Privacy
 - **Local open-weight evaluation**: All frozen benchmark evaluations (`Qwen3-VL-4B-Instruct`, `Qwen3-VL-8B-Instruct`, `Qwen3-VL-30B-A3B-Instruct`, and `Qwen3-Embedding-0.6B`) ran locally on an isolated research server (`vllm 0.35.0`) with zero external commercial API data retention.

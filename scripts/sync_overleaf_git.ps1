@@ -45,7 +45,7 @@ function Sync-OneOverleafProject {
         }
         $figTarget = Join-Path $SourceDir "figures"
         New-Item -ItemType Directory -Force $figTarget | Out-Null
-        Get-ChildItem (Join-Path $CloneDir "figures\*.pdf") -ErrorAction SilentlyContinue | ForEach-Object {
+        Get-ChildItem (Join-Path $CloneDir "figures\*") -Include *.pdf, *.png -ErrorAction SilentlyContinue | ForEach-Object {
             Copy-Item $_.FullName (Join-Path $figTarget $_.Name) -Force
         }
         Write-Host "Pulled Overleaf edits into $SourceDir" -ForegroundColor Green
@@ -64,7 +64,7 @@ function Sync-OneOverleafProject {
 
     $figDir = Join-Path $CloneDir "figures"
     New-Item -ItemType Directory -Force $figDir | Out-Null
-    Get-ChildItem (Join-Path $SourceDir "figures\*.pdf") | ForEach-Object {
+    Get-ChildItem (Join-Path $SourceDir "figures\*") -Include *.pdf, *.png | ForEach-Object {
         Copy-Item $_.FullName (Join-Path $figDir $_.Name) -Force
     }
 

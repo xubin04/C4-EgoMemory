@@ -24,6 +24,7 @@ FIG_DIR = RES_DIR / "figures"
 DOCS_OUT = ROOT / "docs" / "test_benchmark_data.js"
 DELIVERABLE_FIGS = [
     "fig1_pareto_frontier.pdf",
+    "fig2_method_ablation.pdf",
     "fig3_breakeven_cost.pdf",
     "fig4_quadrant_breakdown.pdf",
     "fig5_lookback_distance.pdf",
@@ -32,17 +33,20 @@ DELIVERABLE_FIGS = [
 
 COUNT_RE = re.compile(r"\b(how many|how often|number of|count)\b", re.I)
 
-# Clean colorblind-safe palette
 PAL = {
-    "slate": "#475569",
-    "muted": "#94a3b8",
-    "amber": "#d97706",
-    "teal": "#0d9488",
-    "blue": "#2563eb",
-    "navy": "#1e3a8a",
-    "purple": "#7c3aed",
-    "rose": "#dc2626",
-    "green": "#16a34a",
+    "navy": "#3C5488", "navy_light": "#A6B5CF",
+    "teal": "#2E8B7F", "teal_light": "#9FCBC5",
+    "ochre": "#B8862D", "ochre_light": "#DFC28D",
+    "plum": "#6B3FA0", "plum_light": "#B69ED4",
+    "brick": "#B85A52", "ink": "#22272E", "slate": "#4B5563",
+    "gray": "#8C95A3", "grid": "#E5E7EB", "white": "#FFFFFF",
+}
+
+MODELS = {
+    "4B": ("Qwen3-VL-4B", PAL["ochre"], "s"),
+    "8B": ("Qwen3-VL-8B", PAL["navy"], "o"),
+    "30B-A3B": ("Qwen3-VL-30B-A3B", PAL["teal"], "^"),
+    "Gemma-3-12B": ("Gemma-3-12B", PAL["plum"], "D"),
 }
 
 
@@ -445,252 +449,166 @@ def extract_curated_cases(
 
 def configure_style() -> None:
     plt.rcParams.update({
-        "font.family": "sans-serif",
-        "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
-        "font.size": 9.5,
-        "axes.titlesize": 10.5,
-        "axes.titleweight": "bold",
-        "axes.labelsize": 9.5,
-        "axes.edgecolor": "#cbd5e1",
-        "axes.linewidth": 0.9,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "grid.color": "#e2e8f0",
-        "grid.linestyle": "--",
-        "grid.linewidth": 0.7,
-        "legend.frameon": True,
-        "legend.framealpha": 0.92,
-        "legend.edgecolor": "#e2e8f0",
+        "font.family": "DejaVu Sans", "font.size": 11, "pdf.fonttype": 42,
+        "figure.facecolor": PAL["white"], "axes.facecolor": PAL["white"],
+        "text.color": PAL["ink"], "axes.labelcolor": PAL["slate"],
+        "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlepad": 10,
+        "axes.edgecolor": PAL["gray"], "axes.linewidth": 0.8,
+        "axes.spines.top": False, "axes.spines.right": False,
+        "xtick.color": PAL["slate"], "ytick.color": PAL["slate"],
+        "xtick.major.size": 0, "ytick.major.size": 0,
+        "xtick.major.pad": 6, "ytick.major.pad": 5,
+        "axes.axisbelow": True, "axes.grid": True, "axes.grid.axis": "y",
+        "grid.color": PAL["grid"], "grid.linestyle": "--", "grid.linewidth": 0.85,
+        "legend.frameon": False, "legend.fontsize": 10, "legend.columnspacing": 1.5,
+        "legend.handletextpad": 0.5,
     })
 
 
 def save_fig(fig: plt.Figure, stem: str) -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight")
+    fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_fig1_pareto(bundles: dict[str, dict[str, Any]]) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.1), sharey=True)
-    model_styles = {
-        "4B": ("Qwen3-VL-4B (Edge)", PAL["amber"], "s"),
-        "8B": ("Qwen3-VL-8B (Mid)", PAL["blue"], "o"),
-        "30B-A3B": ("Qwen3-VL-30B-A3B (MoE)", PAL["teal"], "^"),
-        "Gemma-3-12B": ("Gemma-3-12B (Cross-Family)", PAL["purple"], "D"),
-    }
-    short = {
-        "M0": "M0",
-        "M1": "M1",
-        "M2-text": "M2-txt",
-        "M2": "M2",
-        "M2-causal": "M2c",
-        "M3-Focus-no-rerank": "M3-nr",
-        "M3-Focus": "M3-F",
-    }
-    offsets = {
-        ("4B", "M0"): (6, -9), ("4B", "M2-text"): (6, -3), ("4B", "M2-causal"): (6, -5),
-        ("4B", "M3-Focus-no-rerank"): (-38, -6), ("4B", "M3-Focus"): (6, -7), ("4B", "M1"): (-26, 6),
-        ("8B", "M0"): (6, 4), ("8B", "M2-text"): (6, -8), ("8B", "M2"): (6, 4),
-        ("8B", "M2-causal"): (-28, 6), ("8B", "M3-Focus-no-rerank"): (-42, 6),
-        ("8B", "M3-Focus"): (6, 5), ("8B", "M1"): (-26, -11),
-        ("30B-A3B", "M0"): (6, -10), ("30B-A3B", "M2-text"): (6, 6),
-        ("30B-A3B", "M2-causal"): (-28, 7), ("30B-A3B", "M3-Focus-no-rerank"): (6, -6),
-        ("30B-A3B", "M3-Focus"): (6, 2), ("30B-A3B", "M1"): (6, 3),
-        ("Gemma-3-12B", "M0"): (6, -4), ("Gemma-3-12B", "M2-text"): (6, -5),
-        ("Gemma-3-12B", "M2-causal"): (-12, -13), ("Gemma-3-12B", "M3-Focus-no-rerank"): (6, -6),
-        ("Gemma-3-12B", "M3-Focus"): (-42, 6), ("Gemma-3-12B", "M1"): (-24, 6),
-    }
-
-    for ax, xkey, xlabel in [
-        (axes[0], "avg_query_tokens", "Mean Query Tokens per Question (log scale)"),
-        (axes[1], "median_latency_ms", "Median End-to-End Latency per Question (s, log scale)"),
+    """Pair uniform sampling with the most accurate memory readout per model."""
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.8), sharey=True, gridspec_kw={"wspace": 0.10})
+    for ax, field, title, unit in [
+        (axes[0], "avg_query_tokens", "A   Query budget", "Mean tokens per question (thousands)"),
+        (axes[1], "median_latency_ms", "B   Response time", "Median latency (seconds, log scale)"),
     ]:
-        ax.grid(True, which="major", alpha=0.8)
-        for mkey, (label, color, marker) in model_styles.items():
-            rows = bundles[mkey]["metrics"]
-            xs = [r[xkey] / (1000.0 if xkey == "median_latency_ms" else 1.0) for r in rows]
-            ys = [r["accuracy"] * 100.0 for r in rows]
-            ax.scatter(xs, ys, label=label if xkey == "avg_query_tokens" else None,
-                       color=color, marker=marker, s=62, zorder=4, edgecolors="white", linewidth=0.7)
-            for r, x, y in zip(rows, xs, ys):
-                dx, dy = offsets.get((mkey, r["method"]), (5, 4))
-                ax.annotate(
-                    short[r["method"]],
-                    (x, y),
-                    xytext=(dx, dy),
-                    textcoords="offset points",
-                    fontsize=7.8,
-                    color=color,
-                    fontweight="bold" if r["method"] in ("M3-Focus", "M2-causal", "M3-Focus-no-rerank") else "normal",
-                )
-        ax.set_xscale("log")
-        ax.set_xlabel(xlabel)
-        ax.set_ylim(34, 64)
-
-    axes[0].set_ylabel("Frozen Test Accuracy (%, n = 150)")
-    axes[0].set_title("A. Accuracy vs. Token Budget")
-    axes[1].set_title("B. Accuracy vs. Response Latency")
-    axes[0].legend(loc="lower right", fontsize=7.6)
-    fig.suptitle("Frozen Test 150 Accuracy-Efficiency Pareto Frontier Across 4 Models (2 Families)", fontsize=11.3, fontweight="bold", y=1.02)
+        ax.set_title(title, loc="left")
+        ax.set_xlabel(unit, labelpad=7)
+        for key, (name, color, marker) in MODELS.items():
+            rows = {r["method"]: r for r in bundles[key]["metrics"]}
+            best = max((r for m, r in rows.items() if m.startswith(("M2", "M3"))),
+                       key=lambda r: r["accuracy"])
+            xs = [r[field] / 1000 for r in (best, rows["M1"])]
+            ys = [r["accuracy"] * 100 for r in (best, rows["M1"])]
+            ax.plot(xs, ys, color=color, lw=1.6, alpha=0.8)
+            ax.plot(xs[1], ys[1], marker, ms=8, color=color, mfc="white", mew=1.8)
+            ax.plot(xs[0], ys[0], marker, ms=9, color=color, mec="white",
+                    label=name if ax is axes[0] else None)
+        ax.set_ylim(41.5, 62.5)
+        ax.set_yticks([44, 48, 52, 56, 60])
+    axes[0].set(xlim=(1, 19), xticks=[3, 6, 9, 12, 15, 18], ylabel="QA accuracy (%)")
+    axes[1].set(xscale="log", xlim=(0.55, 270))
+    axes[1].set_xticks([1, 3, 10, 30, 100, 200], ["1", "3", "10", "30", "100", "200"])
+    axes[1].minorticks_off()
+    fig.legend(loc="lower center", bbox_to_anchor=(0.51, 1.01), ncol=4, handlelength=1)
+    fig.text(0.51, 0.993, "Filled: best memory readout     /     Open: uniform sampling (64 frames)",
+             ha="center", color=PAL["slate"], fontsize=10)
     save_fig(fig, "fig1_pareto_frontier")
 
 
 def plot_fig2_ablation(dev_base: list[dict[str, Any]], dev_abl: list[dict[str, Any]], b8: dict[str, Any]) -> None:
-    dev_map = {r["method"]: float(r["answer_accuracy"]) * 100.0 for r in dev_base}
-    dev_map.update({r["method"]: float(r["answer_accuracy"]) * 100.0 for r in dev_abl})
-    test_map = {r["method"]: r["accuracy"] * 100.0 for r in b8["metrics"]}
-
-    ordered = [
-        ("M0", "M0\n1-Frame"),
-        ("M2-text", "M2-text\nCaption"),
-        ("M1", "M1\n64-Frame"),
-        ("M2", "M2\nEgoRAG"),
-        ("M2-causal", "M2-causal\n+Active"),
-        ("M3-Focus-no-rerank", "M3-Focus\n(no rerank)"),
-        ("M3-Focus", "M3-Focus\n(+Rerank)"),
-    ]
-    labels = [x[1] for x in ordered]
-    dev_vals = [dev_map[x[0]] for x in ordered]
-    test_vals = [test_map[x[0]] for x in ordered]
-
-    x = np.arange(len(ordered))
-    w = 0.36
-    fig, ax = plt.subplots(figsize=(9.6, 3.8))
-    ax.grid(True, axis="y", alpha=0.8)
-    b1 = ax.bar(x - w / 2, dev_vals, w, label="Dev Set (n = 20, design split)", color=PAL["muted"], edgecolor="white")
-    b2 = ax.bar(x + w / 2, test_vals, w, label="Frozen Test Set (n = 150, unseen)", color=PAL["blue"], edgecolor="white")
-    b2[-1].set_color(PAL["teal"])
-
-    for bar in b1:
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.0, f"{bar.get_height():.1f}", ha="center", va="bottom", fontsize=7.8, color="#475569")
-    for bar in b2:
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.0, f"{bar.get_height():.1f}", ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#0f172a")
-
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=8.5)
-    ax.set_ylabel("Answer Accuracy (%)")
-    ax.set_ylim(0, 80)
-    ax.set_title("Qwen3-VL-8B Method Progression: Development Split vs. Frozen Test Split", pad=10)
-    ax.legend(loc="upper left", fontsize=8.5)
+    dev = {r["method"]: float(r["answer_accuracy"]) for r in dev_base + dev_abl}
+    test = {r["method"]: r["accuracy"] for r in b8["metrics"]}
+    methods = {
+        "M0": "Current\nframe", "M2-text": "Captions\nonly", "M1": "Uniform\n64 frames",
+        "M2": "Completed\nclips", "M2-causal": "Active\nclip",
+        "M3-Focus-no-rerank": "Focus w/o\nreranking", "M3-Focus": "Focus with\nreranking",
+    }
+    fig, ax = plt.subplots(figsize=(10.2, 3.5))
+    x = np.arange(len(methods))
+    for split, offset, label, color in [
+        (dev, -0.20, "Development (n = 20)", PAL["navy_light"]),
+        (test, 0.20, "Frozen test (n = 150)", PAL["navy"]),
+    ]:
+        bars = ax.bar(x + offset, [100 * split[m] for m in methods], 0.38, label=label, color=color)
+        ax.bar_label(bars, fmt="%.1f", padding=3, fontsize=9)
+    ax.set_xticks(x, list(methods.values()), fontsize=10)
+    ax.set(ylabel="QA accuracy (%)", ylim=(0, 85))
+    ax.set_title("Qwen3-VL-8B", loc="left")
+    ax.legend(loc="lower right", ncol=2, bbox_to_anchor=(1, 1))
     save_fig(fig, "fig2_method_ablation")
 
 
 def plot_fig3_breakeven(b8: dict[str, Any]) -> dict[str, Any]:
-    cost = b8["cost"]
-    i_hour = float(cost["memory_construction"]["tokens_per_video_hour"])  # 647948.02
-    qmap = {r["method"]: r["avg_query_tokens"] for r in b8["metrics"]}
-    l_m1 = qmap["M1"]
-
-    ns = np.linspace(0, 140, 281)
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 3.9))
-    for ax in (ax1, ax2):
-        ax.grid(True, alpha=0.8)
-
+    construction = b8["cost"]["memory_construction"]
+    i_hour = float(construction["tokens_per_video_hour"])
+    i_video = (construction["input_tokens"] + construction["output_tokens"]) / 25.0
+    tokens = {r["method"]: r["avg_query_tokens"] for r in b8["metrics"]}
+    # Keep the existing summary keys independent of the shorter printed legend.
     curves = [
-        ("M1 (Zero-Index 64-Frame)", 0.0, l_m1, PAL["rose"], "--"),
-        ("M3-Focus (Causal + Rerank)", i_hour, qmap["M3-Focus"], PAL["blue"], "-"),
-        ("M2-causal (Active + Top-3)", i_hour, qmap["M2-causal"], PAL["teal"], "-"),
-        ("M2-text (Caption Only)", i_hour, qmap["M2-text"], PAL["amber"], "-."),
+        ("M1", "M1 (Zero-Index 64-Frame)", "brick", "--", None),
+        ("M3-Focus", "M3-Focus (Causal + Rerank)", "navy", "-", "o"),
+        ("M2-causal", "M2-causal (Active + Top-3)", "teal", "-.", "^"),
+        ("M2-text", "M2-text (Caption Only)", "ochre", ":", "s"),
     ]
     breakeven = {}
-    # Scale for single 8-min video (~86.4k index tokens) vs 1 video-hour (647.9k index tokens)
-    i_video = (cost["memory_construction"]["input_tokens"] + cost["memory_construction"]["output_tokens"]) / 25.0
-
-    for label, idx_h, r_tok, color, ls in curves:
-        ax1.plot(ns, (idx_h + ns * r_tok) / 1e6, label=label, color=color, linestyle=ls, linewidth=2.0)
-        idx_v = 0.0 if idx_h == 0.0 else i_video
-        ax2.plot(ns[:60], (idx_v + ns[:60] * r_tok) / 1e3, color=color, linestyle=ls, linewidth=2.0)
-        if idx_h > 0 and l_m1 > r_tok:
-            n_star_hr = idx_h / (l_m1 - r_tok)
-            n_star_vid = i_video / (l_m1 - r_tok)
-            breakeven[label] = {
-                "break_even_queries_per_hour": round(n_star_hr, 1),
-                "break_even_queries_per_8min_video": round(n_star_vid, 1),
-                "query_tokens": round(r_tok, 1),
+    fig, axes = plt.subplots(1, 2, figsize=(9.8, 3.3), gridspec_kw={"wspace": 0.34})
+    for method, key, hue, style, marker in curves:
+        rate = tokens[method]
+        saving = tokens["M1"] - rate
+        if saving > 0:
+            breakeven[key] = {
+                "break_even_queries_per_hour": round(i_hour / saving, 1),
+                "break_even_queries_per_8min_video": round(i_video / saving, 1),
+                "query_tokens": round(rate, 1),
             }
-            ax1.scatter([n_star_hr], [(idx_h + n_star_hr * r_tok) / 1e6], color=color, zorder=5, s=42)
-            ax1.annotate(f"N*={n_star_hr:.1f}", (n_star_hr, (idx_h + n_star_hr * r_tok) / 1e6), xytext=(4, -10), textcoords="offset points", fontsize=8, color=color, fontweight="bold")
-            if n_star_vid <= 29:
-                ax2.scatter([n_star_vid], [(idx_v + n_star_vid * r_tok) / 1e3], color=color, zorder=5, s=42)
-                ax2.annotate(f"N*={n_star_vid:.1f}", (n_star_vid, (idx_v + n_star_vid * r_tok) / 1e3), xytext=(4, -10), textcoords="offset points", fontsize=8, color=color, fontweight="bold")
-
-    ax1.set_title("A. Amortization per Video-Hour (648k build tok/h)")
-    ax1.set_xlabel("Queries N Issued Over One Video-Hour")
-    ax1.set_ylabel("Cumulative Tokens (Millions)")
-    ax1.legend(loc="upper left", fontsize=7.8)
-
-    ax2.set_title("B. Amortization per 8-Min Video (~84.3k build tok)")
-    ax2.set_xlabel("Queries N Issued on One Clip (~8 min)")
-    ax2.set_ylabel("Cumulative Tokens (Thousands)")
-    ax2.set_xlim(0, 26)
-    ax2.set_ylim(0, 340)
-
-    fig.suptitle("Offline Memory Indexing Break-Even Analysis (I + N*R vs. M1 Long-Context N*L)", fontsize=11.3, fontweight="bold", y=1.02)
+        for ax, index, xmax, scale in [(axes[0], i_hour, 150, 1e6), (axes[1], i_video, 20, 1e3)]:
+            n = np.array([0, xmax])
+            build = 0 if method == "M1" else index
+            ax.plot(n, (build + n * rate) / scale, color=PAL[hue], ls=style, lw=2,
+                    label=method if ax is axes[0] else None)
+            ax.set(xlim=(0, xmax), ylim=(0, 1.05 * xmax * tokens["M1"] / scale))
+            if saving > 0:
+                crossing = index / saving
+                y = crossing * tokens["M1"] / scale
+                ax.plot(crossing, y, marker, color=PAL[hue], ms=8, zorder=4)
+                dx, dy = {"M2-text": (-36, -12), "M2-causal": (29, -32), "M3-Focus": (-8, 19)}[method]
+                ax.annotate(f"{crossing:.1f}", (crossing, y), xytext=(dx, dy), ha="center",
+                            va="center", textcoords="offset points", fontsize=10, weight="bold",
+                            arrowprops={"arrowstyle": "-", "color": PAL["gray"], "shrinkB": 5})
+    axes[0].set(xlabel="Queries per video hour", ylabel="Tokens (millions)", xticks=[0, 50, 100, 150])
+    axes[1].set(xlabel="Queries per video", ylabel="Tokens (thousands)", xticks=[0, 5, 10, 15, 20])
+    axes[0].set_title("A   One hour of video", loc="left")
+    axes[1].set_title("B   Average test video", loc="left")
+    fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.5, 1.02))
     save_fig(fig, "fig3_breakeven_cost")
-    return {"index_tokens_per_hour": round(i_hour, 2), "index_tokens_per_video": round(i_video, 2), "m1_tokens_per_query": l_m1, "methods": breakeven}
+    return {"index_tokens_per_hour": round(i_hour, 2), "index_tokens_per_video": round(i_video, 2),
+            "m1_tokens_per_query": tokens["M1"], "methods": breakeven}
 
 
 def plot_fig4_quadrants_and_counting(bundles: dict[str, dict[str, Any]], qtype_out: dict[str, Any]) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
-    for ax in (ax1, ax2):
-        ax.grid(True, axis="y", alpha=0.8)
+    fig, (left, right) = plt.subplots(1, 2, figsize=(10, 3.25), gridspec_kw={"wspace": 0.31})
+    methods = ["M1", "M2-text", "M2", "M2-causal", "M3-Focus-no-rerank", "M3-Focus"]
+    errors = bundles["8B"]["error_summary"]
+    x = np.arange(len(methods))
+    base = np.zeros(len(methods))
+    for key, label, hue, hatch in [
+        ("retrieved_and_correct", "Hit, correct", "navy", ""),
+        ("missed_but_correct", "Miss, correct", "navy_light", "///"),
+        ("retrieved_but_wrong", "Hit, wrong", "brick", ""),
+        ("missed_and_wrong", "Miss, wrong", "ochre_light", "///"),
+    ]:
+        counts = np.array([errors[m]["counts"][key] for m in methods])
+        bars = left.bar(x, counts, bottom=base, label=label, color=PAL[hue], width=0.76,
+                        hatch=hatch, edgecolor="white", linewidth=0.7)
+        if key == "retrieved_and_correct":
+            left.bar_label(bars, label_type="center", color="white", fontsize=10, weight="bold")
+        base += counts
+    left.set_xticks(x, ["M1", "Text", "M2", "Active", "No RR", "Focus"], fontsize=9)
+    left.set(ylabel="Questions", ylim=(0, 150), yticks=[0, 50, 100, 150])
+    left.set_title("A   Retrieval and answers (8B)", loc="left")
+    left.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, handlelength=1.3)
 
-    # Left: 4-Quadrant Retrieval x Answer for 8B methods
-    meths = ["M1", "M2-text", "M2", "M2-causal", "M3-Focus-no-rerank", "M3-Focus"]
-    short = ["M1", "M2-txt", "M2", "M2c", "M3-nr", "M3-F"]
-    err = bundles["8B"]["error_summary"]
-    rc = np.array([err[m]["counts"]["retrieved_and_correct"] for m in meths])
-    rw = np.array([err[m]["counts"]["retrieved_but_wrong"] for m in meths])
-    mc = np.array([err[m]["counts"]["missed_but_correct"] for m in meths])
-    mw = np.array([err[m]["counts"]["missed_and_wrong"] for m in meths])
-
-    x = np.arange(len(meths))
-    ax1.bar(x, rc, label="Hit & Correct", color=PAL["teal"], edgecolor="white")
-    ax1.bar(x, mc, bottom=rc, label="Miss & Correct (prior/tail)", color="#99f6e4", edgecolor="white")
-    ax1.bar(x, rw, bottom=rc + mc, label="Hit & Wrong (VLM failure)", color=PAL["amber"], edgecolor="white")
-    ax1.bar(x, mw, bottom=rc + mc + rw, label="Miss & Wrong", color=PAL["rose"], edgecolor="white")
-    for i, val in enumerate(rc):
-        ax1.text(i, val / 2, str(val), ha="center", va="center", color="white", fontweight="bold", fontsize=8.5)
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(short, fontsize=8.5)
-    ax1.set_ylim(0, 192)
-    ax1.set_ylabel("Questions (Total = 150)")
-    ax1.set_title("A. 8B Retrieval x Answer Quadrant Breakdown")
-    ax1.legend(loc="upper center", fontsize=7.6, ncol=2)
-
-    # Right: Counting vs Non-Counting across all 4 models (best RAG vs M1)
-    groups = [
-        ("4B\nM1", "4B", "M1"),
-        ("4B\nM3-F", "4B", "M3-Focus"),
-        ("8B\nM1", "8B", "M1"),
-        ("8B\nM3-F", "8B", "M3-Focus"),
-        ("30B\nM1", "30B-A3B", "M1"),
-        ("30B\nM2c", "30B-A3B", "M2-causal"),
-        ("G3-12B\nM1", "Gemma-3-12B", "M1"),
-        ("G3-12B\nM3-F", "Gemma-3-12B", "M3-Focus"),
-    ]
-    c_acc, nc_acc = [], []
-    for _, mk, meth in groups:
-        rows = {r["category"]: r["accuracy"] * 100.0 for r in qtype_out[mk][meth]}
-        c_acc.append(rows["Counting"])
-        nc_acc.append(rows["Non-Counting"])
-
-    gx = np.arange(len(groups))
-    w = 0.36
-    b1 = ax2.bar(gx - w / 2, nc_acc, w, label="Non-Counting (n = 135)", color=PAL["blue"], edgecolor="white")
-    b2 = ax2.bar(gx + w / 2, c_acc, w, label="Counting (n = 15)", color=PAL["amber"], edgecolor="white")
-    for bars in (b1, b2):
-        for bar in bars:
-            ax2.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.0, f"{bar.get_height():.0f}", ha="center", va="bottom", fontsize=7.0)
-    ax2.set_xticks(gx)
-    ax2.set_xticklabels([g[0] for g in groups], fontsize=7.5)
-    ax2.set_ylim(0, 84)
-    ax2.set_ylabel("Accuracy (%)")
-    ax2.set_title("B. Counting vs. Non-Counting Accuracy Across Scales")
-    ax2.legend(loc="upper center", fontsize=8.0, ncol=2)
-
-    fig.suptitle("Diagnostic Error Decomposition on Frozen Test 150", fontsize=11.3, fontweight="bold", y=1.02)
+    x = np.arange(len(MODELS))
+    for category, offset, color, label in [
+        ("Counting", -0.19, "ochre", "Counting (n = 15)"),
+        ("Non-Counting", 0.19, "navy", "Other (n = 135)"),
+    ]:
+        scores = [100 * r["accuracy"] for m in MODELS for r in qtype_out[m]["M3-Focus"]
+                  if r["category"] == category]
+        bars = right.bar(x + offset, scores, 0.35, label=label, color=PAL[color])
+        right.bar_label(bars, fmt="%.1f", padding=3, fontsize=9)
+    right.set_xticks(x, ["4B", "8B", "30B-A3B", "Gemma 12B"], fontsize=9)
+    right.set(ylabel="QA accuracy (%)", ylim=(0, 71))
+    right.set_title("B   Counting with M3-Focus", loc="left")
+    right.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), handlelength=1.3)
     save_fig(fig, "fig4_quadrant_breakdown")
 
 
@@ -699,121 +617,46 @@ def plot_fig5_lookback(lookback_out: dict[str, Any]) -> None:
     b8 = lookback_out["8B"]
     ns = {r["bucket"]: r["n"] for r in b8["M3-Focus"]}
     x = np.arange(len(buckets))
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 3.8))
-    for ax in (ax1, ax2):
-        ax.grid(True, alpha=0.8)
-
-    series = [
-        ("M0", "M0 (Current Frame)", PAL["muted"], ":"),
-        ("M1", "M1 (64-Frame)", PAL["rose"], "--"),
-        ("M2-causal", "M2-causal", PAL["amber"], "-."),
-        ("M3-Focus", "M3-Focus", PAL["blue"], "-"),
-    ]
-    for meth, label, color, ls in series:
-        rmap = {r["bucket"]: r for r in b8[meth]}
-        accs = [rmap[b]["accuracy"] * 100.0 for b in buckets]
-        hits = [rmap[b]["evidence_hit_rate"] * 100.0 for b in buckets]
-        ax1.plot(x, accs, marker="o", linewidth=2.0, linestyle=ls, color=color, label=label)
-        ax2.plot(x, hits, marker="s", linewidth=2.0, linestyle=ls, color=color, label=label)
-
-    xlabels = [f"{b}\n(n={ns[b]})" for b in buckets]
-    for ax in (ax1, ax2):
-        ax.set_xticks(x)
-        ax.set_xticklabels(xlabels, fontsize=8.5)
-        ax.set_ylim(0, 108)
-        ax.set_xlabel("Lookback Age (query_time - evidence_end)")
-
-    ax1.set_ylabel("QA Accuracy (%)")
-    ax1.set_title("A. 8B Answer Accuracy by Evidence Age")
-    ax1.legend(loc="lower left", fontsize=7.8)
-    ax2.set_ylabel("Target Window Hit Rate (%)")
-    ax2.set_title("B. 8B Evidence Coverage by Evidence Age")
-    ax2.legend(loc="center left", bbox_to_anchor=(0.02, 0.42), fontsize=7.8)
-
-    fig.suptitle("Lookback-Distance Sensitivity Analysis (Frozen Test 150, Qwen3-VL-8B)", fontsize=11.3, fontweight="bold", y=1.02)
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.5), sharey=True, gridspec_kw={"wspace": 0.13})
+    for ax, field, title in [
+        (axes[0], "accuracy", "A   QA accuracy"),
+        (axes[1], "evidence_hit_rate", "B   Evidence coverage"),
+    ]:
+        for method, label, hue, ls, marker in [
+            ("M0", "Current frame", "gray", ":", "D"),
+            ("M1", "Uniform (64 frames)", "brick", "--", "s"),
+            ("M2-causal", "M2-causal", "teal", "-.", "^"),
+            ("M3-Focus", "M3-Focus", "navy", "-", "o"),
+        ]:
+            scores = {r["bucket"]: 100 * r[field] for r in b8[method]}
+            ax.plot(x, [scores[b] for b in buckets], marker=marker, lw=2, ls=ls, color=PAL[hue],
+                    label=label if ax is axes[0] else None)
+        ax.set_xticks(x, [f"{b[:-1]}\n(n = {ns[b]})" for b in buckets], fontsize=10)
+        ax.set(ylim=(-4, 105), xlabel="Time since evidence ended (seconds)")
+        ax.set_title(title, loc="left")
+    axes[0].set_ylabel("Rate (%)")
+    fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.51, 1.02))
     save_fig(fig, "fig5_lookback_distance")
 
 
 def plot_fig6_rq2(bundles: dict[str, dict[str, Any]]) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.1), gridspec_kw={"wspace": 0.25})
-    for ax in (ax1, ax2):
-        ax.grid(True, alpha=0.8)
-
-    model_styles = {
-        "4B": ("Qwen3-VL-4B", PAL["amber"], "s"),
-        "8B": ("Qwen3-VL-8B", PAL["blue"], "o"),
-        "30B-A3B": ("Qwen3-VL-30B-A3B", PAL["teal"], "^"),
-        "Gemma-3-12B": ("Gemma-3-12B", PAL["purple"], "D"),
-    }
-    pol_short = {
-        "guess": "guess",
-        "always_append": "always",
-        "guarded_rewrite": "guarded",
-        "grounded_guarded": "C2+",
-    }
-    off_map = {
-        ("4B", "guess"): (6, -6), ("4B", "always_append"): (-36, -10),
-        ("4B", "guarded_rewrite"): (-18, 9), ("4B", "grounded_guarded"): (6, -4),
-        ("8B", "guess"): (6, 8), ("8B", "always_append"): (-36, 7),
-        ("8B", "guarded_rewrite"): (7, -2), ("8B", "grounded_guarded"): None,
-        ("30B-A3B", "guess"): (6, -12), ("30B-A3B", "always_append"): (-36, 7),
-        ("30B-A3B", "guarded_rewrite"): (7, 3), ("30B-A3B", "grounded_guarded"): None,
-        ("Gemma-3-12B", "guess"): None, ("Gemma-3-12B", "always_append"): (-52, 0),
-        ("Gemma-3-12B", "guarded_rewrite"): None, ("Gemma-3-12B", "grounded_guarded"): (6, -13),
-    }
-
-    for mk, (label, color, marker) in model_styles.items():
-        rows = [r for r in bundles[mk]["rq2_summary"] if r["method"] in pol_short]
-        xs = [r["unnecessary_followup_rate"] * 100.0 for r in rows]
-        ys = [r["accuracy"] * 100.0 for r in rows]
-        ax1.scatter(xs, ys, label=label, color=color, marker=marker, s=64, zorder=4, edgecolors="white", linewidth=0.7)
-        for r, xv, yv in zip(rows, xs, ys):
-            off = off_map.get((mk, r["method"]))
-            if off is None:
-                continue
-            dx, dy = off
-            if mk != "4B" and mk != "Gemma-3-12B" and r["method"] == "guess":
-                txt = f"{mk.split('-')[0]} guess/C2+"
-            elif mk == "8B" and r["method"] == "guarded_rewrite":
-                txt = "8B/G3 guarded"
-            elif mk == "4B" and r["method"] == "guess":
-                txt = "4B/G3 guess"
-            elif mk == "Gemma-3-12B" and r["method"] == "always_append":
-                txt = "G3 always"
-            elif mk == "Gemma-3-12B":
-                txt = f"G3 {pol_short[r['method']]}"
-            else:
-                txt = pol_short[r["method"]]
-            ax1.annotate(txt, (xv, yv), xytext=(dx, dy), textcoords="offset points", fontsize=7.3, color=color,
-                         fontweight="bold" if r["method"] == "guarded_rewrite" else "normal")
-
-    ax1.set_xlim(-8, 108)
-    ax1.set_ylim(45, 73)
-    ax1.set_xlabel("Unnecessary Follow-up Rate on Clear Queries (%, lower better)")
-    ax1.set_ylabel("Overall Accuracy (%, n = 28 paired)")
-    ax1.set_title("A. Accuracy vs. Follow-up Burden")
-    ax1.legend(loc="lower center", fontsize=7.8)
-
-    # Panel B: 8B & 30B breakdown by Ambiguous vs Clear
+    # Aligned categories keep equal scores and zero follow-up rates visible.
     policies = ["guess", "always_append", "guarded_rewrite", "grounded_guarded"]
-    p_labels = ["Guess\n(C0)", "Always Ask\n(C1)", "Guarded\n(C2)", "Grounded\n(C2+)"]
-    r8 = {r["method"]: r for r in bundles["8B"]["rq2_summary"]}
-    r30 = {r["method"]: r for r in bundles["30B-A3B"]["rq2_summary"]}
-    px = np.arange(len(policies))
-    w = 0.2
-    ax2.bar(px - 1.5 * w, [r8[p]["ambiguous_accuracy"] * 100 for p in policies], w, label="8B Amb (/14)", color=PAL["blue"], edgecolor="white")
-    ax2.bar(px - 0.5 * w, [r8[p]["clear_accuracy"] * 100 for p in policies], w, label="8B Clear (/14)", color="#93c5fd", edgecolor="white")
-    ax2.bar(px + 0.5 * w, [r30[p]["ambiguous_accuracy"] * 100 for p in policies], w, label="30B Amb (/14)", color=PAL["teal"], edgecolor="white")
-    ax2.bar(px + 1.5 * w, [r30[p]["clear_accuracy"] * 100 for p in policies], w, label="30B Clear (/14)", color="#99f6e4", edgecolor="white")
-    ax2.set_xticks(px)
-    ax2.set_xticklabels(p_labels, fontsize=8.3)
-    ax2.set_ylim(0, 86)
-    ax2.set_ylabel("Accuracy (%)")
-    ax2.set_title("B. Ambiguous vs. Clear Pair Accuracy (8B vs. 30B-A3B)")
-    ax2.legend(loc="upper right", fontsize=7.4, ncol=2)
-
-    fig.suptitle("RQ2 Selective Clarification Evaluation on Frozen Paired Ambiguity Set (n = 28)", fontsize=11.3, fontweight="bold", y=1.02)
+    x = np.arange(len(policies))
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.1), gridspec_kw={"wspace": 0.27})
+    for ax, field, title, limits in [
+        (axes[0], "accuracy", "A   QA accuracy (28 questions)", (44, 72)),
+        (axes[1], "unnecessary_followup_rate", "B   Follow-ups on 14 clear queries", (-6, 106)),
+    ]:
+        for i, (mk, (label, color, marker)) in enumerate(MODELS.items()):
+            values = {r["method"]: r[field] * 100 for r in bundles[mk]["rq2_summary"]}
+            ax.plot(x + (i - 1.5) * 0.17, [values[p] for p in policies], marker, color=color,
+                    ms=8, mec="white", mew=0.6, label=label if ax is axes[0] else None)
+        ax.set_xticks(x, ["Guess", "Always", "Guarded", "Grounded"], fontsize=10)
+        ax.set(ylim=limits, xlim=(-0.5, 3.5), ylabel="Rate (%)")
+        ax.set_title(title, loc="left", fontsize=11.5)
+        ax.axvspan(1.55, 2.45, color=PAL["ochre_light"], alpha=0.19, lw=0, zorder=0)
+    fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.51, 1.03), handlelength=1)
     save_fig(fig, "fig6_rq2_clarification")
 
 

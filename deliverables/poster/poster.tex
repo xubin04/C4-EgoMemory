@@ -1,235 +1,209 @@
-\documentclass[10pt]{article}
-\usepackage[paperwidth=420mm,paperheight=594mm,margin=11mm]{geometry}
+\documentclass[12pt]{article}
+\usepackage[paperwidth=420mm,paperheight=594mm,margin=0pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{amsmath,amssymb}
-\usepackage{xcolor}
-\usepackage{tcolorbox}
-\tcbuselibrary{skins,breakable}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage[scaled=.95]{helvet}
+\usepackage{microtype,graphicx,amsmath,booktabs,array,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
 \usepackage{qrcode}
-\usepackage{enumitem}
-\usepackage{hyperref}
-
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\definecolor{Paper}{HTML}{FFFFFF}
+\definecolor{Purple}{HTML}{6E359B}
+\definecolor{Plum}{HTML}{6B3FA0}
+\definecolor{Navy}{HTML}{3C5488}
+\definecolor{Gold}{HTML}{B8862D}
+\definecolor{Frame}{HTML}{D9A74A}
+\definecolor{Parchment}{HTML}{F5EBD1}
+\definecolor{Bronze}{HTML}{8A5310}
+\definecolor{Ink}{HTML}{22272E}
+\definecolor{Slate}{HTML}{4B5563}
+\definecolor{Gray}{HTML}{7A7D85}
+\definecolor{Rule}{HTML}{D7D8DC}
+\pagecolor{Paper}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{Navy}\sizeat{14}{17}#1\par}}
+\newcommand{\key}[1]{\textbf{\sffamily\color{Navy}#1}}
+\newcommand{\spaceout}{\par\vfill}
+\newcommand{\plot}[1]{\centerline{\includegraphics[width=.96\linewidth]{figures/#1.pdf}}}
+\newcommand{\qr}[2]{\begin{minipage}[b]{.48\linewidth}\centering
+  \qrcode[height=32mm,level=M]{#2}\par\vspace{3mm}
+  \href{#2}{\sffamily\bfseries\color{Plum}\sizeat{14}{16}#1}
+\end{minipage}}
 
-\definecolor{NavyDark}{HTML}{0F294A}
-\definecolor{BlueAccent}{HTML}{1D4ED8}
-\definecolor{TealAccent}{HTML}{0D9488}
-\definecolor{AmberAccent}{HTML}{B45309}
-\definecolor{RoseAccent}{HTML}{BE123C}
-\definecolor{SlateText}{HTML}{334155}
-\definecolor{SlateMuted}{HTML}{64748B}
-\definecolor{CardBg}{HTML}{FFFFFF}
-\definecolor{SoftBlue}{HTML}{EFF6FF}
-\definecolor{SoftTeal}{HTML}{F0FDFA}
-\definecolor{SoftAmber}{HTML}{FFFBEB}
-\definecolor{BorderGray}{HTML}{CBD5E1}
-
-\tcbset{
-  posterbox/.style={
-    colback=CardBg,
-    colframe=BorderGray,
-    colbacktitle=NavyDark,
-    coltitle=white,
-    fonttitle=\Large\bfseries\sffamily,
-    boxrule=0.8pt,
-    arc=3mm,
-    left=5mm,
-    right=5mm,
-    top=3.5mm,
-    bottom=3.5mm,
-    toptitle=2.5mm,
-    bottomtitle=2.5mm,
-    boxsep=1mm,
-    before skip=0pt,
-    after skip=4.5mm
-  },
-  tealbox/.style={posterbox, colbacktitle=TealAccent},
-  bluebox/.style={posterbox, colbacktitle=BlueAccent}
-}
+% Coordinates are in millimetres from the upper left.
+\newsavebox{\bodybox}
+\newcommand{\panel}[5]{%
+  \begin{lrbox}{\bodybox}
+    \begin{minipage}[t][\dimexpr#3mm-26mm\relax][s]{185mm}
+      \raggedright\color{Ink}\sizeat{12}{16.2}#5\par
+    \end{minipage}
+  \end{lrbox}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,shift={(#1,#2)}]
+      \fill[Parchment] (0,0) rectangle (196,15);
+      \node[font=\sffamily\bfseries\sizeat{17}{20},text=Bronze] at (98,7.5) {#4};
+      \draw[Frame,line width=.9pt] (0,15) rectangle (196,#3);
+      \node[anchor=north west,inner sep=0pt] at (5.5,20.5) {\usebox{\bodybox}};
+    \end{scope}
+  \end{tikzpicture}\ignorespaces}
 
 \begin{document}
-\sffamily\color{SlateText}
-
-% ==================== HEADER BANNER ====================
-\begin{tcolorbox}[
-  colback=NavyDark,
-  colframe=NavyDark,
-  arc=3.5mm,
-  left=7mm, right=7mm, top=5.5mm, bottom=5.5mm,
-  after skip=5.5mm
-]
-\begin{minipage}[c]{0.735\textwidth}
-  {\color[HTML]{93C5FD}\fontsize{12}{14}\selectfont\bfseries CSC5051 / CSC6052 / MDS5110 NATURAL LANGUAGE PROCESSING \textbullet{} FALL 2026 \textbullet{} CUHK-SHENZHEN \textbullet{} TRACK C4}\\[4mm]
-  {\color{white}\fontsize{27}{31}\selectfont\bfseries EgoMemory: Strictly Causal Memory \& Active Clarification for Visual Personal Assistants}\\[3.5mm]
-  {\color[HTML]{E2E8F0}\fontsize{13.5}{17}\selectfont
-    \textbf{Authors:} Bin Xu (226040604), Shaoyan Wang ([ID]), Chen Wang ([ID]) \quad
-    \textbf{Email:} \texttt{binxu@link.cuhk.edu.cn}
-  }\\[2mm]
-  {\color[HTML]{BAE6FD}\fontsize{11.3}{14}\selectfont
-    \textbf{Project Summary:} Question (RQ1+RQ2) \textbullet{} 4 Models (2 Families, 25 Frozen Runs) \textbullet{} Main Result (60.0\% 8B M3-Focus; Gemma-3-12B 50.0\% vs 44.0\% M1 @ 6.5$\times$ faster) \textbullet{} Counting Bottleneck
-  }
-\end{minipage}\hfill
-\begin{minipage}[c]{0.245\textwidth}
-  \hfill
-  \begin{tcolorbox}[colback=white,colframe=white,arc=2mm,left=2.5mm,right=2.5mm,top=2.5mm,bottom=2mm,width=0.47\linewidth,nobeforeafter]
-    \centering
-    \qrcode[height=23mm]{https://xubin04.github.io/C4-EgoMemory/}\\[1.5mm]
-    {\fontsize{9}{10}\selectfont\bfseries\color{NavyDark} Live Demo}
-  \end{tcolorbox}\hspace{2mm}%
-  \begin{tcolorbox}[colback=white,colframe=white,arc=2mm,left=2.5mm,right=2.5mm,top=2.5mm,bottom=2mm,width=0.47\linewidth,nobeforeafter]
-    \centering
-    \qrcode[height=23mm]{https://github.com/xubin04/C4-EgoMemory}\\[1.5mm]
-    {\fontsize{9}{10}\selectfont\bfseries\color{NavyDark} Code \& Data}
-  \end{tcolorbox}
-\end{minipage}
-\end{tcolorbox}
-
-% ==================== TWO-COLUMN BODY ====================
-\noindent
-\begin{minipage}[t]{0.489\textwidth}
-
-% --- BLOCK 1: RESEARCH QUESTION & MOTIVATION ---
-\begin{tcolorbox}[posterbox, title={1. Research Question \& Causal Motivation}]
-\fontsize{11.0}{14.4}\selectfont
-Wearable assistants see continuous first-person video, yet long-context frame sampling re-encodes dense video per query while unconstrained retrieval risks \textbf{future leakage}. We investigate two coupled design choices across \textbf{two open VLM families}: \texttt{Qwen3-VL} (\textbf{4B Edge}, \textbf{8B Mid}, \textbf{30B-A3B MoE}) and cross-family \texttt{Google Gemma-3-12B-it}:
-\begin{itemize}[leftmargin=5mm, itemsep=2.2pt, topsep=3pt, parsep=0pt]
-  \item \textbf{RQ1 (Episodic Memory vs.\ Long-Context):} Can a strictly causal 30s-clip index match or outperform 64-frame uniform sampling (\textbf{M1}) at a fraction of query tokens and latency across model scales and VLM architectures?
-  \item \textbf{RQ2 (When to Clarify):} On under-specified queries vs.\ clear counterparts, does a \textbf{guarded trigger (C2)} avoid both blind guessing errors (\textbf{C0}) and irritating over-asking (\textbf{C1})?
-\end{itemize}
-\vspace{1.8mm}
-\begin{tcolorbox}[colback=SoftBlue,colframe=BlueAccent,boxrule=0.6pt,arc=2mm,left=3.5mm,right=3.5mm,top=1.8mm,bottom=1.8mm,after skip=0pt]
-  \centering\fontsize{11.0}{13.6}\selectfont
-  \textbf{\color{BlueAccent}Strict Causal Invariant:} \quad $\text{Eligible}(t) = \{\,c \mid c.\text{end} \le t\,\}$ \quad with frame floor $\lfloor t \rfloor_{\text{ms}} \le t$\\
-  {\fontsize{9.8}{12.2}\selectfont Incomplete future clips never enter retrieval; \textbf{100.0\% temporal validity} verified across all 25 Test-150 runs.}
-\end{tcolorbox}
-\end{tcolorbox}
-
-% --- BLOCK 2: ARCHITECTURE ---
-\begin{tcolorbox}[bluebox, title={2. System Architecture: M2-causal, M3-Focus \& Guarded C2}]
-\begin{center}
-\resizebox{0.99\linewidth}{!}{%
-\begin{tikzpicture}[
-  node distance=7mm and 12mm,
-  box/.style={draw=NavyDark!60, rounded corners=2.2mm, fill=SoftBlue, font=\sffamily\fontsize{9.2}{11}\selectfont\bfseries, align=center, minimum height=11.5mm, inner sep=2mm},
-  tealb/.style={box, draw=TealAccent!80, fill=SoftTeal},
-  amberb/.style={box, draw=AmberAccent!80, fill=SoftAmber},
-  elbl/.style={font=\fontsize{7.5}{9}\selectfont, fill=CardBg, inner sep=1.2pt},
-  arr/.style={-{Stealth[length=2.2mm]}, thick, color=NavyDark!80}
-]
-\node[box] (vid) {Stream $[0,t]$\\30s Clips};
-\node[box, right=of vid] (mem) {Clip Memory\\{\fontsize{7.8}{9.2}\selectfont 1.24 MB JSON}};
-\node[tealb, right=of mem] (ret) {Hybrid RRF +\\Listwise Rerank};
-\node[tealb, right=of ret] (foc) {M3-Focus Readout\\{\fontsize{7.8}{9.2}\selectfont $\le$25 Causal Frames}};
-\node[amberb, below=7.5mm of ret] (clar) {C2 Guarded Clarify\\{\fontsize{7.8}{9.2}\selectfont Lexical + Intent Gate}};
-\node[box, right=of clar, xshift=4mm, fill=NavyDark!8] (ans) {Shared Open VLM\\{\fontsize{7.5}{9}\selectfont Qwen3-VL + Gemma-3}};
-
-\draw[arr] (vid) -- node[above, elbl]{16f} (mem);
-\draw[arr] (mem) -- node[above, elbl]{$c.\text{end}\le t$} (ret);
-\draw[arr] (ret) -- node[above, elbl]{Top-3} (foc);
-\draw[arr] (foc) |- (ans);
-\draw[arr] (clar) -- node[above, elbl]{Disambig.} (ans);
-\draw[arr, dashed, color=AmberAccent] (vid.south) |- (clar.west);
-\end{tikzpicture}}
-\end{center}
-\fontsize{10.5}{13.8}\selectfont
-\begin{itemize}[leftmargin=4.5mm, itemsep=1.8pt, topsep=1pt, parsep=0pt]
-  \item \textbf{M2-causal:} Fixes legacy M2 $<\!30\text{s}$ collapse by also sampling the active incomplete clip $[\lfloor t/30 \rfloor\!\cdot\!30,\, t]$.
-  \item \textbf{M3-Focus ($\le$25 frames):} Allocates 6 sparse global context frames + 5 frames/clip across Top-3 RRF+Rerank hits + 7 dense recent-tail frames ($[t\!-\!35\text{s}, t]$).
-\end{itemize}
-\end{tcolorbox}
-
-% --- BLOCK 3: MAIN FROZEN TEST TABLE ---
-\begin{tcolorbox}[posterbox, title={3. Frozen GroundVQA Test-150 Results (25 Videos, n = 150)}]
-\fontsize{9.6}{11.5}\selectfont
-\centering
-\renewcommand{\arraystretch}{0.96}
-\begin{tabular}{@{}llrrrrrr@{}}
-\toprule
-\textbf{Model} & \textbf{Method} & \textbf{Acc} & \textbf{Rec@3} & \textbf{Hit} & \textbf{Frames} & \textbf{Tok/Q} & \textbf{Med.\ Lat} \\
-\midrule
-4B Edge & M1 (64-frame) & 46.0\% & 96.0\% & 96.0\% & 64.0 & 12,469 & 8.35s \\
-4B Edge & M3-Focus-nr & 54.0\% & 53.3\% & 90.7\% & 24.5 & \textbf{5,274} & \textbf{1.41s} \\
-4B Edge & \textbf{M3-Focus (+Rerank)} & \textbf{55.3\%} & \textbf{62.0\%} & \textbf{94.7\%} & 24.6 & 5,990 & 4.79s \\
-\midrule
-8B Mid & M0 (1-frame) & 45.3\% & 6.0\% & 6.0\% & 1.0 & 336 & 0.46s \\
-8B Mid & M1 (64-frame) & 53.3\% & 96.0\% & 96.0\% & 64.0 & 12,488 & 13.85s \\
-8B Mid & M2-text (text only) & 45.3\% & 45.3\% & 45.3\% & 0.0 & 581 & 0.74s \\
-8B Mid & M2-causal & 55.3\% & 43.3\% & 70.7\% & 11.2 & 2,729 & 1.70s \\
-8B Mid & M3-Focus-nr & 58.7\% & 52.0\% & 90.0\% & 24.4 & 5,280 & 3.52s \\
-8B Mid & \textbf{M3-Focus (+Rerank)} & \textbf{60.0\%} & \textbf{59.3\%} & \textbf{94.0\%} & 24.5 & 5,987 & 4.58s \\
-\midrule
-30B MoE & M1 (64-frame) & 49.3\% & 96.0\% & 96.0\% & 64.0 & 12,487 & 4.42s \\
-30B MoE & \textbf{M2-causal} & \textbf{59.3\%} & 43.3\% & 70.7\% & 11.2 & \textbf{2,735} & \textbf{0.86s} \\
-30B MoE & M3-Focus-nr & 58.7\% & 52.0\% & 90.7\% & 24.5 & 5,284 & 1.01s \\
-\midrule
-Gemma-3 12B & M1 (64-frame) & 44.0\% & 96.0\% & 96.0\% & 64.0 & 17,476 & 170.4s \\
-Gemma-3 12B & \textbf{M3-Focus (+Rerank)} & \textbf{50.0\%} & \textbf{60.0\%} & \textbf{94.7\%} & 24.4 & \textbf{7,909} & \textbf{26.1s} \\
-\bottomrule
-\end{tabular}
-
-\vspace{2mm}
-\raggedright\fontsize{9.5}{12.3}\selectfont
-\textbf{Key Takeaways:} (1) \textbf{8B M3-Focus (60.0\%)} beats M1 (53.3\%, $p=0.064$) \& M0 ($p=0.0026$) at \textbf{2.1$\times$ fewer tokens} \& \textbf{3.0$\times$ lower latency}. (2) \textbf{30B M2-causal (59.3\%)} beats M1 ($p=0.0237$) at \textbf{4.6$\times$ fewer tokens} \& \textbf{5.2$\times$ faster}. (3) \textbf{4B M3-Focus (55.3\%)} significantly beats 4B M1 ($46.0\%$, $p=0.0243$) and surpasses 8B M1. (4) \textbf{Cross-family Gemma-3-12B M3-Focus (50.0\%)} beats M1 ($44.0\%$) at \textbf{2.2$\times$ fewer tokens} and \textbf{6.5$\times$ lower latency} ($p=0.0011$ vs.\ M0; 1/900 format slip on M2-causal).
-\end{tcolorbox}
-
-% --- BLOCK 4: CASE STUDY + LOOKBACK + HONEST LIMITATIONS ---
-\begin{tcolorbox}[posterbox, title={4. Case Study, Lookback Analysis \& Privacy Note}, after skip=0pt]
-\centering
-\includegraphics[width=0.96\linewidth]{figures/fig5_lookback_distance.pdf}\\[2mm]
-\raggedright\fontsize{10.2}{13.4}\selectfont
-\textbf{Real Win (Test Q4, \texttt{test\_1} @ $t=173\text{s}$, Gold Window $[142\text{--}156\text{s}]$):} \textit{``What did I put in the dough?''}
-\begin{itemize}[leftmargin=4.5mm, itemsep=1.2pt, topsep=1.5pt, parsep=0pt]
-  \item \textbf{M1 (64f) \& M2 (legacy):} Overwhelmed by earlier mixer clip $[60\text{--}90\text{s}]$ $\rightarrow$ predict \textbf{B (sugar)} \textcolor{RoseAccent}{\textbf{[FAIL]}}.
-  \item \textbf{M3-Focus:} Retrieves \texttt{clip\_0005} $[120\text{--}150\text{s}]$ (\textit{``spreads tomato sauce onto dough''}) + tail frames $\rightarrow$ predicts \textbf{C (sauce)} \textcolor{TealAccent}{\textbf{[PASS]}}.
-\end{itemize}
-\vspace{1.2mm}
-\textbf{Honest Limitations:} (1) \textbf{Counting bottleneck:} On 15 counting questions, M3-Focus reaches \textbf{53.3\%} (8B), \textbf{46.7\%} (Gemma-3), \textbf{40.0\%} (30B), and \textbf{33.3\%} (4B) because discrete 25-frame selection under-samples repetitive cycles. (2) \textbf{Lookback sensitivity:} Past $120\text{s}$, M2-causal hit rate drops to 37.5\%, while M3-Focus retains \textbf{87.5\%}. (3) \textbf{Reasoning ceiling:} 27/150 8B M3-Focus errors are \emph{Hit \& Wrong}.\\[1.2mm]
-\textbf{Privacy \& Ethics:} Uses only public Ego4D/EgoLife benchmarks (zero unconsented recordings); memory stores 1.24\,MB text JSON (no faces/raw video in GitHub); browser playback is local-only via \texttt{ObjectURL} (\texttt{PRIVACY.md}).
-\end{tcolorbox}
-
-\end{minipage}\hfill
-\begin{minipage}[t]{0.489\textwidth}
-
-% --- BLOCK 5: PARETO FRONTIER ---
-\begin{tcolorbox}[bluebox, title={5. Accuracy--Efficiency Pareto Frontier (4 Models \textbullet{} 2 VLM Families)}]
-\centering
-\includegraphics[width=\linewidth]{figures/fig1_pareto_frontier.pdf}\\[1.5mm]
-\raggedright\fontsize{10.3}{13.6}\selectfont
-\textbf{Memory beats brute-force long-context on both axes:} Focused retrieval + bounded visual frames ($\le$25) occupy the top-left Pareto frontier across all three Qwen3-VL scales and cross-family Google Gemma-3-12B, cutting query tokens by 52\%--78\% while improving answer accuracy.
-\end{tcolorbox}
-
-% --- BLOCK 6: QUADRANTS & BREAKEVEN ---
-\begin{tcolorbox}[tealbox, title={6. Error Quadrants, Counting Gap \& Cost Break-Even}]
-\centering
-\includegraphics[width=\linewidth]{figures/fig4_quadrant_breakdown.pdf}\\[1.5mm]
-\includegraphics[width=0.98\linewidth]{figures/fig3_breakeven_cost.pdf}\\[1mm]
-\raggedright\fontsize{10.2}{13.4}\selectfont
-\textbf{8B Hits Double (35 $\rightarrow$ 62):} Adding active-clip coverage and listwise rerank raises Recall@3 from 43.3\% to 59.3\% and Evidence Hit from 44.0\% to \textbf{94.0\%}.\\
-\textbf{Amortization:} Indexing 398 clips once costs 647.9k tok/video-hour; vs.\ 64-frame M1 (12,488 tok/q), \textbf{M2-causal breaks even at 66.4 queries/h} (8.6 q/clip) and \textbf{M3-Focus at 99.7 queries/h} (13.0 q/clip).
-\end{tcolorbox}
-
-% --- BLOCK 7: RQ2 + MULTI-DAY ---
-\begin{tcolorbox}[posterbox, title={7. Active Clarification (RQ2, n = 28) \& Multi-Day Context}, after skip=0pt]
-\centering
-\includegraphics[width=\linewidth]{figures/fig6_rq2_clarification.pdf}\\[1.5mm]
-\raggedright\fontsize{10.3}{13.6}\selectfont
-\begin{itemize}[leftmargin=4.5mm, itemsep=1.5pt, topsep=1pt, parsep=0pt]
-  \item \textbf{Naive asking hurts:} \texttt{always\_append} forces 100\% unnecessary asks on clear queries and \textbf{degrades 8B accuracy from 57.1\% to 50.0\%} (distracting clarification loops).
-  \item \textbf{Guarded Clarification (C2) wins the trade-off:} Cuts unnecessary asks from 100\% to \textbf{7.1\% (4B)} and \textbf{14.3\% (8B/30B/Gemma-3)} while matching or improving accuracy (\textbf{60.7\%} on 4B/30B; \textbf{57.1\% vs.\ 53.6\%} on Gemma-3). Grounded \texttt{C2+} reaches \textbf{0.0\%} unnecessary asks on 8B/30B and \textbf{7.1\%} on Gemma-3.
-  \item \textbf{Multi-Day Generalization (EgoLifeQA Jake 500, 7 days):} Complementary fusion + event-window retrieval reaches \textbf{55.2\% (276/500)} vs.\ 31.4\% no-evidence baseline (+23.8\,pts), strictly respecting causality on 500/500 items.
-\end{itemize}
-\end{tcolorbox}
-
-\end{minipage}
-
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,inner sep=0pt]
+% Feather motif within a double-lined shield.
+\begin{scope}[shift={(13,10)},y=1mm]
+  \path[fill=Purple,draw=Gold,line width=1pt] (-6,7)--(6,7)--(6,0)
+    ..controls (6,-4) and (3,-6)..(0,-7.5)
+    ..controls (-3,-6) and (-6,-4)..(-6,0)--cycle;
+  \draw[Parchment,line width=.45pt] (-5.3,6.3)--(5.3,6.3)--(5.3,0)
+    ..controls (5.3,-3.4) and (3,-5.3)..(0,-6.7)
+    ..controls (-3,-5.3) and (-5.3,-3.4)..(-5.3,0)--cycle;
+  \foreach \i in {0,1,2}{
+    \fill[Frame] (-.5,{-1.2-\i}) .. controls (-2,{2-\i}) and (-4,{1.5-\i}) ..
+    (-4.7,{5.5-1.75*\i}) ..controls (-3,{3-\i}) and (-.2,{3-\i})..cycle;
+    \fill[Frame] (.1,{-3-\i}) ..controls (2,{-1-\i}) and (4,{0-\i})..
+    (4.7,{3-1.75*\i}) ..controls (3,{1-\i}) and (.3,{.4-\i})..cycle;}
+  \draw[Frame,line width=1.5pt] (-.6,-4.7)..controls (-3,1) and (2,0)..(.5,3)
+    ..controls (0,4.6) and (1.6,5.4)..(2.4,4.6)--(3.8,4.3);
+  \fill[Paper] (1.7,4.55) circle (.25);
+\end{scope}
+\node[anchor=west,align=left] at (23,10) {
+  \sizeat{12}{14}\bfseries The Chinese University of Hong Kong, Shenzhen\\[1mm]
+  \sffamily\sizeat{11.5}{13}\color{Plum}School of Data Science};
+\fill[Purple] (132,3) rectangle (420,17);
+\node[text=Paper,font=\sffamily\bfseries\itshape\sizeat{17}{20}] at (276,10)
+  {CSC5051 / CSC6052 / MDS5110 \quad$\cdot$\quad Natural Language Processing $\cdot$ Track C4};
+\node[align=center,font=\sffamily\bfseries\sizeat{34}{39}] at (210,37)
+  {EgoMemory: Causal Episodic Memory and\\Guarded Clarification for Wearable Video Assistants};
+\node[font=\sffamily\sizeat{17}{20}] at (210,60)
+  {\textbf{Authors:} Shaoyan Wang, Chen Wang, Bin Xu};
+\node[font=\sffamily\sizeat{15}{18}] at (210,71)
+  {\textbf{Student IDs:} [Shaoyan Wang ID], [Chen Wang ID], 226040604};
+\fill[Rule] (0,80) rectangle (420,81.4);
+\fill[Purple] (352,80) rectangle (420,81.4);
+\fill[Gray] (0,581) rectangle (153,594);
+\fill[Purple] (153,581) rectangle (420,594);
+\node[font=\sffamily\bfseries\sizeat{15}{17},text=Paper] at (286.5,587.5)
+  {NLP Course of CUHK-SZ \quad$\cdot$\quad Dec 18 Poster Session};
+\end{scope}
+\end{tikzpicture}%
+\panel{10}{87}{238}{1. Motivation \& Research Questions}{
+  {\sizeat{17}{21}\bfseries Which moments should a wearable assistant revisit?\par}
+  \vspace{3mm}
+  A cook mixes dough, moves it to a tray and adds a topping. A question about the dough could refer to any of those moments. Replaying the whole sequence costs time, but asking the cook to clarify every question interrupts the task.
+  \spaceout
+  \lead{What should the assistant remember?}
+  Can a searchable index of past episodes outperform 64 uniformly sampled frames while using fewer tokens and answering sooner?
+  \spaceout
+  \lead{When should it ask?}
+  Compared with asking every time, can a guarded policy reduce unnecessary follow-ups without losing accuracy on ambiguous questions?
+  \spaceout
+  {\setlength{\fboxsep}{4mm}\colorbox{Plum!6}{\begin{minipage}{\dimexpr\linewidth-8mm\relax}
+    \centering\sizeat{14}{18}\textbf{\sffamily\color{Plum}Causal retrieval}\qquad
+    $\mathrm{Eligible}(t)=\{c\mid c.\mathrm{end}\le t\}$\par\vspace{2mm}
+    \sizeat{12}{15}Only completed clips enter the search. Every frame is at or before the question time $t$. All test runs achieved 100\% temporal validity.
+  \end{minipage}}\par}
+  \spaceout
+  \lead{Test Q4 \quad\textcolor{Slate}{Qwen3-VL-8B}}
+  \vspace{2mm}
+  {\sizeat{19}{23}\itshape \textquotedblleft What did I put in the dough?\textquotedblright\par}
+  \vspace{3mm}
+  \centerline{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\sizeat{11.5}{14}]
+    \draw[Slate,-{Stealth[length=2.5mm]}] (0,0)--(179,0);
+    \fill[Rule] (3,2) rectangle (47,14);
+    \node at (25,8) {Mixer};
+    \fill[Plum!12] (91,2) rectangle (135,14);
+    \node[Plum] at (113,8) {\texttt{clip\_0005}};
+    \draw[Gold,line width=3pt] (123.3,-8)--(143.8,-8);
+    \node[Bronze] at (133.5,-13) {Evidence: 142--156\,s};
+    \foreach \x/\t in {3/60,47/90,91/120,135/150}{
+      \draw[Slate] (\x,0)--(\x,-1.5);
+      \node[below=1.5mm] at (\x,0) {\t\,s};}
+    \draw[Navy,line width=1.1pt] (168.7,-1)--(168.7,15);
+    \node[Navy] at (163,21) {Query at 173\,s};
+  \end{tikzpicture}}
+  \spaceout
+  \key{Uniform sampling (M1)} selects \emph{sugar}. \key{M3-Focus} retrieves \texttt{clip\_0005}, where the cook spreads tomato sauce on the dough, and selects the correct option, \emph{sauce}.
+}
+\panel{10}{332}{243}{2. Methodology}{
+  \lead{Two paths to the answer}
+  \vspace{4mm}
+  \centerline{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\sizeat{11.5}{14},
+    stage/.style={draw=#1,fill=#1!5,text=Ink,align=center,minimum height=19mm,
+      minimum width=49mm,line width=.85pt,inner sep=1.5mm},
+    flow/.style={Navy,line width=.95pt,-{Stealth[length=2.5mm]}}]
+    \node[stage=Navy] (a) at (25,30) {\textbf{Video up to $t$}\\30\,s clips};
+    \node[stage=Plum] (b) at (91,30) {\textbf{Hybrid retrieval}\\RRF and reranking};
+    \node[stage=Plum] (c) at (157,30) {\textbf{Focus readout}\\$\leq 25$ frames on average};
+    \node[stage=Gold] (d) at (25,0) {\textbf{Question}\\Wearer's wording};
+    \node[stage=Gold] (e) at (91,0) {\textbf{Clarification}\\Ask if needed};
+    \node[stage=Navy] (f) at (157,0) {\textbf{VLM answer}\\Qwen3-VL or Gemma};
+    \draw[flow] (a)--(b);
+    \draw[flow] (b)--(c);
+    \draw[flow] (c)--(f);
+    \draw[flow] (d)--(e);
+    \draw[flow] (e)--(f);
+    \draw[flow] (d.north)--++(0,5.5)-|(b.south);
+    \draw[flow] (a.north)--++(0,5)-|(c.north);
+  \end{tikzpicture}}
+  \spaceout
+  \lead{Keep the current action in view}
+  \key{M2-causal} combines the three highest-ranked past clips with frames from the observed part of the current clip. The wearer can ask about an action before its caption is available.
+  \spaceout
+  \lead{Spend the frame budget on relevant moments}
+  \key{M3-Focus} combines BM25 and dense rankings by reciprocal rank fusion (RRF). A language model reranks the candidates. We sample the top three clips, the wider history and the most recent 35 seconds. After merging repeated timestamps, each model averaged fewer than 25 frames per question.
+  \spaceout
+  \lead{Ask only when the target is unclear}
+  \key{Guarded clarification (C2)} checks the question for cues such as a time, color or ordering word. If the assistant asks a follow-up, it uses the reply to narrow the reference while preserving the original intent.
+  \spaceout
+  \textit{\textquotedblleft Where did I put the kneaded dough?\textquotedblright}\quad
+  The long piece went on the white board and the round piece on the table. Specifying \emph{the round piece} resolves the ambiguity.
+  \spaceout
+  \key{Privacy.} We use benchmark recordings and keep video playback local to the browser.
+  \spaceout
+  {\color{Frame}\hrule height .7pt}\vspace{5mm}
+  \centerline{\qr{Live Demo}{https://xubin04.github.io/C4-EgoMemory/}\hfill
+    \qr{GitHub Code}{https://github.com/xubin04/C4-EgoMemory}}\par\vspace{0pt}
+}
+\panel{214}{87}{238}{3. Main Results: Frozen Test-150 Across 4 Models}{
+  \plot{fig1_pareto_frontier}
+  \spaceout
+  \lead{Memory improves accuracy on all four models}
+  On GroundVQA Test-150, each line links uniform sampling (M1) to the most accurate memory method for that model across 25 videos.\par
+  \vspace{3mm}
+  {\sffamily\sizeat{11.5}{14}\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{3pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+    \toprule
+    & & \multicolumn{2}{c}{Accuracy (\%)} & \multicolumn{2}{c@{}}{Mean tokens per query}\\
+    \cmidrule(lr){3-4}\cmidrule(l){5-6}
+    Model & Memory method & M1 & Memory & M1 & Memory\\
+    \midrule
+    Qwen3-VL-4B & M3-Focus & 46.0 & \textbf{55.3} & 12,468.60 & 5,990.05\\
+    Qwen3-VL-8B & M3-Focus & 53.3 & \textbf{60.0} & 12,487.79 & 5,987.24\\
+    Qwen3-VL-30B-A3B & M2-causal & 49.3 & \textbf{59.3} & 12,487.29 & 2,735.15\\
+    Gemma-3-12B & M3-Focus & 44.0 & \textbf{50.0} & 17,475.55 & 7,908.62\\
+    \bottomrule
+  \end{tabular*}\par}
+  \spaceout
+  \key{Which questions changed?} On 8B, focused retrieval corrected 17 mistakes from uniform sampling but lost 7 answers that uniform sampling got right.
+  \spaceout
+  \key{Which readout works best?} The 30B mixture-of-experts model favored active-clip sampling. Both smaller Qwen models and Gemma favored focused retrieval.
+  \spaceout
+  \key{When does indexing pay off?} For 8B, the token savings offset the cost of building the index at \textbf{66.4 queries per video hour} for active-clip sampling and \textbf{99.7} for focused retrieval.
+}
+\panel{214}{332}{243}{4. Clarification, Error Diagnostics \& Scope}{
+  \plot{fig6_rq2_clarification}
+  \spaceout
+  \key{Fewer interruptions.} On 14 ambiguous and 14 clear questions, guarded clarification reduced follow-ups on clear questions from 100\% to \textbf{7.1\%--14.3\%}. Overall accuracy ranged from \textbf{57.1\% to 60.7\%}. Asking every time helped the 30B model but hurt the 8B model.
+  \spaceout
+  \plot{fig4_quadrant_breakdown}
+  \spaceout
+  \key{Finding the clip is not enough.} With focused retrieval, 8B answered 27 questions incorrectly even though a retrieved clip overlapped the evidence. The no-RR variant omits reranking.
+  \spaceout
+  \key{Counting remains difficult.} M3-Focus scored \textbf{33.3\%--53.3\%} on 15 counting questions. Discrete frames can miss a brief pickup or show the same object more than once.
+  \spaceout
+  \key{Seven-day scope.} On EgoLifeQA Jake-500, DeepSeek-V3.2 scored \textbf{55.2\%} with retrieved event captions versus \textbf{31.4\%} without evidence. This test used captions, not a week of raw frames.
+}
 \end{document}

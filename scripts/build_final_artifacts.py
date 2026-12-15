@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 import re
+import shutil
 from typing import Any
 
 import matplotlib
@@ -21,6 +22,13 @@ AMB_TEST_JSON = ROOT / "data_qaEgo4D" / "test" / "ambiguity_test.json"
 RES_DIR = ROOT / "results" / "groundvqa" / "test"
 FIG_DIR = RES_DIR / "figures"
 DOCS_OUT = ROOT / "docs" / "test_benchmark_data.js"
+DELIVERABLE_FIGS = [
+    "fig1_pareto_frontier.pdf",
+    "fig3_breakeven_cost.pdf",
+    "fig4_quadrant_breakdown.pdf",
+    "fig5_lookback_distance.pdf",
+    "fig6_rq2_clarification.pdf",
+]
 
 COUNT_RE = re.compile(r"\b(how many|how often|number of|count)\b", re.I)
 
@@ -809,6 +817,17 @@ def plot_fig6_rq2(bundles: dict[str, dict[str, Any]]) -> None:
     save_fig(fig, "fig6_rq2_clarification")
 
 
+def sync_deliverable_figures() -> None:
+    """Copy deliverable PDF figures into poster/ and report/ figures/ directories for Overleaf portability."""
+    for sub in ("poster", "report"):
+        target_dir = ROOT / "deliverables" / sub / "figures"
+        target_dir.mkdir(parents=True, exist_ok=True)
+        for name in DELIVERABLE_FIGS:
+            src = FIG_DIR / name
+            if src.exists():
+                shutil.copy2(src, target_dir / name)
+
+
 def build_web_export(
     questions: dict[str, dict[str, Any]],
     bundles: dict[str, dict[str, Any]],
@@ -881,6 +900,7 @@ def main() -> None:
     plot_fig4_quadrants_and_counting(bundles, qtype_out)
     plot_fig5_lookback(lookback_out)
     plot_fig6_rq2(bundles)
+    sync_deliverable_figures()
 
     summary = {
         "models": {

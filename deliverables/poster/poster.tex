@@ -185,7 +185,7 @@ Gemma-3 12B & \textbf{M3-Focus (+Rerank)} & \textbf{50.0\%} & \textbf{60.0\%} & 
 % --- BLOCK 4: CASE STUDY + LOOKBACK + HONEST LIMITATIONS ---
 \begin{tcolorbox}[posterbox, title={4. Case Study, Lookback Analysis \& Privacy Note}, after skip=0pt]
 \centering
-\includegraphics[width=0.96\linewidth]{../../results/groundvqa/test/figures/fig5_lookback_distance.pdf}\\[2mm]
+\includegraphics[width=0.96\linewidth]{figures/fig5_lookback_distance.pdf}\\[2mm]
 \raggedright\fontsize{10.2}{13.4}\selectfont
 \textbf{Real Win (Test Q4, \texttt{test\_1} @ $t=173\text{s}$, Gold Window $[142\text{--}156\text{s}]$):} \textit{``What did I put in the dough?''}
 \begin{itemize}[leftmargin=4.5mm, itemsep=1.2pt, topsep=1.5pt, parsep=0pt]
@@ -203,7 +203,7 @@ Gemma-3 12B & \textbf{M3-Focus (+Rerank)} & \textbf{50.0\%} & \textbf{60.0\%} & 
 % --- BLOCK 5: PARETO FRONTIER ---
 \begin{tcolorbox}[bluebox, title={5. Accuracy--Efficiency Pareto Frontier (4 Models \textbullet{} 2 VLM Families)}]
 \centering
-\includegraphics[width=\linewidth]{../../results/groundvqa/test/figures/fig1_pareto_frontier.pdf}\\[1.5mm]
+\includegraphics[width=\linewidth]{figures/fig1_pareto_frontier.pdf}\\[1.5mm]
 \raggedright\fontsize{10.3}{13.6}\selectfont
 \textbf{Memory beats brute-force long-context on both axes:} Focused retrieval + bounded visual frames ($\le$25) occupy the top-left Pareto frontier across all three Qwen3-VL scales and cross-family Google Gemma-3-12B, cutting query tokens by 52\%--78\% while improving answer accuracy.
 \end{tcolorbox}
@@ -211,8 +211,8 @@ Gemma-3 12B & \textbf{M3-Focus (+Rerank)} & \textbf{50.0\%} & \textbf{60.0\%} & 
 % --- BLOCK 6: QUADRANTS & BREAKEVEN ---
 \begin{tcolorbox}[tealbox, title={6. Error Quadrants, Counting Gap \& Cost Break-Even}]
 \centering
-\includegraphics[width=\linewidth]{../../results/groundvqa/test/figures/fig4_quadrant_breakdown.pdf}\\[1.5mm]
-\includegraphics[width=0.98\linewidth]{../../results/groundvqa/test/figures/fig3_breakeven_cost.pdf}\\[1mm]
+\includegraphics[width=\linewidth]{figures/fig4_quadrant_breakdown.pdf}\\[1.5mm]
+\includegraphics[width=0.98\linewidth]{figures/fig3_breakeven_cost.pdf}\\[1mm]
 \raggedright\fontsize{10.2}{13.4}\selectfont
 \textbf{8B Hits Double (35 $\rightarrow$ 62):} Adding active-clip coverage and listwise rerank raises Recall@3 from 43.3\% to 59.3\% and Evidence Hit from 44.0\% to \textbf{94.0\%}.\\
 \textbf{Amortization:} Indexing 398 clips once costs 647.9k tok/video-hour; vs.\ 64-frame M1 (12,488 tok/q), \textbf{M2-causal breaks even at 66.4 queries/h} (8.6 q/clip) and \textbf{M3-Focus at 99.7 queries/h} (13.0 q/clip).
@@ -221,7 +221,7 @@ Gemma-3 12B & \textbf{M3-Focus (+Rerank)} & \textbf{50.0\%} & \textbf{60.0\%} & 
 % --- BLOCK 7: RQ2 + MULTI-DAY ---
 \begin{tcolorbox}[posterbox, title={7. Active Clarification (RQ2, n = 28) \& Multi-Day Context}, after skip=0pt]
 \centering
-\includegraphics[width=\linewidth]{../../results/groundvqa/test/figures/fig6_rq2_clarification.pdf}\\[1.5mm]
+\includegraphics[width=\linewidth]{figures/fig6_rq2_clarification.pdf}\\[1.5mm]
 \raggedright\fontsize{10.3}{13.6}\selectfont
 \begin{itemize}[leftmargin=4.5mm, itemsep=1.5pt, topsep=1pt, parsep=0pt]
   \item \textbf{Naive asking hurts:} \texttt{always\_append} forces 100\% unnecessary asks on clear queries and \textbf{degrades 8B accuracy from 57.1\% to 50.0\%} (distracting clarification loops).

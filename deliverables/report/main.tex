@@ -153,15 +153,15 @@ Gemma-3-12B & M2-causal$^\dagger$ / \textbf{M3-Focus} & 48.0\% / \textbf{50.0\%}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.87\linewidth]{../../results/groundvqa/test/figures/fig1_pareto_frontier.pdf}
+\includegraphics[width=0.87\linewidth]{figures/fig1_pareto_frontier.pdf}
 \caption{Frozen Test-150 accuracy--efficiency Pareto frontier across 4 models (\texttt{Qwen3-VL-4B/8B/30B-A3B} and \texttt{Gemma-3-12B}). Causal retrieval + bounded frames dominate 64-frame \texttt{M1} across both VLM families.}
 \label{fig:pareto}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.86\linewidth]{../../results/groundvqa/test/figures/fig4_quadrant_breakdown.pdf}\\[1mm]
-\includegraphics[width=0.86\linewidth]{../../results/groundvqa/test/figures/fig3_breakeven_cost.pdf}
+\includegraphics[width=0.86\linewidth]{figures/fig4_quadrant_breakdown.pdf}\\[1mm]
+\includegraphics[width=0.86\linewidth]{figures/fig3_breakeven_cost.pdf}
 \caption{\textbf{Top:} Quadrants (\texttt{8B} Hit\&Correct $35\rightarrow 62$) and counting vs.\ non-counting across all 4 models. \textbf{Bottom:} Cumulative token break-even curves comparing offline indexing against M1.}
 \label{fig:quad_cost}
 \end{figure}
@@ -200,7 +200,7 @@ Gemma-3 & \textbf{\texttt{guarded\_rewrite} (C2)} / \texttt{C2+} & \textbf{57.1\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.84\linewidth]{../../results/groundvqa/test/figures/fig6_rq2_clarification.pdf}
+\includegraphics[width=0.84\linewidth]{figures/fig6_rq2_clarification.pdf}
 \caption{Frozen paired \texttt{Ambiguity Test-28} across all 4 models (\texttt{Qwen3-VL-4B/8B/30B-A3B} \& \texttt{Gemma-3-12B}): accuracy vs.\ unnecessary follow-up rate.}
 \label{fig:rq2}
 \end{figure}
@@ -231,7 +231,7 @@ All results reproduce deterministically via the commands in \texttt{README.md} a
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.86\linewidth]{../../results/groundvqa/test/figures/fig5_lookback_distance.pdf}
+\includegraphics[width=0.86\linewidth]{figures/fig5_lookback_distance.pdf}
 \caption{Lookback-distance sensitivity (\texttt{Qwen3-VL-8B}, Test-150): \textbf{M3-Focus} maintains 75.8\%--87.5\% window coverage past 30\,s where \textbf{M2-causal} degrades to 37.5\%--42.4\%.}
 \label{fig:lookback}
 \end{figure}

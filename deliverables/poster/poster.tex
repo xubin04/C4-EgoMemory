@@ -27,6 +27,7 @@
 \newcommand{\head}[4]{\fill[Plum,rounded corners=1.2mm] (#1,#2) rectangle (#3,#4);}
 \newcommand{\labeltxt}[5]{\node[anchor=west,text=#4,font=\sffamily\sz{#3}{#3}] at (#1,#2) {#5};}
 \newcommand{\centertext}[5]{\node[anchor=center,text=#4,font=\sffamily\sz{#3}{#3},align=center] at (#1,#2) {#5};}
+\newcommand{\parabox}[6]{\node[anchor=north west,text=#5,text width=#3mm,align=left,font=\sffamily\sz{#4}{13.6bp}] at (#1,#2) {#6};}
 \begin{document}
 \noindent\begin{tikzpicture}[remember picture,overlay]
 \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
@@ -49,7 +50,7 @@
 % Cool mist body canvas strictly between the official header and footer.
 \fill[Mist] (8,82) rectangle (412,574);
 
-% Band 1: Four-metric KPI ribbon (proper A2 scale).
+% Band 1: Four-metric KPI ribbon.
 \fill[Plum,rounded corners=2.2mm] (10,84) rectangle (410,106);
 \foreach \x in {110,210,310} {\draw[Purple!65,line width=.55pt] (\x,87) -- (\x,103);}
 \centertext{60}{91.5}{25}{White}{\textbf{60.0\%}}
@@ -61,62 +62,81 @@
 \centertext{360}{91.5}{25}{White}{\textbf{7.1\%--14.3\%}}
 \centertext{360}{100.5}{11.5}{White}{Extra asks (C2) $\cdot$ down from 100\%}
 
-% Band 2: Causal problem framing and retrieval/readout architecture.
+% Band 2: Problem, Algorithm & Setup (Card 01) + Dual-Path Architecture (Card 02).
 \card{10}{110}{139}{274}
 \head{10}{110}{139}{121}
-\labeltxt{15}{115.5}{16.5}{White}{\textbf{01 \enspace What can the assistant see?}}
-\centertext{74.5}{128}{13.5}{Ink}{\textbf{A brief action can fall between samples.}}
-\node[anchor=center] at (74.5,149.5) {\includegraphics[width=70mm,height=30mm,keepaspectratio]{figures/smart_glasses_pov.png}};
-\centertext{74.5}{170}{14.5}{Plum}{\textbf{Read frames up to question time}}
-\centertext{74.5}{179}{17.5}{Ink}{$F(t)=\{\,\tau\mid 0\leq\tau\leq t\,\}$}
-\draw[Border,line width=.5pt] (18,186) -- (131,186);
-\centertext{74.5}{193}{14.5}{Teal}{\textbf{Retrieve only completed clips}}
-\node[anchor=center] at (74.5,209) {\includegraphics[width=68mm,height=22mm,keepaspectratio]{figures/causal_memory_motif.png}};
-\centertext{74.5}{226}{16.5}{Ink}{$\mathsf{Eligible}(t)=\{\,c\mid c.\mathsf{end}\leq t\,\}$}
-\fill[PaleTeal,rounded corners=1.5mm] (15,235) rectangle (134,268);
-\centertext{74.5}{244}{14}{Teal}{\textbf{M3-Focus: $<$ 25 frames / query}}
-\centertext{74.5}{253.5}{12.5}{Ink}{94.0\% evidence hit rate on Test-150}
-\centertext{74.5}{262}{11.5}{Slate}{Active clip provides frames only (no lag)}
+\labeltxt{15}{115.5}{16.5}{White}{\textbf{01 \enspace Problem, Algorithm \& Setup}}
+\parabox{15}{123.5}{119}{10.8}{Ink}{\textbf{\textcolor{Plum}{Why Causal Memory?}} Uniform 64f (M1) spends 12.5k--17.5k tokens yet floods VLMs with distractors; captions alone (M2-text) tie 1-frame M0 (45.3\%) by losing visual detail.}
+\node[anchor=center] at (43,149) {\includegraphics[width=54mm,height=22mm,keepaspectratio]{figures/smart_glasses_pov.png}};
+\node[anchor=center] at (106,149) {\includegraphics[width=54mm,height=22mm,keepaspectratio]{figures/causal_memory_motif.png}};
+\centertext{43}{165}{12}{Plum}{$F(t)=\{\,\tau\mid 0\leq\tau\leq t\,\}$}
+\centertext{43}{171.5}{9.8}{Slate}{Visible frames (with active tail)}
+\centertext{106}{165}{12}{Teal}{$\mathsf{Eligible}(t)=\{\,c\mid c.\mathsf{end}\leq t\,\}$}
+\centertext{106}{171.5}{9.8}{Slate}{Completed 30s clips only}
+\draw[Border,line width=.5pt] (15,176.5) -- (134,176.5);
+\labeltxt{15}{181.5}{12}{Plum}{\textbf{Causal Indexing \& Focused Budget}}
+\parabox{15}{185.5}{119}{10.6}{Ink}{%
+$\bullet$~\textbf{Index:} 8B captions 30s clips from 16f (648k tok/h, 1.3\,MB)\\[1.5pt]
+$\bullet$~\textbf{Retrieve:} BM25 + Qwen3-Emb $\rightarrow$ RRF $1/(60+r)$ $\rightarrow$ rerank top-8$\rightarrow$3\\[1.5pt]
+$\bullet$~\textbf{Budget:} 6 global + 3$\times$5 clip + 7 tail (last 35s) $\rightarrow$ \textbf{$<$25f} (max 27)}
+\fill[PaleTeal,rounded corners=1.5mm] (14,225) rectangle (135,270);
+\labeltxt{18}{231}{12}{Teal}{\textbf{Evaluation Setup (temp = 0, Frozen Splits)}}
+\parabox{18}{235}{113}{10.5}{Ink}{%
+$\bullet$~\textbf{GroundVQA Test-150:} 25 held-out Ego4D videos, 150 QA (3.25\,h)\\[1.5pt]
+$\bullet$~\textbf{Ambiguity Test-28:} 14 timestamp-matched clear/ambiguous pairs\\[1.5pt]
+$\bullet$~\textbf{Backbones:} Qwen3-VL-4B / 8B / 30B-A3B \& Gemma-3-12B}
 
 \card{143}{110}{410}{274}
 \head{143}{110}{410}{121}
 \labeltxt{148}{115.5}{16.5}{White}{\textbf{02 \enspace Causal retrieval \& focused readout}}
 \node[anchor=center] at (276.5,197.5) {\includegraphics[width=259mm,height=147mm,keepaspectratio]{figures/fig_method_overview.pdf}};
 
-% Band 3: Multi-scale Pareto findings and selective clarification.
+% Band 3: Quantitative Pareto + 8B Ablation (Card 03) & Selective Clarification (Card 04).
 \card{10}{279}{248}{431}
 \head{10}{279}{248}{290}
 \labeltxt{15}{284.5}{16.5}{White}{\textbf{03 \enspace Multi-Scale \& Cross-Family Pareto $\cdot$ Test-150}}
-\node[anchor=north west] at (15,293) {\includegraphics[width=228mm,height=74mm,keepaspectratio]{figures/fig1_pareto_frontier.pdf}};
-\node[anchor=north west] at (15,370) {%
-  \sffamily\sz{13.5bp}{16bp}\color{Ink}\setlength{\tabcolsep}{1.2mm}%
+\node[anchor=north west] at (15,292) {\includegraphics[width=228mm,height=66mm,keepaspectratio]{figures/fig1_pareto_frontier.pdf}};
+\node[anchor=north west] at (15,360) {%
+  \sffamily\sz{11.2bp}{13bp}\color{Ink}\setlength{\tabcolsep}{1.1mm}%
   \renewcommand{\arraystretch}{1.14}%
-  \begin{tabular*}{228mm}{@{\extracolsep{\fill}}llrrr@{}}
+  \begin{tabular*}{228mm}{@{\extracolsep{\fill}}llrrrrr@{}}
   \toprule
-  \textbf{Model} & \textbf{Readout} & \textbf{M1 (\%)} & \textbf{Best (\%)} & \textbf{Gain (pts)}\\
+  \textbf{Model} & \textbf{Best} & \textbf{M1 $\rightarrow$ Best} & \textbf{Gain} & \textbf{Hit (\%)} & \textbf{Tokens} & \textbf{Latency}\\
   \midrule
-  Qwen3-VL-4B & M3-Focus & 46.00 & \textbf{55.33} & +9.33\\
-  \rowcolor{PaleTeal} \textbf{Qwen3-VL-8B} & \textbf{M3-Focus} & 53.33 & \textbf{60.00} & \textbf{+6.67}\\
-  Qwen3-VL-30B-A3B & M2-causal & 49.33 & \textbf{59.33} & +10.00\\
-  Gemma-3-12B & M3-Focus & 44.00 & \textbf{50.00} & +6.00\\
+  Qwen3-VL-4B & M3-Focus & 46.00 $\rightarrow$ \textbf{55.33} & +9.33* & 94.67 & 6.0k (2.1$\times$) & 4.79s (1.7$\times$)\\
+  \rowcolor{PaleTeal} \textbf{Qwen3-VL-8B} & \textbf{M3-Focus} & 53.33 $\rightarrow$ \textbf{60.00} & \textbf{+6.67} & \textbf{94.00} & \textbf{6.0k (2.1$\times$)} & \textbf{4.58s (3.0$\times$)}\\
+  Qwen3-VL-30B-A3B & M2-causal & 49.33 $\rightarrow$ \textbf{59.33} & +10.00* & 70.67 & 2.7k (4.6$\times$) & 0.85s (5.2$\times$)\\
+  Gemma-3-12B & M3-Focus & 44.00 $\rightarrow$ \textbf{50.00} & +6.00 & 94.67 & 7.9k (2.2$\times$) & 26.10s (6.5$\times$)\\
   \bottomrule
   \end{tabular*}};
-\fill[PalePlum,rounded corners=1.4mm] (15,412) rectangle (243,426);
-\centertext{129}{419}{13}{Plum}{\textbf{8B break-even: 99.7 q/h (M3-Focus) $\cdot$ 66.4 q/h (M2-causal)}}
+\fill[PalePlum,rounded corners=1.5mm] (15,399) rectangle (243,428);
+\parabox{18}{400.5}{222}{10.6}{Ink}{%
+\textbf{\textcolor{Plum}{8B Ablation (Test-150):}} M0 45.3\% $\rightarrow$ Text 45.3\% $\rightarrow$ M1 53.3\% $\rightarrow$ M2 54.0\% $\rightarrow$ Active 55.3\% $\rightarrow$ No-RR 58.7\% $\rightarrow$ \textbf{Focus 60.0\%}\\[1.5pt]
+\textbf{\textcolor{Plum}{Significance \& Break-even:}} *McNemar $p=0.024$ vs.\ M1 (4B/30B); 8B Focus $p=0.0013$ vs.\ Text, $p=0.064$ vs.\ M1 (17 fixed, 7 regressed). 8B index amortizes at \textbf{66.4 q/h} (8.6/vid) M2-causal and \textbf{99.7 q/h} (13.0/vid) M3-Focus.}
 
 \card{252}{279}{410}{431}
 \head{252}{279}{410}{290}
 \labeltxt{257}{284.5}{16.5}{White}{\textbf{04 \enspace Selective Clarification $\cdot$ Test-28}}
-\node[anchor=center] at (331,323) {\includegraphics[width=148mm,height=60mm,keepaspectratio]{figures/fig6_rq2_clarification.pdf}};
-\fill[PaleTeal,rounded corners=1.4mm] (258,357) rectangle (404,383);
-\centertext{331}{365.5}{14}{Teal}{\textbf{C2 cuts redundant asks by 86\%--93\%}}
-\centertext{331}{375.5}{12}{Ink}{7.1\%--14.3\% extra asks on clear queries}
-\labeltxt{259}{393}{12.5}{Ink}{Always asking interrupts 100\% of clear}
-\labeltxt{259}{400.5}{12.5}{Ink}{queries and drops 8B accuracy to 50.0\%.}
-\labeltxt{259}{412.5}{12.5}{Plum}{\textbf{Trade-off: 4B misses 12/14 ambiguous}}
-\labeltxt{259}{420}{12.5}{Plum}{queries (85.7\%); other 3 models miss 2/14.}
+\node[anchor=center] at (331,319) {\includegraphics[width=148mm,height=54mm,keepaspectratio]{figures/fig6_rq2_clarification.pdf}};
+\fill[PaleTeal,rounded corners=1.5mm] (257,348) rectangle (405,374);
+\parabox{260}{349.5}{142}{10.4}{Ink}{%
+\textbf{\textcolor{Teal}{Two-Stage Guarded Policy (C2):}} (1) \textbf{Lexical Guard} suppresses asks if timestamp, color, or ordinal already resolves scope; (2) \textbf{Intent Check} verifies rewritten query keeps target attribute.}
+\node[anchor=north west] at (257,376) {%
+  \sffamily\sz{10.8bp}{12.5bp}\color{Ink}\setlength{\tabcolsep}{1.0mm}%
+  \renewcommand{\arraystretch}{1.12}%
+  \begin{tabular*}{148mm}{@{\extracolsep{\fill}}lrrr@{}}
+  \toprule
+  \textbf{Policy (4 models)} & \textbf{Acc. (\%)} & \textbf{Extra (\%)} & \textbf{Missed (\%)}\\
+  \midrule
+  Guess (C0) & 53.6--57.1 & 0.0 & 100.0\\
+  Always Ask (C1) & 50.0--67.9 & 100.0 & 0.0\\
+  \rowcolor{PalePlum} \textbf{Guarded (C2)} & \textbf{57.1--60.7} & \textbf{7.1--14.3} & \textbf{14.3 / 85.7*}\\
+  Grounded (C2+) & 50.0--57.1 & 0.0--7.1 & 28.6--85.7\\
+  \bottomrule
+  \end{tabular*}};
+\centertext{331}{423.5}{10.5}{Plum}{\textbf{C2 cuts extra asks 86--93\%; C1 hurts 8B (50.0\%); *14.3\% on 8B/30B/Gemma, 85.7\% on 4B.}}
 
-% Band 4: Qualitative examples and limits / access.
+% Band 4: Qualitative examples (Card 05) + Diagnostics, Lookback, 7-day & Privacy (Card 06).
 \card{10}{436}{268}{570}
 \head{10}{436}{268}{447}
 \labeltxt{15}{441.5}{16.5}{White}{\textbf{05 \enspace Qualitative evidence from Ego4D}}
@@ -124,19 +144,19 @@
 
 \card{272}{436}{410}{570}
 \head{272}{436}{410}{447}
-\labeltxt{277}{441.5}{16.5}{White}{\textbf{06 \enspace Boundaries, 7-day QA \& code}}
-\labeltxt{278}{455}{14}{Plum}{\textbf{Counting rapid events (n = 15)}}
-\labeltxt{278}{463.5}{12}{Ink}{33.3\%--53.3\% accuracy despite 100\%}
-\labeltxt{278}{470.5}{12}{Ink}{coverage; clip recall is 47\%--60\%.}
-\draw[Border,line width=.5pt] (278,477) -- (404,477);
-\labeltxt{278}{484.5}{14}{Plum}{\textbf{7-day QA $\cdot$ EgoLifeQA Jake-500}}
-\labeltxt{278}{493}{12}{Ink}{55.2\% with pre-extracted captions}
-\labeltxt{278}{500}{12}{Ink}{vs. 31.4\% without evidence.}
-\draw[Border,line width=.5pt] (278,506) -- (404,506);
-\node[anchor=north] at (309,511) {\href{https://xubin04.github.io/C4-EgoMemory/}{\includegraphics[width=38mm]{figures/qr_demo.png}}};
-\node[anchor=north] at (373,511) {\href{https://github.com/xubin04/C4-EgoMemory}{\includegraphics[width=38mm]{figures/qr_github.png}}};
-\centertext{309}{558}{13}{Plum}{\textbf{Live Demo \& Video}}
-\centertext{373}{558}{13}{Plum}{\textbf{GitHub Code}}
+\labeltxt{277}{441.5}{16.5}{White}{\textbf{06 \enspace Diagnostics, Scaling \& Code}}
+\parabox{277}{449.5}{128}{10.4}{Ink}{%
+\textbf{\textcolor{Plum}{Error Decomposition (8B):}} M1 hits 144/150 yet misses \textbf{67}; M3-Focus lifts hit+correct 35$\rightarrow$62 (27 visual errors remain).\\[1.5pt]
+\textbf{\textcolor{Plum}{Long Lookback ($>$120s, n=8):}} M2-causal drops to 37.5\% hit; M3-Focus keeps \textbf{87.5\%} via RRF + reranking.\\[1.5pt]
+\textbf{\textcolor{Plum}{Counting Ceiling (n=15):}} 100\% coverage yet \textbf{33.3--53.3\%} acc ($-$3.7 to $-$25.9 pts vs.\ other; recall 47--60\%).}
+\draw[Border,line width=.5pt] (277,497) -- (405,497);
+\parabox{277}{499.5}{128}{10.3}{Ink}{%
+\textbf{\textcolor{Teal}{7-Day Scaling (Jake-500):}} \textbf{55.2\%} vs.\ 31.4\% (+23.8 pts, DeepSeek-V3.2).~~\textbf{\textcolor{Teal}{Privacy:}} Local video capped at $t$; text-only logs.}
+\draw[Border,line width=.5pt] (277,520) -- (405,520);
+\node[anchor=north] at (309,524) {\href{https://xubin04.github.io/C4-EgoMemory/}{\includegraphics[width=32mm]{figures/qr_demo.png}}};
+\node[anchor=north] at (373,524) {\href{https://github.com/xubin04/C4-EgoMemory}{\includegraphics[width=32mm]{figures/qr_github.png}}};
+\centertext{309}{562.5}{12}{Plum}{\textbf{Live Demo \& Video}}
+\centertext{373}{562.5}{12}{Plum}{\textbf{GitHub Code}}
 \end{scope}
 \end{tikzpicture}
 \end{document}

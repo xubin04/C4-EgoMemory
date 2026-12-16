@@ -22,12 +22,18 @@ AMB_TEST_JSON = ROOT / "data_qaEgo4D" / "test" / "ambiguity_test.json"
 RES_DIR = ROOT / "results" / "groundvqa" / "test"
 FIG_DIR = RES_DIR / "figures"
 DOCS_OUT = ROOT / "docs" / "test_benchmark_data.js"
-DELIVERABLE_FIGS = [
+REPORT_FIGS = [
     "fig1_pareto_frontier.pdf",
     "fig2_method_ablation.pdf",
     "fig3_breakeven_cost.pdf",
     "fig4_quadrant_breakdown.pdf",
     "fig5_lookback_distance.pdf",
+    "fig6_rq2_clarification.pdf",
+    "fig_method_overview.pdf",
+    "fig_qualitative_cases.pdf",
+]
+POSTER_FIGS = [
+    "fig1_pareto_frontier.pdf",
     "fig6_rq2_clarification.pdf",
     "fig_method_overview.pdf",
     "fig_qualitative_cases.pdf",
@@ -703,11 +709,15 @@ def plot_fig6_rq2(bundles: dict[str, dict[str, Any]]) -> None:
 
 
 def sync_deliverable_figures() -> None:
-    """Copy deliverable PDF figures into poster/ and report/ figures/ directories for Overleaf portability."""
-    for sub in ("poster", "report"):
+    """Copy exact figure PDFs into poster/ (4) and report/ (8) figures/ directories."""
+    for sub, fig_list in (("poster", POSTER_FIGS), ("report", REPORT_FIGS)):
         target_dir = ROOT / "deliverables" / sub / "figures"
         target_dir.mkdir(parents=True, exist_ok=True)
-        for name in DELIVERABLE_FIGS:
+        keep = set(fig_list)
+        for stale in target_dir.glob("fig*.pdf"):
+            if stale.name not in keep:
+                stale.unlink()
+        for name in fig_list:
             src = FIG_DIR / name
             if src.exists():
                 shutil.copy2(src, target_dir / name)

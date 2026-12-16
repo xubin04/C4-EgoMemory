@@ -64,7 +64,12 @@ function Sync-OneOverleafProject {
 
     $figDir = Join-Path $CloneDir "figures"
     New-Item -ItemType Directory -Force $figDir | Out-Null
-    Get-ChildItem (Join-Path $SourceDir "figures\*") -Include *.pdf, *.png | ForEach-Object {
+    $localFigs = Get-ChildItem (Join-Path $SourceDir "figures\*") -Include *.pdf, *.png -ErrorAction SilentlyContinue
+    $keepNames = @($localFigs | ForEach-Object { $_.Name })
+    Get-ChildItem (Join-Path $figDir "*") -Include *.pdf, *.png -ErrorAction SilentlyContinue | ForEach-Object {
+        if ($keepNames -notcontains $_.Name) { Remove-Item $_.FullName -Force }
+    }
+    $localFigs | ForEach-Object {
         Copy-Item $_.FullName (Join-Path $figDir $_.Name) -Force
     }
 

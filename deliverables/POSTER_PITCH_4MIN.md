@@ -7,10 +7,6 @@
 - **Dec 18:** In-person Poster Presentation (4 minutes per team, rated by TAs & peers)
 - **Dec 25, 23:59:** Final 6-Page Report + Reproducibility Submission (`deliverables/report/main.pdf`)
 
-> [!IMPORTANT]
-> **Pre-Submission Check Before Dec 17 17:00 Upload:**  
-> Replace `[Shaoyan Wang ID]` and `[Chen Wang ID]` in [`deliverables/poster/poster.tex`](poster/poster.tex), [`deliverables/poster/C4_EgoMemory_Poster_A2.pptx`](poster/C4_EgoMemory_Poster_A2.pptx), and [`deliverables/report/main.tex`](report/main.tex) before exporting the final print PDF and Overleaf upload!
-
 ---
 
 ## 1. Timed 4-Minute Pitch Script (Point Along the Asymmetric Poster)

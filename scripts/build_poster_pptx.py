@@ -66,6 +66,7 @@ def summary(canvas, rows, colors):
 
 def plain(label):
     return (label.replace(r"\%", "%").replace(r"\&", "&").replace("--", "–")
+            .replace(r"$\cdot$", "·")
             .replace(r"$\boldsymbol{\times}$", "×")
             .replace(r"$\times$", "×").replace(r"$\tau \leq$", "τ ≤")
             .replace(r"$\leq$", "≤").replace("$<$", "<"))

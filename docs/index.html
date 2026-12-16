@@ -72,12 +72,12 @@
   </div>
 <div class='paper-grid'>
   <figure>
-    <a href='assets/fig_method_overview.png'><img loading='lazy' src='assets/fig_method_overview.png' alt='Causal timeline, hybrid retrieval and frame selection at 173 seconds'></a>
-    <figcaption>The index ends at 150 seconds. Recent frames show the rest of the action up to the query at 173 seconds.</figcaption>
+    <a href='assets/fig_method_overview.png'><img loading='lazy' src='assets/fig_method_overview.png' alt='Completed clips and live frames lead to sauce instead of sugar at 173 seconds'></a>
+    <figcaption>At 173 s, the index stops at 150 s. M3-Focus combines the retrieved sauce clip with live frames and answers correctly with 25 frames instead of 64. The strips show representative crops.</figcaption>
   </figure>
   <figure>
     <a href='assets/fig_qualitative_cases.png'><img loading='lazy' src='assets/fig_qualitative_cases.png' alt='Cropped Ego4D frames showing sauce, two pieces of dough and wire pickups'></a>
-    <figcaption>Visual evidence separates sauce from sugar. The dough pair tests ambiguity, while the wire pickups test counting.</figcaption>
+    <figcaption>The sauce clip changes the answer. On the dough pair, 4B never asks and 8B asks twice. On wire pickups, the model sees the right interval but counts two instead of three.</figcaption>
   </figure>
 </div>
 </section>
@@ -88,16 +88,24 @@
     <figcaption>Each model’s best memory readout improves accuracy over uniform M1. The 30B-A3B model peaks with M2-causal.</figcaption>
   </figure>
   <figure>
-    <a href='assets/fig6_rq2_clarification.png'><img loading='lazy' src='assets/fig6_rq2_clarification.png' alt='Accuracy and unnecessary follow-up rates by clarification policy'></a>
-    <figcaption>On Test-28, C2 reaches 57.1%–60.7% accuracy. On 4B it misses 85.7% of ambiguous questions.</figcaption>
+    <a href='assets/fig6_rq2_clarification.png'><img loading='lazy' src='assets/fig6_rq2_clarification.png' alt='Arrows from Always to C2 show accuracy versus extra asks, beside missed ambiguity rates'></a>
+    <figcaption>Moving from Always to C2 cuts extra asks by 86%–93%. On 4B, the guard misses 12 of 14 ambiguous queries.</figcaption>
   </figure>
   <figure>
     <a href='assets/fig3_breakeven_cost.png'><img loading='lazy' src='assets/fig3_breakeven_cost.png' alt='Token cost including indexing as queries accumulate'></a>
-    <figcaption>On 8B, M3-Focus recovers the indexing cost at 99.7 queries per video hour.</figcaption>
+    <figcaption>Above zero, 8B saves tokens after indexing. M2-causal breaks even at 66.4 queries per video hour and M3-Focus at 99.7.</figcaption>
   </figure>
   <figure>
     <a href='assets/fig4_quadrant_breakdown.png'><img loading='lazy' src='assets/fig4_quadrant_breakdown.png' alt='Evidence hits and misses split by answer correctness'></a>
-    <figcaption>An interval hit does not guarantee a correct answer. The breakdown separates retrieval misses from errors despite coverage.</figcaption>
+    <figcaption>M1 hits the evidence but answers incorrectly 67 times. M3-Focus covers every counting interval, yet accuracy ranges from 33.3% to 53.3%.</figcaption>
+  </figure>
+  <figure>
+    <a href='assets/fig2_method_ablation.png'><img loading='lazy' src='assets/fig2_method_ablation.png' alt='8B test accuracy rises from 45.3% with captions to 60.0% with focused retrieval'></a>
+    <figcaption>On Test-150, 8B M3-Focus beats uniform sampling by 6.7 points. The 20-question development set favors skipping reranking.</figcaption>
+  </figure>
+  <figure>
+    <a href='assets/fig5_lookback_distance.png'><img loading='lazy' src='assets/fig5_lookback_distance.png' alt='8B accuracy and coverage by time since the evidence ended'></a>
+    <figcaption>Beyond 120 seconds, M3-Focus covers seven of eight evidence windows and M2-causal covers three. Both answer five correctly.</figcaption>
   </figure>
 </div>
 </section>

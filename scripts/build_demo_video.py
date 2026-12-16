@@ -9,6 +9,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 import pymupdf
 
+from build_ppt_diagrams import q4_predictions
+
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "docs/assets"
 FRAMES = ROOT / "deliverables/figures_src/keyframes"
@@ -113,7 +115,7 @@ def retrieval():
     im = scene.base
     label(im, 90, 154, "test_1   /   Q4   /   t = 173 s", 33, BLUE)
     label(im, 86, 243, "What did I put in the dough?", 72)
-    tiles = [("082s_mixer", "82 s   Mixer", GRAY), ("145s_sauce", "145 s   Sauce", TEAL),
+    tiles = [("082s_mixer", "82 s   Dough prep", GRAY), ("145s_sauce", "145 s   Sauce", TEAL),
              ("150s_sauce2", "150 s   Clip end", TEAL), ("172s_query", "172 s   Recent", BLUE),
              ("195s_future", "195 s   Locked", GRAY)]
     for i, (name, title, color) in enumerate(tiles):
@@ -125,22 +127,23 @@ def retrieval():
     ImageDraw.Draw(im).rectangle((435, 321, 1133, 582), outline="#10a592", width=6)
     ImageDraw.Draw(im).rectangle((1137, 321, 1484, 582), outline=BLUE, width=6)
     scene.reveal(6, (75, 724, 1850, 1030))
-    label(im, 90, 762, "Qwen3-VL-8B    /    Q4 answers with Test-150 mean tokens and median latency", 31, GRAY)
-    base, best = scores("8B")
-    for i, (row, title, answer, color) in enumerate([
-            (base, "M1   /   64 frames", "sugar", "#a6393c"),
-            (best, "M3-Focus", "sauce", TEAL)]):
+    label(im, 90, 754, "Qwen3-VL-8B   /   Q4 measurements and representative crops", 31, GRAY)
+    base, best = q4_predictions()
+    for i, (row, title, strip, answer, color) in enumerate([
+            (base, "M1 uniform", "q4_uniform", "B: sugar", "#a6393c"),
+            (best, "M3-Focus", "q4_focus", "C: sauce", TEAL)]):
         x = 90 + i*885
         if i:
-            scene.reveal(9, (963, 790, 1850, 1030))
-        box(im, x, 805, 855, 155, WHITE)
-        label(im, x+26, 855, title, 35, color)
-        label(im, x+565, 852, "✓" if i else "✗", 42, color, "seguisym")
-        label(im, x+629, 852, answer, 44, color)
-        label(im, x+26, 918, f"{row['avg_query_tokens']:,.0f} tok    /    "
-              f"{row['median_latency_ms']/1000:.2f} s", 34, INK, "seguisb")
-    scene.reveal(12, (90, 968, 1820, 1030))
-    label(im, 90, 993, "On 8B, M3-Focus cuts tokens 2.1× and latency 3.0× (best readout: 1.7×–6.5× faster across 4 VLMs).", 31, TEAL)
+            scene.reveal(9, (963, 777, 1850, 1030))
+        box(im, x, 781, 855, 232, WHITE)
+        label(im, x+18, 815, f"{title}   /   {row['frames_used']} frames", 32, color)
+        label(im, x+660, 815, answer, 36, color)
+        im.paste(photo(strip, 819, 118), (x+18, 844))
+        label(im, x+18, 986, f"{row['total_tokens']:,} tok    /    "
+              f"{row['total_ms']/1000:.3f} s", 30, INK, "seguisb")
+        if i:
+            label(im, x+395, 986, f"{row['total_tokens']/base['total_tokens']-1:.1%} tokens   "
+                  f"{row['total_ms']/base['total_ms']-1:.1%} latency", 28, TEAL)
     return scene
 
 

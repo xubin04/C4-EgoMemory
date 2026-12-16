@@ -27,7 +27,7 @@
 Guarded Clarification for Wearable Video Assistants}
 \author{Shaoyan Wang \qquad Chen Wang \qquad Bin Xu\\[2pt]
   School of Data Science, The Chinese University of Hong Kong, Shenzhen\\[2pt]
-  \small Student IDs: 226040446, 226040633, 226040604\\[2pt]
+  \small Group 136 $\cdot$ Student IDs: 226040446, 226040633, 226040604\\[2pt]
   \small Demo: \url{https://xubin04.github.io/C4-EgoMemory/}\\
   \small Code: \url{https://github.com/xubin04/C4-EgoMemory}}
 
@@ -62,7 +62,7 @@ Clarifying questions resolve under-specified requests~\citep{aliannejadi2019aski
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=.90\linewidth]{figures/fig_method_overview.pdf}
-\caption{At 173 s, the assistant can search captions through 150 s and view frames through 173 s. We evaluate the clarification policy separately on paired questions.}
+\caption{At 173 s, retrieval uses captions through 150 s and the live path supplies frames through 173 s. Representative crops contrast the two 8B answers. C2 illustrates the separate decision rule.}
 \label{fig:arch}
 \end{figure}
 
@@ -168,26 +168,28 @@ On 8B, one-time index construction consumes $647{,}948$ tokens per video hour. A
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=.82\linewidth]{figures/fig3_breakeven_cost}
-\caption{Cumulative 8B costs. Shading marks queries where M3-Focus breaks even with M1.}
+\caption{8B net savings after indexing. M2-causal breaks even at 66.4 queries/h, M3-Focus at 99.7.}
 \label{fig:cost}
 \end{figure}
 \subsection{Error decomposition and the counting bottleneck}
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=.82\linewidth]{figures/fig4_quadrant_breakdown}
-\caption{8B retrieval-and-answer quadrants (left) and counting vs.\ non-counting accuracy (right, 95\% Wilson CIs).}
+\caption{8B evidence hits and answers (left). Counting accuracy minus other accuracy in points (right, 95\% Wilson intervals on each rate).}
 \label{fig:quad_cost}
 \end{figure}
 Focused retrieval nearly doubles 8B answers that both hit the evidence clip and answer correctly ($35 \rightarrow 62$, Figure~\ref{fig:quad_cost}A). Yet two ceilings remain (Figure~\ref{fig:cases}): 27 retrieved-clip errors reflect remaining visual or reasoning failures in cluttered scenes, and across all four models evidence coverage reaches $100\%$ on counting items ($n=15$; retrieved-clip hits $7$--$9/15$) while counting accuracy stays at $33.3\%$--$53.3\%$ because sparse static frames miss rapid repeated actions.\par
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=.78\linewidth]{figures/fig_qualitative_cases.pdf}
-\caption{Qualitative cases (cropped Ego4D keyframes): (a) focused retrieval avoids mixer distraction; (b) paired dough ambiguity: 4B skips both questions whereas 8B asks on both, illustrating the precision--coverage trade-off; (c) sparse sampling covers the interval yet undercounts fast pickups.}
+\caption{Qualitative cases (cropped Ego4D keyframes): (a) focused retrieval highlights sauce amid dough preparation; (b) paired dough ambiguity: 4B skips both questions whereas 8B asks on both, illustrating the precision--coverage trade-off; (c) sparse sampling covers the interval yet undercounts fast pickups.}
 \label{fig:cases}
 \end{figure}
 \endgroup
 
 \subsection{Selective clarification under referential ambiguity}
+Guarded clarification cuts extra asks from $100\%$ under \emph{Always} to $7.1\%$--$14.3\%$ at $57.1\%$--$60.7\%$ accuracy (Table~\ref{tab:rq2}, Figure~\ref{fig:rq2}).
+\clearpage
 \begin{table}[!ht]
 \centering
 \caption{Ambiguity Test-28. Correct counts are out of 14 per condition. Extra and Missed are rates on clear and ambiguous requests, respectively. Best accuracy in bold.}
@@ -227,11 +229,11 @@ Gemma 12B & Guess & 53.57 & 7 & 8 & 0 & 0.00 & 100.00 \\
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=.81\linewidth]{figures/fig6_rq2_clarification.pdf}
-\caption{Ambiguity Test-28 across policies; Guarded (C2, shaded) keeps extra asks to $7.1\%$--$14.3\%$.}
+\caption{Arrows track Always to C2. On 4B, C2 asks on just one clear query but misses 12 of 14 ambiguous ones.}
 \label{fig:rq2}
 \end{figure}
 
-Guarded clarification cuts extra asks from $100\%$ under \emph{Always} to $7.1\%$--$14.3\%$ at $57.1\%$--$60.7\%$ accuracy (Table~\ref{tab:rq2}, Figure~\ref{fig:rq2}). Always asking helps 30B-A3B ($67.9\%$) but lowers 8B accuracy relative to guessing ($50.0\%$ vs.\ $57.1\%$, $p=0.5$). With timestamped candidates, Grounded (C2+) eliminates unnecessary asks on 8B and 30B-A3B but misses more ambiguous requests ($35.7\%$--$85.7\%$).
+Always asking helps 30B-A3B ($67.9\%$) but lowers 8B accuracy relative to guessing ($50.0\%$ vs.\ $57.1\%$, $p=0.5$). With timestamped candidates, Grounded (C2+) eliminates unnecessary asks on 8B and 30B-A3B but misses more ambiguous requests ($35.7\%$--$85.7\%$).
 
 \section{Conclusion, Limitations, and Ethics}
 \paragraph{Summary and Scope Boundaries.}

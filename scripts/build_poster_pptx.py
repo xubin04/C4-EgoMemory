@@ -47,6 +47,15 @@ class Poster:
         shape.line.color.rgb = color(hue)
         shape.line.width = Pt(width)
 
+    def arrow(self, x, y, x2, y2, hue=TEAL, width=1.0):
+        connector = self.s.add_connector(1, Mm(x), Mm(y), Mm(x2), Mm(y2))
+        connector.line.color.rgb = color(hue)
+        connector.line.width = Pt(width)
+        line = connector._element.spPr.ln
+        head = OxmlElement("a:tailEnd")
+        head.set("type", "triangle")
+        line.append(head)
+
     def text(self, x, y, w, h, value, size=10.5, hue=INK, bold=False,
              align="left", wrap=False, anchor=MSO_ANCHOR.MIDDLE):
         shape = self.s.add_textbox(Mm(x), Mm(y), Mm(w), Mm(h))
@@ -103,7 +112,11 @@ class Poster:
         self.text(x + 5, y + 1.2, w - 10, 8.6, f"{number}  {title}", size, WHITE, True)
 
 
-def style_table(p, x, y, w, h, rows, col_widths, highlight_row, font_size, left_cols=2):
+def style_table(p, x, y, w, h, rows, col_widths, highlight_color, font_size,
+                left_cols=2, highlight_index=2, seamless=False):
+    if seamless:
+        p.box(x, y + h * highlight_index / len(rows), w, h / len(rows),
+              highlight_color, radius=True)
     table = p.s.add_table(len(rows), len(col_widths), Mm(x), Mm(y), Mm(w), Mm(h)).table
     for column, width in zip(table.columns, col_widths, strict=True):
         column.width = Mm(width)
@@ -114,8 +127,11 @@ def style_table(p, x, y, w, h, rows, col_widths, highlight_row, font_size, left_
             cell.margin_left = cell.margin_right = Mm(.7)
             cell.margin_top = cell.margin_bottom = Mm(.15)
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-            cell.fill.solid()
-            cell.fill.fore_color.rgb = color(highlight_row if i == 2 else (PALE_PLUM if highlight_row == PALE_PLUM and i == 3 else WHITE))
+            if seamless and i == highlight_index:
+                cell.fill.background()
+            else:
+                cell.fill.solid()
+                cell.fill.fore_color.rgb = color(highlight_color if i == highlight_index else WHITE)
             props = cell._tc.get_or_add_tcPr()
             for side in ("L", "R", "T", "B"):
                 edge = OxmlElement(f"a:ln{side}")
@@ -125,7 +141,7 @@ def style_table(p, x, y, w, h, rows, col_widths, highlight_row, font_size, left_
             para.alignment = PP_ALIGN.LEFT if j < left_cols else PP_ALIGN.RIGHT
             para.font.name = "Arial"
             para.font.size = Pt(font_size)
-            para.font.bold = (i == 0) or (i == (3 if highlight_row == PALE_PLUM else 2)) or (left_cols == 2 and j == 3)
+            para.font.bold = (i == 0) or (i == highlight_index) or (left_cols == 2 and j == 3)
             para.font.color.rgb = color(INK)
     for yy in (y, y + h / len(rows), y + h):
         line = p.s.add_connector(1, Mm(x), Mm(yy), Mm(x + w), Mm(yy))
@@ -196,27 +212,26 @@ def build():
     p.text(14, 167, 58, 6, "Visible frames (with active tail)", 10.5, SLATE, False, "center")
     p.text(77, 160.5, 58, 7, "Eligible(t) = {c | c.end ≤ t}", 11.5, TEAL, True, "center")
     p.text(77, 167, 58, 6, "Completed 30s clips only", 10.5, SLATE, False, "center")
-    p.line(15, 176.5, 134, 176.5)
-    for x, w, title, body, hue in [
-        (15, 37.7, "1. Index", "8B captions 30s clips from 16f\n648k tok/h · 1.3 MB", PLUM),
-        (55.7, 40.6, "2. Hybrid RRF", "BM25 + Qwen3-Emb\nRRF 1/(60+r)\nRerank top-8 → 3", PURPLE),
-        (99.3, 34.7, "3. Focus Budget", "6 global + 3×5 clip\n+ 7 tail (last 35s)\n<25f total (max 27)", TEAL),
-    ]:
-        p.box(x, 179, w, 43, WHITE, BORDER, radius=True)
-        p.box(x, 179, w, 8, hue, radius=True)
-        p.text(x + 1, 179, w - 2, 8, title, 10.8, WHITE, True, "center")
-        p.text(x + 2, 189, w - 4, 29, body, 10.5, INK, wrap=True,
-               anchor=MSO_ANCHOR.TOP)
-    p.box(14, 225, 121, 45, PALE_TEAL, radius=True)
-    p.text(18, 228, 113, 7, "Frozen Evaluation Setup (temp = 0)", 11.5, TEAL, True)
-    for x, w, title, body in [
-        (17, 37, "25 Videos", "150 QA · 3.25 h"),
-        (57, 37, "14 Pairs", "Ambiguity Test-28"),
-        (97, 35, "4 VLMs", "2 families · 8B index"),
-    ]:
-        p.box(x, 239, w, 25, WHITE, radius=True)
-        p.text(x + 1, 240, w - 2, 9, title, 10.5, TEAL, True, "center")
-        p.text(x + 1, 250, w - 2, 10, body, 10.5, INK, False, "center")
+    p.line(20, 181, 129, 181, BORDER, 1)
+    for i, (x, title, body, hue) in enumerate([
+        (34, "Index", "8B captions · 30s clips from 16f\n648k tok/h · 1.3 MB", PLUM),
+        (75, "Hybrid RRF", "BM25 + Qwen3-Emb\nRRF 1/(60+r) · rerank top-8 → 3", PURPLE),
+        (116, "Focus Budget", "6 global + 3×5 clip\n+ 7 tail (last 35s) · <25f (max 27)", TEAL),
+    ]):
+        dot = p.s.add_shape(MSO_SHAPE.OVAL, Mm(x-3), Mm(178), Mm(6), Mm(6))
+        dot.fill.solid(); dot.fill.fore_color.rgb = color(hue); dot.line.fill.background()
+        p.text(x-3, 178, 6, 6, str(i+1), 10.5, WHITE, True, "center")
+        p.text(x-18, 185, 36, 6, title, 10.8, hue, True, "center")
+        p.text(x-18, 192, 36, 19, body, 10.5, INK, False, "center", True, MSO_ANCHOR.TOP)
+    p.text(43, 178, 18, 6, "→", 12, PLUM, True, "center")
+    p.text(97, 178, 18, 6, "→", 12, PLUM, True, "center")
+    p.box(14, 230, 121, 26, PALE_TEAL, radius=True)
+    p.text(18, 233, 113, 6, "Frozen Evaluation Setup (temp = 0)", 11.5, TEAL, True)
+    for x in (55, 95):
+        p.line(x, 238, x, 253, "A8CCC4", .5)
+    for x, title, body in [(35,"25 Videos","150 QA \u00b7 3.25 h"),(75,"14 Pairs","Ambiguity Test-28"),(115,"4 VLMs","2 families \u00b7 8B index")]:
+        p.text(x-19,241,38,7,title,11,TEAL,True,"center")
+        p.text(x-19,249,38,7,body,10.5,INK,False,"center")
 
     p.card(143, 110, 267, 164, "02", "Causal retrieval & focused readout")
     p.image("fig_method_overview.pdf", 147, 124, 259, 147, pdf=True, center=True)
@@ -231,36 +246,32 @@ def build():
         ["Qwen3-VL-30B-A3B", "M2-causal", "49.33 → 59.33", "+10.00*", "70.67", "2.7k (4.6×)", "0.85s (5.2×)"],
         ["Gemma-3-12B", "M3-Focus", "44.00 → 50.00", "+6.00", "94.67", "7.9k (2.2×)", "26.10s (6.5×)"],
     ]
-    style_table(p, 15, 360, 228, 36, t3_rows, [45, 25, 38, 22, 20, 39, 39], PALE_TEAL, 11.0, left_cols=2)
-    p.box(15, 399, 228, 29, PALE_PLUM, radius=True)
-    ablations = [
-        ("M0", 45.3), ("Text", 45.3), ("M1", 53.3), ("M2", 54.0),
-        ("Active", 55.3), ("No-RR", 58.7), ("Focus", 60.0),
-    ]
-    for i, (label, score) in enumerate(ablations):
-        x = 18 + i * 31
-        height = 6 + (score - 45.3) * (4.7 / 14.7)
-        hue = TEAL if label == "Focus" else PLUM
-        p.box(x, 408.5 - height, 26, height, hue, radius=True)
-        p.text(x, 408.5 - height, 26, height, f"{score:.1f}%", 10.5,
-               WHITE, True, "center")
-        p.text(x, 409.5, 26, 6, label, 10.5, INK, False, "center")
-    p.text(17, 417.5, 224, 5, "*McNemar p=0.024 vs M1 (4B/30B); Focus p=0.0013 vs Text (17 fixed, 7 regressed).",
-           10.5, INK, False, "center")
-    p.text(17, 422.5, 224, 5, "Break-even: 66.4 q/h M2-causal · 99.7 q/h M3-Focus.",
-           10.5, INK, False, "center")
+    style_table(p, 15, 360, 228, 36, t3_rows, [45, 25, 38, 22, 20, 39, 39], PALE_TEAL, 11.0, left_cols=2, highlight_index=2, seamless=True)
+    p.image("poster_ablation.pdf", 15, 399, 228, 29, pdf=True, center=True)
 
     p.card(252, 279, 158, 152, "04", "Selective Clarification · Test-28")
     p.image("fig6_rq2_clarification.pdf", 257, 292, 148, 54, pdf=True, center=True)
     p.box(257, 347, 148, 25, PALE_TEAL, radius=True)
-    for x, w, title, detail in [
-        (260, 31, "Query + 24f", "context"),
-        (296, 55, "1. Lexical Guard", "cue → direct"),
-        (356, 46, "2. Intent Check", "preserve attr → ask"),
-    ]:
-        p.box(x, 351, w, 17, WHITE, radius=True)
-        p.text(x + 1, 351.5, w - 2, 7, title, 10.5, TEAL, True, "center")
-        p.text(x + 1, 359, w - 2, 7, detail, 10.5, INK, False, "center")
+    flow_nodes = [
+        (260, 354, 24, 11, "Query + 24f"),
+        (291, 354, 37, 11, "Scope cue?\ntime / color / ordinal"),
+        (350, 349, 51, 9, "Yes: Answer directly"),
+        (331, 363, 26, 8, "No: Ask once"),
+        (360, 363, 25, 8, "Intent check"),
+        (388, 363, 16, 8, "Rewrite"),
+    ]
+    for x, y, w, h, label in flow_nodes:
+        p.box(x, y, w, h, WHITE, "B6D7D0", radius=True, width=.4)
+        p.text(x+.3, y+.3, w-.6, h-.6, label, 10.5,
+               TEAL, True, "center", wrap=True)
+    p.arrow(284, 359.5, 291, 359.5, TEAL, .8)
+    p.arrow(328, 359.5, 337, 359.5, TEAL, .8)
+    p.line(337, 359.5, 337, 353.5, TEAL, .8)
+    p.arrow(337, 353.5, 350, 353.5, TEAL, .8)
+    p.line(328, 359.5, 328, 367, TEAL, .8)
+    p.arrow(328, 367, 331, 367, TEAL, .8)
+    p.arrow(357, 367, 360, 367, TEAL, .8)
+    p.arrow(385, 367, 388, 367, TEAL, .8)
     t4_rows = [
         ["Policy (4 models)", "Acc. (%)", "Extra (%)", "Missed (%)"],
         ["Guess (C0)", "53.6–57.1", "0.0", "100.0"],
@@ -268,7 +279,7 @@ def build():
         ["Guarded (C2)", "57.1–60.7", "7.1–14.3", "14.3 / 85.7*"],
         ["Grounded (C2+)", "50.0–57.1", "0.0–7.1", "28.6–85.7"],
     ]
-    style_table(p, 257, 374, 148, 37, t4_rows, [52, 32, 30, 34], PALE_PLUM, 10.6, left_cols=1)
+    style_table(p, 257, 374, 148, 37, t4_rows, [52, 32, 30, 34], PALE_PLUM, 10.6, left_cols=1, highlight_index=3, seamless=True)
     p.box(258, 414, 146, 14, PALE_PLUM, radius=True)
     p.text(260, 415, 142, 6, "C2 cuts extra asks 86–93%; Always Ask hurts 8B (50.0%).",
            10.5, PLUM, True, "center")
@@ -280,37 +291,16 @@ def build():
     p.image("fig_qualitative_cases.pdf", 15, 450, 206, 117, pdf=True, center=True)
 
     p.card(230, 436, 180, 134, "06", "Diagnostics, 7-Day Scaling & Links")
-    diagnostics = [
-        ("8B Distractor Dilution", "M1 hit-wrong: 67/150", "M3-Focus 27/150 · 35→62", 0, .447, .18),
-        ("Long Lookback (>120s, n=8)", "M2-causal: 37.5%", "M3-Focus: 87.5%", 0, .375, .875),
-        ("Counting Ceiling (n=15)", "Accuracy: 33.3–53.3%", "100% coverage", .333, .533, 1.0),
-        ("7-Day Jake-500 · DeepSeek-V3.2", "No evidence: 31.4%", "Captions: 55.2% (+23.8 pts)", 0, .314, .552),
-    ]
-    for i, (title, left, right, left_start, left_end, right_value) in enumerate(diagnostics):
-        y = 451.5 + i * 15.8
-        p.text(235, y, 170, 5, title, 11.5, PLUM, True)
-        p.text(235, y + 4.5, 82, 5, left, 10.5, SLATE)
-        p.text(325, y + 4.5, 80, 5, right, 10.5, TEAL if i != 2 else SLATE)
-        p.box(235, y + 10, 83, 4.5, BORDER, radius=True)
-        if i == 2:
-            p.box(235 + 83 * left_start, y + 10,
-                  83 * (left_end - left_start), 4.5, SLATE, radius=True)
-        else:
-            p.box(235, y + 10, 83 * left_end, 4.5, SLATE, radius=True)
-        p.box(325, y + 10, 80, 4.5, BORDER, radius=True)
-        p.box(325, y + 10, 80 * right_value, 4.5, TEAL if i != 2 else PLUM, radius=True)
-
-    p.box(235, 520, 86, 46, PALE_TEAL, radius=True)
-    p.text(239, 522, 78, 8, "Privacy & Reproducibility", 11.5, TEAL, True)
-    p.text(239, 530, 78, 31,
-           "Browser demo capped at causal wall t.\nZero video upload; text-only repo logs.\nFrozen temp=0 vLLM runs.",
-           10.5, INK, wrap=True, anchor=MSO_ANCHOR.TOP)
-    p.image("qr_demo.png", 330, 522, 32, 32,
+    p.image("poster_diagnostics.pdf",235,451,170,68,pdf=True,center=True)
+    p.box(235,524,89,41,PALE_TEAL,radius=True)
+    p.text(239,526.5,81,7,"Privacy & Reproducibility",11.5,TEAL,True)
+    p.text(239,534,81,29,"Browser demo capped at causal wall t.\nZero video upload; text-only repo logs.\nFrozen temp=0 vLLM runs (4 VLMs).\nCode, scripts & logs open-sourced.",10.5,INK,wrap=True,anchor=MSO_ANCHOR.TOP)
+    p.image("qr_demo.png", 329, 522, 34, 34,
             hyperlink="https://xubin04.github.io/C4-EgoMemory/")
-    p.image("qr_github.png", 369, 522, 32, 32,
-            hyperlink="https://github.com/xubin04/C4-EgoMemory")
-    p.text(326, 555, 40, 9, "Live Demo & Video", 10.5, PLUM, True, "center")
-    p.text(365, 555, 40, 9, "GitHub Code", 10.5, PLUM, True, "center")
+    p.image("qr_github.png", 368, 522, 34, 34,
+            hyperlink="https://github.com/xubin04/C4-EgoMemory/")
+    p.text(329, 561, 34, 7, "Live Demo & Video", 10.5, PLUM, True, "center")
+    p.text(368, 561, 34, 7, "GitHub Code", 10.5, PLUM, True, "center")
 
     deck.save(STEM.with_suffix(".pptx"))
 

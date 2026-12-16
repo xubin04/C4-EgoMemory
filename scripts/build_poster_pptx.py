@@ -193,19 +193,30 @@ def build():
     p.image("smart_glasses_pov.png", 16, 138, 54, 22, center=True)
     p.image("causal_memory_motif.png", 79, 138, 54, 22, center=True)
     p.text(14, 160.5, 58, 7, "F(t) = {τ | 0 ≤ τ ≤ t}", 11.5, PLUM, True, "center")
-    p.text(14, 167, 58, 6, "Visible frames (with active tail)", 9.5, SLATE, False, "center")
+    p.text(14, 167, 58, 6, "Visible frames (with active tail)", 10.5, SLATE, False, "center")
     p.text(77, 160.5, 58, 7, "Eligible(t) = {c | c.end ≤ t}", 11.5, TEAL, True, "center")
-    p.text(77, 167, 58, 6, "Completed 30s clips only", 9.5, SLATE, False, "center")
+    p.text(77, 167, 58, 6, "Completed 30s clips only", 10.5, SLATE, False, "center")
     p.line(15, 176.5, 134, 176.5)
-    p.text(15, 178, 119, 7, "Causal Indexing & Focused Budget", 12, PLUM, True)
-    p.text(15, 185, 119, 36,
-           "• Index: 8B captions 30s clips from 16f (648k tok/h, 1.3 MB)\n• Retrieve: BM25 + Qwen3-Emb → RRF 1/(60+r) → rerank top-8→3\n• Budget: 6 global + 3×5 clip + 7 tail (last 35s) → <25f (max 27)",
-           10.5, INK, wrap=True, anchor=MSO_ANCHOR.TOP)
+    for x, w, title, body, hue in [
+        (15, 37.7, "1. Index", "8B captions 30s clips from 16f\n648k tok/h · 1.3 MB", PLUM),
+        (55.7, 40.6, "2. Hybrid RRF", "BM25 + Qwen3-Emb\nRRF 1/(60+r)\nRerank top-8 → 3", PURPLE),
+        (99.3, 34.7, "3. Focus Budget", "6 global + 3×5 clip\n+ 7 tail (last 35s)\n<25f total (max 27)", TEAL),
+    ]:
+        p.box(x, 179, w, 43, WHITE, BORDER, radius=True)
+        p.box(x, 179, w, 8, hue, radius=True)
+        p.text(x + 1, 179, w - 2, 8, title, 10.8, WHITE, True, "center")
+        p.text(x + 2, 189, w - 4, 29, body, 10.5, INK, wrap=True,
+               anchor=MSO_ANCHOR.TOP)
     p.box(14, 225, 121, 45, PALE_TEAL, radius=True)
-    p.text(18, 227, 113, 7, "Evaluation Setup (temp = 0, Frozen Splits)", 11.8, TEAL, True)
-    p.text(18, 234.5, 113, 33,
-           "• GroundVQA Test-150: 25 Ego4D videos, 150 QA (3.25 h)\n• Ambiguity Test-28: 14 matched clear/ambiguous pairs\n• Backbones: Qwen3-VL-4B/8B/30B-A3B & Gemma-3-12B",
-           10.3, INK, wrap=True, anchor=MSO_ANCHOR.TOP)
+    p.text(18, 228, 113, 7, "Frozen Evaluation Setup (temp = 0)", 11.5, TEAL, True)
+    for x, w, title, body in [
+        (17, 37, "25 Videos", "150 QA · 3.25 h"),
+        (57, 37, "14 Pairs", "Ambiguity Test-28"),
+        (97, 35, "4 VLMs", "2 families · 8B index"),
+    ]:
+        p.box(x, 239, w, 25, WHITE, radius=True)
+        p.text(x + 1, 240, w - 2, 9, title, 10.5, TEAL, True, "center")
+        p.text(x + 1, 250, w - 2, 10, body, 10.5, INK, False, "center")
 
     p.card(143, 110, 267, 164, "02", "Causal retrieval & focused readout")
     p.image("fig_method_overview.pdf", 147, 124, 259, 147, pdf=True, center=True)
@@ -222,16 +233,34 @@ def build():
     ]
     style_table(p, 15, 360, 228, 36, t3_rows, [45, 25, 38, 22, 20, 39, 39], PALE_TEAL, 11.0, left_cols=2)
     p.box(15, 399, 228, 29, PALE_PLUM, radius=True)
-    p.text(18, 400.5, 222, 26,
-           "8B Ablation (Test-150): M0 45.3% → Text 45.3% → M1 53.3% → M2 54.0% → Active 55.3% → No-RR 58.7% → Focus 60.0%\nSignificance & Break-even: *McNemar p=0.024 vs. M1 (4B/30B); 8B Focus p=0.0013 vs. Text, p=0.064 vs. M1 (17 fixed, 7 regressed). Amortizes 648k tok/h at 66.4 q/h (M2-causal) and 99.7 q/h (M3-Focus).",
-           10.3, INK, wrap=True, anchor=MSO_ANCHOR.TOP)
+    ablations = [
+        ("M0", 45.3), ("Text", 45.3), ("M1", 53.3), ("M2", 54.0),
+        ("Active", 55.3), ("No-RR", 58.7), ("Focus", 60.0),
+    ]
+    for i, (label, score) in enumerate(ablations):
+        x = 18 + i * 31
+        height = 6 + (score - 45.3) * (4.7 / 14.7)
+        hue = TEAL if label == "Focus" else PLUM
+        p.box(x, 408.5 - height, 26, height, hue, radius=True)
+        p.text(x, 408.5 - height, 26, height, f"{score:.1f}%", 10.5,
+               WHITE, True, "center")
+        p.text(x, 409.5, 26, 6, label, 10.5, INK, False, "center")
+    p.text(17, 417.5, 224, 5, "*McNemar p=0.024 vs M1 (4B/30B); Focus p=0.0013 vs Text (17 fixed, 7 regressed).",
+           10.5, INK, False, "center")
+    p.text(17, 422.5, 224, 5, "Break-even: 66.4 q/h M2-causal · 99.7 q/h M3-Focus.",
+           10.5, INK, False, "center")
 
     p.card(252, 279, 158, 152, "04", "Selective Clarification · Test-28")
     p.image("fig6_rq2_clarification.pdf", 257, 292, 148, 54, pdf=True, center=True)
-    p.box(257, 348, 148, 26, PALE_TEAL, radius=True)
-    p.text(260, 349.5, 142, 23,
-           "Two-Stage Guarded Policy (C2): (1) Lexical Guard suppresses asks if timestamp, color, or ordinal already resolves scope; (2) Intent Check verifies rewritten query keeps target attribute.",
-           10.2, INK, wrap=True, anchor=MSO_ANCHOR.TOP)
+    p.box(257, 347, 148, 25, PALE_TEAL, radius=True)
+    for x, w, title, detail in [
+        (260, 31, "Query + 24f", "context"),
+        (296, 55, "1. Lexical Guard", "cue → direct"),
+        (356, 46, "2. Intent Check", "preserve attr → ask"),
+    ]:
+        p.box(x, 351, w, 17, WHITE, radius=True)
+        p.text(x + 1, 351.5, w - 2, 7, title, 10.5, TEAL, True, "center")
+        p.text(x + 1, 359, w - 2, 7, detail, 10.5, INK, False, "center")
     t4_rows = [
         ["Policy (4 models)", "Acc. (%)", "Extra (%)", "Missed (%)"],
         ["Guess (C0)", "53.6–57.1", "0.0", "100.0"],
@@ -239,30 +268,49 @@ def build():
         ["Guarded (C2)", "57.1–60.7", "7.1–14.3", "14.3 / 85.7*"],
         ["Grounded (C2+)", "50.0–57.1", "0.0–7.1", "28.6–85.7"],
     ]
-    style_table(p, 257, 376, 148, 40, t4_rows, [52, 32, 30, 34], PALE_PLUM, 10.6, left_cols=1)
-    p.text(255, 419, 152, 9,
-           "C2 cuts extra asks 86–93%; C1 hurts 8B (50.0%); *14.3% on 8B/30B/Gemma, 85.7% on 4B.",
-           10.2, PLUM, True, "center")
+    style_table(p, 257, 374, 148, 37, t4_rows, [52, 32, 30, 34], PALE_PLUM, 10.6, left_cols=1)
+    p.box(258, 414, 146, 14, PALE_PLUM, radius=True)
+    p.text(260, 415, 142, 6, "C2 cuts extra asks 86–93%; Always Ask hurts 8B (50.0%).",
+           10.5, PLUM, True, "center")
+    p.text(260, 420.5, 142, 6, "Missed: 14.3% on 8B/30B/Gemma; 85.7% on 4B.",
+           10.5, PLUM, True, "center")
 
     # Band 4: Card 05 (Qualitative) + Card 06 (Diagnostics, Scaling, Privacy & QRs).
-    p.card(10, 436, 258, 134, "05", "Qualitative evidence from Ego4D")
-    p.image("fig_qualitative_cases.pdf", 15, 450, 248, 117, pdf=True, center=True)
+    p.card(10, 436, 216, 134, "05", "Qualitative evidence from Ego4D")
+    p.image("fig_qualitative_cases.pdf", 15, 450, 206, 117, pdf=True, center=True)
 
-    p.card(272, 436, 138, 134, "06", "Diagnostics, Scaling & Code")
-    p.text(277, 449.5, 128, 46,
-           "Error Decomposition (8B): M1 hits 144/150 yet misses 67; M3-Focus lifts hit+correct 35→62 (27 visual errors remain).\nLong Lookback (>120s, n=8): M2-causal drops to 37.5% hit; M3-Focus keeps 87.5% via RRF + reranking.\nCounting Ceiling (n=15): 100% coverage yet 33.3–53.3% acc (−3.7 to −25.9 pts vs. other; recall 47–60%).",
-           10.1, INK, wrap=True, anchor=MSO_ANCHOR.TOP)
-    p.line(277, 497, 405, 497)
-    p.text(277, 499, 128, 20,
-           "7-Day Scaling (Jake-500): 55.2% vs. 31.4% (+23.8 pts, DeepSeek-V3.2).\nPrivacy: Local video preview capped at t; text-only logs.",
-           10.1, TEAL, wrap=True, anchor=MSO_ANCHOR.TOP)
-    p.line(277, 520, 405, 520)
-    p.image("qr_demo.png", 293, 524, 32, 32,
+    p.card(230, 436, 180, 134, "06", "Diagnostics, 7-Day Scaling & Links")
+    diagnostics = [
+        ("8B Distractor Dilution", "M1 hit-wrong: 67/150", "M3-Focus 27/150 · 35→62", 0, .447, .18),
+        ("Long Lookback (>120s, n=8)", "M2-causal: 37.5%", "M3-Focus: 87.5%", 0, .375, .875),
+        ("Counting Ceiling (n=15)", "Accuracy: 33.3–53.3%", "100% coverage", .333, .533, 1.0),
+        ("7-Day Jake-500 · DeepSeek-V3.2", "No evidence: 31.4%", "Captions: 55.2% (+23.8 pts)", 0, .314, .552),
+    ]
+    for i, (title, left, right, left_start, left_end, right_value) in enumerate(diagnostics):
+        y = 451.5 + i * 15.8
+        p.text(235, y, 170, 5, title, 11.5, PLUM, True)
+        p.text(235, y + 4.5, 82, 5, left, 10.5, SLATE)
+        p.text(325, y + 4.5, 80, 5, right, 10.5, TEAL if i != 2 else SLATE)
+        p.box(235, y + 10, 83, 4.5, BORDER, radius=True)
+        if i == 2:
+            p.box(235 + 83 * left_start, y + 10,
+                  83 * (left_end - left_start), 4.5, SLATE, radius=True)
+        else:
+            p.box(235, y + 10, 83 * left_end, 4.5, SLATE, radius=True)
+        p.box(325, y + 10, 80, 4.5, BORDER, radius=True)
+        p.box(325, y + 10, 80 * right_value, 4.5, TEAL if i != 2 else PLUM, radius=True)
+
+    p.box(235, 520, 86, 46, PALE_TEAL, radius=True)
+    p.text(239, 522, 78, 8, "Privacy & Reproducibility", 11.5, TEAL, True)
+    p.text(239, 530, 78, 31,
+           "Browser demo capped at causal wall t.\nZero video upload; text-only repo logs.\nFrozen temp=0 vLLM runs.",
+           10.5, INK, wrap=True, anchor=MSO_ANCHOR.TOP)
+    p.image("qr_demo.png", 330, 522, 32, 32,
             hyperlink="https://xubin04.github.io/C4-EgoMemory/")
-    p.image("qr_github.png", 357, 524, 32, 32,
+    p.image("qr_github.png", 369, 522, 32, 32,
             hyperlink="https://github.com/xubin04/C4-EgoMemory")
-    p.text(279, 558, 60, 10, "Live Demo & Video", 12, PLUM, True, "center")
-    p.text(343, 558, 60, 10, "GitHub Code", 12, PLUM, True, "center")
+    p.text(326, 555, 40, 9, "Live Demo & Video", 10.5, PLUM, True, "center")
+    p.text(365, 555, 40, 9, "GitHub Code", 10.5, PLUM, True, "center")
 
     deck.save(STEM.with_suffix(".pptx"))
 

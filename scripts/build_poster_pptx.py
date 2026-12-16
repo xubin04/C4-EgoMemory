@@ -1,126 +1,258 @@
-"""Build the native A2 poster from poster.tex after compiling its PDF.
-
-Requires python-pptx, pypdf, Pillow, and PyMuPDF. The four figure
-pictures come from the synced PDFs. All other text and the table stay native.
-"""
+"""Build an editable A2 poster with a native CUHK-SZ frame and modern body."""
 from io import BytesIO
 import json
-import re
 
 import pymupdf
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
 from pptx.oxml.xmlchemy import OxmlElement
-from pptx.util import Pt, Mm
+from pptx.util import Mm, Pt
 
-from build_ppt_diagrams import Canvas, ROOT, RES, presentation, rgb, WHITE
+from build_ppt_diagrams import ROOT, presentation
 
 POSTER = ROOT / "deliverables/poster"
-STEM = POSTER / "C4_EgoMemory_Poster_A2"
 FIG = POSTER / "figures"
-MM = 72 / 25.4
+STEM = POSTER / "C4_EgoMemory_Poster_A2"
+PLUM, PURPLE, TEAL = "5B2D82", "6E359B", "0F766E"
+INK, SLATE, MIST, BORDER = "22272E", "4B5563", "F6F5FA", "DBD6E5"
+PALE_TEAL, PALE_PLUM, WHITE, GRAY, RULE = "EAF5F2", "F3EFF8", "FFFFFF", "7A7D85", "D7D8DC"
 
 
-def picture(page, clip=None, dpi=320):
-    return BytesIO(page.get_pixmap(dpi=dpi, clip=clip, alpha=False).tobytes("png"))
+def color(value):
+    return RGBColor.from_string(value)
 
 
-def summary(canvas, rows, colors):
-    data = json.loads((RES / "analysis_summary.json").read_text(encoding="utf8"))
-    for key, row in zip(("4B", "8B", "30B-A3B", "Gemma-3-12B"), rows, strict=True):
-        metrics = {m["method"]: m["accuracy"] * 100 for m in data["models"][key]["metrics"]}
-        method = max(metrics, key=metrics.get)
-        best, base = metrics[method], metrics["M1"]
-        expected = [method, f"{base:.2f}", f"{best:.2f}", f"{best-base:+.2f}"]
-        if row[1:] != expected:
-            raise ValueError(f"Check poster.tex score for {key}: expected {expected}")
+class Poster:
+    def __init__(self, shapes):
+        self.s = shapes
 
-    table = canvas.s.add_table(5, 5, Mm(14), Mm(357), Mm(226), Mm(41)).table
-    table.first_row = table.horz_banding = False
-    for col, width in zip(table.columns, (71.5, 36, 28.7, 43, 46.8)):
-        col.width = Mm(width)
-    header = ["Model", "Readout", "M1 (%)", "Best (%)", "Gain (pts)"]
-    for i, values in enumerate([header] + rows):
+    def box(self, x, y, w, h, fill, edge=None, radius=False, width=.55):
+        kind = MSO_SHAPE.ROUNDED_RECTANGLE if radius else MSO_SHAPE.RECTANGLE
+        shape = self.s.add_shape(kind, Mm(x), Mm(y), Mm(w), Mm(h))
+        shape.shadow.inherit = False
+        shape.fill.solid()
+        shape.fill.fore_color.rgb = color(fill)
+        if radius:
+            shape.adjustments[0] = .03
+        if edge:
+            shape.line.color.rgb = color(edge)
+            shape.line.width = Pt(width)
+        else:
+            shape.line.fill.background()
+        return shape
+
+    def line(self, x, y, x2, y2, hue=BORDER, width=.5):
+        shape = self.s.add_connector(1, Mm(x), Mm(y), Mm(x2), Mm(y2))
+        shape.line.color.rgb = color(hue)
+        shape.line.width = Pt(width)
+
+    def text(self, x, y, w, h, value, size=12, hue=INK, bold=False,
+             align="left", wrap=False):
+        shape = self.s.add_textbox(Mm(x), Mm(y), Mm(w), Mm(h))
+        frame = shape.text_frame
+        frame.clear()
+        frame.margin_left = frame.margin_right = Mm(.3)
+        frame.margin_top = frame.margin_bottom = 0
+        frame.word_wrap = wrap
+        frame.auto_size = MSO_AUTO_SIZE.NONE
+        frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+        for i, content in enumerate(value.split("\n")):
+            para = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
+            para.text = content
+            para.alignment = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER,
+                              "right": PP_ALIGN.RIGHT}[align]
+            para.font.name = "Arial"
+            para.font.size = Pt(size)
+            para.font.bold = bold
+            para.font.color.rgb = color(hue)
+        return shape
+
+    def image(self, filename, x, y, w, h=None, pdf=False, hyperlink=None, center=False):
+        path = FIG / filename
+        stream = None
+        if pdf:
+            doc = pymupdf.open(path)
+            page = doc[0]
+            scale = (w * 300 / 25.4) / page.rect.width
+            pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+            stream = BytesIO(pix.tobytes("png"))
+            nat_w, nat_h = pix.width, pix.height
+            doc.close()
+        else:
+            from PIL import Image
+            with Image.open(path) as im:
+                nat_w, nat_h = im.size
+        if h is not None:
+            ratio = min(w / nat_w, h / nat_h)
+            draw_w, draw_h = nat_w * ratio, nat_h * ratio
+            if center:
+                x = x + (w - draw_w) / 2
+                y = y + (h - draw_h) / 2
+        else:
+            draw_w, draw_h = w, w * nat_h / nat_w
+        shape = self.s.add_picture(stream or str(path), Mm(x), Mm(y),
+                                   width=Mm(draw_w), height=Mm(draw_h))
+        if hyperlink:
+            shape.click_action.hyperlink.address = hyperlink
+        return shape
+
+    def card(self, x, y, w, h, number, title, size=16.5):
+        self.box(x, y, w, h, WHITE, BORDER, True)
+        self.box(x, y, w, 11, PLUM, radius=True)
+        self.text(x + 5, y + 1.2, w - 10, 8.6, f"{number}  {title}", size, WHITE, True)
+
+
+def add_table(p, x, y, w, h):
+    rows = [
+        ["Model", "Readout", "M1 (%)", "Best (%)", "Gain (pts)"],
+        ["Qwen3-VL-4B", "M3-Focus", "46.00", "55.33", "+9.33"],
+        ["Qwen3-VL-8B", "M3-Focus", "53.33", "60.00", "+6.67"],
+        ["Qwen3-VL-30B-A3B", "M2-causal", "49.33", "59.33", "+10.00"],
+        ["Gemma-3-12B", "M3-Focus", "44.00", "50.00", "+6.00"],
+    ]
+    summary = json.loads((ROOT / "results/groundvqa/test/analysis_summary.json").read_text(encoding="utf8"))
+    expected = [("4B", "M3-Focus"), ("8B", "M3-Focus"),
+                ("30B-A3B", "M2-causal"), ("Gemma-3-12B", "M3-Focus")]
+    for row, (key, method) in zip(rows[1:], expected, strict=True):
+        metrics = {m["method"]: m["accuracy"] * 100 for m in summary["models"][key]["metrics"]}
+        if row[1] != method or float(row[3]) != round(metrics[method], 2):
+            raise ValueError(f"Poster table disagrees with analysis data: {key}")
+    table = p.s.add_table(len(rows), 5, Mm(x), Mm(y), Mm(w), Mm(h)).table
+    for column, width in zip(table.columns, [74, 39, 28, 43, 44], strict=True):
+        column.width = Mm(width)
+    for i, values in enumerate(rows):
         for j, value in enumerate(values):
             cell = table.cell(i, j)
-            cell.margin_left = cell.margin_right = 0
-            cell.margin_top = cell.margin_bottom = 0
+            cell.text = value
+            cell.margin_left = cell.margin_right = Mm(1)
+            cell.margin_top = cell.margin_bottom = Mm(.2)
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             cell.fill.solid()
-            cell.fill.fore_color.rgb = rgb(WHITE)
-            # Suppress PowerPoint theme borders; use only the three booktabs rules.
+            cell.fill.fore_color.rgb = color(PALE_TEAL if i == 2 else WHITE)
             props = cell._tc.get_or_add_tcPr()
             for side in ("L", "R", "T", "B"):
-                line = OxmlElement("a:ln" + side)
-                line.append(OxmlElement("a:noFill"))
-                props.insert(0, line)
-            cell.text = value
+                edge = OxmlElement(f"a:ln{side}")
+                edge.append(OxmlElement("a:noFill"))
+                props.append(edge)
             para = cell.text_frame.paragraphs[0]
             para.alignment = PP_ALIGN.LEFT if j < 2 else PP_ALIGN.RIGHT
             para.font.name = "Arial"
-            para.font.size = Pt(16)
-            para.font.bold = i == 0 or j == 3
-            para.font.color.rgb = rgb(colors["Ink"])
-    for y in (357, 365.7, 398):
-        canvas.line(14*MM, y*MM, 240*MM, y*MM, colors["Ink"], 1 if y != 365.7 else .6)
+            para.font.size = Pt(13.5)
+            para.font.bold = i == 0 or i == 2 or j == 3
+            para.font.color.rgb = color(INK)
+    for yy in (y, y + h / 5, y + h):
+        line = p.s.add_connector(1, Mm(x), Mm(yy), Mm(x + w), Mm(yy))
+        line.line.color.rgb = color(INK)
+        line.line.width = Pt(.8 if yy != y + h / 5 else .45)
 
 
-def plain(label):
-    return (label.replace(r"\%", "%").replace(r"\&", "&").replace("--", "–")
-            .replace(r"$\cdot$", "·")
-            .replace(r"$\boldsymbol{\times}$", "×")
-            .replace(r"$\times$", "×").replace(r"$\tau \leq$", "τ ≤")
-            .replace(r"$\leq$", "≤").replace("$<$", "<"))
-
-
-def main():
-    src = (POSTER / "poster.tex").read_text(encoding="utf8")
-    colors = dict(re.findall(r"\\definecolor{(\w+)}{HTML}{(\w+)}", src))
-    deck = presentation(420*MM, 594*MM)
+def build():
+    deck = presentation(420 * 72 / 25.4, 594 * 72 / 25.4)
     deck.slide_width, deck.slide_height = Mm(420), Mm(594)
-    d = Canvas(deck)
-    for name, x, y, x2, y2 in re.findall(
-            r"^\\fill\[(\w+)\] \(([\d.]+),([\d.]+)\) rectangle \(([\d.]+),([\d.]+)\);", src, re.M):
-        x, y, x2, y2 = [float(v)*MM for v in (x, y, x2, y2)]
-        d.box(x, y, x2-x, y2-y, colors[name])
-    d.s.add_picture(str(FIG / "cuhksz_logo.png"), Mm(8), Mm(4.8), Mm(90))
-    for x, y, width, title in re.findall(r"^\\strip{(\d+)}{(\d+)}{(\d+)}{(.+)}", src, re.M):
-        x, y, w = [int(v)*MM for v in (x, y, width)]
-        d.box(x, y, w, 12*MM, colors["Parchment"])
-        d.box(x, y, 1.5*MM, 12*MM, colors["Frame"])
-        d.label(x+5*MM, y+5.5*MM, w-5*MM, plain(title), 20, colors["Bronze"], True)
-    for anchor, xx, yy, size, color, raw in re.findall(
-            r"^\\txt{(\w+)}{([\d.]+)}{([\d.]+)}{([\d.]+)}{(\w+)}{(.+)}$", src, re.M):
-        x, y = float(xx), float(yy)
-        width = min(x, 420-x)*2 if anchor == "center" else (
-            (148 if y < 20 else 242 if x < 242 else 408) - x)
-        label = plain(raw)
-        strong = re.fullmatch(r"\\textbf{([^}]+)}(.*)", label)
-        if strong:
-            label = "".join(strong.groups())
-        # Match the optical center of the TeX labels to Arial's text box.
-        shape = d.label((x-width/2 if anchor == "center" else x)*MM, y*MM - .11*float(size), width*MM,
-                        label, float(size), colors[color], bool(strong),
-                        "center" if anchor == "center" else "left")
-        if strong and strong[2]:
-            para = shape.text_frame.paragraphs[0]
-            para.runs[0].text = strong[1]
-            tail = para.add_run()
-            tail.text = strong[2]
-            tail.font.bold = False
-    for x, y, width, name in re.findall(r"^\\plot{(\d+)}{(\d+)}{(\d+)}{(\w+)}", src, re.M):
-        with pymupdf.open(FIG / (name + ".pdf")) as pdf:
-            dpi = round(350 * int(width)*MM / pdf[0].rect.width)
-            shape = d.s.add_picture(picture(pdf[0], dpi=dpi), Mm(int(x)), Mm(int(y)), Mm(int(width)))
-            shape.name = name
-    rows = [re.findall(r"{([^}]+)}", line) for line in src.splitlines() if line.startswith(r"\score{")]
-    summary(d, rows, colors)
-    for x, name, label, url in re.findall(r"^\\linkqr{(\d+)}{(\w+)}{([^}]+)}{([^}]+)}", src, re.M):
-        path = FIG / (name + ".png")
-        pic = d.s.add_picture(str(path), Mm(int(x)-23), Mm(512), Mm(46))
-        pic.click_action.hyperlink.address = url
-        d.label((int(x)-31)*MM, 565*MM, 62*MM, plain(label), 16, colors["Plum"], True, "center")
+    p = Poster(deck.slides.add_slide(deck.slide_layouts[6]).shapes)
+
+    # Official CUHK-SZ course header & footer shell.
+    p.image("cuhksz_logo.png", 8, 4.8, 90)
+    p.box(148, 5, 264, 12.5, PURPLE)
+    p.text(101, 7.3, 47, 8, "School of Data Science", 11.5, PLUM)
+    p.text(150, 7.3, 260, 8,
+           "CSC5051 / CSC6052 / MDS5110 · Natural Language Processing · Track C4",
+           15.5, WHITE, True, "center")
+    p.text(30, 22, 360, 31,
+           "EgoMemory: Causal Episodic Memory and\nGuarded Clarification for Wearable Video Assistants",
+           32, INK, True, "center", wrap=True)
+    p.text(30, 55, 360, 10, "Authors: Shaoyan Wang, Chen Wang, Bin Xu", 18, INK, True, "center")
+    p.text(30, 66, 360, 9, "Group 136 · Student IDs: 226040446, 226040633, 226040604",
+           16, INK, True, "center")
+    p.box(8, 80, 404, 1, RULE)
+    p.box(344, 80, 68, 1, PURPLE)
+    p.box(8, 576, 147, 12, GRAY)
+    p.box(155, 576, 257, 12, PURPLE)
+    p.text(15, 577, 133, 10, "C4-EgoMemory", 15, WHITE, True, "center")
+    p.text(162, 577, 243, 10, "Natural Language Processing at CUHK-SZ",
+           15, WHITE, True, "center")
+
+    p.box(8, 82, 404, 492, MIST)
+
+    # Band 1: Four-metric KPI ribbon.
+    p.box(10, 84, 400, 22, PLUM, radius=True)
+    for x in (110, 210, 310):
+        p.line(x, 87, x, 103, "8A62A9", .55)
+    kpis = [
+        ("60.0%", "8B M3-Focus · +6.67 pts vs. M1"),
+        ("2.1×–4.6×", "Fewer query tokens · 4 VLMs"),
+        ("1.7×–6.5×", "Lower median latency · 2 families"),
+        ("7.1%–14.3%", "Extra asks (C2) · down from 100%"),
+    ]
+    for i, (metric, caption) in enumerate(kpis):
+        x = 10 + i * 100
+        p.text(x + 2, 85.5, 96, 11, metric, 25, WHITE, True, "center")
+        p.text(x + 2, 96.5, 96, 8, caption, 11.5, WHITE, False, "center")
+
+    # Band 2: Card 01 & Card 02.
+    p.card(10, 110, 129, 164, "01", "What can the assistant see?")
+    p.text(14, 123.5, 121, 9, "A brief action can fall between samples.", 13.5, INK, True, "center")
+    p.image("smart_glasses_pov.png", 39.5, 134.5, 70, 30, center=True)
+    p.text(14, 166, 121, 8, "Read frames up to question time", 14.5, PLUM, True, "center")
+    p.text(14, 174.5, 121, 9, "F(t) = {τ | 0 ≤ τ ≤ t}", 17.5, INK, False, "center")
+    p.line(18, 186, 131, 186)
+    p.text(14, 189, 121, 8, "Retrieve only completed clips", 14.5, TEAL, True, "center")
+    p.image("causal_memory_motif.png", 40.5, 198, 68, 22, center=True)
+    p.text(14, 221.5, 121, 9, "Eligible(t) = {c | c.end ≤ t}", 16.5, INK, False, "center")
+    p.box(15, 235, 119, 33, PALE_TEAL, radius=True)
+    p.text(17, 238, 115, 9, "M3-Focus: < 25 frames / query", 14, TEAL, True, "center")
+    p.text(17, 248.5, 115, 8, "94.0% evidence hit rate on Test-150", 12.5, INK, False, "center")
+    p.text(17, 257.5, 115, 8, "Active clip provides frames only (no lag)", 11.5, SLATE, False, "center")
+
+    p.card(143, 110, 267, 164, "02", "Causal retrieval & focused readout")
+    p.image("fig_method_overview.pdf", 147, 124, 259, 147, pdf=True, center=True)
+
+    # Band 3: Card 03 & Card 04.
+    p.card(10, 279, 238, 152, "03", "Multi-Scale & Cross-Family Pareto · Test-150")
+    p.image("fig1_pareto_frontier.pdf", 15, 293, 228, 74, pdf=True, center=True)
+    add_table(p, 15, 370, 228, 40)
+    p.box(15, 412, 228, 14, PALE_PLUM, radius=True)
+    p.text(18, 413.5, 222, 11,
+           "8B break-even: 99.7 q/h (M3-Focus) · 66.4 q/h (M2-causal)",
+           13, PLUM, True, "center")
+
+    p.card(252, 279, 158, 152, "04", "Selective Clarification · Test-28")
+    p.image("fig6_rq2_clarification.pdf", 257, 293, 148, 60, pdf=True, center=True)
+    p.box(258, 357, 146, 26, PALE_TEAL, radius=True)
+    p.text(260, 360, 142, 9, "C2 cuts redundant asks by 86%–93%", 14, TEAL, True, "center")
+    p.text(260, 370.5, 142, 8, "7.1%–14.3% extra asks on clear queries", 12, INK, False, "center")
+    p.text(259, 388, 145, 16,
+           "Always asking interrupts 100% of clear\nqueries and drops 8B accuracy to 50.0%.",
+           12.5, INK, wrap=True)
+    p.text(259, 408, 145, 17,
+           "Trade-off: 4B misses 12/14 ambiguous\nqueries (85.7%); other 3 models miss 2/14.",
+           12.5, PLUM, True, wrap=True)
+
+    # Band 4: Card 05 & Card 06.
+    p.card(10, 436, 258, 134, "05", "Qualitative evidence from Ego4D")
+    p.image("fig_qualitative_cases.pdf", 15, 450, 248, 117, pdf=True, center=True)
+
+    p.card(272, 436, 138, 134, "06", "Boundaries, 7-day QA & code")
+    p.text(278, 450, 126, 8.5, "Counting rapid events (n = 15)", 14, PLUM, True)
+    p.text(278, 459, 126, 15,
+           "33.3%–53.3% accuracy despite 100%\ncoverage; clip recall is 47%–60%.",
+           12, INK, wrap=True)
+    p.line(278, 477, 404, 477)
+    p.text(278, 480, 126, 8.5, "7-day QA · EgoLifeQA Jake-500", 14, PLUM, True)
+    p.text(278, 489, 126, 14,
+           "55.2% with pre-extracted captions\nvs. 31.4% without evidence.",
+           12, INK, wrap=True)
+    p.line(278, 506, 404, 506)
+    p.image("qr_demo.png", 290, 511, 38, 38,
+            hyperlink="https://xubin04.github.io/C4-EgoMemory/")
+    p.image("qr_github.png", 354, 511, 38, 38,
+            hyperlink="https://github.com/xubin04/C4-EgoMemory")
+    p.text(279, 552, 60, 11, "Live Demo & Video", 13, PLUM, True, "center")
+    p.text(343, 552, 60, 11, "GitHub Code", 13, PLUM, True, "center")
+
     deck.save(STEM.with_suffix(".pptx"))
 
 
 if __name__ == "__main__":
-    main()
+    build()

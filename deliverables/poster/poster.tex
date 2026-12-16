@@ -4,127 +4,139 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[scaled=1.0]{helvet}
-\usepackage{microtype,graphicx,amsmath,booktabs,array,tikz}
-
+\usepackage{microtype,graphicx,amsmath,booktabs,array,colortbl,tikz}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{empty}
-\hypersetup{
-  pdftitle={EgoMemory: Causal Episodic Memory and Guarded Clarification for Wearable Video Assistants},
-  pdfauthor={Shaoyan Wang, Chen Wang, Bin Xu}
-}
+\hypersetup{pdftitle={EgoMemory: Causal Episodic Memory and Guarded Clarification for Wearable Video Assistants},pdfauthor={Shaoyan Wang, Chen Wang, Bin Xu}}
 \setlength{\parindent}{0pt}
-\definecolor{Paper}{HTML}{FFFFFF}
 \definecolor{Purple}{HTML}{6E359B}
-\definecolor{Plum}{HTML}{6B3FA0}
-\definecolor{Navy}{HTML}{3C5488}
-\definecolor{Gold}{HTML}{B8862D}
-\definecolor{Frame}{HTML}{D9A74A}
-\definecolor{Parchment}{HTML}{F5EBD1}
-\definecolor{Bronze}{HTML}{8A5310}
+\definecolor{Plum}{HTML}{5B2D82}
+\definecolor{Teal}{HTML}{0F766E}
 \definecolor{Ink}{HTML}{22272E}
 \definecolor{Slate}{HTML}{4B5563}
-\definecolor{Gray}{HTML}{7A7D85}
+\definecolor{Mist}{HTML}{F6F5FA}
+\definecolor{Border}{HTML}{DBD6E5}
+\definecolor{PaleTeal}{HTML}{EAF5F2}
+\definecolor{PalePlum}{HTML}{F3EFF8}
 \definecolor{Rule}{HTML}{D7D8DC}
-\pagecolor{Paper}
-\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
-\definecolor{Mist}{HTML}{F8FAFC}
-\definecolor{Teal}{HTML}{14685F}
-% Coordinates are in mm. The native PowerPoint builder reads these same calls.
-\newcommand{\strip}[4]{%
-  \fill[Parchment] (#1,#2) rectangle ++(#3,12);
-  \fill[Frame] (#1,#2) rectangle ++(1.5,12);
-  \node[anchor=west,text=Bronze,font=\sffamily\bfseries\sizeat{20bp}{22bp}]
-    at (#1+5,#2+6) {#4};}
-\newcommand{\txt}[6]{%
-  \node[anchor=#1,text=#5,font=\sffamily\sizeat{#4bp}{#4bp}] at (#2,#3) {#6};}
-\newcommand{\plot}[4]{%
-  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3mm]{figures/#4.pdf}};}
-\newcommand{\linkqr}[4]{%
-  \node[anchor=north] at (#1,512) {\href{#4}{\includegraphics[width=46mm]{figures/#2.png}}};
-  \txt{center}{#1}{565}{16}{Plum}{\textbf{#3}}}
-\newcommand{\score}[5]{#1 & #2 & #3 & \textbf{#4} & #5\\}
+\definecolor{Gray}{HTML}{7A7D85}
+\definecolor{White}{HTML}{FFFFFF}
+\pagecolor{White}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\card}[4]{\fill[White,rounded corners=2.2mm,draw=Border,line width=.55pt] (#1,#2) rectangle (#3,#4);}
+\newcommand{\head}[4]{\fill[Plum,rounded corners=1.2mm] (#1,#2) rectangle (#3,#4);}
+\newcommand{\labeltxt}[5]{\node[anchor=west,text=#4,font=\sffamily\sz{#3}{#3}] at (#1,#2) {#5};}
+\newcommand{\centertext}[5]{\node[anchor=center,text=#4,font=\sffamily\sz{#3}{#3},align=center] at (#1,#2) {#5};}
 \begin{document}
 \noindent\begin{tikzpicture}[remember picture,overlay]
 \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
-% Official CUHK-SZ crest and bilingual wordmark extracted from course poster template.
+% Official CUHK-SZ course-poster frame.
 \node[anchor=north west] at (8,4.8) {\includegraphics[width=90mm]{figures/cuhksz_logo.png}};
 \fill[Purple] (148,5) rectangle (412,17.5);
+\labeltxt{101}{11.3}{11.5}{Plum}{School of Data Science}
+\centertext{280}{11.3}{15.5}{White}{\textbf{CSC5051 / CSC6052 / MDS5110 $\cdot$ Natural Language Processing $\cdot$ Track C4}}
+\centertext{210}{32}{33}{Ink}{\textbf{EgoMemory: Causal Episodic Memory and}}
+\centertext{210}{46}{33}{Ink}{\textbf{Guarded Clarification for Wearable Video Assistants}}
+\centertext{210}{60}{18}{Ink}{\textbf{Authors:} Shaoyan Wang, Chen Wang, Bin Xu}
+\centertext{210}{71}{16}{Ink}{\textbf{Group 136 $\cdot$ Student IDs:} 226040446, 226040633, 226040604}
 \fill[Rule] (8,80) rectangle (412,81);
 \fill[Purple] (344,80) rectangle (412,81);
 \fill[Gray] (8,576) rectangle (155,588);
 \fill[Purple] (155,576) rectangle (412,588);
-\txt{west}{101}{11.3}{11.5}{Plum}{School of Data Science}
-\txt{center}{280}{11.3}{16}{Paper}{\textbf{CSC5051 / CSC6052 / MDS5110 $\cdot$ Natural Language Processing $\cdot$ Track C4}}
-\txt{center}{210}{32}{34}{Ink}{\textbf{EgoMemory: Causal Episodic Memory and}}
-\txt{center}{210}{46}{34}{Ink}{\textbf{Guarded Clarification for Wearable Video Assistants}}
-\txt{center}{210}{60}{18}{Ink}{\textbf{Authors:} Shaoyan Wang, Chen Wang, Bin Xu}
-\txt{center}{210}{71}{16}{Ink}{\textbf{Group 136 $\cdot$ Student IDs:} 226040446, 226040633, 226040604}
-\txt{center}{283.5}{582}{15}{Paper}{\textbf{Natural Language Processing at CUHK-SZ}}
-\txt{center}{81.5}{582}{15}{Paper}{\textbf{C4-EgoMemory}}
+\centertext{81.5}{582}{15}{White}{\textbf{C4-EgoMemory}}
+\centertext{283.5}{582}{15}{White}{\textbf{Natural Language Processing at CUHK-SZ}}
 
-\strip{12}{86}{260}{Causal episodic memory \& active readout}
-\plot{14}{99}{256}{fig_method_overview}
+% Cool mist body canvas strictly between the official header and footer.
+\fill[Mist] (8,82) rectangle (412,574);
 
-\fill[Mist] (284,86) rectangle (408,243);
-\fill[Plum] (284,86) rectangle (408,87);
-\txt{west}{290}{96}{19}{Plum}{\textbf{What can the model see at time t?}}
-\txt{west}{290}{107}{17}{Ink}{Eligible(t): c.end $\leq$ t}
-\txt{west}{290}{116}{17}{Ink}{Frames: $\tau \leq$ t, including the active clip}
-\txt{west}{290}{125}{16}{Ink}{M3-Focus averages $<$ 25 frames per query.}
-\fill[Rule] (290,132) rectangle (402,132.4);
-\txt{west}{290}{143}{32}{Plum}{\textbf{60.0\%}}
-\txt{west}{290}{154}{16}{Ink}{8B M3-Focus accuracy on Test-150}
-\txt{west}{290}{162}{16}{Ink}{+6.67 pts vs. 64-frame M1}
-\fill[Rule] (290,169) rectangle (402,169.4);
-\txt{west}{290}{180}{24}{Teal}{\textbf{2.1$\boldsymbol{\times}$--4.6$\boldsymbol{\times}$ fewer tokens}}
-\txt{west}{290}{190}{18}{Teal}{\textbf{1.7$\boldsymbol{\times}$--6.5$\boldsymbol{\times}$ lower median latency}}
-\txt{west}{290}{200}{16}{Ink}{Across 4 VLMs from 2 model families}
-\fill[Rule] (290,207) rectangle (402,207.4);
-\txt{west}{290}{217}{26}{Plum}{\textbf{7.1\%--14.3\%}}
-\txt{west}{290}{227}{16}{Ink}{Unnecessary follow-ups with C2,}
-\txt{west}{290}{235}{16}{Ink}{down from 100\% with unconditional asking}
+% Band 1: Four-metric KPI ribbon (proper A2 scale).
+\fill[Plum,rounded corners=2.2mm] (10,84) rectangle (410,106);
+\foreach \x in {110,210,310} {\draw[Purple!65,line width=.55pt] (\x,87) -- (\x,103);}
+\centertext{60}{91.5}{25}{White}{\textbf{60.0\%}}
+\centertext{60}{100.5}{11.5}{White}{8B M3-Focus $\cdot$ +6.67 pts vs. M1}
+\centertext{160}{91.5}{25}{White}{\textbf{2.1$\boldsymbol{\times}$--4.6$\boldsymbol{\times}$}}
+\centertext{160}{100.5}{11.5}{White}{Fewer query tokens $\cdot$ 4 VLMs}
+\centertext{260}{91.5}{25}{White}{\textbf{1.7$\boldsymbol{\times}$--6.5$\boldsymbol{\times}$}}
+\centertext{260}{100.5}{11.5}{White}{Lower median latency $\cdot$ 2 families}
+\centertext{360}{91.5}{25}{White}{\textbf{7.1\%--14.3\%}}
+\centertext{360}{100.5}{11.5}{White}{Extra asks (C2) $\cdot$ down from 100\%}
 
-\strip{12}{248}{230}{Multi-Scale \& Cross-Family Pareto Frontier}
-\strip{252}{248}{156}{Selective Clarification Under Ambiguity}
-\plot{14}{265}{226}{fig1_pareto_frontier}
-\plot{252}{264}{156}{fig6_rq2_clarification}
-\node[anchor=north west] at (14,357) {%
-  \sffamily\sizeat{16bp}{19bp}\color{Ink}\setlength{\tabcolsep}{0pt}%
-  \renewcommand{\arraystretch}{1.10}%
-  \begin{tabular*}{226mm}{@{\extracolsep{\fill}}llrrr@{}}
+% Band 2: Causal problem framing and retrieval/readout architecture.
+\card{10}{110}{139}{274}
+\head{10}{110}{139}{121}
+\labeltxt{15}{115.5}{16.5}{White}{\textbf{01 \enspace What can the assistant see?}}
+\centertext{74.5}{128}{13.5}{Ink}{\textbf{A brief action can fall between samples.}}
+\node[anchor=center] at (74.5,149.5) {\includegraphics[width=70mm,height=30mm,keepaspectratio]{figures/smart_glasses_pov.png}};
+\centertext{74.5}{170}{14.5}{Plum}{\textbf{Read frames up to question time}}
+\centertext{74.5}{179}{17.5}{Ink}{$F(t)=\{\,\tau\mid 0\leq\tau\leq t\,\}$}
+\draw[Border,line width=.5pt] (18,186) -- (131,186);
+\centertext{74.5}{193}{14.5}{Teal}{\textbf{Retrieve only completed clips}}
+\node[anchor=center] at (74.5,209) {\includegraphics[width=68mm,height=22mm,keepaspectratio]{figures/causal_memory_motif.png}};
+\centertext{74.5}{226}{16.5}{Ink}{$\mathsf{Eligible}(t)=\{\,c\mid c.\mathsf{end}\leq t\,\}$}
+\fill[PaleTeal,rounded corners=1.5mm] (15,235) rectangle (134,268);
+\centertext{74.5}{244}{14}{Teal}{\textbf{M3-Focus: $<$ 25 frames / query}}
+\centertext{74.5}{253.5}{12.5}{Ink}{94.0\% evidence hit rate on Test-150}
+\centertext{74.5}{262}{11.5}{Slate}{Active clip provides frames only (no lag)}
+
+\card{143}{110}{410}{274}
+\head{143}{110}{410}{121}
+\labeltxt{148}{115.5}{16.5}{White}{\textbf{02 \enspace Causal retrieval \& focused readout}}
+\node[anchor=center] at (276.5,197.5) {\includegraphics[width=259mm,height=147mm,keepaspectratio]{figures/fig_method_overview.pdf}};
+
+% Band 3: Multi-scale Pareto findings and selective clarification.
+\card{10}{279}{248}{431}
+\head{10}{279}{248}{290}
+\labeltxt{15}{284.5}{16.5}{White}{\textbf{03 \enspace Multi-Scale \& Cross-Family Pareto $\cdot$ Test-150}}
+\node[anchor=north west] at (15,293) {\includegraphics[width=228mm,height=74mm,keepaspectratio]{figures/fig1_pareto_frontier.pdf}};
+\node[anchor=north west] at (15,370) {%
+  \sffamily\sz{13.5bp}{16bp}\color{Ink}\setlength{\tabcolsep}{1.2mm}%
+  \renewcommand{\arraystretch}{1.14}%
+  \begin{tabular*}{228mm}{@{\extracolsep{\fill}}llrrr@{}}
   \toprule
   \textbf{Model} & \textbf{Readout} & \textbf{M1 (\%)} & \textbf{Best (\%)} & \textbf{Gain (pts)}\\
   \midrule
-\score{Qwen3-VL-4B}{M3-Focus}{46.00}{55.33}{+9.33}
-\score{Qwen3-VL-8B}{M3-Focus}{53.33}{60.00}{+6.67}
-\score{Qwen3-VL-30B-A3B}{M2-causal}{49.33}{59.33}{+10.00}
-\score{Gemma-3-12B}{M3-Focus}{44.00}{50.00}{+6.00}
+  Qwen3-VL-4B & M3-Focus & 46.00 & \textbf{55.33} & +9.33\\
+  \rowcolor{PaleTeal} \textbf{Qwen3-VL-8B} & \textbf{M3-Focus} & 53.33 & \textbf{60.00} & \textbf{+6.67}\\
+  Qwen3-VL-30B-A3B & M2-causal & 49.33 & \textbf{59.33} & +10.00\\
+  Gemma-3-12B & M3-Focus & 44.00 & \textbf{50.00} & +6.00\\
   \bottomrule
   \end{tabular*}};
-\txt{west}{14}{406}{16}{Navy}{\textbf{8B M3-Focus breaks even at 99.7 queries per video hour.}}
+\fill[PalePlum,rounded corners=1.4mm] (15,412) rectangle (243,426);
+\centertext{129}{419}{13}{Plum}{\textbf{8B break-even: 99.7 q/h (M3-Focus) $\cdot$ 66.4 q/h (M2-causal)}}
 
-\txt{west}{254}{331}{18}{Plum}{\textbf{When does a follow-up help?}}
-\txt{west}{254}{344}{16}{Ink}{C2 checks lexical scope cues (timestamps, colors,}
-\txt{west}{254}{353}{16}{Ink}{ordinals) before asking, and verifies that rewrites}
-\txt{west}{254}{362}{16}{Ink}{preserve the original question intent.}
-\txt{west}{254}{376}{16}{Ink}{C2 reaches 57.1\%--60.7\% accuracy on Test-28.}
-\txt{west}{254}{385}{16}{Ink}{Always asking drops 8B accuracy to 50.0\%.}
-\txt{west}{254}{402}{16}{Navy}{\textbf{On 4B, C2 misses 85.7\% of ambiguous requests.}}
+\card{252}{279}{410}{431}
+\head{252}{279}{410}{290}
+\labeltxt{257}{284.5}{16.5}{White}{\textbf{04 \enspace Selective Clarification $\cdot$ Test-28}}
+\node[anchor=center] at (331,323) {\includegraphics[width=148mm,height=60mm,keepaspectratio]{figures/fig6_rq2_clarification.pdf}};
+\fill[PaleTeal,rounded corners=1.4mm] (258,357) rectangle (404,383);
+\centertext{331}{365.5}{14}{Teal}{\textbf{C2 cuts redundant asks by 86\%--93\%}}
+\centertext{331}{375.5}{12}{Ink}{7.1\%--14.3\% extra asks on clear queries}
+\labeltxt{259}{393}{12.5}{Ink}{Always asking interrupts 100\% of clear}
+\labeltxt{259}{400.5}{12.5}{Ink}{queries and drops 8B accuracy to 50.0\%.}
+\labeltxt{259}{412.5}{12.5}{Plum}{\textbf{Trade-off: 4B misses 12/14 ambiguous}}
+\labeltxt{259}{420}{12.5}{Plum}{queries (85.7\%); other 3 models miss 2/14.}
 
-\strip{12}{416}{256}{Qualitative evidence from Ego4D}
-\plot{14}{431}{252}{fig_qualitative_cases}
-\fill[Frame] (280,416) rectangle (408,416.8);
-\txt{west}{280}{425}{20}{Bronze}{\textbf{Where memory falls short}}
-\txt{west}{280}{438}{17}{Plum}{\textbf{Counting rapid events}}
-\txt{west}{280}{448}{16}{Ink}{All models reach 100\% evidence coverage,}
-\txt{west}{280}{456}{16}{Ink}{yet counting accuracy ranged from 33.3\%}
-\txt{west}{280}{464}{16}{Ink}{to 53.3\% (n=15; clip recall 47\%--60\%).}
-\txt{west}{280}{477}{17}{Plum}{\textbf{7-day QA on EgoLifeQA Jake-500}}
-\txt{west}{280}{487}{16}{Ink}{Using pre-extracted captions, QA accuracy}
-\txt{west}{280}{495}{16}{Ink}{reached 55.2\% vs. 31.4\% without evidence.}
-\fill[Rule] (280,505) rectangle (408,505.4);
-\linkqr{311}{qr_demo}{Live Demo \& Video}{https://xubin04.github.io/C4-EgoMemory/}
-\linkqr{377}{qr_github}{GitHub Code}{https://github.com/xubin04/C4-EgoMemory}
+% Band 4: Qualitative examples and limits / access.
+\card{10}{436}{268}{570}
+\head{10}{436}{268}{447}
+\labeltxt{15}{441.5}{16.5}{White}{\textbf{05 \enspace Qualitative evidence from Ego4D}}
+\node[anchor=center] at (139,508.5) {\includegraphics[width=248mm,height=117mm,keepaspectratio]{figures/fig_qualitative_cases.pdf}};
+
+\card{272}{436}{410}{570}
+\head{272}{436}{410}{447}
+\labeltxt{277}{441.5}{16.5}{White}{\textbf{06 \enspace Boundaries, 7-day QA \& code}}
+\labeltxt{278}{455}{14}{Plum}{\textbf{Counting rapid events (n = 15)}}
+\labeltxt{278}{463.5}{12}{Ink}{33.3\%--53.3\% accuracy despite 100\%}
+\labeltxt{278}{470.5}{12}{Ink}{coverage; clip recall is 47\%--60\%.}
+\draw[Border,line width=.5pt] (278,477) -- (404,477);
+\labeltxt{278}{484.5}{14}{Plum}{\textbf{7-day QA $\cdot$ EgoLifeQA Jake-500}}
+\labeltxt{278}{493}{12}{Ink}{55.2\% with pre-extracted captions}
+\labeltxt{278}{500}{12}{Ink}{vs. 31.4\% without evidence.}
+\draw[Border,line width=.5pt] (278,506) -- (404,506);
+\node[anchor=north] at (309,511) {\href{https://xubin04.github.io/C4-EgoMemory/}{\includegraphics[width=38mm]{figures/qr_demo.png}}};
+\node[anchor=north] at (373,511) {\href{https://github.com/xubin04/C4-EgoMemory}{\includegraphics[width=38mm]{figures/qr_github.png}}};
+\centertext{309}{558}{13}{Plum}{\textbf{Live Demo \& Video}}
+\centertext{373}{558}{13}{Plum}{\textbf{GitHub Code}}
 \end{scope}
 \end{tikzpicture}
 \end{document}

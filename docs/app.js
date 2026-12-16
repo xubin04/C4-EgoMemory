@@ -172,6 +172,52 @@ function table(headers,rows,cls=''){return `<div class='table-wrap'><table class
 function chart(d,key,title,rate=false){const metrics=d.metrics;const max=rate?1:Math.max(1,...metrics.map(m=>num(m[key])));const format=x=>rate?pct(x):key==='avg_end_to_end_latency_ms'?seconds(x):fmt(x,1);return `<article class='chart'><h3>${esc(title)}</h3><p class='fine'>${rate?'Higher is better · 0–100%':'Lower is better · zero-based scale'}</p>${metrics.map(m=>{const value=m[key],width=clamp(num(value)/max*100,0,100);const cls=m.method==='M2'?'main':m.method==='M1'?'baseline':m.method==='M2+'?'extra':'';return `<div class='bar-row ${cls}' tabindex='0' data-series='${esc(m.method)}' title='${esc(m.method)} · ${esc(title)}: ${esc(format(value))}'><span>${esc(m.method)}</span><div class='bar-bg'><div class='bar' style='width:${width}%'></div></div><span class='bar-value'>${esc(format(value))}</span></div>`;}).join('')}</article>`;}
 function benchmarkTable(d){const columns=[['method','Method'],['questions','Qs'],['answer_accuracy','Accuracy'],['evidence_recall','Recall@3'],['temporal_validity','Temporal validity'],['avg_retrieval_latency_ms','Retrieval ms'],['avg_answer_latency_ms','Answer ms'],['avg_end_to_end_latency_ms','End-to-end ms'],['avg_query_tokens','Tokens / Q'],['memory_storage_bytes','Memory bytes'],['answer_errors','Answer errors']].filter(([key])=>d.metrics.some(m=>m[key]!=null));return table(columns.map(x=>x[1]),d.metrics.map(m=>`<tr class='${m.method==='M2'?'featured':''}'>${columns.map(([key])=>`<td class='num'>${key==='method'?esc(m[key]):['answer_accuracy','evidence_recall','temporal_validity'].includes(key)?pct(m[key]):fmt(m[key],2)}</td>`).join('')}</tr>`));}
 function diagnostics(){const total=Object.keys(quad).reduce((n,k)=>n+countQuadrant(k),0);const ablations=arr(G.ablations);return `<div class='diagnostics'><div><h3>M2 · Error quadrants</h3><div class='matrix'>${Object.entries(quad).map(([key,[label,cls]])=>btn('diagnose',key,`<strong>${countQuadrant(key)}</strong><span>${esc(label)}</span><small>${total?pct(countQuadrant(key)/total):'—'} · Replay ↗</small>`,null,cls)).join('')}</div><p class='hint'>Rows: evidence hit / miss. Columns: answer correct / wrong.</p></div><div><h3>Retrieval ablations</h3>${ablations.length?table(['Retrieval variant','Recall@3','QA'],ablations.map(a=>`<tr class='${str(a.name).startsWith('Full M2')?'featured':''}'><td>${esc(a.name)}${a.note?`<small>${esc(a.note)}</small>`:''}</td><td class='num'>${pct(a.recall_at_3)}</td><td class='num'>${pct(a.accuracy)}</td></tr>`),'ablation'):empty('No ablation rows','The export contains no ablation measurements.')}</div></div>`;}
+function keyframe(file,time,label,alt,kind=''){
+ const blocked=kind==='blocked';
+ return `<figure class='keyframe ${kind}'>
+  <div class='still'><img loading='lazy' src='assets/keyframes/${file}.jpg' alt='${esc(alt)}' ${blocked?"draggable='false'":''}></div>
+  <figcaption><span>${time} s</span>${blocked?icon('lock'):''}${esc(label)}</figcaption>
+ </figure>`;
+}
+function replayStrip(rc){
+ if(rc.video_label==='test_1' && rc.num===4){
+  return `<p class='fine'>${esc(rc.note)}</p>
+  <div class='filmstrip causal' role='group' aria-label='Causal evidence at ${rc.query_time} seconds'>
+   ${keyframe('test1_082s_mixer',82,'Mixer (distractor)','Gloved hands shaping plain dough')}
+   ${keyframe('test1_145s_sauce',145,'Sauce (clip_0005)','Red sauce being spooned onto dough','evidence')}
+   ${keyframe('test1_150s_sauce2',150,'Clip end','Sauce on both trays at the end of the indexed clip')}
+   ${keyframe('test1_172s_query',172,'Active prefix','Two trays just before the question')}
+   ${keyframe('test1_195s_future',195,'Future blocked','','blocked')}
+  </div>`;
+ }
+ if(rc.video_label==='test_4' && rc.num===27){
+  return `<p class='fine'>M3-Focus hit 100% of the counting intervals, but separate pickups can fall between frames. Here 8B counted <b>2 wires</b> instead of <b>3</b>.</p>
+  <div class='filmstrip counting' role='group' aria-label='Wire pickups'>
+   ${keyframe('count_test4_125s_cables',125,'Before pickup','Cables hanging over the edge of the table')}
+   ${keyframe('count_test4_128s_wire1',127.8,'On the floor','A hand reaches for overlapping wires')}
+   ${keyframe('count_test4_129s_wire2',129.4,'In hand','Several strands held together above the floor')}
+  </div>`;
+ }
+ return '';
+}
+function pairSpotlight(replays){
+ const pair=arr(replays).filter(r=>r.pair_id==='test_1_dough_location');
+ const ambiguous=pair.find(r=>r.is_ambiguous),clear=pair.find(r=>!r.is_ambiguous);
+ if(!ambiguous||!clear)return '';
+ return `<section class='spotlight'>
+  <div class='row spread'><h4>Visual Pair Spotlight</h4><span class='mono fine'>test_1 · ${ambiguous.query_time} s</span></div>
+  <div class='pair-comparison'>
+   <div class='filmstrip'>
+    ${keyframe('amb_dough_long_041s','34–48','Long piece on board','Elongated dough to the right of the hands')}
+    ${keyframe('amb_dough_round_084s','80–87','Round piece on counter','Gloved hands rounding the dough')}
+   </div>
+   <div class='pair-prompts'>
+    <p><b>Ambiguous</b> “${esc(ambiguous.question)}”<br><strong>8B C2 asks: “Which piece?”</strong></p>
+    <p><b>Clear</b> “${esc(clear.question)}”<br><strong>4B C2: 0 extra asks</strong> <span>· Lexical guard</span></p>
+   </div>
+  </div>
+ </section>`;
+}
 function renderFrozenTest(){
  const T=window.TEST_BENCHMARK_DATA;
  if(!T||!T.models)return empty('No Test-150 export','Run scripts/build_final_artifacts.py to export docs/test_benchmark_data.js.');
@@ -199,11 +245,11 @@ function renderFrozenTest(){
  const qtTable=table(['Question Type','Qs','Acc','Hit Rate'],qtRows.map(r=>`<tr><td>${esc(r.category)}</td><td class='num'>${r.n}</td><td class='num'>${pct(r.accuracy)}</td><td class='num'>${pct(r.evidence_hit_rate)}</td></tr>`));
  const replays=arr(T.curated_replays);
  const rc=replays[clamp(state.replayIdx,0,Math.max(0,replays.length-1))];
- const replayNav=replays.map((c,i)=>btn('replay-case',i,`Q${c.num} · ${c.category.split(' ')[0]}`,i===replays.indexOf(rc))).join('');
- const replayHTML=rc?`<div class='trace active'><div class='row spread'>${badge(rc.category,rc.category.startsWith('Failure')?'rose':'green')}<span class='mono fine'>${esc(rc.video_label)} · t=${tm(rc.query_time)} · target=${esc(winText(rc.temporal_windows))}</span></div><h4 style='margin:10px 0 6px'>${esc(rc.question)}</h4><p class='fine'>Choices: ${rc.choices.map((x,i)=>`<b>${String.fromCharCode(65+i)}.</b> ${esc(x)}`).join(' · ')} · ${badge(`Gold: ${rc.gold} (${rc.answer})`,'green')}</p><p class='fine'>${esc(rc.note)}</p><div class='table-wrap'><table><thead><tr><th>Method (8B)</th><th>Pred</th><th>Result</th><th>Target Hit</th><th>Frames</th><th>Tokens</th><th>Latency</th></tr></thead><tbody>${['M0','M1','M2','M2-causal','M3-Focus-no-rerank','M3-Focus'].filter(m=>rc.traces_8b[m]).map(m=>{const t=rc.traces_8b[m];return `<tr class='${m==='M3-Focus'?'featured':''}'><td>${esc(m)}</td><td><b>${esc(t.predicted)}</b></td><td>${t.correct?badge('PASS','green'):badge('FAIL','rose')}</td><td>${t.target_hit?badge('Hit','green'):badge('Miss','amber')}</td><td class='num'>${t.frames_used}</td><td class='num'>${fmt(t.total_tokens)}</td><td class='num'>${seconds(t.total_ms)}</td></tr>`;}).join('')}</tbody></table></div></div>`:'';
+ const replayNav=replays.map((c,i)=>btn('replay-case',i,`Q${c.num} · ${esc(c.category.replace(/^Failure: /,'').split(' ')[0])}`,i===replays.indexOf(rc))).join('');
+ const replayHTML=rc?`<div class='trace active'><div class='row spread'>${badge(rc.category,rc.category.startsWith('Failure')?'rose':'green')}<span class='mono fine'>${esc(rc.video_label)} · t=${tm(rc.query_time)} · target=${esc(winText(rc.temporal_windows))}</span></div><h4 style='margin:10px 0 6px'>${esc(rc.question.charAt(0).toUpperCase()+rc.question.slice(1))}</h4><p class='fine'>Choices: ${rc.choices.map((x,i)=>`<b>${String.fromCharCode(65+i)}.</b> ${esc(x)}`).join(' · ')} · ${badge(`Gold: ${rc.gold} (${rc.answer})`,'green')}</p>${replayStrip(rc)||`<p class='fine'>${esc(rc.note)}</p>`}<div class='table-wrap'><table><thead><tr><th>Method (8B)</th><th>Pred</th><th>Result</th><th>Target Hit</th><th>Frames</th><th>Tokens</th><th>Latency</th></tr></thead><tbody>${['M0','M1','M2','M2-causal','M3-Focus-no-rerank','M3-Focus'].filter(m=>rc.traces_8b[m]).map(m=>{const t=rc.traces_8b[m];return `<tr class='${m==='M3-Focus'?'featured':''}'><td>${esc(m)}</td><td><b>${esc(t.predicted)}</b></td><td>${t.correct?badge('PASS','green'):badge('FAIL','rose')}</td><td>${t.target_hit?badge('Hit','green'):badge('Miss','amber')}</td><td class='num'>${t.frames_used}</td><td class='num'>${fmt(t.total_tokens)}</td><td class='num'>${seconds(t.total_ms)}</td></tr>`;}).join('')}</tbody></table></div></div>`:'';
  const be=T.breakeven?.methods||{};
  const beList=Object.entries(be).map(([k,v])=>`<li><b>${esc(k)}</b>: break-even at <b>${v.break_even_queries_per_hour} queries/video-hour</b> (${v.break_even_queries_per_8min_video} queries per 8-min clip).</li>`).join('');
- return `<div class='row spread'><div class='group'>${modelBtns}</div>${badge('100% temporal validity · 2 VLM families','green')}</div><div class='kpis'>${kpis.map(([v,l])=>`<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div><div class='charts'>${barChart('answer_accuracy','Test-150 Answer Accuracy',true)}${barChart('evidence_hit_rate','Target Window Coverage (Evid Hit)',true)}${barChart('median_latency_ms','Median Latency (lower better)')}${barChart('avg_query_tokens','Mean Tokens / Query (lower better)')}</div><details class='full-table' open><summary>Frozen Test-150 Full Table (${esc(mk)}, n=150)</summary>${rq1Table}</details><div class='diagnostics'><div><h3>Lookback Age &amp; Question Type (${esc(lbMeth)})</h3>${lbTable}<div style='margin-top:12px'>${qtTable}</div></div><div><h3>RQ2 Measured Clarification (${esc(mk)}, 28-pair Test)</h3>${rq2Table}<p class='hint'>Naive <b>always_append</b> triggers 100% unnecessary follow-ups on clear queries (and drops 8B accuracy 57.1% → 50.0%). <b>guarded_rewrite</b> cuts unnecessary asks to ${pct(rq2Rows.find(r=>r.method==='guarded_rewrite')?.unnecessary_followup_rate)}.</p></div></div><div class='takeaway'><b>Amortized Memory Cost.</b> Building the 398-clip memory bank once takes 1.24 MB JSON (647,948 tok/video-hour). Compared against 64-frame M1 (12,488 tok/q):<ul>${beList}</ul></div><h3 style='margin-top:20px'>Curated Test-150 Success &amp; Failure Replays</h3><div class='group' style='margin:10px 0'>${replayNav}</div>${replayHTML}`;
+ return `<div class='row spread'><div class='group'>${modelBtns}</div>${badge('100% temporal validity · 2 VLM families','green')}</div><div class='kpis'>${kpis.map(([v,l])=>`<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div><div class='charts'>${barChart('answer_accuracy','Test-150 Answer Accuracy',true)}${barChart('evidence_hit_rate','Target Window Coverage (Evid Hit)',true)}${barChart('median_latency_ms','Median Latency (lower better)')}${barChart('avg_query_tokens','Mean Tokens / Query (lower better)')}</div><details class='full-table' open><summary>Frozen Test-150 Full Table (${esc(mk)}, n=150)</summary>${rq1Table}</details><div class='diagnostics'><div><h3>Lookback Age &amp; Question Type (${esc(lbMeth)})</h3>${lbTable}<div style='margin-top:12px'>${qtTable}</div></div><div><h3>RQ2 Measured Clarification (${esc(mk)}, 28 questions)</h3>${rq2Table}<p class='hint'>Naive <b>always_append</b> triggers 100% unnecessary follow-ups on clear queries (and drops 8B accuracy 57.1% → 50.0%). <b>guarded_rewrite</b> cuts unnecessary asks to ${pct(rq2Rows.find(r=>r.method==='guarded_rewrite')?.unnecessary_followup_rate)}.</p>${pairSpotlight(T.rq2_replays)}</div></div><div class='takeaway'><b>Amortized Memory Cost.</b> Building the 398-clip memory bank once takes 1.24 MB JSON (647,948 tok/video-hour). Compared against 64-frame M1 (12,488 tok/q):<ul>${beList}</ul></div><h3 style='margin-top:20px'>Curated Test-150 Success &amp; Failure Replays</h3><div class='group' style='margin:10px 0'>${replayNav}</div>${replayHTML}`;
 }
 function renderResults(){
  if(state.result===0){set('result-tabs',btn('result',0,'Frozen Test 150 · 4 Models',true)+btn('result',1,'GroundVQA Dev · 20 Qs',false)+btn('result',2,'EgoLife DAY1 · 1.14h Pilot',false));set('result-body',renderFrozenTest());return;}
@@ -213,7 +259,7 @@ function renderResults(){
  const speed=base&&num(m.avg_end_to_end_latency_ms)>0?num(base.avg_end_to_end_latency_ms)/num(m.avg_end_to_end_latency_ms):null;const reduction=base&&num(base.avg_query_tokens)>0?1-num(m.avg_query_tokens)/num(base.avg_query_tokens):null;
  const kpis=[[pct(m.answer_accuracy),'M2 · QA accuracy'],[pct(m.evidence_recall),'M2 · Evidence recall@3'],[seconds(m.avg_end_to_end_latency_ms),'M2 · End-to-end latency'],[fmt(m.avg_query_tokens,1),'M2 · Query tokens']];
  const devOrPilot=state.result-1;
- const insight=devOrPilot?`M2 matches M1 answer accuracy at ${pct(m.answer_accuracy)} while using ${finite(speed)?speed.toFixed(1)+'×':'—'} less wall-clock time by the latency ratio and ${finite(reduction)?Math.round(reduction*100)+'%':'—'} fewer query tokens. M2+ improves evidence recall but not answer accuracy. The pilot does not establish a general advantage for hierarchy over the flat index.`:`M2 reaches ${pct(m.answer_accuracy)} QA accuracy on Dev (n=20), compared with ${pct(base?.answer_accuracy)} for M1. See Tab 1 for Frozen Test-150 (n=150) across 4B, 8B, and 30B-A3B.`;
+ const insight=devOrPilot?`M2 matches M1 answer accuracy at ${pct(m.answer_accuracy)} while using ${finite(speed)?speed.toFixed(1)+'×':'—'} less wall-clock time by the latency ratio and ${finite(reduction)?Math.round(reduction*100)+'%':'—'} fewer query tokens. M2+ improves evidence recall but not answer accuracy. The pilot does not establish a general advantage for hierarchy over the flat index.`:`M2 reaches ${pct(m.answer_accuracy)} QA accuracy on Dev (n=20), compared with ${pct(base?.answer_accuracy)} for M1. See Tab 1 for Frozen Test-150 (n=150) across 4B, 8B, 30B-A3B, and Gemma-3-12B.`;
  set('result-body',`<div class='row spread'><p class='muted'>${devOrPilot?'Efficiency on a continuous first-day stream.':'Answer accuracy and evidence quality on the 20-question development split.'}</p>${badge(`${pct(m.temporal_validity)} temporal validity`,'green')}</div><div class='kpis'>${kpis.map(([value,label])=>`<div><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join('')}</div><div class='charts'>${chart(d,'answer_accuracy','Answer accuracy',true)}${chart(d,'evidence_recall','Evidence recall@3',true)}${chart(d,'avg_end_to_end_latency_ms','End-to-end latency')}${chart(d,'avg_query_tokens','Query tokens')}</div>${devOrPilot?'':diagnostics()}<div class='takeaway'><b>Reading the results.</b> ${esc(insight)}</div><details class='full-table'><summary>Full numeric benchmark table · ${d.metrics.length} methods</summary>${benchmarkTable(d)}</details>`);
 }
 let localURL='',localSource='',previewReady=false;

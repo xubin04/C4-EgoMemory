@@ -248,6 +248,9 @@ def main():
         slides = PdfReader(pdf)
         for page, name in zip(slides.pages, ("fig_method_overview", "fig_qualitative_cases"), strict=True):
             writer = PdfWriter()
+            # Both plates are opaque. PowerPoint's redundant transparency groups
+            # conflict when pdfTeX places the two PDFs on the same poster page.
+            page.pop("/Group", None)
             writer.add_page(page)
             writer.add_metadata({"/Author": AUTHORS})
             writer.write(out / (name + ".pdf"))

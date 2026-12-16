@@ -478,14 +478,15 @@ def save_fig(fig: plt.Figure, stem: str) -> None:
 
 
 def plot_fig1_pareto(bundles: dict[str, dict[str, Any]], tests: dict[str, Any]) -> None:
-    """Pair uniform sampling with the most accurate memory readout per model."""
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 2.55), sharey=True, gridspec_kw={"wspace": 0.10})
+    """Pair uniform sampling with the post-hoc best observed memory readout per model."""
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 2.50), sharey=True, gridspec_kw={"wspace": 0.12})
     for ax, field, title, unit in [
         (axes[0], "avg_query_tokens", "A   Query budget", "Mean tokens per question (thousands)"),
         (axes[1], "median_latency_ms", "B   Response time", "Median latency (seconds, log scale)"),
     ]:
-        ax.set_title(title, loc="left")
-        ax.set_xlabel(unit, labelpad=4)
+        ax.set_title(title, loc="left", fontsize=13.5)
+        ax.set_xlabel(unit, labelpad=5, fontsize=12.5)
+        ax.tick_params(labelsize=12)
         points = []
         for key, (name, color, marker) in MODELS.items():
             rows = {r["method"]: r for r in bundles[key]["metrics"]}
@@ -494,48 +495,31 @@ def plot_fig1_pareto(bundles: dict[str, dict[str, Any]], tests: dict[str, Any]) 
             xs = [r[field] / 1000 for r in (best, rows["M1"])]
             ys = [r["accuracy"] * 100 for r in (best, rows["M1"])]
             points.extend(zip(xs, ys))
-            ax.plot(xs, ys, color=color, lw=2.1, alpha=0.88)
-            ax.plot(xs[1], ys[1], marker, ms=8, color=color, mfc="white", mew=1.8)
-            ax.plot(xs[0], ys[0], marker, ms=9, color=color, mec="white",
+            ax.plot(xs, ys, color=color, lw=2.2, alpha=0.88)
+            ax.plot(xs[1], ys[1], marker, ms=8.5, color=color, mfc="white", mew=1.8)
+            ax.plot(xs[0], ys[0], marker, ms=9.5, color=color, mec="white",
                     label=name if ax is axes[0] else None)
         # Only the eight plotted operating points enter this frontier.
         front = []
         for x, y in sorted(points, key=lambda xy: (xy[0], -xy[1])):
             if not front or y > front[-1][1]:
                 front.append((x, y))
-        ax.plot(*zip(*front), color=PAL["slate"], lw=1.25, ls=(0, (3, 2)), zorder=1)
-        ax.annotate("Better", xy=(.045, .51), xytext=(.14, .24), xycoords="axes fraction",
-                    ha="center", color=PAL["slate"], weight="bold", fontsize=11,
-                    arrowprops=dict(arrowstyle="-|>", color=PAL["slate"], lw=1.4))
+        ax.plot(*zip(*front), color=PAL["slate"], lw=1.35, ls=(0, (3, 2)), zorder=1)
+        ax.annotate("Better", xy=(.045, .51), xytext=(.15, .23), xycoords="axes fraction",
+                    ha="center", color=PAL["slate"], weight="bold", fontsize=12,
+                    arrowprops=dict(arrowstyle="-|>", color=PAL["slate"], lw=1.5))
         ax.set_ylim(41.5, 62.5)
         ax.set_yticks([44, 48, 52, 56, 60])
-    axes[0].set(xlim=(1, 19), xticks=[3, 6, 9, 12, 15, 18], ylabel="QA accuracy (%)")
+    axes[0].set(xlim=(1, 19), xticks=[3, 6, 9, 12, 15, 18])
+    axes[0].set_ylabel("QA accuracy (%)", fontsize=12.5)
     axes[1].set(xscale="log", xlim=(0.55, 270))
     axes[1].set_xticks([1, 3, 10, 30, 100, 200], ["1", "3", "10", "30", "100", "200"])
     axes[1].minorticks_off()
-    fig.text(.52, 1.065, "Open: M1 (64 frames)      Filled: best memory method      Dashed: Pareto frontier",
-             ha="center", weight="bold", fontsize=12, color=PAL["slate"])
-    for i, key in enumerate(["8B", "30B-A3B", "4B", "Gemma-3-12B"]):
-        name, color, marker = MODELS[key]
-        rows = {r["method"]: r for r in bundles[key]["metrics"]}
-        m1 = rows["M1"]
-        best = max((r for m, r in rows.items() if m.startswith(("M2", "M3"))),
-                   key=lambda r: r["accuracy"])
-        gain = (best["accuracy"] - m1["accuracy"]) * 100
-        lat = m1["median_latency_ms"] / best["median_latency_ms"]
-        tok = m1["avg_query_tokens"] / best["avg_query_tokens"]
-        detail = f"{lat:.1f}× lat"
-        if key == "8B":
-            detail = f"{tok:.1f}× tok · " + detail
-        if key == "4B":
-            detail = f"p = {tests['4b_M3_Focus_vs_M1']['p_value']:.3f}"
-        x, y = .055 + .484 * (i % 2), -.20 - .13 * (i // 2)
-        fig.add_artist(plt.Rectangle((x, y - .055), .47, .11, transform=fig.transFigure,
-                                     facecolor=color, alpha=.08, lw=0))
-        fig.add_artist(plt.Line2D([x + .019], [y], marker=marker, ms=8, color=color,
-                                  transform=fig.transFigure))
-        fig.text(x + .036, y, name, va="center", weight="bold", fontsize=11)
-        fig.text(x + .452, y, f"+{gain:.1f} pts · {detail}", va="center", ha="right", fontsize=11)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.52, 1.07),
+               fontsize=12, columnspacing=1.3, handletextpad=0.45)
+    fig.text(.52, 1.015, "Open: M1 (64 frames)   ·   Filled: post-hoc best memory   ·   Dashed: Pareto frontier",
+             ha="center", weight="bold", fontsize=11.5, color=PAL["slate"])
     save_fig(fig, "fig1_pareto_frontier")
 
 
@@ -691,27 +675,30 @@ def plot_fig5_lookback(lookback_out: dict[str, Any]) -> None:
 def plot_fig6_rq2(bundles: dict[str, dict[str, Any]]) -> None:
     # Aligned categories keep equal scores and zero follow-up rates visible.
     policies = ["guess", "always_append", "guarded_rewrite", "grounded_guarded"]
+    short_names = {"4B": "4B", "8B": "8B", "30B-A3B": "30B", "Gemma-3-12B": "Gemma"}
     x = np.arange(len(policies))
-    fig, axes = plt.subplots(1, 2, figsize=(10, 1.78), gridspec_kw={"wspace": 0.27})
+    fig, axes = plt.subplots(1, 2, figsize=(10.2, 2.55), gridspec_kw={"wspace": 0.28})
     for ax, field, title, limits in [
-        (axes[0], "accuracy", "A   QA accuracy (28 questions)", (44, 72)),
-        (axes[1], "unnecessary_followup_rate", "B   Follow-ups on 14 clear queries", (-6, 106)),
+        (axes[0], "accuracy", "A   Accuracy (n = 28)", (44, 74)),
+        (axes[1], "unnecessary_followup_rate", "B   Extra asks (n = 14)", (-6, 112)),
     ]:
-        for i, (mk, (label, color, marker)) in enumerate(MODELS.items()):
+        for i, (mk, (_label, color, marker)) in enumerate(MODELS.items()):
             values = {r["method"]: r[field] * 100 for r in bundles[mk]["rq2_summary"]}
             ax.plot(x + (i - 1.5) * 0.17, [values[p] for p in policies], marker, color=color,
-                    ms=8, mec="white", mew=0.6, label=label if ax is axes[0] else None)
-        ax.set_xticks(x, ["Guess", "Always", "Guarded", "Grounded"], fontsize=11)
-        ax.set(ylim=limits, xlim=(-0.5, 3.5), ylabel="Rate (%)")
-        ax.set_title(title, loc="left", fontsize=12.5)
+                    ms=9.2, mec="white", mew=0.7, label=short_names[mk] if ax is axes[0] else None)
+        ax.set_xticks(x, ["Guess", "Always", "Guarded", "Grounded"], fontsize=11.5)
+        ax.tick_params(axis="y", labelsize=12.5)
+        ax.set(ylim=limits, xlim=(-0.5, 3.5))
+        ax.set_ylabel("Rate (%)", fontsize=13)
+        ax.set_title(title, loc="left", fontsize=13.5)
         ax.axvspan(1.53, 2.47, color=PAL["ochre_light"], alpha=0.27, lw=0, zorder=0)
         guarded = [100 * r[field] for mk in MODELS for r in bundles[mk]["rq2_summary"]
                    if r["method"] == "guarded_rewrite"]
-        ax.text(2, max(guarded) + .11 * (limits[1]-limits[0]),
-                f"{min(guarded):.1f}–{max(guarded):.1f}%", ha="center", weight="bold", fontsize=11.5,
+        ax.text(2, max(guarded) + .16 * (limits[1]-limits[0]),
+                f"{min(guarded):.1f}–{max(guarded):.1f}%", ha="center", weight="bold", fontsize=12.5,
                 color=PAL["ink"])
         ax.get_xticklabels()[2].set_weight("bold")
-    fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.51, 1.01), handlelength=1)
+    fig.legend(loc="lower center", ncol=4, bbox_to_anchor=(0.51, 1.01), handlelength=1, fontsize=12.5)
     save_fig(fig, "fig6_rq2_clarification")
 
 

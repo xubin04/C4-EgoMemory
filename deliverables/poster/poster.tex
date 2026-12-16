@@ -8,7 +8,10 @@
 
 \usepackage[hidelinks]{hyperref}
 \pagestyle{empty}
-\hypersetup{pdfauthor={Shaoyan Wang, Chen Wang, Bin Xu}}
+\hypersetup{
+  pdftitle={EgoMemory: Causal Episodic Memory and Guarded Clarification for Wearable Video Assistants},
+  pdfauthor={Shaoyan Wang, Chen Wang, Bin Xu}
+}
 \setlength{\parindent}{0pt}
 \definecolor{Paper}{HTML}{FFFFFF}
 \definecolor{Purple}{HTML}{6E359B}
@@ -43,37 +46,21 @@
 \begin{document}
 \noindent\begin{tikzpicture}[remember picture,overlay]
 \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
-% Feather motif within a double-lined shield.
-\begin{scope}[shift={(13,10)},y=1mm]
-  \path[fill=Purple,draw=Gold,line width=1pt] (-6,7)--(6,7)--(6,0)
-    ..controls (6,-4) and (3,-6)..(0,-7.5)
-    ..controls (-3,-6) and (-6,-4)..(-6,0)--cycle;
-  \draw[Parchment,line width=.45pt] (-5.3,6.3)--(5.3,6.3)--(5.3,0)
-    ..controls (5.3,-3.4) and (3,-5.3)..(0,-6.7)
-    ..controls (-3,-5.3) and (-5.3,-3.4)..(-5.3,0)--cycle;
-  \foreach \i in {0,1,2}{
-    \fill[Frame] (-.5,{-1.2-\i}) .. controls (-2,{2-\i}) and (-4,{1.5-\i}) ..
-    (-4.7,{5.5-1.75*\i}) ..controls (-3,{3-\i}) and (-.2,{3-\i})..cycle;
-    \fill[Frame] (.1,{-3-\i}) ..controls (2,{-1-\i}) and (4,{0-\i})..
-    (4.7,{3-1.75*\i}) ..controls (3,{1-\i}) and (.3,{.4-\i})..cycle;}
-  \draw[Frame,line width=1.5pt] (-.6,-4.7)..controls (-3,1) and (2,0)..(.5,3)
-    ..controls (0,4.6) and (1.6,5.4)..(2.4,4.6)--(3.8,4.3);
-  \fill[Paper] (1.7,4.55) circle (.25);
-\end{scope}
-\fill[Purple] (132,3) rectangle (420,17);
-\fill[Rule] (0,80) rectangle (420,81);
-\fill[Purple] (352,80) rectangle (420,81);
-\fill[Gray] (0,581) rectangle (153,594);
-\fill[Purple] (153,581) rectangle (420,594);
-\txt{west}{23}{7}{12}{Ink}{\textbf{The Chinese University of Hong Kong, Shenzhen}}
-\txt{west}{23}{13.5}{11.5}{Plum}{School of Data Science}
-\txt{center}{276}{10}{16}{Paper}{\textbf{CSC5051 / CSC6052 / MDS5110    Natural Language Processing    Track C4}}
+% Official CUHK-SZ crest and bilingual wordmark extracted from course poster template.
+\node[anchor=north west] at (8,4.8) {\includegraphics[width=90mm]{figures/cuhksz_logo.png}};
+\fill[Purple] (148,5) rectangle (412,17.5);
+\fill[Rule] (8,80) rectangle (412,81);
+\fill[Purple] (344,80) rectangle (412,81);
+\fill[Gray] (8,576) rectangle (155,588);
+\fill[Purple] (155,576) rectangle (412,588);
+\txt{west}{101}{11.3}{11.5}{Plum}{School of Data Science}
+\txt{center}{280}{11.3}{16}{Paper}{\textbf{CSC5051 / CSC6052 / MDS5110    Natural Language Processing    Track C4}}
 \txt{center}{210}{32}{34}{Ink}{\textbf{EgoMemory: Causal Episodic Memory and}}
 \txt{center}{210}{46}{34}{Ink}{\textbf{Guarded Clarification for Wearable Video Assistants}}
 \txt{center}{210}{60}{18}{Ink}{\textbf{Authors:} Shaoyan Wang, Chen Wang, Bin Xu}
 \txt{center}{210}{71}{16}{Slate}{\textbf{Student IDs:} [Shaoyan Wang ID], [Chen Wang ID], 226040604}
-\txt{center}{286.5}{587.5}{15}{Paper}{\textbf{Natural Language Processing at CUHK-SZ}}
-\txt{center}{76.5}{587.5}{15}{Paper}{\textbf{C4-EgoMemory}}
+\txt{center}{283.5}{582}{15}{Paper}{\textbf{Natural Language Processing at CUHK-SZ}}
+\txt{center}{81.5}{582}{15}{Paper}{\textbf{C4-EgoMemory}}
 
 \strip{12}{86}{260}{Causal episodic memory \& active readout}
 \plot{14}{99}{256}{fig_method_overview}
@@ -89,8 +76,8 @@
 \txt{west}{290}{154}{16}{Ink}{8B M3-Focus accuracy on Test-150}
 \txt{west}{290}{162}{16}{Ink}{+6.67 pts vs. 64-frame M1}
 \fill[Rule] (290,169) rectangle (402,169.4);
-\txt{west}{290}{180}{24}{Teal}{\textbf{2.1$\times$--4.6$\times$ fewer tokens}}
-\txt{west}{290}{190}{18}{Teal}{\textbf{3.0$\times$--6.5$\times$ lower median latency}}
+\txt{west}{290}{180}{24}{Teal}{\textbf{2.1$\boldsymbol{\times}$--4.6$\boldsymbol{\times}$ fewer tokens}}
+\txt{west}{290}{190}{18}{Teal}{\textbf{1.7$\boldsymbol{\times}$--6.5$\boldsymbol{\times}$ lower median latency}}
 \txt{west}{290}{200}{16}{Ink}{Across 4 VLMs from 2 model families}
 \fill[Rule] (290,207) rectangle (402,207.4);
 \txt{west}{290}{217}{26}{Plum}{\textbf{7.1\%--14.3\%}}
@@ -116,25 +103,25 @@
   \end{tabular*}};
 \txt{west}{14}{406}{16}{Navy}{\textbf{8B M3-Focus breaks even at 99.7 queries per video hour.}}
 
-\txt{west}{254}{323}{18}{Plum}{\textbf{When does a follow-up help?}}
-\txt{west}{254}{338}{16}{Ink}{C2 checks whether the question already identifies}
-\txt{west}{254}{348}{16}{Ink}{the object. It preserves the user's intent when it}
-\txt{west}{254}{358}{16}{Ink}{rewrites a question after clarification.}
-\txt{west}{254}{374}{16}{Ink}{C2 reaches 57.1\%--60.7\% accuracy on Test-28.}
-\txt{west}{254}{384}{16}{Ink}{Always asking drops 8B accuracy to 50.0\%.}
-\txt{west}{254}{406}{16}{Navy}{\textbf{On 4B, C2 misses 85.7\% of ambiguous requests.}}
+\txt{west}{254}{331}{18}{Plum}{\textbf{When does a follow-up help?}}
+\txt{west}{254}{344}{16}{Ink}{C2 checks lexical scope cues (timestamps, colors,}
+\txt{west}{254}{353}{16}{Ink}{ordinals) before asking, and verifies that rewrites}
+\txt{west}{254}{362}{16}{Ink}{preserve the original question intent.}
+\txt{west}{254}{376}{16}{Ink}{C2 reaches 57.1\%--60.7\% accuracy on Test-28.}
+\txt{west}{254}{385}{16}{Ink}{Always asking drops 8B accuracy to 50.0\%.}
+\txt{west}{254}{402}{16}{Navy}{\textbf{On 4B, C2 misses 85.7\% of ambiguous requests.}}
 
 \strip{12}{416}{256}{What the Camera Saw (Cropped Ego4D Keyframes)}
 \plot{14}{431}{252}{fig_qualitative_cases}
 \fill[Frame] (280,416) rectangle (408,416.8);
 \txt{west}{280}{425}{20}{Bronze}{\textbf{Where memory falls short}}
 \txt{west}{280}{438}{17}{Plum}{\textbf{Counting rapid events}}
-\txt{west}{280}{448}{16}{Ink}{All models hit 100\% of the relevant intervals,}
+\txt{west}{280}{448}{16}{Ink}{All models reach 100\% evidence coverage,}
 \txt{west}{280}{456}{16}{Ink}{yet counting accuracy ranged from 33.3\%}
-\txt{west}{280}{464}{16}{Ink}{to 53.3\% (n=15).}
-\txt{west}{280}{477}{17}{Plum}{\textbf{7-day recall on EgoLifeQA Jake-500}}
-\txt{west}{280}{487}{16}{Ink}{Using pre-extracted captions, recall reached}
-\txt{west}{280}{495}{16}{Ink}{55.2\% vs. the 31.4\% baseline.}
+\txt{west}{280}{464}{16}{Ink}{to 53.3\% (n=15; clip recall 47\%--60\%).}
+\txt{west}{280}{477}{17}{Plum}{\textbf{7-day QA on EgoLifeQA Jake-500}}
+\txt{west}{280}{487}{16}{Ink}{Using pre-extracted captions, QA accuracy}
+\txt{west}{280}{495}{16}{Ink}{reached 55.2\% vs. 31.4\% without evidence.}
 \fill[Rule] (280,505) rectangle (408,505.4);
 \linkqr{311}{qr_demo}{Live Demo \& Video}{https://xubin04.github.io/C4-EgoMemory/}
 \linkqr{377}{qr_github}{GitHub Code}{https://github.com/xubin04/C4-EgoMemory}

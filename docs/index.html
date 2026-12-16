@@ -37,7 +37,7 @@
   </div>
   <div class='findings'>
     <div><strong>60.0% <small>Test-150 accuracy</small></strong><span>8B M3-Focus vs. 53.3% M1</span></div>
-    <div><strong>2.1×–4.6× <small>fewer tokens</small></strong><span>3.0×–6.5× lower median latency</span></div>
+    <div><strong>2.1×–4.6× <small>fewer tokens</small></strong><span>1.7×–6.5× lower median latency</span></div>
     <div><strong class='green'>100% <small>causal validity</small></strong><span>No frames after the query</span></div>
     <div><strong>7.1%–14.3% <small>extra asks</small></strong><span>C2 on clear Test-28 questions</span></div>
   </div>
@@ -68,7 +68,7 @@
     <article><h3>Index completed clips</h3><p>Qwen3-VL-8B-Instruct captions each 30-second clip from 16 uniformly spaced frames.</p></article>
     <article><h3>Rank the evidence</h3><p>Reciprocal rank fusion (RRF) combines BM25 and Qwen3-Embedding-0.6B results before listwise reranking.</p></article>
     <article><h3>Focus the readout</h3><p>M3-Focus combines global context, retrieved clips and recent frames. It averages &lt;25 frames per query.</p></article>
-    <article><h3>Clarify selectively</h3><p>C2 checks lexical cues such as “round” before asking which object. A rewrite must preserve the original intent.</p></article>
+    <article><h3>Clarify selectively</h3><p>C2 checks lexical scope cues (timestamps, colors, ordinals) before asking, and verifies that rewrites keep the original intent.</p></article>
   </div>
 <div class='paper-grid'>
   <figure>

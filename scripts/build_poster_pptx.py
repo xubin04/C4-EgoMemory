@@ -66,6 +66,7 @@ def summary(canvas, rows, colors):
 
 def plain(label):
     return (label.replace(r"\%", "%").replace(r"\&", "&").replace("--", "–")
+            .replace(r"$\boldsymbol{\times}$", "×")
             .replace(r"$\times$", "×").replace(r"$\tau \leq$", "τ ≤")
             .replace(r"$\leq$", "≤").replace("$<$", "<"))
 
@@ -80,10 +81,7 @@ def main():
             r"^\\fill\[(\w+)\] \(([\d.]+),([\d.]+)\) rectangle \(([\d.]+),([\d.]+)\);", src, re.M):
         x, y, x2, y2 = [float(v)*MM for v in (x, y, x2, y2)]
         d.box(x, y, x2-x, y2-y, colors[name])
-    # Reuse the project's original geometric shield without rasterizing the wordmark.
-    with pymupdf.open(STEM.with_suffix(".pdf")) as pdf:
-        clip = pymupdf.Rect(6*MM, 2*MM, 20*MM, 18.5*MM)
-        d.s.add_picture(picture(pdf[0], clip, 720), Mm(6), Mm(2), Mm(14))
+    d.s.add_picture(str(FIG / "cuhksz_logo.png"), Mm(8), Mm(4.8), Mm(90))
     for x, y, width, title in re.findall(r"^\\strip{(\d+)}{(\d+)}{(\d+)}{(.+)}", src, re.M):
         x, y, w = [int(v)*MM for v in (x, y, width)]
         d.box(x, y, w, 12*MM, colors["Parchment"])
@@ -93,7 +91,7 @@ def main():
             r"^\\txt{(\w+)}{([\d.]+)}{([\d.]+)}{([\d.]+)}{(\w+)}{(.+)}$", src, re.M):
         x, y = float(xx), float(yy)
         width = min(x, 420-x)*2 if anchor == "center" else (
-            (132 if y < 20 else 242 if x < 242 else 408) - x)
+            (148 if y < 20 else 242 if x < 242 else 408) - x)
         label = plain(raw)
         strong = re.fullmatch(r"\\textbf{([^}]+)}(.*)", label)
         if strong:

@@ -4,7 +4,7 @@
 
 > **Research Question:** Can a strictly causal episodic memory index (`clip.end <= query_time`) match or beat 64-frame long-context video QA (`M1`) at a fraction of query tokens and latency, and when should a visual assistant ask a clarifying question instead of guessing or always asking?
 >
-> **Headline Result (Frozen Test-150, zero future leakage):** Evaluated across **4 VLMs from 2 model families** (`Qwen3-VL-4B/8B/30B-A3B` and `Google Gemma-3-12B-it`). On `Qwen3-VL-8B-Instruct`, **M3-Focus** reaches **60.00%** (90/150; 94.0% evidence hit) vs. **53.33%** `M1` (`2.1x` fewer tokens, `3.0x` lower median latency). On `Qwen3-VL-4B` (Edge), **M3-Focus** reaches **55.33%** vs. **46.00%** `M1` (`p = 0.0243`, surpassing 8B `M1`). On `Qwen3-VL-30B-A3B`, **M2-causal** hits **59.33%** vs. **49.33%** `M1` (`p = 0.0237`, `4.6x` fewer tokens). On cross-family **`Gemma-3-12B-it`**, **M3-Focus** reaches **50.00%** vs. **44.00%** `M1` (`6.5x` lower latency, `2.2x` fewer tokens). On paired `ambiguity_test` (`n=28`), `guarded_rewrite (C2)` keeps **57.1%–60.7%** accuracy across all 4 models while cutting unnecessary asks from `100%` to `7.1%–14.3%`. Counting remains the main limitation (`33.3%–53.3%` on `n=15`).
+> **Headline Result (Frozen Test-150, zero future leakage):** Evaluated across **4 VLMs from 2 model families** (`Qwen3-VL-4B/8B/30B-A3B` and `Google Gemma-3-12B-it`). On `Qwen3-VL-8B-Instruct`, **M3-Focus** reaches **60.00%** (90/150; 94.0% evidence hit) vs. **53.33%** `M1` (`2.1x` fewer tokens, `3.0x` lower median latency; across all 4 VLMs, `2.1x–4.6x` fewer tokens and `1.7x–6.5x` lower median latency). On `Qwen3-VL-4B` (Edge), **M3-Focus** reaches **55.33%** vs. **46.00%** `M1` (`p = 0.0243`, surpassing 8B `M1` at `1.7x` lower latency). On `Qwen3-VL-30B-A3B`, **M2-causal** hits **59.33%** vs. **49.33%** `M1` (`p = 0.0237`, `4.6x` fewer tokens). On cross-family **`Gemma-3-12B-it`**, **M3-Focus** reaches **50.00%** vs. **44.00%** `M1` (`6.5x` lower latency, `2.2x` fewer tokens). On paired `ambiguity_test` (`n=28`), `guarded_rewrite (C2)` keeps **57.1%–60.7%** accuracy across all 4 models while cutting unnecessary asks from `100%` to `7.1%–14.3%`. Counting remains the main limitation (`33.3%–53.3%` on `n=15`).
 
 ## Frozen Test-150 Summary (4 Models across 2 Families, `temporal_validity = 100%`)
 
@@ -27,20 +27,29 @@ Memory bank built once with `Qwen/Qwen3-VL-8B-Instruct` over 25 videos (`3.2526 
 
 ### Environment & Reproduction Commands
 
-Tested with Python 3.12, `vllm 0.35.0`, `torch 2.14.0`, `transformers 5.25.1`, `Qwen/Qwen3-Embedding-0.6B` (dense embeddings), and OpenAI-compatible local `vLLM` endpoints (`--base-url`).
+Tested with Python 3.12, `vllm 0.35.0`, `torch 2.14.0`, `transformers 5.25.1`, `Qwen/Qwen3-Embedding-0.6B` (dense embeddings), and OpenAI-compatible local `vLLM` endpoints (`--provider local --base-url ...`). First download `data_qaEgo4D/` (the 25 Test-150 `.mp4` videos and JSON annotations) from the [Google Drive dataset folder](https://drive.google.com/drive/folders/1qDjrVR6OmIt0hFpOwX9HNdNiGMwKWwpv).
 
 ```bash
-# 1. Build memory (398 clips) + run frozen Test-150 (RQ1)
-python scripts/evaluate.py groundvqa --qa-json data_qaEgo4D/test/groundvqa-c4-short-test-150.json --memory-dir results/groundvqa/test/8b/memory --output-dir results/groundvqa/test/8b/rq1 --methods M0,M1,M2-text,M2,M2-causal,M3-Focus-no-rerank,M3-Focus --embedding-model Qwen/Qwen3-Embedding-0.6B --use-rerank --model Qwen/Qwen3-VL-8B-Instruct --base-url http://127.0.0.1:8150/v1
+# 1. Build causal memory bank (398 native 30s clips across 25 Test-150 videos)
+python scripts/build_memory.py manifest --qa-json data_qaEgo4D/test/groundvqa-c4-short-test-150.json --split test --video-root data_qaEgo4D/test --output results/groundvqa/test/8b/memory/clip_manifest.jsonl
+python scripts/build_memory.py caption --qa-json data_qaEgo4D/test/groundvqa-c4-short-test-150.json --data-root data_qaEgo4D/test --manifest results/groundvqa/test/8b/memory/clip_manifest.jsonl --output-dir results/groundvqa/test/8b/memory --image-max-side 640 --provider local --model Qwen/Qwen3-VL-8B-Instruct --base-url http://127.0.0.1:8150/v1
+python scripts/build_memory.py hierarchy --memory-dir results/groundvqa/test/8b/memory --provider local --model Qwen/Qwen3-VL-8B-Instruct --base-url http://127.0.0.1:8150/v1
 
-# 2. Run paired Ambiguity Test-28 (RQ2)
-python scripts/run_clarify_and_count.py ambiguity-eval --cases-json data_qaEgo4D/test/ambiguity_test.json --output-dir results/groundvqa/test/8b/rq2 --model Qwen/Qwen3-VL-8B-Instruct --base-url http://127.0.0.1:8150/v1
+# 2. Run Frozen Test-150 (RQ1)
+python scripts/evaluate.py groundvqa --qa-json data_qaEgo4D/test/groundvqa-c4-short-test-150.json --memory-dir results/groundvqa/test/8b/memory --output-dir results/groundvqa/test/8b/rq1 --methods M0 M1 M2-text M2 M2-causal M3-Focus-no-rerank M3-Focus --semantic-retrieval --emb-provider local --emb-model Qwen/Qwen3-Embedding-0.6B --emb-base-url http://127.0.0.1:8151/v1 --provider local --model Qwen/Qwen3-VL-8B-Instruct --base-url http://127.0.0.1:8150/v1
 
-# 3. Recompute statistical tests, lookback/counting breakdowns, 6 figures & demo export (no GPU needed)
+# 3. Run paired Ambiguity Test-28 (RQ2)
+python scripts/run_clarify_and_count.py ambiguity-eval --qa-json data_qaEgo4D/test/ambiguity_test.json --video-root data_qaEgo4D/test --output-dir results/groundvqa/test/8b/rq2 --provider local --model Qwen/Qwen3-VL-8B-Instruct --base-url http://127.0.0.1:8150/v1
+
+# 4. Recompute statistical tests, lookback/counting breakdowns, 6 figures & demo export (no GPU needed)
 python scripts/build_final_artifacts.py
 ```
 
 ---
+
+## Historical Development & Pilot Logs (Superseded by Frozen Test-150 Above)
+
+> **Note:** Sections below preserve early milestone logs (`dev-20`, `dev-149`, and `DAY1 10-question pilot`) for provenance. All headline conclusions, tables, poster figures, and the final report use the **Frozen Test-150 & Ambiguity Test-28** evaluation summarized at the top of this README.
 
 **A+C 开发集更新** · [时间戳记忆的抽帧与查询成本对照](reports/AC_FOCUS.md) · [复现实验](docs/AC_FOCUS_RUN.md) · [脱敏结果](results/ac_focus)
 
@@ -58,7 +67,7 @@ python scripts/build_final_artifacts.py
 
 **M2-Official** · [20 题实验报告与图表](reports/M2_OFFICIAL_DEV.md) · [官方 EgoRAG 接入和租卡运行步骤](docs/M2_OFFICIAL_RUN.md)
 
-面向课程 Track C4 的三人完整项目仓库。当前首批提交集中交付 **A（视频片段索引）+ C（分层检索与问答）**，并预留了 B（记忆构建）和 D（演示/系统集成）的协作接口与分支规范。
+早期开发里程碑仓库记录（已由上方 Frozen Test-150 终版全量接续）：面向课程 Track C4 的三人完整项目仓库。早先首批提交集中交付 **A（视频片段索引）+ C（分层检索与问答）**，现已完成全部 4 模型 Test-150 与 Test-28 评测及网页/海报/报告交付。
 
 面向课程 C4 EgoMemory 项目的 A（视频索引）与 C（检索问答）模块。实现以
 [EgoLife / EgoButler](https://arxiv.org/abs/2503.03803) 为主要方法参考：
@@ -88,10 +97,10 @@ python scripts/build_final_artifacts.py
 
 ## 实测结果
 
-### 最新 GroundVQA / Ego4D 短视频数据
+### 早期开发集快照（Superseded Dev-20 / Pilot 记录）
 
-权威数据为 `data/qaego4d`：开发集 20 题、测试集 149 题，共 28 个视频、
-3.5881 小时和 433 个原生 30 秒片段。根目录 150 题 JSON 是旧版本。
+早先开发期数据使用 `data/qaego4d`（开发集 20 题、早期 149 题版本，共 28 个视频、
+3.5881 小时和 433 个原生 30 秒片段；测试集后已重整并冻结为上方的 `Test-150` 正式评测集）。
 
 | 方法 | Answer Accuracy | Evidence Hit / Recall@3 | Temporal Validity | Tokens/query |
 |---|---:|---:|---:|---:|
@@ -99,9 +108,9 @@ python scripts/build_final_artifacts.py
 | M1 | 55% | 60%* | 100% | 14,111 |
 | M2 | **60%** | 50% | 100% | 18,751 |
 
-最终实验统一使用硅基流动 `Qwen/Qwen3-VL-8B-Instruct`：41/41 个片段用约
+该早先 Dev-20 阶段实验使用硅基流动 `Qwen/Qwen3-VL-8B-Instruct`：41/41 个片段用约
 1 FPS 连续观察建库成功，所有回答请求成功。`*` M1 使用 64 个点帧，不能与
-Top-3 clip 严格等价比较。测试集 149 题保持未运行，不参与调参。
+Top-3 clip 严格等价比较。早期 149 题版本当时保持未运行，不参与调参；终版 4 模型实验已迁移至本地 OpenAI-compatible `vLLM` 完成。
 完整说明见
 [EgoLife 方法复现与数据整改报告](reports/EgoLife论文方法复现与数据整改报告_2026-12-12.md)。
 
@@ -203,14 +212,15 @@ C 模块只依赖三个稳定文件：
 
 详细字段、合并方式与分支流程见 [同学接入指南](docs/INTEGRATION_GUIDE.md)。
 
-## 结果与说明
+## 历史过程归档与参考文档
 
-- [最新 EgoLife 方法复现与数据整改报告](reports/EgoLife论文方法复现与数据整改报告_2026-12-12.md)
+- [历史 EgoLife 方法复现与数据整改报告](reports/EgoLife论文方法复现与数据整改报告_2026-12-12.md)
 - [旧版 GroundVQA 结果报告](reports/GroundVQA_新增数据AC评估与数据改进报告.md)
 - [数据审计与改进建议](reports/数据审计与改进建议.md)
 - [迁移审计与函数映射](docs/AC_EGOLIFE_MIGRATION_PLAN.md)
-- [最新实验汇总 CSV](results/groundvqa/dev/paper_method_v3/evaluation/summary/experiment_summary.csv)
-- [最新 M2 成本统计](results/groundvqa/dev/paper_method_v3/evaluation/m2/cost_metrics.json)
+- [Frozen Test-150 汇总 JSON](results/groundvqa/test/analysis_summary.json)（终版权威数据）
+- [早期 Dev-20 汇总 CSV](results/groundvqa/dev/paper_method_v3/evaluation/summary/experiment_summary.csv)
+- [早期 Dev-20 M2 成本统计](results/groundvqa/dev/paper_method_v3/evaluation/m2/cost_metrics.json)
 - [项目上下文](PROJECT_CONTEXT.md)
 
 ## 致谢与数据来源

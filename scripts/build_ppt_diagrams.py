@@ -221,8 +221,8 @@ def cases(d):
     t(710, 207, 241, "Long or round?", 19, PLUM, True)
     t(710, 234, 241, "8B asks which piece.", 17)
     t(710, 275, 241, "Clear: “round piece”", 18, NAVY, True)
-    t(710, 303, 241, "4B C2: 0 extra turns", 17, GREEN, True)
-    t(710, 331, 241, "8B C2: 1 extra turn", 17)
+    t(710, 303, 241, "4B: skips both cases", 17, GREEN, True)
+    t(710, 331, 241, "8B: asks on both", 17)
     for i, (key, label) in enumerate([("125s_cables", "125 s"), ("128s_wire1", "127.8 s"), ("129s_wire2", "129.4 s")]):
         x = 284 + i * 136
         d.photo(key, x, 380, 131, 111)
@@ -230,7 +230,7 @@ def cases(d):
     t(710, 387, 238, "8B: 2 wires", 21, "99453E", True)
     t(710, 415, 238, "Gold: 3 wires", 18, INK, True)
     t(710, 455, 241, "M3-Focus   /   n = 15", 17, NAVY, True)
-    t(710, 482, 240, "100% interval hits", 17)
+    t(710, 482, 240, "100% evidence coverage", 17)
     t(710, 509, 245, "33.3–53.3% accuracy", 17, INK, True)
 
 

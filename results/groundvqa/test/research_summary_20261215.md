@@ -1,5 +1,7 @@
 # C4-EgoMemory Multi-Model Exploration & Frozen Benchmark Synthesis (2026-12-15)
 
+> **Historical Pre-Freeze Snapshot:** Superseded by [`analysis_summary.json`](analysis_summary.json) and the final report/README (e.g., frozen `4B M3-Focus-no-rerank` accuracy is `54.00%`, median latency `1,405 ms`).
+
 - Test set: 25 videos, 150 questions (counting: 15, non-counting: 135), 3.2526 video hours, 398 native 30s clips
 
 ## 1. Memory Construction Cost (Shared Test Bank, Qwen/Qwen3-VL-8B-Instruct, 16 frames/clip @ 640px)

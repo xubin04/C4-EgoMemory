@@ -140,7 +140,7 @@ def retrieval():
         label(im, x+26, 918, f"{row['avg_query_tokens']:,.0f} tok    /    "
               f"{row['median_latency_ms']/1000:.2f} s", 34, INK, "seguisb")
     scene.reveal(12, (90, 968, 1820, 1030))
-    label(im, 90, 993, "M3-Focus uses 2.1× fewer tokens and answers 3.0× faster.", 34, TEAL)
+    label(im, 90, 993, "On 8B, M3-Focus cuts tokens 2.1× and latency 3.0× (best readout: 1.7×–6.5× faster across 4 VLMs).", 31, TEAL)
     return scene
 
 
@@ -173,8 +173,8 @@ def clarify():
             (3, 122, 792, "Which piece?", INK),
             (5, 122, 858, "“The long one.”     On the board.", TEAL),
             (1, 1007, 722, "Clear   /   “the round piece”", BLUE),
-            (7, 1007, 792, "The lexical guard keeps the question.", INK),
-            (9, 1007, 858, "On the counter.     0 extra turns on 4B", TEAL)]:
+            (7, 1007, 792, "4B skips both questions; 8B asks on both.", INK),
+            (9, 1007, 858, "Precision–coverage trade-off by model scale", TEAL)]:
         scene.reveal(at, (x, y-32, x+813, y+32))
         label(im, x, y, line, 36, color, width=813)
     scene.reveal(12, (80, 922, 1840, 1034))
@@ -230,7 +230,7 @@ def counting():
         label(im, x+31, 362, name[:3]+" s", 31, WHITE)
     label(im, 90, 813, "3 pickups in 3 seconds. The 8B model counted two.", 49)
     scene.reveal(2, (80, 870, 1840, 1010))
-    label(im, 90, 931, "Counting (n=15)   /   100% interval coverage   /   33.3%–53.3% accuracy", 41, TEAL)
+    label(im, 90, 931, "Counting (n=15)   /   100% evidence coverage   /   33.3%–53.3% accuracy", 40, TEAL)
     return scene
 
 

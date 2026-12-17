@@ -32,24 +32,23 @@
 \begin{document}
 \noindent\begin{tikzpicture}[remember picture,overlay]
 \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
-% Official CUHK-SZ course-poster frame.
-\node[anchor=north west] at (8,4.8) {\includegraphics[width=90mm]{figures/cuhksz_logo.png}};
-\fill[Purple] (148,5) rectangle (412,17.5);
-\labeltxt{101}{11.3}{11.5}{Plum}{School of Data Science}
-\centertext{280}{11.3}{15.5}{White}{\textbf{CSC5051 / CSC6052 / MDS5110 $\cdot$ Natural Language Processing $\cdot$ Track C4}}
-\centertext{210}{32}{33}{Ink}{\textbf{EgoMemory: Causal Episodic Memory and}}
-\centertext{210}{46}{33}{Ink}{\textbf{Guarded Clarification for Wearable Video Assistants}}
-\centertext{210}{60}{18}{Ink}{\textbf{Authors:} Shaoyan Wang, Chen Wang, Bin Xu}
-\centertext{210}{71}{16}{Ink}{\textbf{Group 136 $\cdot$ Student IDs:} 226040446, 226040633, 226040604}
+% Official CUHK-SZ course-poster frame aligned to official slide template.
+\node[anchor=north west] at (8,4.2) {\includegraphics[width=92mm]{figures/cuhksz_logo.png}};
+\fill[Purple] (112,0) rectangle (420,16.5);
+\centertext{266}{8.25}{15.5}{White}{\textbf{CSC5051 / CSC6052 / MDS5110 $\cdot$ Natural Language Processing $\cdot$ Track C4 $\cdot$ Group 136}}
+\centertext{210}{30.5}{33}{Ink}{\textbf{EgoMemory: Causal Episodic Memory and}}
+\centertext{210}{44.5}{33}{Ink}{\textbf{Guarded Clarification for Wearable Video Assistants}}
+\centertext{210}{59}{18}{Ink}{\textbf{Authors:} Shaoyan Wang, Chen Wang, Bin Xu}
+\centertext{210}{70}{16.5}{Ink}{\textbf{Student IDs:} 226040446, 226040633, 226040604}
 \fill[Rule] (8,80) rectangle (412,81);
 \fill[Purple] (344,80) rectangle (412,81);
-\fill[Gray] (8,576) rectangle (155,588);
-\fill[Purple] (155,576) rectangle (412,588);
-\centertext{81.5}{582}{15}{White}{\textbf{C4-EgoMemory}}
-\centertext{283.5}{582}{15}{White}{\textbf{Natural Language Processing at CUHK-SZ}}
+\fill[Gray] (0,581) rectangle (155,594);
+\fill[Purple] (155,581) rectangle (420,594);
+\centertext{77.5}{587.5}{15}{White}{\textbf{Group 136 $\cdot$ C4-EgoMemory}}
+\centertext{287.5}{587.5}{15}{White}{\textbf{NLP Course of CUHK-SZ}}
 
 % Cool mist body canvas strictly between the official header and footer.
-\fill[Mist] (8,82) rectangle (412,574);
+\fill[Mist] (8,82) rectangle (412,576);
 
 % Band 1: Four-metric KPI ribbon.
 \fill[Plum,rounded corners=2.2mm] (10,84) rectangle (410,106);
@@ -66,32 +65,37 @@
 % Band 2: Problem, Algorithm & Setup (Card 01) + Dual-Path Architecture (Card 02).
 \card{10}{110}{139}{274}
 \head{10}{110}{139}{121}
-\labeltxt{15}{115.5}{16.5}{White}{\textbf{01 \enspace Problem, Algorithm \& Setup}}
+\labeltxt{15}{115.5}{16.5}{White}{\textbf{01 \enspace Introduction \& Formulation}}
 \parabox{15}{123.5}{119}{10.8}{Ink}{\textbf{\textcolor{Plum}{Why Causal Memory?}} Uniform 64f (M1) spends 12.5k--17.5k tokens yet floods VLMs with distractors; captions alone (M2-text) tie 1-frame M0 (45.3\%) by losing visual detail.}
 \node[anchor=center] at (43,149) {\includegraphics[width=54mm,height=22mm,keepaspectratio]{figures/smart_glasses_pov.png}};
 \node[anchor=center] at (106,149) {\includegraphics[width=54mm,height=22mm,keepaspectratio]{figures/causal_memory_motif.png}};
-\centertext{43}{165}{12}{Plum}{$F(t)=\{\,\tau\mid 0\leq\tau\leq t\,\}$}
+\centertext{43}{165}{12}{Plum}{$\mathsf{F}(t)=\{\,\tau\mid 0\leq\tau\leq t\,\}$}
 \centertext{43}{171.5}{10.5}{Slate}{Visible frames (with active tail)}
 \centertext{106}{165}{12}{Teal}{$\mathsf{Eligible}(t)=\{\,c\mid c.\mathsf{end}\leq t\,\}$}
 \centertext{106}{171.5}{10.5}{Slate}{Completed 30s clips only}
-\draw[Border,line width=.5pt] (15,176.5) -- (134,176.5);
-\draw[Border,line width=1.1pt] (20,181) -- (129,181);
+\draw[Border,line width=.5pt] (15,176) -- (134,176);
+\foreach \x in {33,74.5,116} {\fill[White!95!Mist,rounded corners=1.2mm,draw=Border,line width=.45pt] (\x-18,181) rectangle (\x+18,210);}
 \foreach \x/\c/\n/\t/\body in {
-  34/Plum/1/Index/{8B captions · 30s clips from 16f\\648k tok/h · 1.3 MB},
-  75/Purple/2/Hybrid RRF/{BM25 + Qwen3-Emb\\RRF $1/(60+r)$\\Rerank top-8 $\rightarrow$ 3},
+  33/Plum/1/Index/{8B captions · 30s clips from 16f\\648k tok/h · 1.3 MB},
+  74.5/Purple/2/Hybrid RRF/{BM25 + Qwen3-Emb\\RRF $1/(60+r)$\\Rerank top-8 $\rightarrow$ 3},
   116/Teal/3/Focus Budget/{6 global + 3$\times$5 clip\\+ 7 tail (last 35s)\\$<$25f total (max 27)}
 } {
   \fill[\c] (\x,181) circle (3mm);
   \centertext{\x}{181}{10.5}{White}{\textbf{\n}}
   \centertext{\x}{188.5}{10.8}{\c}{\textbf{\t}}
-  \node[anchor=north,text width=35mm,align=center,text=Ink,font=\sffamily\sz{10.5bp}{12.5bp}] at (\x,193) {\body};
+  \node[anchor=north,text width=34mm,align=center,text=Ink,font=\sffamily\sz{10.2bp}{12.2bp}] at (\x,193) {\body};
 }
-\draw[Plum,line width=1.0pt,-{Stealth[length=2mm]}] (46,181) -- (61,181);
-\draw[Plum,line width=1.0pt,-{Stealth[length=2mm]}] (89,181) -- (104,181);
+\draw[Plum,line width=1.0pt,-{Stealth[length=1.8mm]}] (51.2,195.5) -- (56.3,195.5);
+\draw[Plum,line width=1.0pt,-{Stealth[length=1.8mm]}] (92.7,195.5) -- (97.8,195.5);
 \fill[PalePlum,rounded corners=1.5mm] (14,214) rectangle (135,241);
 \fill[Plum,rounded corners=.6mm] (14,214) rectangle (15.8,241);
 \labeltxt{19}{217.5}{11.2}{Plum}{\textbf{Key Takeaways}}
-\parabox{19}{221.5}{113}{10.0}{Ink}{\textbf{Causal focus beats 64f M1} on all 4 VLMs ($+$6.0 to $+$10.0 pts).\\[0.9mm]\textbf{30B-A3B (3B active MoE)} matches 8B dense (89 vs.\ 90/150) at 0.85s.\\[0.9mm]\textbf{Scope guard (C2)} cuts unnecessary asks 86\%--93\%.}
+\fill[Plum] (20,224.2) circle (.85mm);
+\fill[Teal] (20,230.4) circle (.85mm);
+\fill[Plum] (20,236.6) circle (.85mm);
+\labeltxt{22.6}{224.2}{9.9}{Ink}{\textbf{Causal focus beats 64f M1} on all 4 VLMs ($+$6.0 to $+$10.0 pts).}
+\labeltxt{22.6}{230.4}{9.9}{Ink}{\textbf{30B-A3B (3B active MoE)} matches 8B dense (89 vs.\ 90) at 0.85s.}
+\labeltxt{22.6}{236.6}{9.9}{Ink}{\textbf{Scope guard (C2)} cuts unnecessary asks 86\%--93\%.}
 \fill[PaleTeal,rounded corners=1.5mm] (14,245) rectangle (135,269);
 \labeltxt{18}{248.2}{11.2}{Teal}{\textbf{Frozen Evaluation Setup (temp = 0)}}
 \draw[Teal!45,line width=.5pt] (55,253) -- (55,266.5);
@@ -105,15 +109,15 @@
 
 \card{143}{110}{410}{274}
 \head{143}{110}{410}{121}
-\labeltxt{148}{115.5}{16.5}{White}{\textbf{02 \enspace Causal retrieval \& focused readout}}
+\labeltxt{148}{115.5}{16.5}{White}{\textbf{02 \enspace Methodology: Causal Retrieval \& Focused Readout}}
 \node[anchor=center] at (276.5,197.5) {\includegraphics[width=259mm,height=147mm,keepaspectratio]{figures/fig_method_overview.pdf}};
 
 % Band 3: Quantitative Pareto + 8B Ablation (Card 03) & Selective Clarification (Card 04).
 \card{10}{279}{248}{431}
 \head{10}{279}{248}{290}
-\labeltxt{15}{284.5}{16.5}{White}{\textbf{03 \enspace Multi-Scale \& Cross-Family Pareto $\cdot$ Test-150}}
+\labeltxt{15}{284.5}{16.5}{White}{\textbf{03 \enspace Results: Multi-Scale \& Cross-Family Pareto $\cdot$ Test-150}}
 \node[anchor=north west] at (15,292) {\includegraphics[width=228mm,height=58mm,keepaspectratio]{figures/poster_pareto.pdf}};
-\fill[PaleTeal,rounded corners=.8mm] (15,366.3) rectangle (243,372.0);
+\fill[PaleTeal,rounded corners=.8mm] (15,366.6) rectangle (243,372.3);
 \node[anchor=north west] at (15,352.5) {%
   \sffamily\sz{11.0bp}{12.8bp}\color{Ink}\setlength{\tabcolsep}{1.0mm}%
   \renewcommand{\arraystretch}{1.12}%
@@ -127,27 +131,27 @@
   Gemma-3-12B & M3-Focus & 44.00 $\rightarrow$ \textbf{50.00} & +6.00 & 94.67 & 7.9k (2.2$\times$) & 26.10s (6.5$\times$)\\
   \bottomrule
   \end{tabular*}};
-\node[anchor=north west,text=Slate,font=\sffamily\sz{9.4bp}{11bp}] at (15,389.5) {*McNemar $p<0.05$ vs.\ M1. 30B-A3B is a 3B-active MoE: matches 8B dense within 1/150 QA (89 vs.\ 90) at 5.4$\times$ lower latency (0.85s vs.\ 4.58s).};
+\node[anchor=north west,text=Slate,font=\sffamily\sz{9.4bp}{11bp}] at (15,389.5) {*McNemar $p<0.05$ vs.\ M1 $\cdot$ 30B-A3B (3B-active MoE) matches 8B dense within 1/150 QA (89 vs.\ 90) at 5.4$\times$ lower latency (0.85s vs.\ 4.58s).};
 \node[anchor=north west] at (15,396.5) {\includegraphics[width=228mm,height=31mm,keepaspectratio]{figures/poster_ablation.pdf}};
 
 \card{252}{279}{410}{431}
 \head{252}{279}{410}{290}
 \labeltxt{257}{284.5}{16.5}{White}{\textbf{04 \enspace Selective Clarification $\cdot$ Test-28}}
-\node[anchor=center] at (331,316.5) {\includegraphics[width=148mm,height=47mm,keepaspectratio]{figures/fig6_rq2_clarification.pdf}};
+\node[anchor=center] at (331,316.5) {\includegraphics[width=148mm,height=47mm,keepaspectratio]{figures/poster_clarification.pdf}};
 \fill[PaleTeal,rounded corners=1.5mm] (257,344) rectangle (405,369);
-\fill[White,rounded corners=.8mm,draw=Teal!35,line width=.4pt] (259,351) rectangle (282,362);
-\fill[White,rounded corners=.8mm,draw=Teal!35,line width=.4pt] (287,351) rectangle (323,362);
-\fill[White,rounded corners=.8mm,draw=Teal!35,line width=.4pt] (347,346) rectangle (403,354.5);
-\fill[White,rounded corners=.8mm,draw=Teal!35,line width=.4pt] (327,359) rectangle (353,367);
-\fill[White,rounded corners=.8mm,draw=Teal!35,line width=.4pt] (357,359) rectangle (381,367);
-\fill[White,rounded corners=.8mm,draw=Teal!35,line width=.4pt] (385,359) rectangle (403,367);
+\fill[White,rounded corners=.8mm,draw=Teal!40,line width=.45pt] (259,351) rectangle (282,362);
+\fill[Teal!16,rounded corners=.8mm,draw=Teal!70,line width=.6pt] (287,351) rectangle (323,362);
+\fill[PalePlum,rounded corners=.8mm,draw=Plum!45,line width=.45pt] (347,346) rectangle (403,354.5);
+\fill[White,rounded corners=.8mm,draw=Teal!45,line width=.45pt] (327,359) rectangle (353,367);
+\fill[White,rounded corners=.8mm,draw=Teal!45,line width=.45pt] (357,359) rectangle (381,367);
+\fill[Teal,rounded corners=.8mm] (385,359) rectangle (403,367);
 \centertext{270.5}{356.5}{9.8}{Teal}{\textbf{Query + 24f}}
 \centertext{305}{355}{9.8}{Teal}{\textbf{Scope cue?}}
 \centertext{305}{359}{9.0}{Slate}{time / color / ordinal}
-\centertext{375}{350.25}{9.8}{Teal}{\textbf{Yes · Answer directly}}
+\centertext{375}{350.25}{9.8}{Plum}{\textbf{Yes · Answer directly}}
 \centertext{340}{363}{9.8}{Teal}{\textbf{No · Ask once}}
 \centertext{369}{363}{9.8}{Teal}{\textbf{Intent check}}
-\centertext{394}{363}{9.8}{Teal}{\textbf{Rewrite}}
+\centertext{394}{363}{9.8}{White}{\textbf{Rewrite}}
 \draw[Teal,line width=.8pt,-{Stealth[length=1.6mm]}] (282,356.5) -- (287,356.5);
 \draw[Teal,line width=.8pt,-{Stealth[length=1.6mm]}] (323,356.5) -- (334,356.5) -- (334,350.25) -- (347,350.25);
 \draw[Teal,line width=.8pt,-{Stealth[length=1.6mm]}] (323,356.5) -- (323,363) -- (327,363);
@@ -175,7 +179,7 @@
 % Band 4: Qualitative examples (Card 05) + Diagnostics, Scaling, Privacy & QRs (Card 06).
 \card{10}{436}{226}{570}
 \head{10}{436}{226}{447}
-\labeltxt{15}{441.5}{16.5}{White}{\textbf{05 \enspace Qualitative evidence from Ego4D}}
+\labeltxt{15}{441.5}{16.5}{White}{\textbf{05 \enspace Qualitative Evidence from Ego4D}}
 \node[anchor=center] at (118,508.5) {\includegraphics[width=206mm,height=117mm,keepaspectratio]{figures/fig_qualitative_cases.pdf}};
 
 \card{230}{436}{410}{570}
@@ -184,11 +188,13 @@
 \node[anchor=north west] at (235,450) {\includegraphics[width=170mm,height=70mm,keepaspectratio]{figures/poster_diagnostics.pdf}};
 \fill[PaleTeal,rounded corners=1.5mm] (235,524) rectangle (327,566);
 \labeltxt{239}{529.5}{11.5}{Teal}{\textbf{Privacy \& Reproducibility}}
-\parabox{239}{536.5}{84}{10.4}{Ink}{Browser demo capped at causal wall $t$.\\[1.2mm]Zero video upload; text-only repo logs.\\[1.2mm]Frozen \texttt{temp=0} vLLM runs (4 VLMs).\\[1.2mm]Code, scripts \& logs open-sourced.}
-\node[anchor=north west] at (332,524) {\href{https://xubin04.github.io/C4-EgoMemory/}{\includegraphics[width=34mm,height=34mm]{figures/qr_demo.png}}};
-\node[anchor=north west] at (371,524) {\href{https://github.com/xubin04/C4-EgoMemory}{\includegraphics[width=34mm,height=34mm]{figures/qr_github.png}}};
-\centertext{349}{562.5}{10.5}{Plum}{\textbf{Live Demo \& Video}}
-\centertext{388}{562.5}{10.5}{Plum}{\textbf{GitHub Code}}
+\parabox{239}{536.5}{84}{10.4}{Ink}{\textcolor{Teal}{$\bullet$}\enspace Browser demo capped at causal wall \textit{t}.\\[1.2mm]\textcolor{Teal}{$\bullet$}\enspace Zero video upload; text-only repo logs.\\[1.2mm]\textcolor{Teal}{$\bullet$}\enspace Frozen temp=0 vLLM runs (4 VLMs).\\[1.2mm]\textcolor{Teal}{$\bullet$}\enspace Code, scripts \& logs open-sourced.}
+\fill[White,rounded corners=1.4mm,draw=Border,line width=.55pt] (331.5,523.5) rectangle (366.5,558.5);
+\fill[White,rounded corners=1.4mm,draw=Border,line width=.55pt] (370.5,523.5) rectangle (405.5,558.5);
+\node[anchor=center] at (349,541) {\href{https://xubin04.github.io/C4-EgoMemory/}{\includegraphics[width=32mm,height=32mm]{figures/qr_demo.png}}};
+\node[anchor=center] at (388,541) {\href{https://github.com/xubin04/C4-EgoMemory}{\includegraphics[width=32mm,height=32mm]{figures/qr_github.png}}};
+\centertext{349}{563}{10.5}{Plum}{\textbf{EgoMemory Demo}}
+\centertext{388}{563}{10.5}{Plum}{\textbf{EgoMemory GitHub}}
 \end{scope}
 \end{tikzpicture}
 \end{document}

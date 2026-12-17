@@ -163,28 +163,27 @@ def build():
     deck.slide_width, deck.slide_height = Mm(420), Mm(594)
     p = Poster(deck.slides.add_slide(deck.slide_layouts[6]).shapes)
 
-    # Official CUHK-SZ course header & footer shell.
-    p.image("cuhksz_logo.png", 8, 4.8, 90)
-    p.box(148, 5, 264, 12.5, PURPLE)
-    p.text(101, 7.3, 47, 8, "School of Data Science", 11.5, PLUM)
-    p.text(150, 7.3, 260, 8,
-           "CSC5051 / CSC6052 / MDS5110 · Natural Language Processing · Track C4",
+    # Official CUHK-SZ course header & footer shell aligned to template slide.
+    p.image("cuhksz_logo.png", 8, 4.2, 92)
+    p.box(112, 0, 308, 16.5, PURPLE)
+    p.text(114, 3.8, 304, 9,
+           "CSC5051 / CSC6052 / MDS5110 · Natural Language Processing · Track C4 · Group 136",
            15.5, WHITE, True, "center")
-    p.text(30, 22, 360, 31,
+    p.text(30, 19.5, 360, 31,
            "EgoMemory: Causal Episodic Memory and\nGuarded Clarification for Wearable Video Assistants",
            32, INK, True, "center", wrap=True)
-    p.text(30, 55, 360, 10, "Authors: Shaoyan Wang, Chen Wang, Bin Xu", 18, INK, True, "center")
-    p.text(30, 66, 360, 9, "Group 136 · Student IDs: 226040446, 226040633, 226040604",
-           16, INK, True, "center")
+    p.text(30, 54, 360, 9.5, "Authors: Shaoyan Wang, Chen Wang, Bin Xu", 18, INK, True, "center")
+    p.text(30, 65.5, 360, 9, "Student IDs: 226040446, 226040633, 226040604",
+           16.5, INK, True, "center")
     p.box(8, 80, 404, 1, RULE)
     p.box(344, 80, 68, 1, PURPLE)
-    p.box(8, 576, 147, 12, GRAY)
-    p.box(155, 576, 257, 12, PURPLE)
-    p.text(15, 577, 133, 10, "C4-EgoMemory", 15, WHITE, True, "center")
-    p.text(162, 577, 243, 10, "Natural Language Processing at CUHK-SZ",
+    p.box(0, 581, 155, 13, GRAY)
+    p.box(155, 581, 265, 13, PURPLE)
+    p.text(6, 582.5, 143, 10, "Group 136 · C4-EgoMemory", 15, WHITE, True, "center")
+    p.text(161, 582.5, 253, 10, "NLP Course of CUHK-SZ",
            15, WHITE, True, "center")
 
-    p.box(8, 82, 404, 492, MIST)
+    p.box(8, 82, 404, 494, MIST)
 
     # Band 1: Four-metric KPI ribbon.
     p.box(10, 84, 400, 22, PLUM, radius=True)
@@ -201,8 +200,8 @@ def build():
         p.text(x + 2, 85.5, 96, 11, metric, 25, WHITE, True, "center")
         p.text(x + 2, 96.5, 96, 8, caption, 11.5, WHITE, False, "center")
 
-    # Band 2: Card 01 (Problem, Algorithm & Setup) + Card 02 (Architecture).
-    p.card(10, 110, 129, 164, "01", "Problem, Algorithm & Setup")
+    # Band 2: Card 01 (Introduction & Formulation) + Card 02 (Methodology).
+    p.card(10, 110, 129, 164, "01", "Introduction & Formulation")
     p.text(15, 123, 119, 14,
            "Why Causal Memory? Uniform 64f (M1) spends 12.5k–17.5k tokens yet floods VLMs with distractors; captions alone (M2-text) tie 1-frame M0 (45.3%) by losing visual detail.",
            10.5, INK, False, wrap=True, anchor=MSO_ANCHOR.TOP)
@@ -212,27 +211,28 @@ def build():
     p.text(14, 167, 58, 6, "Visible frames (with active tail)", 10.5, SLATE, False, "center")
     p.text(77, 160.5, 58, 7, "Eligible(t) = {c | c.end ≤ t}", 11.5, TEAL, True, "center")
     p.text(77, 167, 58, 6, "Completed 30s clips only", 10.5, SLATE, False, "center")
-    p.line(20, 181, 129, 181, BORDER, 1)
+    p.line(15, 176, 134, 176, BORDER, .5)
     for i, (x, title, body, hue) in enumerate([
-        (34, "Index", "8B captions · 30s clips from 16f\n648k tok/h · 1.3 MB", PLUM),
-        (75, "Hybrid RRF", "BM25 + Qwen3-Emb\nRRF 1/(60+r) · rerank top-8 → 3", PURPLE),
+        (33, "Index", "8B captions · 30s clips from 16f\n648k tok/h · 1.3 MB", PLUM),
+        (74.5, "Hybrid RRF", "BM25 + Qwen3-Emb\nRRF 1/(60+r) · rerank top-8 → 3", PURPLE),
         (116, "Focus Budget", "6 global + 3×5 clip\n+ 7 tail (last 35s) · <25f (max 27)", TEAL),
     ]):
+        p.box(x - 18, 181, 36, 29, "FAF9FC", BORDER, radius=True, width=.45)
         dot = p.s.add_shape(MSO_SHAPE.OVAL, Mm(x-3), Mm(178), Mm(6), Mm(6))
         dot.fill.solid(); dot.fill.fore_color.rgb = color(hue); dot.line.fill.background()
         p.text(x-3, 178, 6, 6, str(i+1), 10.5, WHITE, True, "center")
         p.text(x-18, 185, 36, 6, title, 10.8, hue, True, "center")
-        p.text(x-18, 192, 36, 19, body, 10.5, INK, False, "center", True, MSO_ANCHOR.TOP)
-    p.text(43, 178, 18, 6, "→", 12, PLUM, True, "center")
-    p.text(97, 178, 18, 6, "→", 12, PLUM, True, "center")
+        p.text(x-18, 192, 36, 18, body, 10.2, INK, False, "center", True, MSO_ANCHOR.TOP)
+    p.arrow(51.2, 195.5, 56.3, 195.5, PLUM, .9)
+    p.arrow(92.7, 195.5, 97.8, 195.5, PLUM, .9)
     p.box(14, 214, 121, 27, PALE_PLUM, radius=True)
     p.box(14, 214, 1.8, 27, PLUM, radius=True)
     p.text(19, 215.5, 113, 5.5, "Key Takeaways", 11.2, PLUM, True)
-    p.text(19, 221, 113, 19,
-           "Causal focus beats 64f M1 on all 4 VLMs (+6.0 to +10.0 pts).\n"
-           "30B-A3B (3B active MoE) matches 8B dense (89 vs. 90/150) at 0.85s.\n"
-           "Scope guard (C2) cuts unnecessary asks 86%–93%.",
-           10.0, INK, False, wrap=True, anchor=MSO_ANCHOR.TOP)
+    p.text(19, 221.5, 113, 18.5,
+           "• Causal focus beats 64f M1 on all 4 VLMs (+6.0 to +10.0 pts).\n"
+           "• 30B-A3B (3B active MoE) matches 8B dense (89 vs. 90) at 0.85s.\n"
+           "• Scope guard (C2) cuts unnecessary asks 86%–93%.",
+           9.9, INK, False, wrap=True, anchor=MSO_ANCHOR.TOP)
     p.box(14, 245, 121, 24, PALE_TEAL, radius=True)
     p.text(18, 247, 113, 5.5, "Frozen Evaluation Setup (temp = 0)", 11.2, TEAL, True)
     for x in (55, 95):
@@ -241,11 +241,11 @@ def build():
         p.text(x-19,253.5,38,6,title,11,TEAL,True,"center")
         p.text(x-19,261,38,6,body,10.5,INK,False,"center")
 
-    p.card(143, 110, 267, 164, "02", "Causal retrieval & focused readout")
+    p.card(143, 110, 267, 164, "02", "Methodology: Causal Retrieval & Focused Readout")
     p.image("fig_method_overview.pdf", 147, 124, 259, 147, pdf=True, center=True)
 
     # Band 3: Card 03 (7-Col Table + Ablation + Break-Even) + Card 04 (Guards + Policy Table).
-    p.card(10, 279, 238, 152, "03", "Multi-Scale & Cross-Family Pareto · Test-150")
+    p.card(10, 279, 238, 152, "03", "Results: Multi-Scale & Cross-Family Pareto · Test-150")
     p.image("poster_pareto.pdf", 15, 292, 228, 58, pdf=True, center=True)
     t3_rows = [
         ["Model", "Best", "M1 → Best", "Gain", "Hit (%)", "Tokens", "Latency"],
@@ -256,25 +256,25 @@ def build():
     ]
     style_table(p, 15, 352.5, 228, 34, t3_rows, [49, 24, 37, 21, 19, 39, 39], PALE_TEAL, 10.8, left_cols=2, highlight_index=2, seamless=True)
     p.text(15, 388.5, 228, 5.5,
-           "*McNemar p<0.05 vs. M1. 30B-A3B is a 3B-active MoE: matches 8B dense within 1/150 QA (89 vs. 90) at 5.4× lower latency (0.85s vs. 4.58s).",
+           "*McNemar p < 0.05 vs. M1 · 30B-A3B (3B-active MoE) matches 8B dense within 1/150 QA (89 vs. 90) at 5.4× lower latency (0.85s vs. 4.58s).",
            9.4, SLATE)
     p.image("poster_ablation.pdf", 15, 396.5, 228, 31, pdf=True, center=True)
 
     p.card(252, 279, 158, 152, "04", "Selective Clarification · Test-28")
-    p.image("fig6_rq2_clarification.pdf", 257, 293, 148, 47, pdf=True, center=True)
+    p.image("poster_clarification.pdf", 257, 293, 148, 47, pdf=True, center=True)
     p.box(257, 344, 148, 25, PALE_TEAL, radius=True)
     flow_nodes = [
-        (259, 351, 23, 11, "Query + 24f"),
-        (287, 351, 36, 11, "Scope cue?\ntime / color / ordinal"),
-        (347, 346, 56, 8.5, "Yes · Answer directly"),
-        (327, 359, 26, 8, "No · Ask once"),
-        (357, 359, 24, 8, "Intent check"),
-        (385, 359, 18, 8, "Rewrite"),
+        (259, 351, 23, 11, "Query + 24f", WHITE, "A7CFC6", TEAL),
+        (287, 351, 36, 11, "Scope cue?\ntime / color / ordinal", "D6EFE9", TEAL, TEAL),
+        (347, 346, 56, 8.5, "Yes · Answer directly", PALE_PLUM, "A68BC1", PLUM),
+        (327, 359, 26, 8, "No · Ask once", WHITE, "A7CFC6", TEAL),
+        (357, 359, 24, 8, "Intent check", WHITE, "A7CFC6", TEAL),
+        (385, 359, 18, 8, "Rewrite", TEAL, TEAL, WHITE),
     ]
-    for x, y, w, h, label in flow_nodes:
-        p.box(x, y, w, h, WHITE, "B6D7D0", radius=True, width=.4)
+    for x, y, w, h, label, bg, edge, fg in flow_nodes:
+        p.box(x, y, w, h, bg, edge, radius=True, width=.5)
         p.text(x+.3, y+.3, w-.6, h-.6, label, 9.8,
-               TEAL, True, "center", wrap=True)
+               fg, True, "center", wrap=True)
     p.arrow(282, 356.5, 287, 356.5, TEAL, .8)
     p.arrow(323, 356.5, 334, 356.5, TEAL, .8)
     p.line(334, 356.5, 334, 350.25, TEAL, .8)
@@ -298,20 +298,22 @@ def build():
            10.5, PLUM, True, "center")
 
     # Band 4: Card 05 (Qualitative) + Card 06 (Diagnostics, Scaling, Privacy & QRs).
-    p.card(10, 436, 216, 134, "05", "Qualitative evidence from Ego4D")
+    p.card(10, 436, 216, 134, "05", "Qualitative Evidence from Ego4D")
     p.image("fig_qualitative_cases.pdf", 15, 450, 206, 117, pdf=True, center=True)
 
     p.card(230, 436, 180, 134, "06", "Diagnostics, 7-Day Scaling & Links")
     p.image("poster_diagnostics.pdf",235,450,170,70,pdf=True,center=True)
     p.box(235,524,92,42,PALE_TEAL,radius=True)
     p.text(239,527,84,7,"Privacy & Reproducibility",11.5,TEAL,True)
-    p.text(239,534.5,84,29,"Browser demo capped at causal wall t.\nZero video upload; text-only repo logs.\nFrozen temp=0 vLLM runs (4 VLMs).\nCode, scripts & logs open-sourced.",10.4,INK,wrap=True,anchor=MSO_ANCHOR.TOP)
-    p.image("qr_demo.png", 332, 524, 34, 34,
+    p.text(239,534.5,84,29,"• Browser demo capped at causal wall t.\n• Zero video upload; text-only repo logs.\n• Frozen temp=0 vLLM runs (4 VLMs).\n• Code, scripts & logs open-sourced.",10.4,INK,wrap=True,anchor=MSO_ANCHOR.TOP)
+    p.box(331.5, 523.5, 35, 35, WHITE, BORDER, radius=True, width=.55)
+    p.box(370.5, 523.5, 35, 35, WHITE, BORDER, radius=True, width=.55)
+    p.image("qr_demo.png", 333, 525, 32, 32,
             hyperlink="https://xubin04.github.io/C4-EgoMemory/")
-    p.image("qr_github.png", 371, 524, 34, 34,
+    p.image("qr_github.png", 372, 525, 32, 32,
             hyperlink="https://github.com/xubin04/C4-EgoMemory/")
-    p.text(332, 560, 34, 6.5, "Live Demo & Video", 10.5, PLUM, True, "center")
-    p.text(371, 560, 34, 6.5, "GitHub Code", 10.5, PLUM, True, "center")
+    p.text(331.5, 560, 35, 6.5, "EgoMemory Demo", 10.5, PLUM, True, "center")
+    p.text(370.5, 560, 35, 6.5, "EgoMemory GitHub", 10.5, PLUM, True, "center")
 
     deck.save(STEM.with_suffix(".pptx"))
 

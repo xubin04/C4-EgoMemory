@@ -137,41 +137,134 @@ def build_pareto(models: dict) -> None:
 
 
 def build_ablation(models: dict) -> None:
-    """Build exact 228x31 mm 8B ablation chart for Card 03 bottom."""
+    """Build exact 228x31 mm 8B ablation chart in a matching framed card for Card 03."""
     r = {x["method"]: x for x in models["8B"]["metrics"]}
     methods = ["M0", "M2-text", "M1", "M2", "M2-causal", "M3-Focus-no-rerank", "M3-Focus"]
     labels = ["M0", "Text", "M1", "M2", "Active", "No-RR", "Focus"]
     vals = [100.0 * r[m]["accuracy"] for m in methods]
 
-    fig, ax = plt.subplots(figsize=(8.98, 1.22))
-    fig.subplots_adjust(left=0.05, right=0.995, top=0.93, bottom=0.31)
+    fig = plt.figure(figsize=(8.98, 1.22))
+    overlay = fig.add_axes([0, 0, 1, 1], zorder=0)
+    overlay.set_axis_off()
+    overlay.set_xlim(0, 1)
+    overlay.set_ylim(0, 1)
+    overlay.add_artist(
+        FancyBboxPatch(
+            (0.004, 0.015), 0.992, 0.965,
+            boxstyle="round,pad=0.002,rounding_size=0.04",
+            facecolor=CARD_BG, edgecolor=CARD_BORDER, linewidth=0.75,
+        )
+    )
+
+    ax = fig.add_axes([0.055, 0.34, 0.925, 0.56], facecolor=CARD_BG, zorder=2)
     x = np.arange(len(methods))
     colors = [PLUM, "#694087", "#765397", "#8467A6", "#638F9A", "#3B998D", TEAL]
-    bars = ax.bar(x, np.array(vals) - 35.0, bottom=35.0, width=0.60, color=colors, zorder=3)
+    bars = ax.bar(x, np.array(vals) - 35.0, bottom=35.0, width=0.56, color=colors, zorder=3)
 
-    ax.set_ylim(35, 78)
+    ax.set_ylim(35, 81)
     ax.set_yticks([40, 50, 60], ["40%", "50%", "60%"])
     ax.set_xticks(x, labels)
-    ax.grid(axis="y", color=GRID, linewidth=0.7, zorder=0)
+    ax.grid(axis="y", color=GRID, linewidth=0.65, zorder=0)
     ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.tick_params(axis="both", length=0, pad=3, labelsize=9.6)
+    ax.tick_params(axis="both", length=0, pad=2.5, labelsize=9.2)
 
     for b, v in zip(bars, vals):
         ax.text(
             b.get_x() + b.get_width() / 2.0, v + 0.7, f"{v:.1f}%",
             ha="center", va="bottom",
             color=TEAL if v == vals[-1] else PLUM,
-            fontsize=9.8, fontweight="bold",
+            fontsize=9.4, fontweight="bold",
         )
 
-    ax.plot([2, 2, 6, 6], [67.8, 70.6, 70.6, 67.8], color=TEAL, lw=1.1, clip_on=False)
-    ax.text(4, 71.8, "+6.7 pts vs. M1", ha="center", va="bottom", color=TEAL, fontsize=9.8, fontweight="bold")
+    ax.plot([2, 2, 6, 6], [69.2, 72.2, 72.2, 69.2], color=TEAL, lw=1.05, clip_on=False)
+    ax.text(4, 73.2, "+6.7 pts vs. M1", ha="center", va="bottom", color=TEAL, fontsize=9.4, fontweight="bold")
     fig.text(
-        0.52, 0.02,
-        "McNemar p=0.024 vs M1 (4B/30B); Focus p=0.0013 vs Text (33 fixed, 11 regressed); Break-even: 66.4 / 99.7 q/h",
-        ha="center", va="bottom", fontsize=9.3, color=SLATE,
+        0.515, 0.055,
+        "8B progression (Test-150): Focus vs. Text p=0.0013 (33 fixed, 11 regressed)  ·  Index break-even: 66.4 / 99.7 q/h",
+        ha="center", va="bottom", fontsize=8.8, color=SLATE,
     )
     fig.savefig(FIG / "poster_ablation.pdf", pad_inches=0.01)
+    plt.close(fig)
+
+
+def build_clarification(models: dict) -> None:
+    """Build exact 148x47 mm unified-palette clarification chart for Card 04."""
+    fig, (ax, misses) = plt.subplots(
+        1, 2, figsize=(5.83, 1.85),
+        gridspec_kw={"width_ratios": [2.12, 1.0], "wspace": 0.36},
+    )
+    fig.subplots_adjust(left=0.095, right=0.975, top=0.83, bottom=0.22)
+
+    model_specs = [
+        ("4B", "4B", BRICK, "s"),
+        ("8B", "8B", INDIGO, "o"),
+        ("30B-A3B", "30B", TEAL, "^"),
+        ("Gemma-3-12B", "Gemma", PLUM, "D"),
+    ]
+    policies = {k: {r["method"]: r for r in models[k]["rq2_summary"]} for k, *_ in model_specs}
+    guarded = [policies[k]["guarded_rewrite"] for k, *_ in model_specs]
+    extra = [100.0 * r["unnecessary_followup_rate"] for r in guarded]
+    acc = [100.0 * r["accuracy"] for r in guarded]
+
+    ax.set_facecolor(CARD_BG)
+    ax.axvspan(96.5, 104.0, color="#F8E8E6", zorder=0)
+    ax.fill_between([min(extra) - 3.5, max(extra) + 3.5], min(acc) - 1.5, max(acc) + 1.5,
+                    color="#DDF2EC", zorder=0)
+    for i, (key, short, color, marker) in enumerate(model_specs):
+        always = policies[key]["always_append"]
+        start = (100.0 * always["unnecessary_followup_rate"], 100.0 * always["accuracy"])
+        end = (extra[i], acc[i])
+        ax.annotate(
+            "", xy=end, xytext=start,
+            arrowprops=dict(arrowstyle="-|>", color=color, lw=1.45, alpha=0.9, mutation_scale=10.5,
+                            shrinkA=3.5, shrinkB=3.5),
+            zorder=3,
+        )
+        ax.plot(*start, marker, color=color, ms=5.8, mfc="white", mew=1.4, zorder=4)
+        ax.plot(*end, marker, color=color, ms=8.0 if key == "8B" else 5.8, mec="white", mew=0.6, zorder=5)
+        ax.text(103.5, start[1], short, color=color, va="center", ha="left", fontsize=8.0, fontweight="bold")
+
+    ax.text(1.5, 70.6, "Guarded C2 sweet spot", color=TEAL, fontsize=8.5, fontweight="bold")
+    ax.text(1.5, 67.7, f"{min(acc):.1f}–{max(acc):.1f}% accuracy", color=TEAL, fontsize=7.9)
+    ax.text(1.5, 64.9, f"{min(extra):.1f}–{max(extra):.1f}% extra asks", color=TEAL, fontsize=7.9)
+    ax.text(100.0, 71.2, "Always ask", ha="center", color=BRICK, fontsize=8.0, fontweight="bold")
+    ax.annotate(
+        "8B + Gemma", xy=(extra[1], acc[1]), xytext=(17, 51.8), ha="center",
+        fontsize=7.8, color=SLATE, fontweight="bold",
+        arrowprops=dict(arrowstyle="-", color=SLATE, lw=0.8, shrinkB=5),
+    )
+    ax.text(94.5, 47.7, f"8B: {100.0 * policies['8B']['always_append']['accuracy']:.1f}% accuracy",
+            ha="right", color=BRICK, fontsize=7.9, fontweight="bold")
+
+    ax.set(xlim=(-3, 121), ylim=(46, 74.0), xticks=[0, 25, 50, 75, 100], yticks=[50, 55, 60, 65, 70])
+    ax.set_xlabel("Extra asks on clear queries (%)", color=SLATE, fontsize=8.2, labelpad=2.5)
+    ax.set_ylabel("Test-28 accuracy (%)", color=SLATE, fontsize=8.2, labelpad=2.5)
+    ax.set_title(f"A  C2 cuts extra asks {100 - max(extra):.0f}–{100 - min(extra):.0f}%",
+                 loc="left", color=PLUM, fontsize=8.9, fontweight="bold", pad=4)
+    ax.grid(axis="y", color=GRID, linewidth=0.6, linestyle="--", zorder=0)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.spines[["left", "bottom"]].set_color("#CFC9DC")
+    ax.tick_params(axis="both", length=0, labelsize=7.8, pad=2.5)
+
+    misses.set_facecolor(CARD_BG)
+    miss_vals = [100.0 * r["missed_ambiguity_rate"] for r in guarded]
+    miss_colors = [c for _, _, c, _ in model_specs]
+    y_pos = np.arange(4)
+    bars = misses.barh(y_pos, miss_vals, color=miss_colors, height=0.52, zorder=3)
+    for bar, v, c in zip(bars, miss_vals, miss_colors):
+        misses.text(v + 3.0, bar.get_y() + bar.get_height() / 2.0, f"{v:.1f}%",
+                    va="center", ha="left", fontsize=8.0, fontweight="bold", color=c)
+    misses.set_yticks(y_pos, ["4B", "8B", "30B-A3B", "Gemma"])
+    misses.invert_yaxis()
+    misses.set(xlim=(0, 124), xticks=[0, 50, 100])
+    misses.set_xlabel("Ambiguous missed (%)", color=SLATE, fontsize=8.2, labelpad=2.5)
+    misses.set_title("B  4B misses most", loc="left", color=PLUM, fontsize=8.9, fontweight="bold", pad=4)
+    misses.grid(axis="x", color=GRID, linewidth=0.6, linestyle="--", zorder=0)
+    misses.spines[["top", "right", "left"]].set_visible(False)
+    misses.spines["bottom"].set_color("#CFC9DC")
+    misses.tick_params(axis="both", length=0, labelsize=7.8, pad=2.5)
+
+    fig.savefig(FIG / "poster_clarification.pdf", pad_inches=0.01)
     plt.close(fig)
 
 
@@ -317,6 +410,7 @@ def main() -> None:
     models = data["models"]
     build_pareto(models)
     build_ablation(models)
+    build_clarification(models)
     build_diagnostics(models, prior, event)
 
 

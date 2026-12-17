@@ -23,8 +23,12 @@ environments. No video decoder or raw footage is required.
 5. In `deliverables/report/`, run `pdflatex main.tex`, `bibtex main`, and
    `pdflatex main.tex` twice. Check pagination and inspect the final PDFs.
 6. Sync the report and poster PDFs to `docs/assets/C4_EgoMemory_Report.pdf` and
-   `docs/assets/C4_EgoMemory_Poster_A2.pdf`. Rebuild the walkthrough with
-   `python scripts/build_demo_video.py` on Windows with OpenCV and imageio-ffmpeg.
+   `docs/assets/C4_EgoMemory_Poster_A2.pdf`. Rebuild the narrated walkthrough with
+   `.venv\Scripts\python.exe scripts\build_demo_video.py` on Windows. This requires
+   Microsoft Edge, Playwright, edge-tts, NumPy and imageio-ffmpeg. Only the English
+   narration text is sent to the speech service. The HTML stage, frame rendering
+   and audio mix run locally. The build writes the MP4 and poster to `docs/assets/`
+   and records rounded and exact chapter starts in `video_chapters.json` here.
 
 The two Q4 strips are illustrative hand/object crops of `test_1.mp4`, not logs
 of model inputs. The muted strip uses seconds 0, 9, 18, 30, 35, 42, 67, 77, 82,

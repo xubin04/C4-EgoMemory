@@ -1,0 +1,38 @@
+[
+  {
+    "id": "overview",
+    "title": "Overview",
+    "start_sec": 0,
+    "exact_start_sec": 0.0
+  },
+  {
+    "id": "retrieval",
+    "title": "Causal retrieval",
+    "start_sec": 17,
+    "exact_start_sec": 17.328
+  },
+  {
+    "id": "clarification",
+    "title": "Clarification",
+    "start_sec": 39,
+    "exact_start_sec": 39.384
+  },
+  {
+    "id": "results",
+    "title": "Results",
+    "start_sec": 56,
+    "exact_start_sec": 56.208
+  },
+  {
+    "id": "counting",
+    "title": "Counting limit",
+    "start_sec": 76,
+    "exact_start_sec": 76.056
+  },
+  {
+    "id": "links",
+    "title": "Links",
+    "start_sec": 98,
+    "exact_start_sec": 97.968
+  }
+]

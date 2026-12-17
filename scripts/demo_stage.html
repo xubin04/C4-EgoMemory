@@ -1,0 +1,405 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>EgoMemory · Demo</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#211732;--teal:#0f766e;--plum:#5b2d82;--brick:#a14138;--mint:#76e6cc;--gray:#655e73;--paper:#faf9fc}
+body{margin:0;overflow:hidden;font:30px "Segoe UI",sans-serif;color:var(--ink);background:#1e1130;font-variant-numeric:tabular-nums}
+section{position:absolute;inset:0;padding:109px 100px 0;background:var(--paper);overflow:hidden}
+.dark{background:radial-gradient(ellipse at 76% 36%,#472464,#1e1130 68%,#180e26);color:white}
+nav{position:absolute;inset:0 0 auto;height:56px;display:flex;align-items:center;padding:0 96px;gap:26px;font-size:22px;font-weight:600;color:#62596e;background:#ffffffbe;border-bottom:1px solid #82619e26}
+nav.night{background:#160c2466;color:#ddd1eb}
+nav span{padding:4px 21px 6px;border-radius:24px}
+nav .active{color:white;background:var(--plum)}
+.night .active{color:#211732;background:#d7c5ed}
+time,.mono{font-family:Consolas,monospace}
+time{margin-left:auto;font-size:25px}
+#caption{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 30px 9px;background:#191325ed;color:white;border-radius:30px;font-size:30px}
+#progress{position:absolute;left:0;bottom:0;height:4px;width:100%;transform-origin:left;background:#28c6ad}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,.serif{font-family:Georgia,serif}
+h1{font-size:150px;line-height:1.17}
+h2{font-size:70px;line-height:1.22;margin:14px 0 42px}
+h3{font-size:34px;font-weight:600}
+.kicker{font:600 26px/1.3 "Segoe UI";color:var(--plum)}
+.dark .kicker,.mint{color:var(--mint)}
+small{font-size:25px;color:var(--gray)}
+.teal{color:var(--teal)} .brick{color:var(--brick)}
+.row{display:flex;align-items:center;justify-content:space-between}
+.photo{overflow:hidden;border-radius:8px;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.stamp{position:absolute;top:18px;left:18px;background:#1c122ce8;color:white;font:26px Consolas;padding:8px 15px;border-radius:6px}
+#hero{position:absolute;right:100px;top:194px;width:750px;height:422px;box-shadow:0 24px 64px #12051e60}
+#hero:after{content:"";position:absolute;inset:0;border:1px solid #ffffff56;border-radius:inherit}
+#intro{margin-top:69px}
+#intro p{font-size:42px;line-height:1.34;margin:29px 0 48px;color:#f5eefd}
+.authors{font-size:28px;color:#decee9}
+#gate{position:absolute;left:100px;top:695px;isolation:isolate}
+#film{display:grid;grid-template-columns:repeat(5,1fr);gap:17px}
+#film .photo{height:178px}
+#film .stamp{left:12px;top:12px;font-size:22px;padding:6px 11px}
+#film .photo:last-child img{filter:blur(13px) grayscale(1);transform:scale(1.3)}
+#film .photo:last-child:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-55deg,#63354280 0 12px,#79304388 12px 15px)}
+#film .stamp{z-index:1}
+#track{display:block;width:100%;height:105px}
+#compare{margin-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.method{padding:20px 25px 22px;background:white;border-radius:8px;border-top:5px solid;box-shadow:0 8px 32px #3015440c}
+.method img{width:100%;display:block;margin:20px 0;height:124px;object-fit:cover;border-radius:4px}
+.cost{color:var(--ink);font-size:28px}
+.cost b{color:var(--teal);font-weight:600}
+.method strong{font-size:34px}
+#dough{display:grid;grid-template-columns:repeat(2,494px) 1fr;gap:24px}
+#dough .photo{height:310px;margin-bottom:18px}
+#dough h3{font-size:32px}
+#chat{display:flex;flex-direction:column;gap:13px;align-items:flex-end;padding-left:26px}
+.bubble{padding:13px 24px 16px;background:#efe9f6;color:#45236a;border-radius:26px 26px 4px 26px;font-size:30px}
+.bubble:nth-child(even){align-self:flex-start;background:#dff3ef;color:#105b57;border-radius:26px 26px 26px 4px}
+.bubble b{font-size:21px;display:block;margin-bottom:3px}
+#asks{position:absolute;top:764px;width:1720px;border-top:2px solid #ded7e6;padding-top:36px}
+#asks strong{font:62px Georgia;color:var(--teal)}
+#asks h3{margin-top:8px}
+#plot,#payoff{position:absolute;inset:155px 100px auto}
+#models{width:713px}
+.model{padding:17px 22px 19px 28px;background:white;border-left:7px solid var(--color);margin:12px 0;border-radius:7px;box-shadow:0 3px 16px #30154408}
+.model h3{font-size:27px}
+.model small{font-size:23px}
+.model .row:last-child{margin-top:10px;font-size:32px}
+.model b{color:var(--color);font-weight:600}
+.model em{font:22px Consolas;color:var(--gray)}
+#payoff p{font-size:32px;color:var(--gray)}
+.bar{margin-top:63px;font-size:36px}
+.bar i{display:block;height:26px;background:#e9e5ef;margin-top:20px;border-radius:8px}
+.bar span{display:block;height:100%;border-radius:8px;transform-origin:left}
+#return{margin-top:76px;font:51px Georgia}
+#return b{color:var(--teal)}
+#shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#shots .photo{height:405px}
+#shots .stamp:last-child{right:18px;left:auto;background:#0e645cef}
+#shots .photo:last-child .stamp:last-child{background:#8c392fee}
+#counts{margin-top:53px;display:grid;grid-template-columns:1.1fr 1fr .95fr 1.35fr}
+#counts div{border-left:2px solid #d9d2e3;padding-left:35px}
+#counts div:first-child{border:none;padding:0}
+#counts strong{display:block;font:55px Georgia;margin-top:11px}
+#links{padding-top:223px}
+#links .authors{font-size:34px;margin-top:28px}
+#pills{margin:96px 0 62px;display:flex;gap:19px}
+#pills span{border:1px solid #ad92cd;border-radius:46px;font-size:31px;padding:15px 29px 19px}
+#pills span:first-child{background:var(--mint);color:#1e1130;border-color:transparent;font-weight:600}
+#qr{position:absolute;right:125px;top:278px;width:512px;height:512px;padding:36px;border-radius:28px;background:white;image-rendering:pixelated}
+</style>
+
+<section id="overview" class="dark">
+  <div id="intro">
+    <h1>EgoMemory</h1>
+    <p>Causal Video Memory and Selective<br>Clarification for Wearable Assistants</p>
+    <div class="authors">Shaoyan Wang · Chen Wang · Bin Xu · Group 136 · CUHK-Shenzhen</div>
+  </div>
+  <div id="hero" class="photo"><img src="asset:test1_145s_sauce"><span class="stamp">145 s · Sauce</span></div>
+  <svg id="gate" width="1720" height="244" viewBox="0 0 1720 244">
+    <defs>
+      <pattern id="frost" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <rect width="12" height="12" fill="#ffffff17"/><path d="M0 0V12" stroke="#ffffff27" stroke-width="4"/>
+      </pattern>
+    </defs>
+    <text y="40" fill="#76e6cc">Completed clips</text>
+    <text x="1720" y="40" text-anchor="end" fill="#decee9">Locked future</text>
+    <g id="segments"></g>
+    <g id="barrier" fill="white">
+      <path d="M0 50V169" stroke="white" stroke-width="3" stroke-dasharray="7 6"/>
+      <path d="M-10 41H10L0 52Z"/>
+      <text y="26" text-anchor="middle" font-family="Consolas">t</text>
+    </g>
+    <text id="rule" y="214" fill="#e6daef"></text>
+  </svg>
+</section>
+
+<section id="retrieval">
+  <div class="kicker row"><span>test_1 · Q4 · t = 173 s</span><span>Qwen3-VL-8B</span></div>
+  <h2>What did I put in the dough?</h2>
+  <div id="film">
+    <div class="photo"><img src="asset:test1_082s_mixer"><span class="stamp">82 s · Mixer</span></div>
+    <div class="photo"><img src="asset:test1_145s_sauce"><span class="stamp">145 s · Sauce</span></div>
+    <div class="photo"><img src="asset:test1_150s_sauce2"><span class="stamp">150 s · Clip end</span></div>
+    <div class="photo"><img src="asset:test1_172s_query"><span class="stamp">172 s · Recent</span></div>
+    <div class="photo"><img src="asset:test1_195s_future"><span class="stamp">195 s · Future</span></div>
+  </div>
+  <svg id="track" viewBox="0 0 1720 105" font-size="25">
+    <path d="M12 34H1708" stroke="#ddd6e8" stroke-width="8"/>
+    <path id="history" d="M12 34H1384" stroke="#5b2d82" stroke-width="8" pathLength="1" stroke-dasharray="1"/>
+    <path d="M1384 34H1708" stroke="#bc756f" stroke-dasharray="9 8" stroke-width="8"/>
+    <text y="86" fill="#655e73">0 s</text>
+    <g id="selected" fill="#0f766e">
+      <rect x="964" y="24" width="238" height="20" rx="6"/>
+      <text x="1083" y="86" text-anchor="middle">clip_0005 · 120–150 s</text>
+    </g>
+    <circle id="cursor" cy="34" r="12" fill="#5b2d82"/>
+    <text x="1378" y="86" text-anchor="end" fill="#5b2d82">173 s</text>
+    <text id="lock" x="1718" y="86" text-anchor="end" font-family="Consolas" fill="#a14138">LOCKED: c.end &gt; t</text>
+  </svg>
+  <div id="compare">
+    <div class="method brick">
+      <div class="row"><h3>M1 Uniform</h3><strong>B: sugar</strong></div>
+      <img src="asset:q4_uniform"><div class="cost row"></div>
+    </div>
+    <div class="method teal">
+      <div class="row"><h3>M3-Focus</h3><strong>C: sauce</strong></div>
+      <img src="asset:q4_focus"><div class="cost row"></div>
+    </div>
+  </div>
+  <small style="display:block;margin-top:19px">Illustrative frame strips · Per-query costs from the 8B run</small>
+</section>
+
+<section id="clarification">
+  <div class="kicker">test_1 · t = 88 s</div>
+  <h2>Where did I put the kneaded dough?</h2>
+  <div id="dough">
+    <div><div class="photo"><img src="asset:amb_dough_long_041s"><span class="stamp">34–48 s</span></div><h3>Long piece</h3></div>
+    <div><div class="photo"><img src="asset:amb_dough_round_084s"><span class="stamp">80–87 s</span></div><h3>Round piece</h3></div>
+    <div id="chat">
+      <div class="bubble"><b>User</b>Where did I put the kneaded dough?</div>
+      <div class="bubble"><b>C2 Guard · Ambiguous</b>Which piece?</div>
+      <div class="bubble">The long one.</div>
+      <div class="bubble">On the board.</div>
+    </div>
+  </div>
+  <div id="asks" class="row">
+    <div><div class="kicker">Test-28 · Always ask vs. C2 Guard</div><h3>Extra asks on clear questions</h3></div>
+    <strong></strong>
+  </div>
+</section>
+
+<section id="results">
+  <div class="kicker">Test-150 · Four models · Two model families</div>
+  <div id="plot">
+    <h2>Higher accuracy at lower latency</h2>
+    <div class="row">
+      <svg id="pareto" width="960" height="620" viewBox="0 0 960 620"></svg>
+      <div id="models"></div>
+    </div>
+    <small>Open: M1, 64 uniform frames &nbsp; · &nbsp; Filled: highest-accuracy memory method &nbsp; · &nbsp; Paired McNemar tests vs. M1</small>
+  </div>
+  <div id="payoff">
+    <h2>When does indexing pay off?</h2>
+    <p>Token break-even against M1 · Queries per hour of video · Qwen3-VL-8B</p>
+    <div id="bars"></div>
+    <div id="return"></div>
+  </div>
+</section>
+
+<section id="counting">
+  <div class="kicker">test_4 · Q27 · Honest Limit: Fast Counting</div>
+  <h2>How many wires did I pick up?</h2>
+  <div id="shots">
+    <div class="photo"><img src="asset:count_test4_125s_cables"><span class="stamp">125 s</span><span class="stamp">Overlapping wires</span></div>
+    <div class="photo"><img src="asset:count_test4_128s_wire1"><span class="stamp">128 s</span><span class="stamp">+1</span></div>
+    <div class="photo"><img src="asset:count_test4_129s_wire2"><span class="stamp">129 s</span><span class="stamp">+1?</span></div>
+  </div>
+  <div id="counts">
+    <div><small>Ground truth</small><strong>3 pickups in 3 s</strong></div>
+    <div><small>M3-Focus evidence hit</small><strong class="teal"></strong></div>
+    <div><small>8B answer</small><strong class="brick">2 wires</strong></div>
+    <div><small></small><strong></strong></div>
+  </div>
+</section>
+
+<section id="links" class="dark">
+  <h1>EgoMemory</h1>
+  <div class="authors">Shaoyan Wang · Chen Wang · Bin Xu · Group 136</div>
+  <div id="pills"><span>Live Demo Workbench</span><span>Poster</span><span>Report</span><span>GitHub Code</span></div>
+  <div class="mono mint" style="font-size:46px">xubin04.github.io/C4-EgoMemory/</div>
+  <img id="qr" src="asset:qr_demo">
+</section>
+<nav></nav>
+<div id="caption"></div>
+<div id="progress"></div>
+<script>
+const {scenes,data,q4} = /*PAYLOAD*/;
+const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+const clamp = x => Math.max(0,Math.min(1,x));
+const easeOutCubic = x => 1-(1-clamp(x))**3;
+const easeInOutCubic = x => x<.5 ? 4*clamp(x)**3 : 1-4*(1-clamp(x))**3;
+const pct = x => (100*x).toFixed(1)+'%';
+const range = xs => pct(Math.min(...xs))+'–'+pct(Math.max(...xs));
+const total = scenes.at(-1).end_sec;
+$('nav').innerHTML = scenes.map(s=>`<span>${s.label}</span>`).join('')+'<time></time>';
+$('#segments').innerHTML = Array.from({length:20},(_,i)=>`
+  <g transform="translate(${i*86} 76)">
+    <rect width="78" height="68" rx="5" fill="url(#frost)"/>
+    <rect width="78" height="68" rx="5" fill="#29b89e"/>
+    <path d="M13 51H65 M13 41H${24+i*23%41}" stroke="#ffffff88" stroke-width="3"/>
+  </g>`).join('');
+
+const base = q4.M1;
+all('.cost').forEach((el,i)=>{
+  const r = i ? q4['M3-Focus'] : base;
+  const delta = key => i ? `<b>(−${pct(1-r[key]/base[key])})</b>` : '';
+  el.innerHTML = `<span>${r.frames_used} frames</span>
+    <span>${r.total_tokens.toLocaleString('en-US')} tok ${delta('total_tokens')}</span>
+    <span>${(r.total_ms/1000).toFixed(2)} s ${delta('total_ms')}</span>`;
+});
+const models = Object.values(data.models);
+const asks = method => models.map(m=>m.rq2_summary.find(r=>r.method===method).unnecessary_followup_rate);
+$('#asks strong').textContent = Math.round(100*asks('always_append')[0])+'%  →  '+range(asks('guarded_rewrite'));
+const counts = models.map(m=>m.qtype['M3-Focus'].find(r=>r.category==='Counting'));
+$('#counts .teal').textContent = Math.min(...counts.map(r=>r.evidence_hit_rate))*100+'%';
+$('#counts div:last-child small').textContent = 'Counting accuracy · n = '+counts[0].n;
+$('#counts div:last-child strong').textContent = range(counts.map(r=>r.accuracy));
+
+function chart() {
+  const x = seconds => 96+Math.log10(seconds*2)*316;
+  const y = accuracy => 517-(accuracy-.40)*1920;
+  let svg = '<g font-size="24" fill="#655e73"><text x="25" y="29">Accuracy</text>';
+  for (const v of [40,45,50,55,60]){
+    const h=y(v/100);
+    svg+=`<text x="20" y="${h+8}">${v}%</text><path d="M96 ${h}H922" stroke="#dad6df" stroke-width="2"/>`;
+  }
+  for (const v of [.5,1,2,5,10,20,50,100,200]){
+    svg+=`<path d="M${x(v)} 517v9" stroke="#655e73" stroke-width="2"/>
+      <text x="${x(v)}" y="556" text-anchor="middle">${v}</text>`;
+  }
+  svg+='<path d="M96 58V517H922" fill="none" stroke="#655e73" stroke-width="2"/><text x="510" y="606" text-anchor="middle">Median latency in seconds · log scale</text></g>';
+  const tests = ['4b','8b','30b','gemma3'];
+  Object.entries(data.models).forEach(([key,m],i)=>{
+    const a=m.metrics.find(r=>r.method==='M1');
+    const b=m.metrics.reduce((u,v)=>u.accuracy>v.accuracy?u:v);
+    const p=data.mcnemar[tests[i]+'_'+b.method.replace('-','_')+'_vs_M1'].p_value;
+    const name = key.startsWith('Gemma')?key:'Qwen3-VL-'+key+(i===2?' (3B active)':'');
+    const c=['#954a28','#0f766e','#5b2d82','#286099'][i];
+    const speed=(a.median_latency_ms/b.median_latency_ms).toFixed(1)+'× faster';
+    const label=i===2?Math.round(b.median_latency_ms)+' ms':speed;
+    const x1=x(a.median_latency_ms/1000), x2=x(b.median_latency_ms/1000);
+    const y1=y(a.accuracy), y2=y(b.accuracy);
+    svg+=`<g stroke="${c}" stroke-width="5">
+      <path class="trajectory" d="M${x1} ${y1}L${x2} ${y2}" pathLength="1" stroke-dasharray="1"/>
+      <circle cx="${x1}" cy="${y1}" r="11" fill="#faf9fc"/>
+      <circle class="point" cx="${x2}" cy="${y2}" r="10" fill="${c}"/>
+      </g>`;
+    $('#models').insertAdjacentHTML('beforeend',`<div class="model" style="--color:${c}">
+      <div class="row"><h3>${name}</h3><small>${b.method}</small></div>
+      <div class="row"><b>${pct(a.accuracy)} → ${pct(b.accuracy)}</b><em>p=${p.toFixed(6)}</em><span>${label}</span></div>
+      </div>`);
+  });
+  $('#pareto').innerHTML=svg;
+  const values=['M2-causal','M3-Focus'].map((method,i)=>{
+    const [,r]=Object.entries(data.breakeven.methods).find(([k])=>k.startsWith(method));
+    const q=r.break_even_queries_per_hour;
+    $('#bars').insertAdjacentHTML('beforeend',`<div class="bar">
+      <div class="row"><b>${method}</b><span>${q} q/h</span></div>
+      <i><span style="width:${q/1.1}%;background:${i?'var(--teal)':'var(--plum)'}"></span></i></div>`);
+    return Math.round(r.break_even_queries_per_8min_video);
+  });
+  $('#return').innerHTML=`About <b>${values.join('–')} queries</b> per 8-minute video cover the indexing cost.`;
+}
+chart();
+
+function reveal(el,elapsed,span=.7,dy=24){
+  const p=easeOutCubic(elapsed/span);
+  el.style.opacity=p;
+  el.style.transform=`translateY(${(1-p)*dy}px)`;
+}
+function cueScene(s,t){
+  const u=t-s.start_sec, f=clamp(u/(s.end_sec-s.start_sec));
+  const beat=i=>t-s.beats[i].start_sec;
+  const root=$('#'+s.id);
+  const title=root.querySelector(':scope > h2');
+  if(title) reveal(title,u,.8,14);
+  switch(s.id){
+    case 'overview': {
+      reveal($('#intro h1'),u+.15,1.3,34);
+      reveal($('#intro p'),u-.3,1.1);
+      reveal($('#intro .authors'),u-.85,.9);
+      reveal($('#hero'),u,1.1,16);
+      $('#hero img').style.transform=`scale(${1+.06*f})`;
+      reveal($('#gate'),u-.8,1);
+      const position=4.5+11.5*easeInOutCubic((u-.9)/13);
+      $('#barrier').setAttribute('transform',`translate(${Math.round(position*86)-4} 0)`);
+      all('#segments g').forEach((g,i)=>{
+        const done=clamp((position-i-1)*5);
+        const focus=easeInOutCubic(beat(5)/.85);
+        g.children[1].style.opacity=done*(i===13?1:.86-focus*.69);
+        g.children[2].style.opacity=done;
+      });
+      const rules=['Only clips ending at or before t are eligible.','64 frames sampled across the past',
+                   'Caption each completed clip once.','Retrieve the matching clip.'];
+      const j=[5,4,2,1].find(i=>beat(i)>=0)??1;
+      $('#rule').textContent=rules[[1,2,4,5].indexOf(j)];
+      $('#rule').style.opacity=easeOutCubic(beat(j)/.6);
+      break;
+    }
+    case 'retrieval': {
+      const p=easeInOutCubic(u/4.1);
+      $('#history').style.strokeDashoffset=1-p;
+      $('#cursor').setAttribute('cx',12+1372*p);
+      all('#film .photo').forEach((el,i)=>{
+        reveal(el,u-.2-i*.2);
+        const cue=[1,3,3,4,5][i];
+        el.style.boxShadow=`0 0 0 5px rgba(${i===4?'161,65,56':'15,118,110'},${i===0?0:easeOutCubic(beat(cue)/.8)})`;
+      });
+      $('#selected').style.opacity=easeOutCubic(beat(3)/.7);
+      $('#lock').style.opacity=.55+.45*easeOutCubic(beat(5)/.6);
+      all('.method').forEach((el,i)=>{
+        reveal(el,beat(i?3:1)+.35,.85,36);
+        reveal(el.querySelector('strong'),beat(i?6:2),.6,8);
+      });
+      all('.cost b').forEach(el=>reveal(el,beat(7)+.2));
+      $('#retrieval small').style.opacity=easeOutCubic(beat(1));
+      break;
+    }
+    case 'clarification':
+      all('#dough > div:not(#chat)').forEach((el,i)=>reveal(el,u-.4-i*.45));
+      all('.bubble').forEach((el,i)=>reveal(el,[beat(1)-.05,beat(2)-.5,beat(3),beat(3)-1.15][i],.52,20));
+      reveal($('#asks'),beat(4),.85);
+      reveal($('#asks strong'),beat(6)+.38,.95);
+      break;
+    case 'results': {
+      const cut=beat(5);
+      $('#plot').style.opacity=1-easeInOutCubic((cut+.65)/.7);
+      reveal($('#payoff'),cut,.72);
+      all('.trajectory').forEach((el,i)=>{
+        const elapsed=beat(0)-.5-i*1.52;
+        el.style.strokeDashoffset=1-easeInOutCubic(elapsed/1.35);
+        all('.point')[i].style.opacity=easeOutCubic((elapsed-1)/.34);
+        const row=all('.model')[i];
+        reveal(row,elapsed,.78);
+        row.style.opacity*=1-(i===2?0:.55*easeInOutCubic(beat(4)/.72));
+      });
+      all('.bar i span').forEach((el,i)=>el.style.transform=`scaleX(${easeInOutCubic((cut-.18-.46*i)/1.1)})`);
+      reveal($('#return'),beat(6),.75);
+      break;
+    }
+    case 'counting':
+      all('#shots .photo').forEach((el,i)=>{
+        reveal(el,[u-.35,beat(1)-.1,beat(2)+.4][i],.96,36);
+        el.firstElementChild.style.transform=`scale(${1+.046*f}) translateX(${(i===1?-1:1)*f}%)`;
+      });
+      all('#counts div').forEach((el,i)=>reveal(el,beat(i+2),.85));
+      break;
+    case 'links':
+      reveal($('#links h1'),u,.8);
+      reveal($('#links .authors'),u-.22);
+      reveal($('#links .mono'),u-.58);
+      reveal($('#qr'),u-.24,.82,12);
+      all('#pills span').forEach((el,i)=>reveal(el,i?beat(1)-.44*(i-1):u-.53,.55));
+  }
+}
+
+window.renderAt = t => {
+  const active=Math.max(0,scenes.findLastIndex(s=>s.start_sec<=t));
+  scenes.forEach((s,i)=>{
+    const el=$('#'+s.id);
+    const visible=t>=s.start_sec-.34 && t<=s.end_sec+.34;
+    el.style.display=visible?'block':'none';
+    if(!visible) return;
+    el.style.opacity=i?easeInOutCubic((t-s.start_sec+.34)/.68):1;
+    cueScene(s,t);
+  });
+  $('nav').classList.toggle('night',active===0||active===5);
+  all('nav span').forEach((el,i)=>el.classList.toggle('active',i===active));
+  $('time').textContent=[t/60,t%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':');
+  $('#progress').style.transform=`scaleX(${clamp(t/total)})`;
+  const cue=scenes[active].beats.find(b=>t>=b.start_sec && t<b.end_sec);
+  $('#caption').textContent=cue?.text||'';
+  $('#caption').style.opacity=cue?clamp(Math.min(t-cue.start_sec,cue.end_sec-t)/.075):0;
+};
+window.renderAt(0);
+</script>

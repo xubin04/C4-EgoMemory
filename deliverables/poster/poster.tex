@@ -8,7 +8,7 @@
 \usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{empty}
-\hypersetup{pdftitle={EgoMemory: Causal Episodic Memory and Guarded Clarification for Wearable Video Assistants},pdfauthor={Shaoyan Wang, Chen Wang, Bin Xu}}
+\hypersetup{pdftitle={EgoMemory: Causal Video Memory and Selective Clarification for Wearable Assistants},pdfauthor={Shaoyan Wang, Chen Wang, Bin Xu}}
 \setlength{\parindent}{0pt}
 \definecolor{Purple}{HTML}{6E359B}
 \definecolor{Plum}{HTML}{5B2D82}
@@ -36,8 +36,8 @@
 \node[anchor=north west] at (8,4.2) {\includegraphics[width=92mm]{figures/cuhksz_logo.png}};
 \fill[Purple] (112,0) rectangle (420,16.5);
 \centertext{266}{8.25}{15.5}{White}{\textbf{CSC5051 / CSC6052 / MDS5110 $\cdot$ Natural Language Processing $\cdot$ Track C4 $\cdot$ Group 136}}
-\centertext{210}{30.5}{33}{Ink}{\textbf{EgoMemory: Causal Episodic Memory and}}
-\centertext{210}{44.5}{33}{Ink}{\textbf{Guarded Clarification for Wearable Video Assistants}}
+\centertext{210}{30.5}{33}{Ink}{\textbf{EgoMemory: Causal Video Memory and}}
+\centertext{210}{44.5}{33}{Ink}{\textbf{Selective Clarification for Wearable Assistants}}
 \centertext{210}{59}{18}{Ink}{\textbf{Authors:} Shaoyan Wang, Chen Wang, Bin Xu}
 \centertext{210}{70}{16.5}{Ink}{\textbf{Student IDs:} 226040446, 226040633, 226040604}
 \fill[Rule] (8,80) rectangle (412,81);
@@ -54,31 +54,31 @@
 \fill[Plum,rounded corners=2.2mm] (10,84) rectangle (410,106);
 \foreach \x in {110,210,310} {\draw[Purple!65,line width=.55pt] (\x,87) -- (\x,103);}
 \centertext{60}{91.5}{25}{White}{\textbf{60.0\%}}
-\centertext{60}{100.5}{11.5}{White}{8B M3-Focus $\cdot$ +6.67 pts vs. M1}
+\centertext{60}{100.5}{11.0}{White}{8B accuracy $\cdot$ +6.7 pts over 64f M1}
 \centertext{160}{91.5}{25}{White}{\textbf{2.1$\boldsymbol{\times}$--4.6$\boldsymbol{\times}$}}
-\centertext{160}{100.5}{11.5}{White}{Fewer query tokens $\cdot$ 4 VLMs}
+\centertext{160}{100.5}{11.0}{White}{Fewer input tokens $\cdot$ 4 vision models}
 \centertext{260}{91.5}{25}{White}{\textbf{1.7$\boldsymbol{\times}$--6.5$\boldsymbol{\times}$}}
-\centertext{260}{100.5}{11.5}{White}{Lower median latency $\cdot$ 2 families}
+\centertext{260}{100.5}{11.0}{White}{Faster answers $\cdot$ 2 model families}
 \centertext{360}{91.5}{25}{White}{\textbf{7.1\%--14.3\%}}
-\centertext{360}{100.5}{11.5}{White}{Extra asks (C2) $\cdot$ down from 100\%}
+\centertext{360}{100.5}{11.0}{White}{Extra asks on clear queries (vs.\ 100\%)}
 
-% Band 2: Problem, Algorithm & Setup (Card 01) + Dual-Path Architecture (Card 02).
+% Band 2: Problem, Method & Setup (Card 01) + Past-Only Retrieval (Card 02).
 \card{10}{110}{139}{274}
 \head{10}{110}{139}{121}
-\labeltxt{15}{115.5}{16.5}{White}{\textbf{01 \enspace Introduction \& Formulation}}
-\parabox{15}{123.5}{119}{10.8}{Ink}{\textbf{\textcolor{Plum}{Why Causal Memory?}} Uniform 64f (M1) spends 12.5k--17.5k tokens yet floods VLMs with distractors; captions alone (M2-text) tie 1-frame M0 (45.3\%) by losing visual detail.}
+\labeltxt{15}{115.5}{16.5}{White}{\textbf{01 \enspace Problem, Method \& Setup}}
+\parabox{15}{123.5}{119}{10.5}{Ink}{\textbf{\textcolor{Plum}{Question:}} How can a wearable assistant answer from past video without future frames? Uniform 64f (M1) wastes 12.5k--17.5k tokens; text captions alone lose visual detail (45.3\%, tied with 1-frame M0).}
 \node[anchor=center] at (43,149) {\includegraphics[width=54mm,height=22mm,keepaspectratio]{figures/smart_glasses_pov.png}};
 \node[anchor=center] at (106,149) {\includegraphics[width=54mm,height=22mm,keepaspectratio]{figures/causal_memory_motif.png}};
 \centertext{43}{165}{12}{Plum}{$\mathsf{F}(t)=\{\,\tau\mid 0\leq\tau\leq t\,\}$}
-\centertext{43}{171.5}{10.5}{Slate}{Visible frames (with active tail)}
+\centertext{43}{171.5}{10.2}{Slate}{Visible frames (up to query time \textit{t})}
 \centertext{106}{165}{12}{Teal}{$\mathsf{Eligible}(t)=\{\,c\mid c.\mathsf{end}\leq t\,\}$}
-\centertext{106}{171.5}{10.5}{Slate}{Completed 30s clips only}
+\centertext{106}{171.5}{10.2}{Slate}{Finished 30s clips only (no future leak)}
 \draw[Border,line width=.5pt] (15,176) -- (134,176);
 \foreach \x in {33,74.5,116} {\fill[White!95!Mist,rounded corners=1.2mm,draw=Border,line width=.45pt] (\x-18,181) rectangle (\x+18,210);}
 \foreach \x/\c/\n/\t/\body in {
-  33/Plum/1/Index/{8B captions · 30s clips from 16f\\648k tok/h · 1.3 MB},
-  74.5/Purple/2/Hybrid RRF/{BM25 + Qwen3-Emb\\RRF $1/(60+r)$\\Rerank top-8 $\rightarrow$ 3},
-  116/Teal/3/Focus Budget/{6 global + 3$\times$5 clip\\+ 7 tail (last 35s)\\$<$25f total (max 27)}
+  33/Plum/1/Index/{Caption 30s clips\\(16f, 8B model)\\648k tok/h · 1.3 MB},
+  74.5/Purple/2/Retrieve/{Merge BM25 + dense\\ranks via RRF\\Rerank top-8 $\rightarrow$ 3},
+  116/Teal/3/Focus (M3)/{6 global + 3$\times$5 clip\\+ 7 recent (last 35s)\\$<$25f (max 27)}
 } {
   \fill[\c] (\x,181) circle (3mm);
   \centertext{\x}{181}{10.5}{White}{\textbf{\n}}
@@ -89,15 +89,15 @@
 \draw[Plum,line width=1.0pt,-{Stealth[length=1.8mm]}] (92.7,195.5) -- (97.8,195.5);
 \fill[PalePlum,rounded corners=1.5mm] (14,214) rectangle (135,241);
 \fill[Plum,rounded corners=.6mm] (14,214) rectangle (15.8,241);
-\labeltxt{19}{217.5}{11.2}{Plum}{\textbf{Key Takeaways}}
+\labeltxt{19}{217.5}{11.2}{Plum}{\textbf{Key Results \& Honest Limit}}
 \fill[Plum] (20,224.2) circle (.85mm);
 \fill[Teal] (20,230.4) circle (.85mm);
 \fill[Plum] (20,236.6) circle (.85mm);
-\labeltxt{22.6}{224.2}{9.9}{Ink}{\textbf{Causal focus beats 64f M1} on all 4 VLMs ($+$6.0 to $+$10.0 pts).}
-\labeltxt{22.6}{230.4}{9.9}{Ink}{\textbf{30B-A3B (3B active MoE)} matches 8B dense (89 vs.\ 90) at 0.85s.}
-\labeltxt{22.6}{236.6}{9.9}{Ink}{\textbf{Scope guard (C2)} cuts unnecessary asks 86\%--93\%.}
+\labeltxt{22.6}{224.2}{9.8}{Ink}{\textbf{+6.0 to +10.0 pts} over 64f M1 across 4 VLMs (2.1--4.6$\times$ fewer tok).}
+\labeltxt{22.6}{230.4}{9.8}{Ink}{\textbf{30B-A3B (3B active)} ties 8B dense (89 vs.\ 90/150) at 0.85s.}
+\labeltxt{22.6}{236.6}{9.8}{Ink}{\textbf{Limit:} Counting stays 33--53\%; 4B misses 85.7\% of ambiguities.}
 \fill[PaleTeal,rounded corners=1.5mm] (14,245) rectangle (135,269);
-\labeltxt{18}{248.2}{11.2}{Teal}{\textbf{Frozen Evaluation Setup (temp = 0)}}
+\labeltxt{18}{248.2}{11.2}{Teal}{\textbf{Evaluation Setup (temp = 0)}}
 \draw[Teal!45,line width=.5pt] (55,253) -- (55,266.5);
 \draw[Teal!45,line width=.5pt] (95,253) -- (95,266.5);
 \centertext{35}{255.8}{11}{Teal}{\textbf{25 Videos}}
@@ -109,13 +109,13 @@
 
 \card{143}{110}{410}{274}
 \head{143}{110}{410}{121}
-\labeltxt{148}{115.5}{16.5}{White}{\textbf{02 \enspace Methodology: Causal Retrieval \& Focused Readout}}
+\labeltxt{148}{115.5}{16.5}{White}{\textbf{02 \enspace Method: Past-Only Retrieval \& Focused Frames}}
 \node[anchor=center] at (276.5,197.5) {\includegraphics[width=259mm,height=147mm,keepaspectratio]{figures/fig_method_overview.pdf}};
 
 % Band 3: Quantitative Pareto + 8B Ablation (Card 03) & Selective Clarification (Card 04).
 \card{10}{279}{248}{431}
 \head{10}{279}{248}{290}
-\labeltxt{15}{284.5}{16.5}{White}{\textbf{03 \enspace Results: Multi-Scale \& Cross-Family Pareto $\cdot$ Test-150}}
+\labeltxt{15}{284.5}{16.5}{White}{\textbf{03 \enspace Results: Accuracy, Cost \& Speed across 4 Models (Test-150)}}
 \node[anchor=north west] at (15,292) {\includegraphics[width=228mm,height=58mm,keepaspectratio]{figures/poster_pareto.pdf}};
 \fill[PaleTeal,rounded corners=.8mm] (15,366.6) rectangle (243,372.3);
 \node[anchor=north west] at (15,352.5) {%
@@ -131,12 +131,12 @@
   Gemma-3-12B & M3-Focus & 44.00 $\rightarrow$ \textbf{50.00} & +6.00 & 94.67 & 7.9k (2.2$\times$) & 26.10s (6.5$\times$)\\
   \bottomrule
   \end{tabular*}};
-\node[anchor=north west,text=Slate,font=\sffamily\sz{9.4bp}{11bp}] at (15,389.5) {*McNemar $p<0.05$ vs.\ M1 $\cdot$ 30B-A3B (3B-active MoE) matches 8B dense within 1/150 QA (89 vs.\ 90) at 5.4$\times$ lower latency (0.85s vs.\ 4.58s).};
+\node[anchor=north west,text=Slate,font=\sffamily\sz{9.4bp}{11bp}] at (15,389.5) {*McNemar $p<0.05$ vs.\ M1 $\cdot$ 30B-A3B activates 3B params/token (MoE): ties 8B dense within 1/150 QA (89 vs.\ 90) at 5.4$\times$ lower latency.};
 \node[anchor=north west] at (15,396.5) {\includegraphics[width=228mm,height=31mm,keepaspectratio]{figures/poster_ablation.pdf}};
 
 \card{252}{279}{410}{431}
 \head{252}{279}{410}{290}
-\labeltxt{257}{284.5}{16.5}{White}{\textbf{04 \enspace Selective Clarification $\cdot$ Test-28}}
+\labeltxt{257}{284.5}{16.5}{White}{\textbf{04 \enspace When to Ask? Clarification (Test-28)}}
 \node[anchor=center] at (331,316.5) {\includegraphics[width=148mm,height=47mm,keepaspectratio]{figures/poster_clarification.pdf}};
 \fill[PaleTeal,rounded corners=1.5mm] (257,344) rectangle (405,369);
 \fill[White,rounded corners=.8mm,draw=Teal!40,line width=.45pt] (259,351) rectangle (282,362);
@@ -146,11 +146,11 @@
 \fill[White,rounded corners=.8mm,draw=Teal!45,line width=.45pt] (357,359) rectangle (381,367);
 \fill[Teal,rounded corners=.8mm] (385,359) rectangle (403,367);
 \centertext{270.5}{356.5}{9.8}{Teal}{\textbf{Query + 24f}}
-\centertext{305}{355}{9.8}{Teal}{\textbf{Scope cue?}}
-\centertext{305}{359}{9.0}{Slate}{time / color / ordinal}
-\centertext{375}{350.25}{9.8}{Plum}{\textbf{Yes · Answer directly}}
+\centertext{305}{355}{9.8}{Teal}{\textbf{Specific cue?}}
+\centertext{305}{359}{9.0}{Slate}{time / color / order}
+\centertext{375}{350.25}{9.8}{Plum}{\textbf{Yes · Answer now}}
 \centertext{340}{363}{9.8}{Teal}{\textbf{No · Ask once}}
-\centertext{369}{363}{9.8}{Teal}{\textbf{Intent check}}
+\centertext{369}{363}{9.8}{Teal}{\textbf{Keep intent}}
 \centertext{394}{363}{9.8}{White}{\textbf{Rewrite}}
 \draw[Teal,line width=.8pt,-{Stealth[length=1.6mm]}] (282,356.5) -- (287,356.5);
 \draw[Teal,line width=.8pt,-{Stealth[length=1.6mm]}] (323,356.5) -- (334,356.5) -- (334,350.25) -- (347,350.25);
@@ -168,27 +168,27 @@
   \midrule
   Guess (C0) & 53.6--57.1 & 0.0 & 100.0\\
   Always Ask (C1) & 50.0--67.9 & 100.0 & 0.0\\
-  \textbf{Guarded (C2)} & \textbf{57.1--60.7} & \textbf{7.1--14.3} & \textbf{14.3 / 85.7*}\\
-  Grounded (C2+) & 50.0--57.1 & 0.0--7.1 & 28.6--85.7\\
+  \textbf{Rule-gated (C2)} & \textbf{57.1--60.7} & \textbf{7.1--14.3} & \textbf{14.3 / 85.7*}\\
+  Frame-gated (C2+) & 50.0--57.1 & 0.0--7.1 & 28.6--85.7\\
   \bottomrule
   \end{tabular*}};
 \fill[PalePlum,rounded corners=1.2mm] (257,408) rectangle (405,426);
-\centertext{331}{413.5}{10.5}{Plum}{\textbf{C2 cuts extra asks 86--93\%; Always Ask hurts 8B (50.0\%).}}
-\centertext{331}{420.5}{10.5}{Plum}{\textbf{Missed: 14.3\% on 8B/30B/Gemma; 85.7\% on 4B.}}
+\centertext{331}{413.5}{10.5}{Plum}{\textbf{C2 cuts extra asks 86--93\%; always asking hurts 8B (50.0\%).}}
+\centertext{331}{420.5}{10.5}{Plum}{\textbf{Missed ambiguities: 14.3\% on 8B/30B/Gemma, 85.7\% on 4B.}}
 
 % Band 4: Qualitative examples (Card 05) + Diagnostics, Scaling, Privacy & QRs (Card 06).
 \card{10}{436}{226}{570}
 \head{10}{436}{226}{447}
-\labeltxt{15}{441.5}{16.5}{White}{\textbf{05 \enspace Qualitative Evidence from Ego4D}}
+\labeltxt{15}{441.5}{16.5}{White}{\textbf{05 \enspace Qualitative Cases: Wins \& Failure Mode (Ego4D)}}
 \node[anchor=center] at (118,508.5) {\includegraphics[width=206mm,height=117mm,keepaspectratio]{figures/fig_qualitative_cases.pdf}};
 
 \card{230}{436}{410}{570}
 \head{230}{436}{410}{447}
-\labeltxt{235}{441.5}{16.5}{White}{\textbf{06 \enspace Diagnostics, 7-Day Scaling \& Links}}
+\labeltxt{235}{441.5}{16.5}{White}{\textbf{06 \enspace Error Analysis, 7-Day Scaling \& Code}}
 \node[anchor=north west] at (235,450) {\includegraphics[width=170mm,height=70mm,keepaspectratio]{figures/poster_diagnostics.pdf}};
 \fill[PaleTeal,rounded corners=1.5mm] (235,524) rectangle (327,566);
 \labeltxt{239}{529.5}{11.5}{Teal}{\textbf{Privacy \& Reproducibility}}
-\parabox{239}{536.5}{84}{10.4}{Ink}{\textcolor{Teal}{$\bullet$}\enspace Browser demo capped at causal wall \textit{t}.\\[1.2mm]\textcolor{Teal}{$\bullet$}\enspace Zero video upload; text-only repo logs.\\[1.2mm]\textcolor{Teal}{$\bullet$}\enspace Frozen temp=0 vLLM runs (4 VLMs).\\[1.2mm]\textcolor{Teal}{$\bullet$}\enspace Code, scripts \& logs open-sourced.}
+\parabox{239}{536.5}{84}{10.2}{Ink}{\textcolor{Teal}{$\bullet$}\enspace Demo stops strictly at query time \textit{t}.\\[1.2mm]\textcolor{Teal}{$\bullet$}\enspace No video upload; repo stores text logs only.\\[1.2mm]\textcolor{Teal}{$\bullet$}\enspace All 4 models run greedily at temp = 0.\\[1.2mm]\textcolor{Teal}{$\bullet$}\enspace Code, replay scripts \& logs are on GitHub.}
 \fill[White,rounded corners=1.4mm,draw=Border,line width=.55pt] (331.5,523.5) rectangle (366.5,558.5);
 \fill[White,rounded corners=1.4mm,draw=Border,line width=.55pt] (370.5,523.5) rectangle (405.5,558.5);
 \node[anchor=center] at (349,541) {\href{https://xubin04.github.io/C4-EgoMemory/}{\includegraphics[width=32mm,height=32mm]{figures/qr_demo.png}}};

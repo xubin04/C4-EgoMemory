@@ -129,7 +129,7 @@ def build_pareto(models: dict) -> None:
 
     fig.text(
         0.52, 0.935,
-        "Open: uniform M1   →   Filled: best memory readout   ·   Dashed: Pareto frontier",
+        "Open: 64-frame M1   →   Filled: best memory method   ·   Dashed: Pareto frontier",
         ha="center", va="center", fontsize=8.9, fontweight="bold", color=SLATE,
     )
     fig.savefig(FIG / "poster_pareto.pdf", pad_inches=0.01)
@@ -140,7 +140,7 @@ def build_ablation(models: dict) -> None:
     """Build exact 228x31 mm 8B ablation chart in a matching framed card for Card 03."""
     r = {x["method"]: x for x in models["8B"]["metrics"]}
     methods = ["M0", "M2-text", "M1", "M2", "M2-causal", "M3-Focus-no-rerank", "M3-Focus"]
-    labels = ["M0", "Text", "M1", "M2", "Active", "No-RR", "Focus"]
+    labels = ["M0", "Text", "M1", "M2", "Causal", "No-RR", "Focus"]
     vals = [100.0 * r[m]["accuracy"] for m in methods]
 
     fig = plt.figure(figsize=(8.98, 1.22))
@@ -180,7 +180,7 @@ def build_ablation(models: dict) -> None:
     ax.text(4, 73.2, "+6.7 pts vs. M1", ha="center", va="bottom", color=TEAL, fontsize=9.4, fontweight="bold")
     fig.text(
         0.515, 0.055,
-        "8B progression (Test-150): Focus vs. Text p=0.0013 (33 fixed, 11 regressed)  ·  Index break-even: 66.4 / 99.7 q/h",
+        "8B ablation (Test-150): Focus vs. Text p=0.0013 (33 fixed, 11 regressed)  ·  Index pays off above 66–100 queries/h",
         ha="center", va="bottom", fontsize=8.8, color=SLATE,
     )
     fig.savefig(FIG / "poster_ablation.pdf", pad_inches=0.01)
@@ -304,7 +304,7 @@ def build_diagnostics(models: dict, prior: dict[str, str], event: dict[str, str]
 
     # Panel 1 (Top-left): 8B retrieval outcomes (n=150).
     left = fig.add_axes([0.135, 0.555, 0.335, 0.265], facecolor=CARD_BG, zorder=2)
-    fig.text(0.030, 0.935, "8B retrieval outcomes (n=150)", color=PLUM, fontsize=9.0, fontweight="bold")
+    fig.text(0.030, 0.935, "8B retrieval errors (n=150)", color=PLUM, fontsize=9.0, fontweight="bold")
     y = np.arange(3)
     wrong = [counts[m]["retrieved_but_wrong"] for m in ("M1", "M2", "M3-Focus")]
     correct = [counts[m]["retrieved_and_correct"] for m in ("M1", "M2", "M3-Focus")]

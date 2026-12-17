@@ -170,7 +170,7 @@ def build():
            "CSC5051 / CSC6052 / MDS5110 · Natural Language Processing · Track C4 · Group 136",
            15.5, WHITE, True, "center")
     p.text(30, 19.5, 360, 31,
-           "EgoMemory: Causal Episodic Memory and\nGuarded Clarification for Wearable Video Assistants",
+           "EgoMemory: Causal Video Memory and\nSelective Clarification for Wearable Assistants",
            32, INK, True, "center", wrap=True)
     p.text(30, 54, 360, 9.5, "Authors: Shaoyan Wang, Chen Wang, Bin Xu", 18, INK, True, "center")
     p.text(30, 65.5, 360, 9, "Student IDs: 226040446, 226040633, 226040604",
@@ -190,32 +190,32 @@ def build():
     for x in (110, 210, 310):
         p.line(x, 87, x, 103, "8A62A9", .55)
     kpis = [
-        ("60.0%", "8B M3-Focus · +6.67 pts vs. M1"),
-        ("2.1×–4.6×", "Fewer query tokens · 4 VLMs"),
-        ("1.7×–6.5×", "Lower median latency · 2 families"),
-        ("7.1%–14.3%", "Extra asks (C2) · down from 100%"),
+        ("60.0%", "8B accuracy · +6.7 pts over 64f M1"),
+        ("2.1×–4.6×", "Fewer input tokens · 4 vision models"),
+        ("1.7×–6.5×", "Faster answers · 2 model families"),
+        ("7.1%–14.3%", "Extra asks on clear queries (vs. 100%)"),
     ]
     for i, (metric, caption) in enumerate(kpis):
         x = 10 + i * 100
         p.text(x + 2, 85.5, 96, 11, metric, 25, WHITE, True, "center")
-        p.text(x + 2, 96.5, 96, 8, caption, 11.5, WHITE, False, "center")
+        p.text(x + 2, 96.5, 96, 8, caption, 11.0, WHITE, False, "center")
 
-    # Band 2: Card 01 (Introduction & Formulation) + Card 02 (Methodology).
-    p.card(10, 110, 129, 164, "01", "Introduction & Formulation")
+    # Band 2: Card 01 (Problem, Method & Setup) + Card 02 (Method).
+    p.card(10, 110, 129, 164, "01", "Problem, Method & Setup")
     p.text(15, 123, 119, 14,
-           "Why Causal Memory? Uniform 64f (M1) spends 12.5k–17.5k tokens yet floods VLMs with distractors; captions alone (M2-text) tie 1-frame M0 (45.3%) by losing visual detail.",
-           10.5, INK, False, wrap=True, anchor=MSO_ANCHOR.TOP)
+           "Question: How can a wearable assistant answer from past video without future frames? Uniform 64f (M1) wastes 12.5k–17.5k tokens; text captions alone lose visual detail (45.3%, tied with 1-frame M0).",
+           10.3, INK, False, wrap=True, anchor=MSO_ANCHOR.TOP)
     p.image("smart_glasses_pov.png", 16, 138, 54, 22, center=True)
     p.image("causal_memory_motif.png", 79, 138, 54, 22, center=True)
     p.text(14, 160.5, 58, 7, "F(t) = {τ | 0 ≤ τ ≤ t}", 11.5, PLUM, True, "center")
-    p.text(14, 167, 58, 6, "Visible frames (with active tail)", 10.5, SLATE, False, "center")
+    p.text(14, 167, 58, 6, "Visible frames (up to query time t)", 10.2, SLATE, False, "center")
     p.text(77, 160.5, 58, 7, "Eligible(t) = {c | c.end ≤ t}", 11.5, TEAL, True, "center")
-    p.text(77, 167, 58, 6, "Completed 30s clips only", 10.5, SLATE, False, "center")
+    p.text(77, 167, 58, 6, "Finished 30s clips only (no future leak)", 10.2, SLATE, False, "center")
     p.line(15, 176, 134, 176, BORDER, .5)
     for i, (x, title, body, hue) in enumerate([
-        (33, "Index", "8B captions · 30s clips from 16f\n648k tok/h · 1.3 MB", PLUM),
-        (74.5, "Hybrid RRF", "BM25 + Qwen3-Emb\nRRF 1/(60+r) · rerank top-8 → 3", PURPLE),
-        (116, "Focus Budget", "6 global + 3×5 clip\n+ 7 tail (last 35s) · <25f (max 27)", TEAL),
+        (33, "Index", "Caption 30s clips\n(16f, 8B model)\n648k tok/h · 1.3 MB", PLUM),
+        (74.5, "Retrieve", "Merge BM25 + dense\nranks via RRF\nRerank top-8 → 3", PURPLE),
+        (116, "Focus (M3)", "6 global + 3×5 clip\n+ 7 recent (last 35s)\n<25f (max 27)", TEAL),
     ]):
         p.box(x - 18, 181, 36, 29, "FAF9FC", BORDER, radius=True, width=.45)
         dot = p.s.add_shape(MSO_SHAPE.OVAL, Mm(x-3), Mm(178), Mm(6), Mm(6))
@@ -227,25 +227,25 @@ def build():
     p.arrow(92.7, 195.5, 97.8, 195.5, PLUM, .9)
     p.box(14, 214, 121, 27, PALE_PLUM, radius=True)
     p.box(14, 214, 1.8, 27, PLUM, radius=True)
-    p.text(19, 215.5, 113, 5.5, "Key Takeaways", 11.2, PLUM, True)
+    p.text(19, 215.5, 113, 5.5, "Key Results & Honest Limit", 11.2, PLUM, True)
     p.text(19, 221.5, 113, 18.5,
-           "• Causal focus beats 64f M1 on all 4 VLMs (+6.0 to +10.0 pts).\n"
-           "• 30B-A3B (3B active MoE) matches 8B dense (89 vs. 90) at 0.85s.\n"
-           "• Scope guard (C2) cuts unnecessary asks 86%–93%.",
-           9.9, INK, False, wrap=True, anchor=MSO_ANCHOR.TOP)
+           "• +6.0 to +10.0 pts over 64f M1 across 4 VLMs (2.1–4.6× fewer tok).\n"
+           "• 30B-A3B (3B active) ties 8B dense (89 vs. 90/150) at 0.85s.\n"
+           "• Limit: Counting stays 33–53%; 4B misses 85.7% of ambiguities.",
+           9.8, INK, False, wrap=True, anchor=MSO_ANCHOR.TOP)
     p.box(14, 245, 121, 24, PALE_TEAL, radius=True)
-    p.text(18, 247, 113, 5.5, "Frozen Evaluation Setup (temp = 0)", 11.2, TEAL, True)
+    p.text(18, 247, 113, 5.5, "Evaluation Setup (temp = 0)", 11.2, TEAL, True)
     for x in (55, 95):
         p.line(x, 253, x, 266.5, "A8CCC4", .5)
     for x, title, body in [(35,"25 Videos","150 QA \u00b7 3.25 h"),(75,"14 Pairs","Ambiguity Test-28"),(115,"4 VLMs","2 families \u00b7 8B index")]:
         p.text(x-19,253.5,38,6,title,11,TEAL,True,"center")
         p.text(x-19,261,38,6,body,10.5,INK,False,"center")
 
-    p.card(143, 110, 267, 164, "02", "Methodology: Causal Retrieval & Focused Readout")
+    p.card(143, 110, 267, 164, "02", "Method: Past-Only Retrieval & Focused Frames")
     p.image("fig_method_overview.pdf", 147, 124, 259, 147, pdf=True, center=True)
 
     # Band 3: Card 03 (7-Col Table + Ablation + Break-Even) + Card 04 (Guards + Policy Table).
-    p.card(10, 279, 238, 152, "03", "Results: Multi-Scale & Cross-Family Pareto · Test-150")
+    p.card(10, 279, 238, 152, "03", "Results: Accuracy, Cost & Speed across 4 Models (Test-150)")
     p.image("poster_pareto.pdf", 15, 292, 228, 58, pdf=True, center=True)
     t3_rows = [
         ["Model", "Best", "M1 → Best", "Gain", "Hit (%)", "Tokens", "Latency"],
@@ -256,19 +256,19 @@ def build():
     ]
     style_table(p, 15, 352.5, 228, 34, t3_rows, [49, 24, 37, 21, 19, 39, 39], PALE_TEAL, 10.8, left_cols=2, highlight_index=2, seamless=True)
     p.text(15, 388.5, 228, 5.5,
-           "*McNemar p < 0.05 vs. M1 · 30B-A3B (3B-active MoE) matches 8B dense within 1/150 QA (89 vs. 90) at 5.4× lower latency (0.85s vs. 4.58s).",
+           "*McNemar p < 0.05 vs. M1 · 30B-A3B activates 3B params/token (MoE): ties 8B dense within 1/150 QA (89 vs. 90) at 5.4× lower latency.",
            9.4, SLATE)
     p.image("poster_ablation.pdf", 15, 396.5, 228, 31, pdf=True, center=True)
 
-    p.card(252, 279, 158, 152, "04", "Selective Clarification · Test-28")
+    p.card(252, 279, 158, 152, "04", "When to Ask? Clarification (Test-28)")
     p.image("poster_clarification.pdf", 257, 293, 148, 47, pdf=True, center=True)
     p.box(257, 344, 148, 25, PALE_TEAL, radius=True)
     flow_nodes = [
         (259, 351, 23, 11, "Query + 24f", WHITE, "A7CFC6", TEAL),
-        (287, 351, 36, 11, "Scope cue?\ntime / color / ordinal", "D6EFE9", TEAL, TEAL),
-        (347, 346, 56, 8.5, "Yes · Answer directly", PALE_PLUM, "A68BC1", PLUM),
+        (287, 351, 36, 11, "Specific cue?\ntime / color / order", "D6EFE9", TEAL, TEAL),
+        (347, 346, 56, 8.5, "Yes · Answer now", PALE_PLUM, "A68BC1", PLUM),
         (327, 359, 26, 8, "No · Ask once", WHITE, "A7CFC6", TEAL),
-        (357, 359, 24, 8, "Intent check", WHITE, "A7CFC6", TEAL),
+        (357, 359, 24, 8, "Keep intent", WHITE, "A7CFC6", TEAL),
         (385, 359, 18, 8, "Rewrite", TEAL, TEAL, WHITE),
     ]
     for x, y, w, h, label, bg, edge, fg in flow_nodes:
@@ -287,25 +287,25 @@ def build():
         ["Policy (4 models)", "Acc. (%)", "Extra (%)", "Missed (%)"],
         ["Guess (C0)", "53.6–57.1", "0.0", "100.0"],
         ["Always Ask (C1)", "50.0–67.9", "100.0", "0.0"],
-        ["Guarded (C2)", "57.1–60.7", "7.1–14.3", "14.3 / 85.7*"],
-        ["Grounded (C2+)", "50.0–57.1", "0.0–7.1", "28.6–85.7"],
+        ["Rule-gated (C2)", "57.1–60.7", "7.1–14.3", "14.3 / 85.7*"],
+        ["Frame-gated (C2+)", "50.0–57.1", "0.0–7.1", "28.6–85.7"],
     ]
     style_table(p, 257, 373, 148, 32, t4_rows, [52, 32, 30, 34], PALE_PLUM, 10.6, left_cols=1, highlight_index=3, seamless=True)
     p.box(257, 408, 148, 18, PALE_PLUM, radius=True)
-    p.text(259, 410.5, 144, 6, "C2 cuts extra asks 86–93%; Always Ask hurts 8B (50.0%).",
+    p.text(259, 410.5, 144, 6, "C2 cuts extra asks 86–93%; always asking hurts 8B (50.0%).",
            10.5, PLUM, True, "center")
-    p.text(259, 417.5, 144, 6, "Missed: 14.3% on 8B/30B/Gemma; 85.7% on 4B.",
+    p.text(259, 417.5, 144, 6, "Missed ambiguities: 14.3% on 8B/30B/Gemma, 85.7% on 4B.",
            10.5, PLUM, True, "center")
 
     # Band 4: Card 05 (Qualitative) + Card 06 (Diagnostics, Scaling, Privacy & QRs).
-    p.card(10, 436, 216, 134, "05", "Qualitative Evidence from Ego4D")
+    p.card(10, 436, 216, 134, "05", "Qualitative Cases: Wins & Failure Mode (Ego4D)")
     p.image("fig_qualitative_cases.pdf", 15, 450, 206, 117, pdf=True, center=True)
 
-    p.card(230, 436, 180, 134, "06", "Diagnostics, 7-Day Scaling & Links")
+    p.card(230, 436, 180, 134, "06", "Error Analysis, 7-Day Scaling & Code")
     p.image("poster_diagnostics.pdf",235,450,170,70,pdf=True,center=True)
     p.box(235,524,92,42,PALE_TEAL,radius=True)
     p.text(239,527,84,7,"Privacy & Reproducibility",11.5,TEAL,True)
-    p.text(239,534.5,84,29,"• Browser demo capped at causal wall t.\n• Zero video upload; text-only repo logs.\n• Frozen temp=0 vLLM runs (4 VLMs).\n• Code, scripts & logs open-sourced.",10.4,INK,wrap=True,anchor=MSO_ANCHOR.TOP)
+    p.text(239,534.5,84,29,"• Demo stops strictly at query time t.\n• No video upload; repo stores text logs only.\n• All 4 models run greedily at temp = 0.\n• Code, replay scripts & logs are on GitHub.",10.2,INK,wrap=True,anchor=MSO_ANCHOR.TOP)
     p.box(331.5, 523.5, 35, 35, WHITE, BORDER, radius=True, width=.55)
     p.box(370.5, 523.5, 35, 35, WHITE, BORDER, radius=True, width=.55)
     p.image("qr_demo.png", 333, 525, 32, 32,

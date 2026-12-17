@@ -225,53 +225,64 @@ def build():
         p.text(x-18, 192, 36, 19, body, 10.5, INK, False, "center", True, MSO_ANCHOR.TOP)
     p.text(43, 178, 18, 6, "→", 12, PLUM, True, "center")
     p.text(97, 178, 18, 6, "→", 12, PLUM, True, "center")
-    p.box(14, 230, 121, 26, PALE_TEAL, radius=True)
-    p.text(18, 233, 113, 6, "Frozen Evaluation Setup (temp = 0)", 11.5, TEAL, True)
+    p.box(14, 214, 121, 27, PALE_PLUM, radius=True)
+    p.box(14, 214, 1.8, 27, PLUM, radius=True)
+    p.text(19, 215.5, 113, 5.5, "Key Takeaways", 11.2, PLUM, True)
+    p.text(19, 221, 113, 19,
+           "Causal focus beats 64f M1 on all 4 VLMs (+6.0 to +10.0 pts).\n"
+           "30B-A3B (3B active MoE) matches 8B dense (89 vs. 90/150) at 0.85s.\n"
+           "Scope guard (C2) cuts unnecessary asks 86%–93%.",
+           10.0, INK, False, wrap=True, anchor=MSO_ANCHOR.TOP)
+    p.box(14, 245, 121, 24, PALE_TEAL, radius=True)
+    p.text(18, 247, 113, 5.5, "Frozen Evaluation Setup (temp = 0)", 11.2, TEAL, True)
     for x in (55, 95):
-        p.line(x, 238, x, 253, "A8CCC4", .5)
+        p.line(x, 253, x, 266.5, "A8CCC4", .5)
     for x, title, body in [(35,"25 Videos","150 QA \u00b7 3.25 h"),(75,"14 Pairs","Ambiguity Test-28"),(115,"4 VLMs","2 families \u00b7 8B index")]:
-        p.text(x-19,241,38,7,title,11,TEAL,True,"center")
-        p.text(x-19,249,38,7,body,10.5,INK,False,"center")
+        p.text(x-19,253.5,38,6,title,11,TEAL,True,"center")
+        p.text(x-19,261,38,6,body,10.5,INK,False,"center")
 
     p.card(143, 110, 267, 164, "02", "Causal retrieval & focused readout")
     p.image("fig_method_overview.pdf", 147, 124, 259, 147, pdf=True, center=True)
 
     # Band 3: Card 03 (7-Col Table + Ablation + Break-Even) + Card 04 (Guards + Policy Table).
     p.card(10, 279, 238, 152, "03", "Multi-Scale & Cross-Family Pareto · Test-150")
-    p.image("fig1_pareto_frontier.pdf", 15, 292, 228, 66, pdf=True, center=True)
+    p.image("poster_pareto.pdf", 15, 292, 228, 58, pdf=True, center=True)
     t3_rows = [
         ["Model", "Best", "M1 → Best", "Gain", "Hit (%)", "Tokens", "Latency"],
         ["Qwen3-VL-4B", "M3-Focus", "46.00 → 55.33", "+9.33*", "94.67", "6.0k (2.1×)", "4.79s (1.7×)"],
         ["Qwen3-VL-8B", "M3-Focus", "53.33 → 60.00", "+6.67", "94.00", "6.0k (2.1×)", "4.58s (3.0×)"],
-        ["Qwen3-VL-30B-A3B", "M2-causal", "49.33 → 59.33", "+10.00*", "70.67", "2.7k (4.6×)", "0.85s (5.2×)"],
+        ["Qwen3-VL-30B-A3B (3B)", "M2-causal", "49.33 → 59.33", "+10.00*", "70.67", "2.7k (4.6×)", "0.85s (5.2×)"],
         ["Gemma-3-12B", "M3-Focus", "44.00 → 50.00", "+6.00", "94.67", "7.9k (2.2×)", "26.10s (6.5×)"],
     ]
-    style_table(p, 15, 360, 228, 36, t3_rows, [45, 25, 38, 22, 20, 39, 39], PALE_TEAL, 11.0, left_cols=2, highlight_index=2, seamless=True)
-    p.image("poster_ablation.pdf", 15, 399, 228, 29, pdf=True, center=True)
+    style_table(p, 15, 352.5, 228, 34, t3_rows, [49, 24, 37, 21, 19, 39, 39], PALE_TEAL, 10.8, left_cols=2, highlight_index=2, seamless=True)
+    p.text(15, 388.5, 228, 5.5,
+           "*McNemar p<0.05 vs. M1. 30B-A3B is a 3B-active MoE: matches 8B dense within 1/150 QA (89 vs. 90) at 5.4× lower latency (0.85s vs. 4.58s).",
+           9.4, SLATE)
+    p.image("poster_ablation.pdf", 15, 396.5, 228, 31, pdf=True, center=True)
 
     p.card(252, 279, 158, 152, "04", "Selective Clarification · Test-28")
-    p.image("fig6_rq2_clarification.pdf", 257, 292, 148, 54, pdf=True, center=True)
-    p.box(257, 347, 148, 25, PALE_TEAL, radius=True)
+    p.image("fig6_rq2_clarification.pdf", 257, 293, 148, 47, pdf=True, center=True)
+    p.box(257, 344, 148, 25, PALE_TEAL, radius=True)
     flow_nodes = [
-        (260, 354, 24, 11, "Query + 24f"),
-        (291, 354, 37, 11, "Scope cue?\ntime / color / ordinal"),
-        (350, 349, 51, 9, "Yes: Answer directly"),
-        (331, 363, 26, 8, "No: Ask once"),
-        (360, 363, 25, 8, "Intent check"),
-        (388, 363, 16, 8, "Rewrite"),
+        (259, 351, 23, 11, "Query + 24f"),
+        (287, 351, 36, 11, "Scope cue?\ntime / color / ordinal"),
+        (347, 346, 56, 8.5, "Yes · Answer directly"),
+        (327, 359, 26, 8, "No · Ask once"),
+        (357, 359, 24, 8, "Intent check"),
+        (385, 359, 18, 8, "Rewrite"),
     ]
     for x, y, w, h, label in flow_nodes:
         p.box(x, y, w, h, WHITE, "B6D7D0", radius=True, width=.4)
-        p.text(x+.3, y+.3, w-.6, h-.6, label, 10.5,
+        p.text(x+.3, y+.3, w-.6, h-.6, label, 9.8,
                TEAL, True, "center", wrap=True)
-    p.arrow(284, 359.5, 291, 359.5, TEAL, .8)
-    p.arrow(328, 359.5, 337, 359.5, TEAL, .8)
-    p.line(337, 359.5, 337, 353.5, TEAL, .8)
-    p.arrow(337, 353.5, 350, 353.5, TEAL, .8)
-    p.line(328, 359.5, 328, 367, TEAL, .8)
-    p.arrow(328, 367, 331, 367, TEAL, .8)
-    p.arrow(357, 367, 360, 367, TEAL, .8)
-    p.arrow(385, 367, 388, 367, TEAL, .8)
+    p.arrow(282, 356.5, 287, 356.5, TEAL, .8)
+    p.arrow(323, 356.5, 334, 356.5, TEAL, .8)
+    p.line(334, 356.5, 334, 350.25, TEAL, .8)
+    p.arrow(334, 350.25, 347, 350.25, TEAL, .8)
+    p.line(323, 356.5, 323, 363, TEAL, .8)
+    p.arrow(323, 363, 327, 363, TEAL, .8)
+    p.arrow(353, 363, 357, 363, TEAL, .8)
+    p.arrow(381, 363, 385, 363, TEAL, .8)
     t4_rows = [
         ["Policy (4 models)", "Acc. (%)", "Extra (%)", "Missed (%)"],
         ["Guess (C0)", "53.6–57.1", "0.0", "100.0"],
@@ -279,11 +290,11 @@ def build():
         ["Guarded (C2)", "57.1–60.7", "7.1–14.3", "14.3 / 85.7*"],
         ["Grounded (C2+)", "50.0–57.1", "0.0–7.1", "28.6–85.7"],
     ]
-    style_table(p, 257, 374, 148, 37, t4_rows, [52, 32, 30, 34], PALE_PLUM, 10.6, left_cols=1, highlight_index=3, seamless=True)
-    p.box(258, 414, 146, 14, PALE_PLUM, radius=True)
-    p.text(260, 415, 142, 6, "C2 cuts extra asks 86–93%; Always Ask hurts 8B (50.0%).",
+    style_table(p, 257, 373, 148, 32, t4_rows, [52, 32, 30, 34], PALE_PLUM, 10.6, left_cols=1, highlight_index=3, seamless=True)
+    p.box(257, 408, 148, 18, PALE_PLUM, radius=True)
+    p.text(259, 410.5, 144, 6, "C2 cuts extra asks 86–93%; Always Ask hurts 8B (50.0%).",
            10.5, PLUM, True, "center")
-    p.text(260, 420.5, 142, 6, "Missed: 14.3% on 8B/30B/Gemma; 85.7% on 4B.",
+    p.text(259, 417.5, 144, 6, "Missed: 14.3% on 8B/30B/Gemma; 85.7% on 4B.",
            10.5, PLUM, True, "center")
 
     # Band 4: Card 05 (Qualitative) + Card 06 (Diagnostics, Scaling, Privacy & QRs).
@@ -291,16 +302,16 @@ def build():
     p.image("fig_qualitative_cases.pdf", 15, 450, 206, 117, pdf=True, center=True)
 
     p.card(230, 436, 180, 134, "06", "Diagnostics, 7-Day Scaling & Links")
-    p.image("poster_diagnostics.pdf",235,451,170,68,pdf=True,center=True)
-    p.box(235,524,89,41,PALE_TEAL,radius=True)
-    p.text(239,526.5,81,7,"Privacy & Reproducibility",11.5,TEAL,True)
-    p.text(239,534,81,29,"Browser demo capped at causal wall t.\nZero video upload; text-only repo logs.\nFrozen temp=0 vLLM runs (4 VLMs).\nCode, scripts & logs open-sourced.",10.5,INK,wrap=True,anchor=MSO_ANCHOR.TOP)
-    p.image("qr_demo.png", 329, 522, 34, 34,
+    p.image("poster_diagnostics.pdf",235,450,170,70,pdf=True,center=True)
+    p.box(235,524,92,42,PALE_TEAL,radius=True)
+    p.text(239,527,84,7,"Privacy & Reproducibility",11.5,TEAL,True)
+    p.text(239,534.5,84,29,"Browser demo capped at causal wall t.\nZero video upload; text-only repo logs.\nFrozen temp=0 vLLM runs (4 VLMs).\nCode, scripts & logs open-sourced.",10.4,INK,wrap=True,anchor=MSO_ANCHOR.TOP)
+    p.image("qr_demo.png", 332, 524, 34, 34,
             hyperlink="https://xubin04.github.io/C4-EgoMemory/")
-    p.image("qr_github.png", 368, 522, 34, 34,
+    p.image("qr_github.png", 371, 524, 34, 34,
             hyperlink="https://github.com/xubin04/C4-EgoMemory/")
-    p.text(329, 561, 34, 7, "Live Demo & Video", 10.5, PLUM, True, "center")
-    p.text(368, 561, 34, 7, "GitHub Code", 10.5, PLUM, True, "center")
+    p.text(332, 560, 34, 6.5, "Live Demo & Video", 10.5, PLUM, True, "center")
+    p.text(371, 560, 34, 6.5, "GitHub Code", 10.5, PLUM, True, "center")
 
     deck.save(STEM.with_suffix(".pptx"))
 

@@ -22,6 +22,9 @@ const methods = {M0:'M0 Current',M1:'M1 64-Frame',M2_flat:'M2_flat',M2:'M2 EgoRA
 const quad = {retrieved_and_correct:['Hit & Correct','hitok'],retrieved_but_wrong:['Hit & Wrong','hitbad'],missed_but_correct:['Miss & Correct','missok'],missed_and_wrong:['Miss & Wrong','missbad']};
 const pairNames = {dev_1_file:'File Color',dev_2_towel:'Workbench Towel',dev_3_shoes:'Shoes Placement',dev_3_towel_location:'Towel Location'};
 const G = window.GROUNDVQA_DATA || {}, E = window.EGOMEMORY_DATA || {};
+const day1 = window.DAY1_DETAILS || {};
+const {completed, search, tokens, textOf} = window.EgoRetrieval;
+const defaults = ['Where did I put the folded item?', 'Where did I carry the cardboard box?'];
 function records(raw){ if(Array.isArray(raw)) return raw.filter(Boolean); if(!raw||typeof raw!=='object') return []; if('qid' in raw) return [raw]; return Object.entries(raw).flatMap(([key,value])=>records(value).map(row=>row.method?row:{...row,method:key})); }
 function normalize(raw,ego){
  const clips=arr(raw.clips).filter(c=>c&&c.id!=null&&finite(c.start)&&finite(c.end)&&+c.end>+c.start).map(c=>({...c,id:str(c.id),start:+c.start,end:+c.end})).sort((a,b)=>a.start-b.start);
@@ -34,10 +37,14 @@ function normalize(raw,ego){
  const questions=uniq(predictions.map(p=>p.qid)).map(qid=>{ const rows=predictions.filter(p=>p.qid===qid);const base=rows.find(p=>p.method==='M2')||rows[0];const suffix=str(qid).match(/(\d+)$/);return {qid,rows,base,n:num(base.num,suffix?+suffix[1]:0)}; }).sort((a,b)=>a.n-b.n);
  return {raw,clips,metrics,metric,predictions,videos,byID,questions,ego};
 }
-const data=[normalize(G,false),normalize(E,true)];
+const data=[normalize(G,false),normalize({
+  ...E,
+  clips:arr(E.clips).map(c=>({...c,state_changes:day1.events?.[c.id] || []})),
+  predictions:arr(E.predictions).map(p=>({...p,...day1.questions?.[p.qid]}))
+},true)];
 const cases=arr(G.ambiguity_cases).filter(c=>c&&c.pair_id!=null);
 const pairs=uniq(cases.map(c=>str(c.pair_id)));
-const state={ds:0,mode:0,video:data[0].videos[0]?.label||'',time:0,method:'M2',query:'What did I put in the suitcase?',focus:'',lock:null,pair:pairs[0]||'',ambiguous:true,policy:'C2',reply:'',filter:'all',qid:'',result:0,testModel:'8B',replayIdx:0,notice:''};
+const state={ds:0,mode:0,video:data[0].videos[0]?.label||'',time:0,method:'M2',query:defaults[0],focus:'',lock:null,pair:pairs[0]||'',ambiguous:true,policy:'C2',reply:'',filter:'all',qid:'',result:0,testModel:'8B',replayIdx:0,notice:''};
 const db=()=>data[state.ds];
 const tm=t=>clockText(t,!!state.ds);
 const range=(a,b)=>`${tm(a)}–${tm(b)}`;
@@ -45,7 +52,7 @@ const activeVideo=()=>db().videos.find(v=>v.label===state.video)||db().videos[0]
 const clipsFor=(d,label)=>{ const v=d.videos.find(x=>x.label===label);return d.ego?d.clips:d.clips.filter(c=>c.video_label===label||(v?.video_id&&c.video_id===v.video_id)); };
 const pool=()=>clipsFor(db(),state.video);
 function bounds(){const clips=pool(),v=activeVideo();const lo=state.ds?(clips[0]?.start??0):0;const end=clips.reduce((m,c)=>Math.max(m,c.end),lo);const hi=state.ds?end:Math.max(end,num(v.duration));return [lo,Math.max(lo,hi)];}
-const eligible = () => pool().filter(c=>c.end<=state.time);
+const eligible = () => completed(pool(), state.time);
 const caseNow = () => cases.find(c=>str(c.pair_id)===state.pair&&truth(c.is_ambiguous)===state.ambiguous)||cases.find(c=>str(c.pair_id)===state.pair);
 const questionNow = () => db().questions.find(q=>q.qid===state.qid);
 const predNow = () => questionNow()?.rows.find(p=>p.method===state.method);
@@ -56,37 +63,44 @@ const fullLabel = c => c.short_id||c.id;
 const clipTitle = c => `${fullLabel(c)} · ${range(c.start,c.end)}`;
 function setTime(t){const [lo,hi]=bounds();state.time=clamp(num(t,lo),lo,hi);}
 function setVideo(label,time){const v=db().videos.find(v=>v.label===label)||db().videos[0];const next=v?.label||'';if(next!==state.video)clearVideo();state.video=next;state.focus='';setTime(time??bounds()[1]);}
-function defaultLive(){state.mode=0;state.method='M2';state.notice='';state.focus='';state.lock=null;state.video=db().videos[0]?.label||'';state.query=state.ds?'Who used the screwdriver?':'What did I put in the suitcase?';const [lo,hi]=bounds();setTime(state.ds?hi:Math.min(hi,Math.max(lo,150)));}
+function defaultLive(){state.mode=0;state.method='M2';state.notice='';state.focus='';state.lock=null;state.video=db().videos[0]?.label||'';state.query=defaults[state.ds];const [lo,hi]=bounds();setTime(state.ds?hi:Math.min(hi,Math.max(lo,150)));}
 function changeDataset(index){if(index!==state.ds)clearVideo();state.ds=index;state.filter='all';state.qid='';state.reply='';defaultLive();}
 function openCase(){const c=caseNow();if(!c)return;state.ambiguous=truth(c.is_ambiguous);state.reply='';state.lock=null;state.focus='';state.notice='';setVideo(c.video_label,c.query_time);}
 function quadrant(p){if(!p)return '';return p.quadrant||(truth(p.target_hit)?(truth(p.correct)?'retrieved_and_correct':'retrieved_but_wrong'):(truth(p.correct)?'missed_but_correct':'missed_and_wrong'));}
 const filteredQuestions = () => db().questions.filter(q=>state.ds||state.filter==='all'||quadrant(q.rows.find(p=>p.method==='M2'))===state.filter);
 function syncQuestion(id){const list=filteredQuestions();const q=list.find(x=>x.qid===id)||list[0];state.qid=q?.qid||'';state.focus='';state.lock=null;state.notice='';if(!q)return;const p=q.rows.find(p=>p.method===state.method)||q.base;if(!state.ds){const v=db().videos.find(v=>v.video_id===p.video_id);setVideo(p.video_label||v?.label,p.qtime);}else setVideo('DAY1',p.qtime);}
-function setMode(mode){state.notice='';state.focus='';state.lock=null;if(mode===1&&state.ds){changeDataset(0);}state.mode=mode;if(mode===1){openCase();}else if(mode===2){if(!state.ds&&!['M0','M1','M2'].includes(state.method))state.method='M2';syncQuestion(state.qid);}else{if(state.method==='M2_flat')state.method='M2';if(!state.query)state.query=state.ds?'Who used the screwdriver?':'What did I put in the suitcase?';}}
-const stop=new Set('a an the and or but in at on to of from for by with about into out up down off over under near through where when what which who whom whose how why was were is are am be been being do does did have has had can could would should may might will shall i me my mine we our you your he she it its they them this that these those there here then earlier later first last after before during please tell show find give color'.split(' '));
-const tokens = text => (str(text).toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>!stop.has(w)&&w.length>1);
-const textOf = c => [c.caption,c.transcript,...arr(c.objects),...arr(c.segments).map(s=>s?.text)].filter(Boolean).join(' ');
+function returnToSearch(){
+  if(state.mode===0)return;
+  const question = state.mode===1 ? caseNow()?.question : questionNow()?.base.question;
+  state.query = question || '';
+  if(state.method==='M2_flat')state.method='M2';
+  state.mode=0;
+  state.lock=null;
+  state.notice=question?'Searching the same question in completed clips.':'Enter a question to search completed clips.';
+}
+function setMode(mode){
+  if(state.mode===mode)return;
+  state.notice='';state.focus='';state.lock=null;
+  if(mode===0){returnToSearch();return;}
+  const switched=mode===1&&state.ds;
+  if(switched)changeDataset(0);
+  state.mode=mode;
+  if(mode===1){
+    openCase();
+    if(switched)state.notice='Switched to GroundVQA Dev for the paired clarification examples.';
+  }else{
+    if(!state.ds&&!['M0','M1','M2'].includes(state.method))state.method='M2';
+    syncQuestion(state.qid);
+  }
+}
 function highlighted(text,terms){const words=new Set(terms);return str(text).split(/([\p{L}\p{N}]+)/gu).map(x=>words.has(x.toLowerCase())?`<mark>${esc(x)}</mark>`:esc(x)).join('');}
-function bm25(clips,terms){
- if(!clips.length||!terms.length)return [];
- const docs=clips.map(c=>{const words=tokens(textOf(c));const counts=new Map();words.forEach(w=>counts.set(w,(counts.get(w)||0)+1));return {c,counts,length:words.length};});
- const avg=docs.reduce((n,d)=>n+d.length,0)/docs.length||1;
- const idf=new Map(terms.map(w=>{const df=docs.filter(d=>d.counts.has(w)).length;return [w,Math.log(1+(docs.length-df+.5)/(df+.5))];}));
- return docs.map(d=>{let score=0;for(const w of terms){const f=d.counts.get(w)||0;if(f)score+=idf.get(w)*f*2.2/(f+1.2*(.25+.75*d.length/avg));}return {c:d.c,score};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.c.end-a.c.end).slice(0,3);
-}
-function liveSearch(){
- // Build the corpus only after applying the causal gate. No future text enters BM25 statistics.
- const past=eligible(),terms=uniq(tokens(state.query));let corpus=past;
- if(state.method==='M0')corpus=past.slice(-1);
- if(state.method==='M1'&&past.length){const lo=past[0].start,hi=past[past.length-1].end;const samples=Array.from({length:64},(_,i)=>lo+(hi-lo)*(i+.5)/64);corpus=past.filter(c=>samples.some(t=>t>=c.start&&t<c.end));}
- if(state.method==='M2+')corpus=past.filter(c=>arr(c.state_changes).length>0);
- const searchable=corpus.filter(c=>textOf(c).trim());const hits=bm25(searchable,terms);
- return {past,corpus,searchable,terms,hits};
-}
 function evidenceModel(){
- const allowed=eligible();const allowedKeys=new Set(allowed.map(c=>c.id));const safe=id=>{const c=db().byID.get(str(id));return c&&allowedKeys.has(c.id)?c:null;};let cards=[],windows=[],terms=[],live=null;
- if(state.mode===0){live=liveSearch();cards=live.hits.map(x=>x.c);terms=live.terms;}
- if(state.mode===1){const c=caseNow();if(c){windows=arr(c.candidates).flatMap(k=>winList(k.temporal_windows).map(w=>({w,kind:k.id===c.intended_id&&state.reply?'intended':'candidate'})));cards=allowed.filter(clip=>windows.some(x=>overlaps(clip,x.w)));terms=uniq(tokens(c.question));}}
+ const allowed=eligible();
+ const byId=new Map(allowed.map(c=>[c.id,c]));
+ const safe=id=>byId.get(db().byID.get(str(id))?.id)||null;
+ let cards=[],windows=[],terms=[],live=null;
+ if(state.mode===0){live=search(allowed,state.query,state.method,state.time);cards=live.hits.map(x=>x.c);terms=live.terms;}
+ if(state.mode===1){const c=caseNow();if(c){windows=arr(c.candidates).flatMap(k=>winList(k.temporal_windows).map(w=>({w,kind:str(k.id)===state.reply?'intended':'candidate'})));cards=allowed.filter(clip=>windows.some(x=>overlaps(clip,x.w)));terms=uniq(tokens(c.question));}}
  if(state.mode===2){const q=questionNow(),p=predNow();const ref=q?.rows.find(x=>x.method==='M2')||q?.base;windows=winList(ref?.target_windows).map(w=>({w,kind:''}));cards=arr(p?.ev_ids).map(safe).filter(Boolean);terms=uniq(tokens(ref?.question));}
  cards=uniq(cards);const ranked=cards.slice();const focus=safe(state.focus);if(focus){cards=[focus,...cards.filter(c=>c.id!==focus.id)];}else state.focus='';
  return {cards,ranked,focus,windows,terms,live,allowed,safe};
@@ -94,55 +108,115 @@ function evidenceModel(){
 function renderNavigation(){
  const g=data[0],e=data[1];const count=(d)=>d.metric('M2')?.questions??d.questions.length;
  set('datasets',btn('ds',0,`<span>GroundVQA / Ego4D Dev</span><small>Primary · ${g.clips.length} 1-FPS clips · ${esc(count(g))} Qs · ${cases.length} cases / ${pairs.length} pairs</small>`,!state.ds)+btn('ds',1,`<span>EgoLife DAY1 Stream</span><small>1.14h · ${e.clips.length} clips · ${esc(count(e))} pilot Qs</small>`,!!state.ds));
- set('modes',['1. Causal Retrieval','2. Selective Clarification (C0–C2)','3. Benchmark QA Replay'].map((name,i)=>btn('mode',i,esc(name),state.mode===i,'',i===1&&state.ds?`title='Open paired GroundVQA cases'`:'')).join(''));
+ const clarify=state.ds?'2. Clarification · opens GroundVQA':'2. Selective Clarification (C0–C2)';
+ set('modes',['1. Causal Retrieval',clarify,'3. Benchmark QA Replay'].map((name,i)=>btn('mode',i,esc(name),state.mode===i)).join(''));
+}
+function boundary(direction){
+  const [lo,hi]=bounds();
+  const ends=pool().map(c=>c.end);
+  return direction<0 ? ends.reverse().find(t=>t<state.time)??lo : ends.find(t=>t>state.time)??hi;
+}
+function clockHint(){
+  if(state.mode!==0)return 'Changing the time opens keyword retrieval with this question.';
+  const count=pool().length-eligible().length;
+  return count ? count+' locked · Selecting a locked clip advances time to its end.' : 'All clips are available.';
 }
 function renderTimeline(model){
  const [lo,hi]=bounds(),span=hi-lo||1,clips=pool();const pos=t=>clamp((t-lo)/span*100,0,100);const x=pos(state.time);const selected=new Set(model.ranked.map(c=>c.id));
- const videoHTML=state.ds?badge(`DAY1 · ${range(lo,hi)}`,'blue'):db().videos.map(v=>{const end=clipsFor(db(),v.label).reduce((m,c)=>Math.max(m,c.end),num(v.duration));return btn('video',v.label,`${esc(v.label)} · ${clockText(end,false,true)}`,v.label===state.video);}).join('');
+ const videoHTML=state.ds?badge(`DAY1 · ${range(lo,hi)}`,'blue'):db().videos.map(v=>{const end=clipsFor(db(),v.label).reduce((m,c)=>Math.max(m,c.end),num(v.duration));return btn('video',v.label,`${esc(v.label)} · ${tm(end)}`,v.label===state.video);}).join('');
  set('videos',videoHTML||badge('No video metadata','amber'));
  set('clock-label',`${icon('clock')}<span>Query time</span><strong class='clock'>${tm(state.time)}</strong>${badge(`${model.allowed.length} / ${clips.length} eligible`,'green')}`);
- set('track',clips.map(c=>{const locked=c.end>state.time;const title=clipTitle(c)+(locked?' · Locked future':' · Eligible');const cls=`block${locked?' locked':selected.has(c.id)?' retrieved':''}${state.focus===c.id?' focused':''}`;return btn('clip',c.id,'',null,cls,`style='left:${pos(c.start)}%;width:${Math.max(0,pos(c.end)-pos(c.start))}%' title='${esc(title)}' aria-label='${esc(title)}' data-tip='${esc(title)}'`);}).join(''));
+ set('track',clips.map(c=>{const locked=c.end>state.time;const title=clipTitle(c)+(locked?' · Locked future · Advance to '+tm(c.end):' · Eligible');const cls=`block${locked?' locked':selected.has(c.id)?' retrieved':''}${state.focus===c.id?' focused':''}`;return btn('clip',c.id,'',null,cls,`style='left:${pos(c.start)}%;width:${Math.max(0,pos(c.end)-pos(c.start))}%' title='${esc(title)}' aria-label='${esc(title)}' data-tip='${esc(title)}'`);}).join(''));
  $('wall').style.left=`${x}%`;$('wall-tag').textContent=`CAUSAL CUTOFF · t ≤ ${tm(state.time)}`;
  $('wall-tag').style.left=`clamp(0px,calc(${x}% - 92px),max(0px,100% - 190px))`;
  set('windows',model.windows.map(({w,kind})=>{const left=pos(w[0]),right=pos(w[1]);return right>left?`<span class='window ${kind}' style='left:${left}%;width:${right-left}%' title='${esc(range(...w))}'></span>`:'';}).join(''));
  const slider=$('clock');slider.min=lo;slider.max=hi>lo?hi:lo+1;slider.value=state.time;slider.disabled=hi<=lo;slider.setAttribute('aria-valuetext',tm(state.time));
  set('ticks',[0,.25,.5,.75,1].map(f=>`<span>${tm(lo+span*f)}</span>`).join(''));
- set('jumps',btn('jump','start','Start')+btn('jump','-30','−30s')+btn('jump','30','+30s')+btn('jump','end','End'));
- $('clip-status').textContent=state.mode===0?`${clips.length-model.allowed.length} locked future · clip.end ≤ query time`:`${state.mode===1?'Paired annotation':'Recorded query'} · Moving the clock opens live retrieval.`;
+ const jump=(v,label,disabled)=>btn('jump',v,label,null,'',disabled?'disabled':'');
+ const atStart=state.time<=lo, atEnd=state.time>=hi;
+ set('jumps',jump('start','Start',atStart)+jump('-30','−30s',atStart)+
+   jump('prev','‹ Prev clip',atStart)+jump('next','Next clip ›',atEnd)+
+   jump('30','+30s',atEnd)+jump('end','End',atEnd));
+ $('clip-status').textContent=clockHint();
  syncPreview();
 }
-function strategyHint(){const metric=db().metric(state.method);const description={M0:'Latest completed clip only.',M1:'Local approximation: text from clips intersecting 64 uniformly spaced past samples.',M2:'BM25 over all eligible caption, speech, object and segment text.','M2+':'Event-focused proxy: BM25 over completed clips with annotated state changes.'}[state.method]||'';return `<p class='hint'>${esc(description)}<br>${metric?`Recorded ${esc(state.method)} mean: <b>${seconds(metric.avg_end_to_end_latency_ms)}</b> · <b>${fmt(metric.avg_query_tokens,1)} tokens</b>.`:'No measured cost for this strategy on this split.'}</p>`;}
-function presets(){if(state.ds)return [{q:'Who used the screwdriver?'},{q:'Who wrote on the whiteboard?'},{q:'Who worked on the hard drive?'},{q:'Who brought the puzzle?',label:'Who brought the puzzle? (Locked @ 11:35)',lock:true}];const known=[{q:'What did I put in the suitcase?',video:'dev_1'},{q:'Where was my file?',video:'dev_1'}];const source=data[0].questions.filter(q=>q.base.video_label===state.video&&q.base.question).slice(0,2).map(q=>({q:q.base.question,video:q.base.video_label}));return [...known,...source.filter(x=>!known.some(y=>y.q.toLowerCase()===x.q.toLowerCase())),{q:'What color was the yellow file?',video:'dev_1',lock:true}];}
-function runPreset(p){if(!p)return;state.notice='';state.focus='';state.lock=null;state.query=p.q;state.method='M2';if(p.video)setVideo(p.video);const [lo,hi]=bounds();if(p.lock){const t=state.ds?11*3600+35*60:lo;setTime(t);const unlock=state.ds?11*3600+48*60:150;state.lock={from:state.time,to:clamp(unlock,lo,hi)};}else if(state.ds)setTime(hi);else setTime(hi);}
+function strategyHint(live){
+ const description={
+   M0:'Search only the latest completed clip.',
+   M1:state.ds?'Search captions at 64 evenly spaced sample times.':'Search the 1-FPS descriptions at 64 evenly spaced sample times.',
+   M2:'Search captions, speech, objects and segment descriptions.',
+   'M2+':'Search object names and before/after states in completed events.'
+ }[state.method];
+ const coverage=live.corpus.length+' of '+live.past.length+' completed clips searched.';
+ const compare=state.method==='M1'&&live.past.length&&live.past.length===live.corpus.length
+   ?' Sampling covers every clip here. Matching results may overlap with M2.':'';
+ return `<p class="hint">${description} <b>${coverage}</b>${compare}</p>`;
+}
+function presets(){
+ if(state.ds)return [
+   {q:defaults[1]}, {q:'What did I do with the clapperboard?'}, {q:'What happened to the smartphone?'},
+   {q:'Who describes the puzzle?',lock:[11*3600+35*60,11*3600+48*60]}
+ ];
+ const example=state.video==='dev_1'?[{q:defaults[0]}]:[];
+ const source=db().questions.filter(q=>q.base.video_label===state.video&&q.base.question)
+   .slice(0,3-example.length).map(q=>({q:q.base.question}));
+ return [...example,...source,{q:'What color was the envelope?',video:'dev_1',lock:[120,150]}];
+}
+function runPreset(p){
+ if(!p)return;
+ state.notice='';state.focus='';state.lock=null;state.query=p.q;
+ if(!p.lock)return;
+ const [from,to]=p.lock;
+ state.method='M2';
+ setVideo(p.video||state.video,from);
+ state.lock={from:state.time,to};
+ state.notice='Causal lock demo · '+state.video+' · M2 · '+range(from,to);
+}
 function renderLive(model){const {past,corpus,searchable,terms,hits}=model.live;const m=state.method;const locked=state.lock&&state.time<state.lock.to;let reply='';
- if(locked){reply=`${badge('Causal lock active','rose')}<p>Only observations completed by <b class='mono'>${tm(state.time)}</b> can support this query. Later observations are excluded.</p>${hits.length?`<p class='fine'>${hits.length} earlier keyword match${hits.length===1?'':'es'} exist; they do not establish a later event.</p>`:''}${btn('unlock','',`Advance to the next event`,null,'unlock')}<p class='fine'>Advance to ${tm(state.lock.to)} · the same query will run again.</p>`;}
+ if(locked){reply=`${badge('Causal lock active','rose')}<p>${past.length} completed clips are available at <b class="mono">${tm(state.time)}</b>. ${hits.length?'Earlier keywords do not establish the later event.':'None matches this question.'}</p>${btn('unlock','','Advance to '+tm(state.lock.to),null,'unlock')}<p class="fine">Run the same question when more clips are available.</p>`;}
  else if(!past.length)reply=`${badge('No completed observations','rose')}<p>No clip has ended yet.</p>`;
  else if(!corpus.length)reply=`${badge('No eligible events','amber')}<p>No completed clips meet this strategy's selection rule.</p>`;
  else if(!searchable.length)reply=`${badge('Metadata-only memory','amber')}<p>${corpus.length} completed clips are available to inspect, but no searchable clip text is exported for this selection. Keyword search needs that text.</p>${state.ds?btn('mode',2,'Open recorded QA replay →'):''}`;
  else if(!terms.length)reply=`${badge('No content keywords','amber')}<p>Enter an object, action or other content word.</p>`;
  else if(!hits.length)reply=`${badge('No grounded match','amber')}<p>No eligible clip text matches the query keywords. The system abstains.</p>`;
- else {const top=hits[0].c;const excerpts=[...arr(top.segments).map(s=>s?.text),top.caption,top.transcript,...arr(top.objects)].filter(Boolean);const excerpt=excerpts.sort((a,b)=>tokens(b).filter(w=>terms.includes(w)).length-tokens(a).filter(w=>terms.includes(w)).length)[0];reply=`${badge('Grounded retrieval','green')} ${badge(`${hits.length} matching clips`,'blue')}<p class='answer-quote'>${highlighted(excerpt,terms)}</p><p class='fine'>Extractive evidence · ${esc(clipTitle(top))}</p>`;}
- if(state.lock&&!locked)reply=`<div class='note good'>Clock advanced to ${tm(state.time)}. ${past.filter(c=>c.end>state.lock.from).length} additional completed clips are now eligible.</div>`+reply;
- const p=presets();set('main-panel',`<div class='panel-title'><h3>${icon('search')} Query memory</h3>${badge('Local keyword search','blue')}</div><div class='group'>${['M0','M1','M2','M2+'].map(x=>btn('method',x,esc(methods[x]),m===x)).join('')}</div>${strategyHint()}<form class='search' id='search-form'><input id='query' type='search' maxlength='600' autocomplete='off' aria-label='Memory query' value='${esc(state.query)}' placeholder='Ask about an object or event…'><button class='primary' type='submit'>${icon('search')} Search</button></form><div class='presets'>${p.map((x,i)=>btn('preset',i,x.lock?`${icon('lock')} Causal Lock Demo${state.ds?` · ${esc(x.label)}`:''}`:esc(x.label||x.q),null,x.lock?'lock-chip':'')).join('')}</div><div class='response'><div class='row spread'><h3>Evidence response</h3><span class='fine mono'>${tm(state.time)}</span></div><div class='hint'>${esc(state.query)}</div>${reply}<div class='note'>Local retrieval is an extractive demonstration. Recorded model answers and costs are available in QA Replay.</div></div>`);
+ else {
+   const top=hits[0].c;
+   reply=`${badge('Keyword match','green')} ${badge(hits.length+' matching clip'+(hits.length===1?'':'s'),'blue')}
+     <p class="answer-quote">${highlighted(model.live.quote,terms)}</p>
+     <p class="fine">Extractive evidence · ${esc(clipTitle(top))}</p>`;
+ }
+ if(state.lock&&!locked)reply=`<div class="note good">Clock advanced to ${tm(state.time)}. Newly available clips · ${past.filter(c=>c.end>state.lock.from).length}</div>`+reply;
+ const examples=presets().map((p,i)=>{
+   const label=p.lock ? icon('lock')+' Causal Lock Demo · '+(p.video||'DAY1')+' · M2 · '+range(...p.lock) : esc(p.q);
+   return btn('preset',i,label,null,p.lock?'lock-chip':'');
+ }).join('');
+ set('main-panel',`<div class="panel-title"><h3>${icon('search')} Query memory</h3>${badge('Local keyword search','blue')}</div>
+   <p class="hint">These browser approximations search saved descriptions. ${btn('mode',2,'Compare recorded answers →',null,'text-link')}</p>
+   <div class="group">${['M0','M1','M2','M2+'].map(x=>btn('method',x,esc(methods[x]),m===x)).join('')}</div>
+   ${strategyHint(model.live)}
+   <form class="search" id="search-form"><input id="query" type="search" maxlength="600" autocomplete="off" aria-label="Memory query" value="${esc(state.query)}" placeholder="Ask about an object or event…"><button class="primary" type="submit">${icon('search')} Search</button></form>
+   <div class="presets">${examples}</div>
+   <div class="response"><div class="row spread"><h3>Evidence response</h3><span class="fine mono">${tm(state.time)}</span></div>
+   <div class="hint">${esc(state.query)}</div>${reply}</div>`);
 }
 function policyAsks(c,p){return p==='C1'||(p==='C2'&&truth(c.is_ambiguous));}
 function plausible(c){const ids=arr(c?.plausible_ids);return arr(c?.candidates).filter(k=>ids.includes(k.id));}
 function correctAnswer(a,b){return a!=null&&b!=null&&str(a).trim().toLowerCase()===str(b).trim().toLowerCase();}
 function scorePolicy(policy){let asks=0,unnecessary=0,correct=0,ambRisk=0,ambN=0,clearN=0;for(const c of cases){const ask=policyAsks(c,policy),amb=truth(c.is_ambiguous),opts=plausible(c);const reference=arr(c.candidates).find(k=>k.id===c.intended_id);let chance=0;if(ask){asks++;if(!amb)unnecessary++;chance=correctAnswer(reference?.answer,c.gold_answer)?1:0;}else if(opts.length)chance=opts.filter(k=>correctAnswer(k.answer,c.gold_answer)).length/opts.length;correct+=chance;if(amb){ambRisk+=1-chance;ambN++;}else clearN++;}return {accuracy:cases.length?correct/cases.length:null,asks:cases.length?asks/cases.length:null,unnecessary,clearN,risk:ambN?ambRisk/ambN:null};}
-function scorecard(){const policies=['C0','C1','C2'];const scores=policies.map(scorePolicy);return `<div class='score'><h4 class='subhead'>${cases.length}-case paired dev scorecard</h4><div class='table-wrap'><table><thead><tr><th>Policy</th><th>Accuracy</th><th>Asks / Q</th><th>Extra asks</th></tr></thead><tbody>${policies.map((p,i)=>{const s=scores[i];return `<tr><td>${p}</td><td>${pct(s.accuracy)}</td><td>${s.asks==null?'—':s.asks.toFixed(2)}</td><td>${s.unnecessary} / ${s.clearN}</td></tr>`;}).join('')}</tbody></table></div><p class='fine'>C0: ${pct(scores[0].risk)} expected error on ambiguous queries under uniform guessing. C1: ${pct(scores[1].clearN?scores[1].unnecessary/scores[1].clearN:null)} unnecessary asks on clear queries.</p><p class='fine'>Simulation uses annotated candidate answers and intended replies. C0 is an expectation, not a measured VLM result.</p></div>`;}
+function scorecard(){const policies=['C0','C1','C2'];const scores=policies.map(scorePolicy);return `<div class='score'><h4 class='subhead'>Annotation-based simulation · ${cases.length} dev cases</h4><p class="hint">C2 follows the annotated ambiguity label. The scores below assume the recorded reply. <a href="#clarification-test">See measured Test-28 results ↗</a></p><div class='table-wrap'><table><thead><tr><th>Policy</th><th>Accuracy</th><th>Asks / Q</th><th>Extra asks</th></tr></thead><tbody>${policies.map((p,i)=>{const s=scores[i];return `<tr><td>${p}</td><td>${pct(s.accuracy)}</td><td>${s.asks==null?'—':s.asks.toFixed(2)}</td><td>${s.unnecessary} / ${s.clearN}</td></tr>`;}).join('')}</tbody></table></div><p class='fine'>C0: ${pct(scores[0].risk)} expected error on ambiguous queries under uniform guessing. C1: ${pct(scores[1].clearN?scores[1].unnecessary/scores[1].clearN:null)} unnecessary asks on clear queries.</p><p class='fine'>C0 shows the expected score under uniform guessing.</p></div>`;}
 function answerBadge(c,answer){const i=arr(c.choices).findIndex(x=>correctAnswer(x,answer));return `${i>=0?badge(String.fromCharCode(65+i),'green'):''} <strong>${esc(answer??'No answer annotation')}</strong>`;}
 function renderClarify(){const c=caseNow();if(!c){set('main-panel',empty('No paired cases','The GroundVQA ambiguity_cases export is unavailable.'));return;}
  const opts=plausible(c),ask=policyAsks(c,state.policy);const selected=arr(c.candidates).find(k=>str(k.id)===state.reply);const amb=truth(c.is_ambiguous);let dialogue='';
  if(ask){dialogue=`<div class='bubble'><b>Which one do you mean?</b><p class='fine'>${opts.map(k=>`${esc(k.description)} · ${esc(winText(k.temporal_windows))}`).join('<br>')}</p></div>${(opts.length?opts:arr(c.candidates)).map(k=>btn('reply',k.id,`<span>${esc(k.description)}<br><small class='mono'>${esc(winText(k.temporal_windows))}</small></span>${k.id===c.intended_id?badge('Recorded reply','blue'):badge('Alternative')}`,str(k.id)===state.reply,'reply')).join('')}`;
- if(selected){const intended=selected.id===c.intended_id;dialogue+=`<div class='bubble user'>${esc(intended?c.clarification_reply:selected.description)}</div><div class='bubble final'>${answerBadge(c,intended?c.gold_answer:selected.answer)}<p class='fine'>${intended?'Grounded final answer · recorded intent':'Counterfactual choice · not the recorded intent'}</p></div>${btn('reset-reply','','Reset dialogue')}`;}}
- else{const chosen=opts[0];if(amb&&state.policy==='C0')dialogue+=`<div class='note warn'>Multiple plausible references. C0 guesses without asking; this illustration selects the first candidate.</div>`;const answer=chosen?.answer;dialogue+=`<div class='bubble final'>${answerBadge(c,answer)}<p class='fine'>${esc(chosen?.description||'No matching candidate')} · ${correctAnswer(answer,c.gold_answer)?'Matches gold':'Does not match gold'}</p></div>`;}
+ if(selected){const intended=selected.id===c.intended_id;dialogue+=`<div class='bubble user'>${esc(intended?c.clarification_reply:selected.description)}</div><div class='bubble final'>${answerBadge(c,intended?c.gold_answer:selected.answer)}<p class='fine'>${intended?'Annotated answer · recorded intent':'Annotated alternative · counterfactual choice'}</p></div>${btn('reset-reply','','Reset dialogue')}`;}}
+ else{const chosen=opts[0];if(amb&&state.policy==='C0')dialogue+=`<div class='note warn'>Multiple plausible references. C0 guesses without asking; this illustration selects the first candidate.</div>`;const answer=chosen?.answer;dialogue+=`<div class='bubble final'>${answerBadge(c,answer)} <small>Annotated answer</small><p class='fine'>${esc(chosen?.description||'No matching candidate')} · ${correctAnswer(answer,c.gold_answer)?'Matches gold':'Does not match gold'}</p></div>`;}
  const condition=(value,label,sub)=>btn('condition',value,`${label}<small>${sub}</small>`,state.ambiguous===value,'',cases.some(x=>str(x.pair_id)===state.pair&&truth(x.is_ambiguous)===value)?'':'disabled');
- set('main-panel',`<div class='panel-title'><h3>${icon('chat')} Active clarification</h3>${badge(`${pairs.length} paired references`,'amber')}</div><div class='group'>${pairs.map(id=>btn('pair',id,esc(pairNames[id]||id),state.pair===id)).join('')}</div><div class='condition'>${condition(true,'Ambiguous Query','Under-specified')}${condition(false,'Clear Query','Specified')}</div><div class='subhead'>Clarification policy</div><div class='policies'>${[['C0','Guess'],['C1','Always Ask'],['C2','Adaptive']].map(([p,name])=>{const asks=policyAsks(c,p);return btn('policy',p,`<span>${p} ${name}</span>${badge(asks?'ASK · 1':'DIRECT · 0',asks?'amber':'green')}`,state.policy===p);}).join('')}</div><div class='dialogue'><div class='row spread'><h3>Dialogue</h3>${badge(`ask_count = ${ask?1:0}`,ask?'amber':'green')}</div><div class='bubble user'>${esc(c.question)}</div>${dialogue}<div class='fine'>${arr(c.choices).map((x,i)=>`${String.fromCharCode(65+i)}. ${esc(x)}`).join(' · ')}</div></div>${scorecard()}`);
+ set('main-panel',`<div class='panel-title'><h3>${icon('chat')} Active clarification</h3>${badge('Annotation-based simulation','amber')}</div><div class='group'>${pairs.map(id=>btn('pair',id,esc(pairNames[id]||id),state.pair===id)).join('')}</div><div class='condition'>${condition(true,'Ambiguous Query','Under-specified')}${condition(false,'Clear Query','Specified')}</div><div class='subhead'>Clarification policy</div><div class='policies'>${[['C0','Guess'],['C1','Always Ask'],['C2','Adaptive']].map(([p,name])=>{const asks=policyAsks(c,p);return btn('policy',p,`<span>${p} ${name}</span>${badge(asks?'ASK · 1':'DIRECT · 0',asks?'amber':'green')}`,state.policy===p);}).join('')}</div><div class='dialogue'><div class='row spread'><h3>Dialogue</h3>${badge(`ask_count = ${ask?1:0}`,ask?'amber':'green')}</div><div class='bubble user'>${esc(c.question)}</div>${dialogue}<div class='fine'>${arr(c.choices).map((x,i)=>`${String.fromCharCode(65+i)}. ${esc(x)}`).join(' · ')}</div></div>${scorecard()}`);
 }
-function renderCandidateCards(model){const c=caseNow();if(!c)return '';return `<div class='subhead'>Annotated candidate grounding</div>${arr(c.candidates).map(k=>{const valid=winList(k.temporal_windows);const clips=model.allowed.filter(x=>valid.some(w=>overlaps(x,w)));const possible=arr(c.plausible_ids).includes(k.id);const selected=state.reply===str(k.id);return `<div class='candidate-card ${possible?'plausible':''} ${selected?'selected':''}'><div class='row spread'><strong>${esc(k.description)}</strong>${badge(possible?'Plausible':'Ruled out',possible?'amber':'')}</div><p class='mono'>${esc(winText(k.temporal_windows))}</p><div class='group'>${clips.map(x=>btn('focus',x.id,esc(fullLabel(x)),state.focus===x.id)).join('')||`<span class='fine'>No completed overlapping memory clip.</span>`}</div>${selected?`<p>${answerBadge(c,k.answer)}</p>`:''}</div>`;}).join('')}<div class='subhead'>Overlapping completed clips</div>`;}
-function traceCard(p,model){const good=truth(p.correct),hit=truth(p.target_hit);const total=finite(p.tokens)?p.tokens:finite(p.in_tok)&&finite(p.out_tok)?+p.in_tok + +p.out_tok:null;const parts=[['rewrite',p.rewrite_ms],['retrieval',p.retrieval_ms],['answer',p.answer_ms]].filter(x=>finite(x[1]));return `<article class='trace ${state.method===p.method?'active':''}'><div class='row spread'>${btn('method',p.method,esc(p.method),state.method===p.method,'trace-method')}<div class='row'>${badge(good?'PASS':'FAIL',good?'green':'rose')}${badge(hit?'Retrieval Hit':'Retrieval Miss',hit?'green':'amber')}</div></div><div class='status-line'>Prediction <b>${esc(p.pred||'—')}</b> · Gold <b>${esc(p.gold||'—')}</b> ${p.temporal_valid!=null?badge(truth(p.temporal_valid)?'Causal':'Invalid time',truth(p.temporal_valid)?'green':'rose'):''}</div><p class='mono'>${ms(p.latency_ms)} · ${fmt(total)} tokens${finite(p.in_tok)&&finite(p.out_tok)?` (${fmt(p.in_tok)} in / ${fmt(p.out_tok)} out)`:''}${parts.length?`<br>${parts.map(([name,value])=>`${name} ${ms(value)}`).join(' + ')}`:''}</p><p>${esc(p.reason||'No reasoning exported.')}</p><div class='group'>${arr(p.ev_ids).map(id=>{const c=model.safe(id);return c?btn('trace-focus',`${p.method}|${c.id}`,esc(fullLabel(c)),state.focus===c.id,'',`title='${esc(c.id)}'`):`<span class='badge'>${esc(str(id).split('_').pop())} · unavailable</span>`;}).join('')||`<span class='fine'>No evidence IDs recorded.</span>`}</div></article>`;}
+function renderCandidateCards(model){const c=caseNow();if(!c)return '';return `<div class='subhead'>Annotated candidate grounding</div>${arr(c.candidates).map(k=>{const valid=winList(k.temporal_windows);const clips=model.allowed.filter(x=>valid.some(w=>overlaps(x,w)));const possible=arr(c.plausible_ids).includes(k.id);const selected=state.reply===str(k.id);return `<div class='candidate-card ${possible?'plausible':''} ${selected?'selected':''}'><div class='row spread'><strong>${esc(k.description)}</strong>${badge(possible?'Plausible':'Ruled out',possible?'amber':'')}</div><p class='mono'>${esc(winText(k.temporal_windows))}</p><div class='group'>${clips.map(x=>btn('focus',x.id,esc(fullLabel(x)),state.focus===x.id)).join('')||`<span class='fine'>This interval has no completed clip yet. The answer comes from the annotation.</span>`}</div>${selected?`<p>Annotation · ${answerBadge(c,k.answer)}</p>`:''}</div>`;}).join('')}<div class='subhead'>Overlapping completed clips</div>`;}
+function traceCard(p,model){const good=truth(p.correct),hit=truth(p.target_hit);const total=finite(p.tokens)?p.tokens:finite(p.in_tok)&&finite(p.out_tok)?+p.in_tok + +p.out_tok:null;const parts=[['rewrite',p.rewrite_ms],['retrieval',p.retrieval_ms],['answer',p.answer_ms]].filter(x=>finite(x[1]));return `<article class='trace ${state.method===p.method?'active':''}'><div class='row spread'>${btn('method',p.method,esc(p.method),state.method===p.method,'trace-method')}<div class='row'>${badge(good?'PASS':'FAIL',good?'green':'rose')}${badge(hit?'Evidence Hit':'Evidence Miss',hit?'green':'amber')}</div></div><div class='status-line'>Prediction <b>${esc(p.pred||'—')}</b> · Gold <b>${esc(p.gold||'—')}</b> ${p.temporal_valid!=null?badge(truth(p.temporal_valid)?'Causal':'Invalid time',truth(p.temporal_valid)?'green':'rose'):''}</div><p class='mono'>${ms(p.latency_ms)} · ${fmt(total)} tokens${finite(p.in_tok)&&finite(p.out_tok)?` (${fmt(p.in_tok)} in / ${fmt(p.out_tok)} out)`:''}${parts.length?`<br>${parts.map(([name,value])=>`${name} ${ms(value)}`).join(' + ')}`:''}</p><p>${esc(p.reason||'No reasoning exported.')}</p><div class='group'>${arr(p.ev_ids).map(id=>{const c=model.safe(id);return c?btn('trace-focus',`${p.method}|${c.id}`,esc(fullLabel(c)),state.focus===c.id,'',`title='${esc(c.id)}'`):`<span class='badge'>${esc(str(id).split('_').pop())} · unavailable</span>`;}).join('')||`<span class='fine'>${noIdsLabel(p)}</span>`}</div></article>`;}
 function countQuadrant(key){const n=G.quadrant_counts?.[key];return finite(n)?+n:data[0].questions.filter(q=>quadrant(q.rows.find(p=>p.method==='M2'))===key).length;}
-function renderReplay(model){const all=db().questions,list=filteredQuestions(),q=questionNow();const names=state.ds?['M0','M1','M2_flat','M2','M2+']:['M0','M1','M2'];let html=`<div class='panel-title'><h3>${icon('film')} Benchmark QA replay</h3>${badge('Recorded traces','blue')}</div><div class='group'>${names.map(m=>btn('method',m,esc(m),state.method===m)).join('')}</div>`;
+function renderReplay(model){const all=db().questions,list=filteredQuestions(),q=questionNow();const names=state.ds?['M0','M1','M2_flat','M2','M2+']:['M0','M1','M2'];let html=`<div class='panel-title'><h3>${icon('film')} Benchmark QA replay</h3>${badge('Recorded traces · offline','blue')}</div><div class='group'>${names.map(m=>btn('method',m,esc(m),state.method===m)).join('')}</div>`;
  if(!state.ds)html+=`<div class='subhead'>M2 diagnostic quadrant</div><div class='group filter'>${btn('filter','all',`All (${all.length})`,state.filter==='all')}${Object.entries(quad).map(([key,[label]])=>btn('filter',key,`${esc(label)} (${countQuadrant(key)})`,state.filter===key)).join('')}</div>`;
  html+=`<div class='qgrid'>${list.map(item=>{const p=item.rows.find(x=>x.method===state.method);return btn('question',item.qid,`<span class='dot ${!p?'unknown':truth(p.correct)?'':'fail'}'></span>Q${item.n}`,item.qid===state.qid,'',`title='${esc(p?(truth(p.correct)?'PASS':'FAIL'):'No trace')}'`);}).join('')}</div>`;
  if(!q){set('main-panel',html+empty('No matching questions','No prediction records match this selection.'));return;}
@@ -159,14 +233,43 @@ function empty(title,body){return `<div class='empty'>${icon('memory')}<h3>${esc
 function evidenceCard(c,model){const index=model.ranked.findIndex(x=>x.id===c.id);const title=index<0?'Inspected clip':state.mode===0?`#${index+1} ${index===0?'Top Match':'Match'}`:state.mode===1?'Window overlap':`Evidence #${index+1}`;const hi=text=>highlighted(text,model.terms);const segments=arr(c.segments),changes=arr(c.state_changes),objects=arr(c.objects);const score=model.live?.hits.find(x=>x.c.id===c.id)?.score;
  return `<article class='ev-card ${state.focus===c.id?'selected':''}' data-card='${esc(c.id)}' tabindex='-1'><div class='row spread'>${badge(title,index<0?'':index===0?'green':'blue')}<span class='ev-time'>${range(c.start,c.end)}</span></div><div class='row spread' style='margin-top:8px'><span class='ev-id' title='${esc(c.id)}'>${esc(fullLabel(c))}</span>${finite(score)?`<span class='fine mono'>BM25 ${score.toFixed(2)}</span>`:''}</div>${c.short_id?`<details><summary>Full clip ID</summary><code class='fine'>${esc(c.id)}</code></details>`:''}${c.caption?`<p>${hi(c.caption)}</p>`:!textOf(c)?`<p class='fine'>Timing metadata only. No visual or transcript text is exported for this clip.</p>`:''}${objects.length?`<div class='label'>Tracked objects</div><div class='tags'>${objects.map(x=>`<span class='tag'>${hi(x)}</span>`).join('')}</div>`:''}${changes.length?`<div class='label'>Before → After · State changes</div><ul class='changes'>${changes.map(x=>`<li><b>${hi(x.obj)}</b>: ${hi(x.before)}<span class='arrow'>→</span>${hi(x.after)}${x.frames?`<small>[${esc(x.frames)}]</small>`:''}</li>`).join('')}</ul>`:''}${segments.length?`<details><summary>1-FPS fine-grained segments (${segments.length})</summary>${segments.map(x=>`<div class='segment'><code>${esc(x.frames)}</code><span>${hi(x.text)}</span></div>`).join('')}</details>`:''}${c.transcript?`<details><summary>Transcript</summary><p class='transcript'>${hi(c.transcript)}</p></details>`:''}<div class='row spread' style='margin-top:12px'>${badge('✓ Completed before cutoff','green')}${btn('focus',c.id,'Focus clip',state.focus===c.id)}</div></article>`;
 }
-function renderEvidence(model){let cards=model.cards.slice();let extra='';if(state.mode===0&&!cards.length&&model.live?.past.length&&!model.live.searchable.length){cards=model.live.corpus.slice(-3).reverse();extra=`<div class='note'>Recent completed clips for inspection, not ranked retrieval matches.</div>`;}const title=state.mode===1?'Candidate evidence':state.mode===2?`${state.method} evidence`:'Retrieved evidence';const top=`<div class='panel-title'><h3>${icon('memory')} ${esc(title)}</h3>${badge(`${model.ranked.length} grounded clips`,'blue')}</div>`;
- const missing=state.mode===2?arr(predNow()?.ev_ids).filter(id=>!model.safe(id)).length:0;if(missing)extra+=`<div class='note warn'>${missing} recorded evidence ID(s) could not be resolved to an eligible clip in this stream.</div>`;
- set('evidence',top+(state.mode===1?renderCandidateCards(model):'')+extra+`<div class='ev-list'>${cards.length?cards.map(c=>evidenceCard(c,model)).join(''):empty('No eligible evidence',state.mode===2?'No accessible evidence clips are recorded for this trace.':state.mode===1?'No completed clip overlaps these annotated windows.':'The current query has no matching completed clip.')}</div>`);
+function noIdsLabel(p){
+ if(!p)return 'No recorded trace for this selection.';
+ if(p.method==='M0'||p.method==='M1'){
+   return (truth(p.target_hit)?'Target hit. ':'Target missed. ')+
+     'This frame-based run did not export individual frame timestamps or clip IDs.';
+ }
+ return 'No evidence IDs were recorded for this run.';
+}
+function renderEvidence(model){
+ let cards=model.cards.slice(),extra='';
+ const trace=state.mode===2?predNow():null;
+ const noIds=trace&&!arr(trace.ev_ids).length;
+ if(state.mode===0&&!cards.length&&model.live?.past.length&&!model.live.searchable.length){
+   cards=model.live.corpus.slice(-3).reverse();
+   if(cards.length)extra='<div class="note">Recent clips for inspection only.</div>';
+ }
+ const title=state.mode===1?'Candidate evidence':state.mode===2?state.method+' evidence':'Retrieved evidence';
+ const n=model.ranked.length;
+ const count=noIds?(truth(trace.target_hit)?'Evidence Hit':'Evidence Miss'):n+' '+(state.mode===1?'overlapping':'matched')+' clip'+(n===1?'':'s');
+ const top=`<div class="panel-title"><h3>${icon('memory')} ${esc(title)}</h3>${badge(count,'blue')}</div>`;
+ const missing=arr(trace?.ev_ids).filter(id=>!model.safe(id)).length;
+ if(missing)extra+=`<div class="note warn">${missing} recorded evidence ID(s) could not be resolved to an eligible clip in this stream.</div>`;
+ if(noIds)extra+='<div class="note">'+noIdsLabel(trace)+'</div>';
+ const body=cards.length?cards.map(c=>evidenceCard(c,model)).join(''):noIds?'':empty('No eligible evidence',
+   state.mode===2?'No accessible evidence clips are recorded for this trace.':state.mode===1?'No completed clip overlaps these annotated windows.':'The current query has no matching completed clip.');
+ set('evidence',top+(state.mode===1?renderCandidateCards(model):'')+extra+`<div class="ev-list">${body}</div>`);
 }
 let currentModel=null;
 function renderWorkbench(){renderNavigation();currentModel=evidenceModel();renderTimeline(currentModel);$('notice').textContent=state.notice;if(state.mode===0)renderLive(currentModel);else if(state.mode===1)renderClarify();else renderReplay(currentModel);renderEvidence(currentModel);}
 function focusClip(id,scroll=true){const c=currentModel?.safe(id);if(!c)return;state.focus=c.id;renderWorkbench();if(scroll){const card=[...document.querySelectorAll('[data-card]')].find(el=>el.dataset.card===c.id);if(card){card.focus({preventScroll:true});card.scrollIntoView({behavior:'smooth',block:'nearest'});}}seekClip(c);}
-function moveClock(value,focus=''){if(state.mode!==0){state.mode=0;state.method='M2';state.lock=null;state.notice='Live retrieval · recorded query time released.';}else state.notice='';setTime(value);state.focus=focus;renderWorkbench();}
+function moveClock(value,focus=''){
+ if(state.mode!==0)returnToSearch();
+ else state.notice='';
+ // Manual time changes leave the scripted example. Let the actual hits decide.
+ state.lock=null;
+ setTime(value);state.focus=focus;renderWorkbench();
+}
 function runQuery(){const input=$('query');if(!input)return;state.query=input.value.trim();state.lock=null;state.focus='';state.notice='';renderWorkbench();}
 function table(headers,rows,cls=''){return `<div class='table-wrap'><table class='${cls}'><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;}
 function benchmarkTable(d){
@@ -255,7 +358,7 @@ function renderCases(T){
  const replayNav=cases.map((label,i)=>btn('replay-case',i,label,i===state.replayIdx)).join('');
  const rc=arr(T.curated_replays).find(r=>state.replayIdx===0
   ? r.video_label==='test_1' && r.num===4 : r.video_label==='test_4' && r.num===27);
- return `<h3>Qualitative &amp; Failure Cases</h3>
+ return `<h3 id="m3-replay" tabindex="-1">M3-Focus replay · Qwen3-VL-8B</h3>
   <div class='tabs' role='group' aria-label='Qwen3-VL-8B cases'>${replayNav}</div>
   <div class='trace'>${state.replayIdx===1?doughCase(T.rq2_replays):retrievalCase(rc)}</div>`;
 }
@@ -273,7 +376,7 @@ function testDiagnostics(T,md,method){
   `<li>${esc(name)}: ${v.break_even_queries_per_hour} questions per hour of video (${v.break_even_queries_per_8min_video} per 8 minutes).</li>`).join('');
  return `<details class='full-table'>
   <summary>Additional diagnostics (Clarification Test-28, Lookback Age &amp; Break-Even Cost)</summary>
-  <h3>Clarification · Test-28</h3>
+  <h3 id="clarification-test" tabindex="-1">Clarification · Test-28 · ${esc(state.testModel)}</h3>
   <p class='hint'>Extra asks are follow-ups on clear questions. Missed ambiguity means the model did not ask when it should have.</p>
   ${policies}
   <h3>Evidence age and question type · ${esc(method)}</h3>
@@ -343,7 +446,7 @@ $('clock').addEventListener('input',e=>{captureDraft();moveClock(+e.target.value
 document.addEventListener('submit',e=>{if(e.target.id==='search-form'){e.preventDefault();runQuery();}});
 function showTip(e){const block=e.target.closest?.('[data-tip]');if(block)$('clip-status').textContent=block.dataset.tip;}
 $('track').addEventListener('pointerover',showTip);$('track').addEventListener('focusin',showTip);
-$('track').addEventListener('pointerleave',()=>{$('clip-status').textContent=`${pool().length-eligible().length} locked future · clip.end ≤ query time`;});
+ $('track').addEventListener('pointerleave',()=>{$('clip-status').textContent=clockHint();});
 function selectResult(e){
  const button=e.target.closest('button[data-act]');
  if(!button)return;
@@ -365,14 +468,29 @@ document.addEventListener('click',e=>{
  switch(a){
  case 'ds':if(+v!==state.ds)changeDataset(+v);break;
  case 'mode':setMode(+v);break;
- case 'video':if(v===state.video)return;if(state.mode!==0){state.mode=0;state.method='M2';state.notice='Live retrieval · video changed.';}state.lock=null;setVideo(v);break;
- case 'jump':{const [lo,hi]=bounds();moveClock(v==='start'?lo:v==='end'?hi:state.time+num(v));return;}
+ case 'video':
+   if(v===state.video)return;
+   if(state.mode!==0)returnToSearch();
+   state.notice='';state.lock=null;setVideo(v);
+   state.query=presets()[0]?.q||'';
+   break;
+ case 'jump':{
+   const [lo,hi]=bounds();
+   const targets={start:lo,end:hi,prev:boundary(-1),next:boundary(1)};
+   moveClock(targets[v]??state.time+num(v));
+   if(keyboard)$('jumps').querySelector('[data-v="'+v+'"]:enabled')?.focus({preventScroll:true});
+   return;
+ }
  case 'clip':{const clip=db().byID.get(v);if(!clip||!pool().includes(clip))return;if(clip.end>state.time){moveClock(clip.end,clip.id);seekClip(clip);}else focusClip(clip.id);return;}
  case 'focus':focusClip(v);return;
  case 'trace-focus':{const cut=v.indexOf('|');state.method=v.slice(0,cut);const id=v.slice(cut+1);renderWorkbench();focusClip(id);return;}
- case 'method':state.method=v;state.focus='';if(state.mode===2)syncQuestion(state.qid);break;
+ case 'method':
+   if(state.method!==v){state.lock=null;state.notice='';}
+   state.method=v;state.focus='';
+   if(state.mode===2)syncQuestion(state.qid);
+   break;
  case 'preset':runPreset(presets()[+v]);break;
- case 'unlock':if(state.lock){setTime(state.lock.to);state.focus='';}break;
+ case 'unlock':if(state.lock){setTime(state.lock.to);state.notice="";state.focus='';}break;
  case 'pair':state.pair=v;openCase();break;
  case 'condition':state.ambiguous=v==='true';openCase();break;
  case 'policy':state.policy=v;state.reply='';state.focus='';break;
@@ -419,6 +537,28 @@ chapters.forEach(button=>button.addEventListener('click',()=>{
 walkthrough.addEventListener('timeupdate',updateChapter);
 updateChapter();
 defaultLive();
-if(!window.GROUNDVQA_DATA||!window.EGOMEMORY_DATA)state.notice='A local data export is missing. Check demo_data.js and groundvqa_data.js.';
+if(!window.GROUNDVQA_DATA||!window.EGOMEMORY_DATA||!window.DAY1_DETAILS)state.notice='A data export is missing. Check the demo files.';
 renderWorkbench();renderResults();
+
+function showResultsAnchor(hash){
+ if(!['#m3-replay','#clarification-test'].includes(hash))return;
+ state.result=0;
+ if(hash==='#m3-replay'){state.testModel='8B';state.replayIdx=0;}
+ renderResults();
+ const heading=$(hash.slice(1));
+ if(!heading)return;
+ const details=heading.closest('details');
+ if(details)details.open=true;
+ heading.focus({preventScroll:true});
+ heading.scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href="#m3-replay"],a[href="#clarification-test"]');
+ if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+ showResultsAnchor(link.hash);
+});
+window.addEventListener('hashchange',()=>showResultsAnchor(location.hash));
+showResultsAnchor(location.hash);
 })();

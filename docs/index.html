@@ -6,7 +6,7 @@
 <meta name='theme-color' content='#ffffff'>
 <meta name='description' content='EgoMemory: causal video memory and selective clarification for wearable assistants.'>
 <title>EgoMemory · Causal Video Memory</title>
-<link rel='stylesheet' href='styles.css'>
+<link rel='stylesheet' href='styles.css?v=1217b'>
 </head>
 <body>
 <svg xmlns='http://www.w3.org/2000/svg' class='symbols' aria-hidden='true'><defs>
@@ -42,7 +42,8 @@
   <p class='byline'>Shaoyan Wang · Chen Wang · Bin Xu</p>
   <p class='affiliation'>School of Data Science, The Chinese University of Hong Kong, Shenzhen</p>
   <div class='actions'>
-    <a href='#demo'>Live Demo</a>
+    <a href='#demo'>Try keyword retrieval</a>
+    <a href='#m3-replay'>View M3-Focus replay</a>
     <a href='assets/C4_EgoMemory_Poster_A2.pdf'>Poster</a>
     <a href='assets/C4_EgoMemory_Report.pdf'>Report</a>
     <a class='code-link' href='https://github.com/xubin04/C4-EgoMemory' target='_blank' rel='noopener noreferrer'>Code ↗</a>
@@ -50,7 +51,8 @@
   <div class='abstract'>
     <p><strong>TL;DR</strong> At time <i>t</i>, a wearable assistant can search only completed clips: <code>Eligible(t) = {c | c.end ≤ t}</code>.</p>
     <p>M1 samples 64 frames evenly; M3-Focus ranks 30-second clips by caption and pairs matches with recent frames, averaging fewer than 25 frames per question.</p>
-    <p>On Test-150, memory improved accuracy across Qwen3-VL-4B, Qwen3-VL-8B, Qwen3-VL-30B-A3B (3B active) and Gemma-3-12B (8B: <span class='metric'>60.0%</span> vs. <span class='metric'>53.3%</span> for M1) with <span class='metric'>2.1×–4.6×</span> fewer tokens and <span class='metric'>1.7×–6.5×</span> lower median latency; on Test-28, C2 cut unnecessary follow-ups on clear questions from <span class='metric'>100%</span> to <span class='metric'>7.1%–14.3%</span>.</p>
+    <p>On Test-150, the most accurate memory method for each model beat M1. M3-Focus led on Qwen3-VL-4B, Qwen3-VL-8B (<span class='metric'>60.0%</span> vs. <span class='metric'>53.3%</span>) and Gemma-3-12B. M2-causal led on Qwen3-VL-30B-A3B. Across these comparisons, M1 used <span class='metric'>2.1×–4.6×</span> as many tokens and took <span class='metric'>1.7×–6.5×</span> as long at the median.</p>
+    <p>On Test-28, C2 reduced unnecessary follow-ups on clear questions from <span class='metric'>100%</span> with “Always ask” to <span class='metric'>7.1%–14.3%</span>.</p>
     <p>Even with <span class='metric'>100%</span> clip coverage, M3-Focus answered only <span class='metric'>33.3%–53.3%</span> of counting questions correctly, missing fast actions like picking up 3 wires in 3 seconds.</p>
   </div>
 </header>
@@ -96,7 +98,7 @@
 <section class='wrap section' id='demo'>
   <div class='section-head'>
     <h2>Interactive Memory Workbench</h2>
-    <span class='muted'>Offline traces · local browser execution</span>
+    <a class='replay-link' href='#m3-replay'>View M3-Focus replay ↗</a>
   </div>
 <div class='workbench'><div id='datasets' class='datasets' aria-label='Demo dataset'></div><div id='modes' class='modes' aria-label='Workbench mode'></div>
 <div class='timeline'><div class='row spread'><div id='videos' class='row'></div><div class='row' id='clock-label'></div></div><div class='track-area'><div id='wall-tag'></div><div id='track' aria-label='Causal clip timeline'></div><div id='wall'></div><div id='windows'></div></div><input id='clock' type='range' step='any' aria-label='Causal query time'><div class='row spread ticks' id='ticks'></div><div class='row spread timeline-bottom'><div class='legend'><span><i class='swatch'></i>Accessible</span><span><i class='swatch retrieved'></i>Evidence</span><span><i class='swatch gold'></i>Target</span><span><i class='swatch locked'></i>Locked future</span></div><div class='row' id='jumps'></div></div><div id='clip-status' class='mono muted' aria-live='polite'></div></div>
@@ -114,6 +116,11 @@
   </div>
 </footer>
 <noscript>This interactive research demo requires JavaScript.</noscript>
-<script src='demo_data.js'></script><script src='groundvqa_data.js'></script><script src='test_benchmark_data.js'></script><script src='app.js'></script>
+<script src='demo_data.js'></script>
+<script src='day1_details.js'></script>
+<script src='groundvqa_data.js'></script>
+<script src='test_benchmark_data.js'></script>
+<script src='retrieval.js'></script>
+<script src='app.js?v=1217b'></script>
 </body>
 </html>

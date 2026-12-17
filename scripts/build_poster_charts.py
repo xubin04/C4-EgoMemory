@@ -23,6 +23,7 @@ SLATE = "#4B5563"
 GRID = "#E6E2EE"
 CARD_BG = "#FAF9FC"
 CARD_BORDER = "#E1DCEB"
+SPINE = "#CFC9DC"
 
 
 def read_all_row(path: Path, key: str, value: str) -> dict[str, str]:
@@ -34,9 +35,9 @@ def read_all_row(path: Path, key: str, value: str) -> dict[str, str]:
 
 
 def build_pareto(models: dict) -> None:
-    """Build exact 228x58 mm two-panel Pareto frontier chart for Card 03."""
-    fig, axes = plt.subplots(1, 2, figsize=(8.98, 2.28), sharey=True)
-    fig.subplots_adjust(left=0.055, right=0.99, top=0.80, bottom=0.19, wspace=0.07)
+    """Build exact 228x51 mm two-panel Pareto frontier chart for Card 03."""
+    fig, axes = plt.subplots(1, 2, figsize=(8.98, 2.01), sharey=True)
+    fig.subplots_adjust(left=0.055, right=0.99, top=0.79, bottom=0.21, wspace=0.07)
 
     model_specs = [
         ("4B", "4B", BRICK, "s"),
@@ -51,14 +52,14 @@ def build_pareto(models: dict) -> None:
     ]
 
     for ax, field, title, xlabel, is_lat in panel_specs:
-        ax.set_facecolor("#FAF9FC")
-        ax.set_title(title, loc="left", color=PLUM, fontsize=10.2, fontweight="bold", pad=5)
-        ax.set_xlabel(xlabel, color=SLATE, fontsize=8.8, labelpad=3)
+        ax.set_facecolor(CARD_BG)
+        ax.set_title(title, loc="left", color=PLUM, fontsize=10.0, fontweight="bold", pad=4)
+        ax.set_xlabel(xlabel, color=SLATE, fontsize=8.6, labelpad=2.5)
         ax.axvspan(0.45, 6.6 if not is_lat else 5.2, ymin=0.48, ymax=1.0, color="#E7F4F0", zorder=0)
         ax.grid(axis="y", color=GRID, linewidth=0.65, linestyle="--", zorder=0)
         ax.spines[["top", "right"]].set_visible(False)
-        ax.spines[["left", "bottom"]].set_color("#CFC9DC")
-        ax.tick_params(axis="both", length=0, labelsize=8.4, pad=3)
+        ax.spines[["left", "bottom"]].set_color(SPINE)
+        ax.tick_params(axis="both", length=0, labelsize=8.3, pad=2.5)
 
         points: list[tuple[float, float]] = []
         for key, short, color, marker in model_specs:
@@ -137,52 +138,48 @@ def build_pareto(models: dict) -> None:
 
 
 def build_ablation(models: dict) -> None:
-    """Build exact 228x31 mm 8B ablation chart in a matching framed card for Card 03."""
+    """Build well-proportioned 138x44 mm 8B ablation bar chart for Card 03 bottom-left."""
     r = {x["method"]: x for x in models["8B"]["metrics"]}
     methods = ["M0", "M2-text", "M1", "M2", "M2-causal", "M3-Focus-no-rerank", "M3-Focus"]
     labels = ["M0", "Text", "M1", "M2", "Causal", "No-RR", "Focus"]
     vals = [100.0 * r[m]["accuracy"] for m in methods]
 
-    fig = plt.figure(figsize=(8.98, 1.22))
+    fig = plt.figure(figsize=(5.43, 1.73))
     overlay = fig.add_axes([0, 0, 1, 1], zorder=0)
     overlay.set_axis_off()
     overlay.set_xlim(0, 1)
     overlay.set_ylim(0, 1)
     overlay.add_artist(
         FancyBboxPatch(
-            (0.004, 0.015), 0.992, 0.965,
+            (0.005, 0.015), 0.990, 0.970,
             boxstyle="round,pad=0.002,rounding_size=0.04",
             facecolor=CARD_BG, edgecolor=CARD_BORDER, linewidth=0.75,
         )
     )
 
-    ax = fig.add_axes([0.055, 0.34, 0.925, 0.56], facecolor=CARD_BG, zorder=2)
+    fig.text(0.032, 0.90, "8B Ablation (Test-150)", color=PLUM, fontsize=9.8, fontweight="bold", va="center")
+    ax = fig.add_axes([0.11, 0.16, 0.855, 0.67], facecolor=CARD_BG, zorder=2)
     x = np.arange(len(methods))
     colors = [PLUM, "#694087", "#765397", "#8467A6", "#638F9A", "#3B998D", TEAL]
     bars = ax.bar(x, np.array(vals) - 35.0, bottom=35.0, width=0.56, color=colors, zorder=3)
 
-    ax.set_ylim(35, 81)
+    ax.set_ylim(35, 73.5)
     ax.set_yticks([40, 50, 60], ["40%", "50%", "60%"])
     ax.set_xticks(x, labels)
     ax.grid(axis="y", color=GRID, linewidth=0.65, zorder=0)
     ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.tick_params(axis="both", length=0, pad=2.5, labelsize=9.2)
+    ax.tick_params(axis="both", length=0, pad=2.5, labelsize=8.8)
 
-    for b, v in zip(bars, vals):
+    for i, (b, v) in enumerate(zip(bars, vals)):
         ax.text(
             b.get_x() + b.get_width() / 2.0, v + 0.7, f"{v:.1f}%",
             ha="center", va="bottom",
-            color=TEAL if v == vals[-1] else PLUM,
-            fontsize=9.4, fontweight="bold",
+            color=TEAL if i == len(vals) - 1 else PLUM,
+            fontsize=8.6, fontweight="bold",
         )
 
-    ax.plot([2, 2, 6, 6], [69.2, 72.2, 72.2, 69.2], color=TEAL, lw=1.05, clip_on=False)
-    ax.text(4, 73.2, "+6.7 pts vs. M1", ha="center", va="bottom", color=TEAL, fontsize=9.4, fontweight="bold")
-    fig.text(
-        0.515, 0.055,
-        "8B ablation (Test-150): Focus vs. Text p=0.0013 (33 fixed, 11 regressed)  ·  Index pays off above 66–100 queries/h",
-        ha="center", va="bottom", fontsize=8.8, color=SLATE,
-    )
+    ax.plot([2, 2, 6, 6], [65.2, 67.8, 67.8, 65.2], color=TEAL, lw=1.1, clip_on=False)
+    ax.text(4, 68.6, "+6.7 pts vs. M1", ha="center", va="bottom", color=TEAL, fontsize=8.8, fontweight="bold")
     fig.savefig(FIG / "poster_ablation.pdf", pad_inches=0.01)
     plt.close(fig)
 
@@ -243,7 +240,7 @@ def build_clarification(models: dict) -> None:
                  loc="left", color=PLUM, fontsize=8.9, fontweight="bold", pad=4)
     ax.grid(axis="y", color=GRID, linewidth=0.6, linestyle="--", zorder=0)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.spines[["left", "bottom"]].set_color("#CFC9DC")
+    ax.spines[["left", "bottom"]].set_color(SPINE)
     ax.tick_params(axis="both", length=0, labelsize=7.8, pad=2.5)
 
     misses.set_facecolor(CARD_BG)
@@ -261,7 +258,7 @@ def build_clarification(models: dict) -> None:
     misses.set_title("B  4B misses most", loc="left", color=PLUM, fontsize=8.9, fontweight="bold", pad=4)
     misses.grid(axis="x", color=GRID, linewidth=0.6, linestyle="--", zorder=0)
     misses.spines[["top", "right", "left"]].set_visible(False)
-    misses.spines["bottom"].set_color("#CFC9DC")
+    misses.spines["bottom"].set_color(SPINE)
     misses.tick_params(axis="both", length=0, labelsize=7.8, pad=2.5)
 
     fig.savefig(FIG / "poster_clarification.pdf", pad_inches=0.01)
@@ -334,9 +331,9 @@ def build_diagnostics(models: dict, prior: dict[str, str], event: dict[str, str]
     xx = np.arange(4)
     w = 0.33
 
-    counting = fig.add_axes([0.590, 0.555, 0.382, 0.240], facecolor=CARD_BG, zorder=2)
+    counting = fig.add_axes([0.590, 0.545, 0.382, 0.268], facecolor=CARD_BG, zorder=2)
     fig.text(0.532, 0.935, "Counting vs. other questions", color=PLUM, fontsize=9.0, fontweight="bold")
-    fig.text(0.532, 0.870, f"100% evidence; counting gap: {gap.min():.1f}–{gap.max():.1f} pts",
+    fig.text(0.532, 0.878, f"100% evidence; counting gap: {gap.min():.1f}–{gap.max():.1f} pts",
              color=SLATE, fontsize=7.1)
     counting.bar(xx - w / 2 - 0.02, cnt, w, color=BRICK, label="Counting (n=15)")
     counting.bar(xx + w / 2 + 0.02, oth, w, color=TEAL, label="Non-counting (n=135)")
@@ -348,7 +345,7 @@ def build_diagnostics(models: dict, prior: dict[str, str], event: dict[str, str]
     counting.tick_params(axis="both", length=0, labelsize=7.4)
     counting.legend(
         frameon=False, fontsize=6.5, ncols=2, loc="upper center",
-        bbox_to_anchor=(0.49, 1.22), handlelength=0.9, columnspacing=0.5, borderaxespad=0,
+        bbox_to_anchor=(0.49, 1.18), handlelength=0.9, columnspacing=0.5, borderaxespad=0,
     )
     for x0, v1, v2 in zip(xx, cnt, oth):
         counting.text(x0 - w / 2 - 0.02, v1 + 1.5, f"{v1:.1f}", ha="center", va="bottom", fontsize=6.5, color=BRICK)

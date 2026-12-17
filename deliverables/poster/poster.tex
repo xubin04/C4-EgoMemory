@@ -116,9 +116,9 @@
 \card{10}{279}{248}{431}
 \head{10}{279}{248}{290}
 \labeltxt{15}{284.5}{16.5}{White}{\textbf{03 \enspace Results: Accuracy, Cost \& Speed across 4 Models (Test-150)}}
-\node[anchor=north west] at (15,292) {\includegraphics[width=228mm,height=58mm,keepaspectratio]{figures/poster_pareto.pdf}};
-\fill[PaleTeal,rounded corners=.8mm] (15,366.6) rectangle (243,372.3);
-\node[anchor=north west] at (15,352.5) {%
+\node[anchor=north west] at (15,292) {\includegraphics[width=228mm,height=51mm,keepaspectratio]{figures/poster_pareto.pdf}};
+\fill[PaleTeal,rounded corners=.8mm] (15,359.1) rectangle (243,364.8);
+\node[anchor=north west] at (15,345.0) {%
   \sffamily\sz{11.0bp}{12.8bp}\color{Ink}\setlength{\tabcolsep}{1.0mm}%
   \renewcommand{\arraystretch}{1.12}%
   \begin{tabular*}{228mm}{@{\extracolsep{\fill}}llrrrrr@{}}
@@ -131,8 +131,22 @@
   Gemma-3-12B & M3-Focus & 44.00 $\rightarrow$ \textbf{50.00} & +6.00 & 94.67 & 7.9k (2.2$\times$) & 26.10s (6.5$\times$)\\
   \bottomrule
   \end{tabular*}};
-\node[anchor=north west,text=Slate,font=\sffamily\sz{9.4bp}{11bp}] at (15,389.5) {*McNemar $p<0.05$ vs.\ M1 $\cdot$ 30B-A3B activates 3B params/token (MoE): ties 8B dense within 1/150 QA (89 vs.\ 90) at 5.4$\times$ lower latency.};
-\node[anchor=north west] at (15,396.5) {\includegraphics[width=228mm,height=31mm,keepaspectratio]{figures/poster_ablation.pdf}};
+\node[anchor=north west,text=Slate,font=\sffamily\sz{9.2bp}{10.8bp}] at (15,380.2) {*McNemar $p<0.05$ vs.\ M1 $\cdot$ 30B-A3B activates 3B params/token (MoE): ties 8B dense within 1/150 QA (89 vs.\ 90) at 5.4$\times$ lower latency.};
+\node[anchor=north west] at (15,385.5) {\includegraphics[width=138mm,height=44mm,keepaspectratio]{figures/poster_ablation.pdf}};
+\fill[PalePlum,rounded corners=1.5mm] (157,385.5) rectangle (243,429);
+\fill[Plum,rounded corners=.6mm] (157,385.5) rectangle (158.8,429);
+\labeltxt{161.5}{390.5}{11.0}{Plum}{\textbf{8B Significance \& Index Payoff}}
+\labeltxt{161.5}{396.5}{9.6}{Ink}{Focus vs.\ Text: \textbf{p = 0.0013} (33 fixed, 11 regressed).}
+\labeltxt{161.5}{401.5}{9.6}{Ink}{Index once: \textbf{1.24 MB} (648k tok/h vs.\ 12.5k M1).}
+\labeltxt{161.5}{408.2}{9.5}{Plum}{\textbf{M2-causal} (2.7k tok/q)}
+\node[anchor=east,text=Plum,font=\sffamily\sz{9.5bp}{9.5bp}] at (239.5,408.2) {\textbf{66.4 q/h}};
+\fill[Border!70,rounded corners=.8mm] (161.5,410.5) rectangle (239.5,413.2);
+\fill[Plum,rounded corners=.8mm] (161.5,410.5) rectangle (204.7,413.2);
+\labeltxt{161.5}{417.4}{9.5}{Teal}{\textbf{M3-Focus} (6.0k tok/q)}
+\node[anchor=east,text=Teal,font=\sffamily\sz{9.5bp}{9.5bp}] at (239.5,417.4) {\textbf{99.7 q/h}};
+\fill[Border!70,rounded corners=.8mm] (161.5,419.7) rectangle (239.5,422.4);
+\fill[Teal,rounded corners=.8mm] (161.5,419.7) rectangle (226.3,422.4);
+\labeltxt{161.5}{426.2}{9.0}{Slate}{Breaks even at $\sim$9--13 queries per 8-min clip.}
 
 \card{252}{279}{410}{431}
 \head{252}{279}{410}{290}
